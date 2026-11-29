@@ -58,6 +58,7 @@ h1 em,h2 em{font-style:italic}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 /* Header */
 .hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:#fff}
+.hd:not(.solid){background:linear-gradient(rgba(11,11,11,.9),rgba(11,11,11,.55) 70%,rgba(11,11,11,0))}
 .hd.solid{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .hd .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;gap:20px}
 .logo{font:500 14px var(--sans);letter-spacing:.46em;text-transform:uppercase;justify-self:start}
@@ -129,100 +130,18 @@ h1 em,h2 em{font-style:italic}
 .hero .phone{transform:rotate(-2deg);transition:transform 1s var(--ease)}
 .hero .phone:hover{transform:rotate(0)}
 @font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(/offre/f/playfair-display-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:"DM Serif";font-display:swap;src:url(/offre/f/dm-serif-display-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:"DM Serif";font-style:italic;font-display:swap;src:url(/offre/f/dm-serif-display-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(/offre/f/jost-latin-300-normal.woff2) format('woff2')}
-@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(/offre/f/jost-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:"Bebas Neue";font-display:swap;src:url(/offre/f/bebas-neue-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-display:swap;src:url(/offre/f/fraunces-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-style:italic;font-display:swap;src:url(/offre/f/fraunces-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(/offre/f/caveat-latin-600-normal.woff2) format('woff2')}
-.mini{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:scale(1.035);transition:opacity .9s var(--ease),transform 1.2s var(--ease);overflow:hidden;font-family:var(--sans)}
+.mini{position:absolute;inset:0;padding-top:38px;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .mini.on{opacity:1;transform:none}
-.mini h3{margin:0}
-.m-nav{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:50px 18px 10px}
-.m-nav b{margin-right:auto}
-.m-burg{width:18px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
-.m-bag{width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px 3px 4px 4px;position:relative}
-.m-bag::before{content:"";position:absolute;left:3px;right:3px;top:-6px;height:7px;border:1.5px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0}
-.m-lg{font-size:8.5px;letter-spacing:.14em;opacity:.6}
-.m-cta{display:inline-block;border-radius:30px;padding:10px 16px;font:500 11px var(--sans);letter-spacing:.02em}
-.m-kick{font:500 8.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.65}
-/* Ti Café */
-.s-cafe{background:#16301f;color:#f4efe3}
-.s-cafe .m-nav b{font:700 17px Playfair,Georgia,serif}
-.s-cafe .m-hero{position:relative;text-align:center;padding:8px 18px 0}
-.s-cafe .leaf{position:absolute;top:-10px;width:70px;opacity:.9}
-.s-cafe .leaf.l{left:-22px;transform:rotate(-12deg)}.s-cafe .leaf.r{right:-22px;transform:scaleX(-1) rotate(-12deg)}
-.m-script{font:600 18px Caveat,cursive;color:#e9c27a;position:relative}
-.s-cafe h3{font:700 46px/1 Playfair,Georgia,serif;margin:2px 0 6px;position:relative}
-.s-cafe .m-sub{font-size:11px;opacity:.82;max-width:190px;margin:0 auto;position:relative}
-.m-pz{width:128px;margin:14px auto 12px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:spin 40s linear infinite}
+.mini img{width:100%;height:auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-.s-cafe .m-cta{background:#c4562b;color:#fff}
-.m-open{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;margin:14px 0 10px;opacity:.85}
-.m-open i{width:6px;height:6px;border-radius:50%;background:#7ddc9a;box-shadow:0 0 0 3px rgba(125,220,154,.2)}
-.m-cards{display:flex;gap:8px;padding:0 14px 18px;margin-top:auto}
-.m-cards div{flex:1;background:#f4efe3;color:#16301f;border-radius:12px;padding:8px;text-align:center}
-.m-cards svg{width:38px;margin:0 auto 4px}
-.m-cards b{display:block;font:700 10.5px Playfair,serif}
-.m-cards span{font-size:9.5px;opacity:.7}
-/* Maison Iris */
-.s-iris{background:#f6ece8;color:#4a2c35;padding:0 0 18px}
-.s-iris .m-nav b{font:italic 400 19px "DM Serif",Georgia,serif}
-.m-arch{margin:2px 18px 14px;height:190px;border-radius:110px 110px 14px 14px;overflow:hidden}
-.m-arch svg{width:100%;height:100%}
-.s-iris .m-kick,.s-iris h3,.s-iris .m-cta{margin-left:18px;margin-right:18px}
-.s-iris h3{font:400 33px/1 "DM Serif",Georgia,serif;margin-top:6px;margin-bottom:12px}
-.s-iris h3 em{font-style:italic;color:#a2596a}
-.s-iris .m-cta{background:#4a2c35;color:#f6ece8;align-self:flex-start}
-.m-svc{margin:14px 18px 0;font-size:11px}
-.m-svc li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(74,44,53,.15)}
-.m-svc span{font-family:"DM Serif",serif;font-size:13px}
-/* Atelier Sable */
-.s-sable{background:#efe5d4;color:#3b3127;padding:0 18px 18px}
-.s-sable .m-nav{padding-left:0;padding-right:0}
-.s-sable .m-nav b{font:500 12px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase}
-.m-still{background:radial-gradient(circle at 50% 60%,#f8f1e5 0,#e7d8bf 70%);border-radius:18px;padding:16px 8px 6px;margin-bottom:14px}
-.s-sable h3{font:300 34px/1.02 Jost,sans-serif;letter-spacing:-.01em;margin:6px 0 12px}
-.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.m-grid div{background:#f8f2e8;border-radius:10px;padding:8px;font-size:10px}
-.m-grid i{display:block;height:34px;border-radius:7px;margin-bottom:6px;opacity:.85}
-.m-grid b{display:block;font:500 10.5px Jost,sans-serif}
-.s-sable .m-cta{background:#3b3127;color:#efe5d4;text-align:center;margin-top:auto}
-/* Morne Bâtiment */
-.s-morne{background:#14181d;color:#e9ecef;padding:0 18px 18px}
-.s-morne .m-nav{padding-left:0;padding-right:0}
-.s-morne .m-nav b{font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em}
-.s-morne .m-nav b span{color:#f2b705;margin-left:5px}
-.m-plan{border:1px solid rgba(242,183,5,.25);border-radius:10px;padding:10px;margin:4px 0 14px;background:linear-gradient(rgba(242,183,5,.07) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(242,183,5,.07) 1px,transparent 1px) 0 0/14px 14px}
-.s-morne h3{font:400 48px/.9 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em}
-.s-morne h3 span{color:#f2b705}
-.s-morne .m-sub{font-size:11px;opacity:.7;margin:10px 0 14px}
-.s-morne .m-cta{background:#f2b705;color:#14181d;border-radius:4px;align-self:flex-start;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
-.m-tags{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
-.m-tags span{font-size:9.5px;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:5px 8px}
-/* Villa Alizé */
-.s-villa{background:#fbf6ef;color:#1d3540}
-.m-scene{position:relative;height:300px;color:#fff}
-.m-scene svg{position:absolute;inset:0;width:100%;height:100%}
-.s-villa .m-nav b{font:400 17px Fraunces,Georgia,serif}
-.m-title{position:absolute;left:18px;right:18px;top:96px;color:#1d3540}
-.m-title p{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
-.m-title h3{font:italic 400 38px/1 Fraunces,Georgia,serif;margin-top:4px}
-.s-villa .m-nav{color:#1d3540}
-.m-sheet{position:relative;margin-top:-26px;background:#fbf6ef;border-radius:22px 22px 0 0;padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
-.m-facts{display:flex;justify-content:space-between;font-size:9.5px;opacity:.85;padding-bottom:12px;border-bottom:1px solid rgba(29,53,64,.12);margin-bottom:10px}
-.m-facts b{display:block;font:400 18px Fraunces,serif}
-.m-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 14px;font-size:10px;text-align:center}
-.m-cal i{font-style:normal;padding:5px 0;border-radius:6px;background:#e3f1ef}
-.m-cal i.x{background:none;text-decoration:line-through;opacity:.35}
-.m-price{font-size:10.5px;opacity:.75;margin-top:auto;margin-bottom:10px;text-align:center}.m-price b{font:400 15px Fraunces,serif}
-.s-villa .m-cta{background:#1d3540;color:#fff;text-align:center}
+.excap{position:relative;max-width:340px;margin:14px auto 0;min-height:44px;text-align:center;font-size:13px;line-height:1.5;color:rgba(255,255,255,.66)}
+.excap p{display:none}.excap p.on{display:block;animation:fade .5s var(--ease)}
+.excap a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px;position:relative}
 .chips button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px;font-size:12.5px;transition:.25s}
 .chips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
-.fict{margin-top:12px;font-size:11px;color:rgba(255,255,255,.4)}
+.fict{margin-top:10px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.6),transparent);animation:cue 2.4s infinite}
 @keyframes cue{0%{transform:translateX(-50%) scaleY(0);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:translateX(-50%) scaleY(0);transform-origin:bottom}}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr;gap:56px;text-align:left}.hero{padding-top:100px}.phone{width:260px}.scrollcue{display:none}}
@@ -529,66 +448,22 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   </div>
   <div class="stage" data-rv style="--d:.25s">
    <div class="glow"></div>
-   <div class="phone" aria-hidden="true"><div class="scr" id="heroScr">
-    <div class="mini s-cafe on" data-k="resto">
-     <div class="m-nav"><b>Ti Café</b><span class="m-lg">FR · EN</span><i class="m-burg"></i></div>
-     <div class="m-hero">
-      <svg class="leaf l" viewBox="0 0 100 200"><use href="#leaf"/></svg><svg class="leaf r" viewBox="0 0 100 200"><use href="#leaf"/></svg>
-      <p class="m-script">Gustavia · Saint-Barth</p>
-      <h3>Ti Café</h3>
-      <p class="m-sub">Pizzas au feu de bois &amp; cuisine du marché</p>
-      <svg class="m-pz" viewBox="0 0 200 200"><use href="#pizza"/></svg>
-      <span class="m-cta">Réserver une table</span>
-     </div>
-     <p class="m-open"><i></i>Ouvert ce soir · 19:00 – 22:30</p>
-     <div class="m-cards"><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Margherita</b><span>14 €</span></div><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Reine</b><span>16 €</span></div><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Diavola</b><span>17 €</span></div></div>
-    </div>
-    <div class="mini s-iris" data-k="salon">
-     <div class="m-nav"><b>Maison Iris</b><i class="m-burg"></i></div>
-     <div class="m-arch"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c6bf"/><stop offset="1" stop-color="#a86f78"/></linearGradient></defs><rect width="200" height="240" fill="url(#ig)"/><circle cx="140" cy="70" r="34" fill="#f6e3dc" opacity=".7"/><g fill="none" stroke="#5b3440" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M60 240 C62 190 70 150 96 112"/><path d="M96 112 c-14 -6 -26 -2 -34 8 c12 6 24 4 34 -8z"/><path d="M84 140 c16 -10 30 -8 40 2 c-14 8 -28 8 -40 -2z"/><path d="M72 176 c-16 -8 -30 -4 -38 6 c14 6 28 4 38 -6z"/><path d="M68 206 c16 -8 32 -6 42 4 c-16 8 -30 6 -42 -4z"/><path d="M96 112 c4 -16 14 -26 28 -30"/></g></svg></div>
-     <p class="m-kick">Coiffure · Soins · Couleur</p>
-     <h3>Révélez<br><em>votre éclat.</em></h3>
-     <span class="m-cta">Prendre rendez-vous</span>
-     <ul class="m-svc"><li>Coupe &amp; brushing<span>65 €</span></li><li>Balayage lumière<span>140 €</span></li><li>Soin profond<span>45 €</span></li></ul>
-    </div>
-    <div class="mini s-sable" data-k="boutique">
-     <div class="m-nav"><b>Atelier Sable</b><i class="m-bag"></i></div>
-     <div class="m-still"><svg viewBox="0 0 240 170"><ellipse cx="120" cy="150" rx="104" ry="14" fill="#d9c7aa"/><g transform="translate(26 70)"><path d="M6 60 C2 40 18 24 40 26 L96 30 C116 32 120 52 104 62 Z" fill="#8a5a3b"/><path d="M28 30 C34 10 70 8 78 32" fill="none" stroke="#5a3a26" stroke-width="7" stroke-linecap="round"/><path d="M48 28 L56 56" stroke="#5a3a26" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(130 22)"><path d="M10 50 L84 50 L74 126 L20 126 Z" fill="#c9a26b"/><g stroke="#a7834f" stroke-width="2.5"><path d="M14 66 H80M16 82 H78M18 98 H76M19 112 H75"/><path d="M30 50 L34 126M47 50 L47 126M64 50 L60 126"/></g><path d="M24 50 C24 18 70 18 70 50" fill="none" stroke="#7a5a33" stroke-width="5"/></g></svg></div>
-     <p class="m-kick">Collection été</p>
-     <h3>L'été,<br>fait main.</h3>
-     <div class="m-grid"><div><i style="background:#8a5a3b"></i><b>Mules en cuir</b><span>89 €</span></div><div><i style="background:#c9a26b"></i><b>Panier tressé</b><span>54 €</span></div></div>
-     <span class="m-cta">Commander · retrait en boutique</span>
-    </div>
-    <div class="mini s-morne" data-k="artisan">
-     <div class="m-nav"><b>MORNE<span>BÂTIMENT</span></b><i class="m-burg"></i></div>
-     <div class="m-plan"><svg viewBox="0 0 240 150"><g fill="none" stroke="#f2b705" stroke-width="2" stroke-linejoin="round"><path d="M40 130 V80 L100 44 L160 80 V130 Z"/><path d="M28 86 L100 38 L172 86"/><path d="M84 130 V100 H116 V130"/><rect x="56" y="92" width="18" height="16"/><rect x="128" y="92" width="18" height="16"/><path d="M190 130 V20 M190 26 H232 M190 26 L176 40 M226 26 V46" /><path d="M226 46 v8 h-6 v6"/></g><path d="M10 130 H232" stroke="#f2b705" stroke-width="2"/><g fill="#f2b705" font-family="Bebas Neue" font-size="10" letter-spacing="1"><text x="40" y="146">12,40 M</text><text x="150" y="146">R+1</text></g></svg></div>
-     <h3>Construire.<br><span>Rénover.</span></h3>
-     <p class="m-sub">Gros œuvre, rénovation et location de matériel.</p>
-     <span class="m-cta">Demander un devis →</span>
-     <div class="m-tags"><span>Maçonnerie</span><span>Toiture</span><span>Mini-pelle</span></div>
-    </div>
-    <div class="mini s-villa" data-k="location">
-     <div class="m-scene"><svg viewBox="0 0 240 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79a"/><stop offset=".6" stop-color="#fae3c9"/><stop offset="1" stop-color="#fdf0e0"/></linearGradient><linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0b8"/><stop offset="1" stop-color="#16708a"/></linearGradient></defs><rect width="240" height="230" fill="url(#vs)"/><circle cx="176" cy="150" r="18" fill="#fff3df"/><path d="M0 156 C60 152 180 152 240 156 V230 H0Z" fill="url(#vsea)"/><g stroke="#fff" stroke-width="1.4" opacity=".6"><path d="M150 166 h34M60 170 h26M196 172 h22"/></g><path d="M0 186 L240 180 V230 H0Z" fill="#fbf6ef"/><path d="M10 196 L230 190 V210 L10 214Z" fill="#5cc6d6"/><path d="M10 196 L230 190" stroke="#fff" stroke-width="2"/><g fill="#22333b"><path d="M214 192 C214 160 208 130 196 112" stroke="#22333b" stroke-width="3.5" fill="none"/><path d="M196 112 C180 106 166 112 160 122 C174 116 186 116 196 114Z"/><path d="M196 112 C206 100 222 100 232 106 C220 108 208 110 197 114Z"/><path d="M196 112 C190 98 178 92 168 94 C182 100 190 106 196 113Z"/><path d="M197 113 C212 114 222 122 226 132 C216 124 206 118 197 115Z"/></g></svg>
-      <div class="m-nav"><b>Villa Alizé</b><i class="m-burg"></i></div>
-      <div class="m-title"><p>Pointe Milou · Vue mer</p><h3>Villa Alizé</h3></div>
-     </div>
-     <div class="m-sheet">
-      <div class="m-facts"><span><b>3</b>chambres</span><span><b>6</b>personnes</span><span><b>12 m</b>piscine</span></div>
-      <p class="m-kick">Janvier</p>
-      <div class="m-cal"><i class="x">5</i><i class="x">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i class="x">14</i><i class="x">15</i><i class="x">16</i><i>17</i><i>18</i></div>
-      <p class="m-price">Dès <b>950 €</b> la nuit · 3 nuits min.</p>
-      <span class="m-cta">Vérifier les dates</span>
-     </div>
-    </div>
+   <div class="phone"><div class="scr" id="heroScr">
+    <div class="mini on" data-k="rabe" style="background:#faf7ef"><img lang="fr" src="/offre/img/ex-rabe-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe : réponse sur les pharmacies de garde"><img lang="en" src="/offre/img/ex-rabe-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe: answer about on-call pharmacies"><img lang="es" src="/offre/img/ex-rabe-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe: respuesta sobre farmacias de guardia"></div>
+    <div class="mini" data-k="kol" style="background:#fdd49b"><img lang="fr" src="/offre/img/ex-kol-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado : la boutique en ligne d'un colmado"><img lang="en" src="/offre/img/ex-kol-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado: a colmado's online shop"><img lang="es" src="/offre/img/ex-kol-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado: la tienda en línea de un colmado"></div>
+    <div class="mini" data-k="enc" style="background:#111111"><img lang="fr" src="/offre/img/ex-enc-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo : achat sur commande"><img lang="en" src="/offre/img/ex-enc-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo: shop-to-order service"><img lang="es" src="/offre/img/ex-enc-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo: compras por encargo"></div>
    </div></div>
-   <div class="chips" role="group" aria-label="Exemples">
-    <button type="button" data-k="resto" aria-pressed="true"><span lang="fr">Restaurant</span><span lang="en">Restaurant</span><span lang="es">Restaurante</span></button>
-    <button type="button" data-k="salon"><span lang="fr">Salon</span><span lang="en">Salon</span><span lang="es">Salón</span></button>
-    <button type="button" data-k="boutique"><span lang="fr">Boutique</span><span lang="en">Shop</span><span lang="es">Tienda</span></button>
-    <button type="button" data-k="artisan"><span lang="fr">Artisan</span><span lang="en">Trades</span><span lang="es">Oficio</span></button>
-    <button type="button" data-k="location"><span lang="fr">Location</span><span lang="en">Rental</span><span lang="es">Alquiler</span></button>
+   <div class="chips" role="group" aria-label="Réalisations">
+    <button type="button" data-k="rabe" aria-pressed="true">Assistant Rabe</button>
+    <button type="button" data-k="kol">Kolmado</button>
+    <button type="button" data-k="enc">Encárgalo</button>
    </div>
-   <p class="fict"><span lang="fr">Exemples fictifs</span><span lang="en">Fictional examples</span><span lang="es">Ejemplos ficticios</span></p>
+   <div class="excap" aria-live="polite">
+    <p data-k="rabe" class="on"><span lang="fr">L'assistant de Saint-Barthélemy : il répond dans la langue de chacun, même sans réseau.</span><span lang="en">St Barth's assistant: it answers in everyone's language, even offline.</span><span lang="es">El asistente de San Bartolomé: responde en el idioma de cada uno, incluso sin red.</span> <a href="https://assistant-rabe.com" target="_blank" rel="noopener"><span lang="fr">Ouvrir</span><span lang="en">Open</span><span lang="es">Abrir</span> ↗</a></p>
+    <p data-k="kol"><span lang="fr">Les colmados de Saint-Domingue : commandes par WhatsApp et gestion à la voix.</span><span lang="en">Santo Domingo's colmados: WhatsApp orders and voice-run management.</span><span lang="es">Los colmados de Santo Domingo: pedidos por WhatsApp y gestión por voz.</span></p>
+    <p data-k="enc"><span lang="fr">Achats sur commande aux États-Unis, livrés à Saint-Domingue, devis en ligne.</span><span lang="en">Shop-to-order from the US, delivered to Santo Domingo, with online quotes.</span><span lang="es">Compras por encargo en EE. UU., entregadas en Santo Domingo, con cotización en línea.</span> <a href="/encargalo/" target="_blank" rel="noopener"><span lang="fr">Ouvrir</span><span lang="en">Open</span><span lang="es">Abrir</span> ↗</a></p>
+   </div>
+   <p class="fict"><span lang="fr">Réalisé par Kapicua</span><span lang="en">Made by Kapicua</span><span lang="es">Hecho por Kapicua</span></p>
   </div>
  </div>
  <div class="scrollcue" aria-hidden="true"></div>
@@ -1057,7 +932,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   var tt;
   function toast(msg) {
     var el = $("#toast"); el.textContent = msg; el.classList.add("on");
-    clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 3600);
+    clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 5200);
   }
 
   /* quêtes */
@@ -1129,11 +1004,12 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   });
 
   /* ── Hero : exemples par métier ── */
-  var keys = ["resto", "salon", "boutique", "artisan", "location"], hi = 0, auto;
+  var keys = ["rabe", "kol", "enc"], hi = 0, auto;
   function heroShow(k) {
     hi = keys.indexOf(k);
     $$("#heroScr .mini").forEach(function (m) { m.classList.toggle("on", m.getAttribute("data-k") === k); });
     $$(".chips button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k); });
+    $$(".excap p").forEach(function (q) { q.classList.toggle("on", q.getAttribute("data-k") === k); });
   }
   $$(".chips button").forEach(function (b) { b.onclick = function () { clearInterval(auto); heroShow(b.getAttribute("data-k")); }; });
   if (!reduce) auto = setInterval(function () { heroShow(keys[(hi + 1) % keys.length]); }, 3600);
