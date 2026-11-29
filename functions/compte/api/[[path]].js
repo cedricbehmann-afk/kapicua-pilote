@@ -4,8 +4,8 @@
 const SITES = ["kapicua", "encargalo"];
 const LANGS = ["fr", "en", "es"];
 const SESSION_DAYS = 30;
-const ADMIN_SALT = "61b752541a547ee9c9cee75f7141118f";
-const ADMIN_HASH = "bf21d19d0eef3b747a975ecbbbbb72b7fc6a20ee10213193c7aedc1af5900c70";
+const ADMIN_SALT = "0dbe051502294bbb51f3401dd920219c";
+const ADMIN_HASH = "8a825bfe86b0a818c2164b4240f422adff09778f53fff91f2ca30adfb6303f4e";
 const STATUSES = {
   kapicua: ["new", "preparing", "ready", "won", "closed"],
   encargalo: ["new", "quoted", "paid", "ordered", "shipped", "delivered", "cancelled"],
@@ -158,6 +158,29 @@ async function body(req) {
   try { const b = await req.json(); return b && typeof b === "object" ? b : null; } catch (e) { return null; }
 }
 
+
+// Prévient Cédric par e-mail à chaque nouvelle demande (Cloudflare Email Service, API REST).
+// Réglages Cloudflare Pages : CF_EMAIL_TOKEN (secret), CF_ACCOUNT_ID, et en option NOTIF_TO / NOTIF_FROM.
+async function notify(env, site, kind, d, u, origin) {
+  const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
+  const from = env.NOTIF_FROM || "demandes@kapicua.company";
+  const label = site === "kapicua" ? (kind === "pilote" ? "Demande de site pilote" : "Demande Kapicua") : "Commande Encárgalo";
+  const lines = [];
+  const add = (k, v) => { if (v && (!Array.isArray(v) || v.length)) lines.push(k + " : " + (Array.isArray(v) ? v.join(", ") : v)); };
+  add("Client", u.name); add("E-mail", u.email); add("Téléphone", u.phone);
+  for (const [k, v] of Object.entries(d || {})) if (typeof v !== "object" || Array.isArray(v)) add(k, Array.isArray(v) ? v : String(v));
+  const text = label + "\n\n" + lines.join("\n") + "\n\nTout le détail : " + origin + "/admin/";
+  const html = "<h2 style=\"font-family:Georgia,serif;font-weight:400\">" + escHtml(label) + "</h2><p style=\"font-family:Arial,sans-serif;line-height:1.6\">" + lines.map(escHtml).join("<br>") + "</p><p><a href=\"" + origin + "/admin/\">Ouvrir l'administration</a></p>";
+  const subject = label + " · " + (d.company || d.name || u.name || "nouveau client");
+  const r = await fetch("https://api.cloudflare.com/client/v4/accounts/" + env.CF_ACCOUNT_ID + "/email/sending/send", {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.CF_EMAIL_TOKEN, "content-type": "application/json" },
+    body: JSON.stringify({ to, from: { address: from, name: "Kapicua" }, subject, text, html })
+  });
+  if (!r.ok) console.log("notify failed", r.status, await r.text());
+}
+function escHtml(v) { return String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
 export async function onRequest(ctx) {
   const { request: req, env, params } = ctx;
   const db = env.DB;
@@ -278,6 +301,11 @@ export async function onRequest(ctx) {
       const id = rid();
       await db.prepare("INSERT INTO requests (id, site, user_id, kind, data, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'new', ?, ?)")
         .bind(id, site, uid, str(b.kind, 20), JSON.stringify(data), now(), now()).run();
+      if (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID) {
+        const u = await db.prepare("SELECT name, email, phone FROM users WHERE id = ?").bind(uid).first();
+        const job = notify(env, site, str(b.kind, 20), data, u || {}, url.origin).catch(() => {});
+        if (ctx.waitUntil) ctx.waitUntil(job); else await job;
+      }
       return json({ ok: true, id }, 201);
     }
 
