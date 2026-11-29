@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Kapicua · Le site et l'espace de gestion de votre entreprise</title>
-<meta name="description" content="Kapicua conçoit le site internet et l'espace de gestion des entreprises, de Saint-Barthélemy aux Caraïbes et en France. Site pilote offert, sans engagement.">
+<meta name="description" content="Kapicua conçoit le site internet et l'espace de gestion des entreprises, partout dans le monde et dans la langue de leurs clients. Site pilote offert, retravaillé avec vous.">
 <meta property="og:title" content="Kapicua · Le site et l'espace de gestion de votre entreprise">
-<meta property="og:description" content="Réservations, commandes, caisse, stock et clients : tout est relié. Site pilote offert, sans engagement.">
+<meta property="og:description" content="Réservations, commandes, caisse, stock et clients : tout est relié. Site pilote offert, retravaillé avec vous.">
 <meta property="og:image" content="https://kapicua-pilote.pages.dev/offre/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
-:root{--ink:#0e0e0e;--ink2:#1b1b1b;--soft:#555;--mute:#8a8a8a;--line:#e3e0da;--ivory:#f6f4f0;--paper:#fff;--gold:#b08d57;--green:#1f6b4a;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--max:1200px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ink:#0e0e0e;--ink2:#1b1b1b;--soft:#555;--mute:#8a8a8a;--line:#e3e0da;--ivory:#f6f4f0;--paper:#fff;--green:#1f6b4a;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--max:1200px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -48,7 +48,7 @@ h1 em,h2 em{font-style:italic}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:620px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;border-radius:6px}
 .skip:focus{top:12px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 14px var(--sans);letter-spacing:.02em;transition:transform .3s var(--ease),background .3s,color .3s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -58,71 +58,167 @@ h1 em,h2 em{font-style:italic}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 /* Header */
 .hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:#fff}
-.hd.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.07)}
-.hd .in{display:flex;align-items:center;gap:28px;height:64px}
-.logo{font:500 15px var(--sans);letter-spacing:.42em;text-transform:uppercase;margin-right:auto}
-.nav{display:flex;gap:26px;font-size:13.5px}
-.nav a{opacity:.72;transition:opacity .2s;position:relative;padding:6px 0}
+.hd.solid{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hd .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;gap:20px}
+.logo{font:500 14px var(--sans);letter-spacing:.46em;text-transform:uppercase;justify-self:start}
+.nav{display:flex;gap:30px;font-size:13px;letter-spacing:.02em}
+.nav a{position:relative;padding:8px 0;opacity:.78;transition:opacity .25s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a:hover,.nav a.on{opacity:1}
-.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
-.lang{display:flex;gap:8px}
-.lang button{border:0;background:none;padding:6px 2px;font:500 11px var(--sans);letter-spacing:.16em;opacity:.5}
-.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
-.acc{border:0;background:none;padding:6px;display:flex;opacity:.85}
-.hd .btn{min-height:38px;padding:0 18px;font-size:13px;background:#fff;color:var(--ink);border-color:#fff}
-.hd.solid .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
-.burger{display:none;border:0;background:none;width:40px;height:40px;position:relative}
-.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
-.burger i:first-child{top:16px}.burger i:last-child{top:23px}
-.menu-open .burger i:first-child{top:19.5px;transform:rotate(45deg)}.menu-open .burger i:last-child{top:19.5px;transform:rotate(-45deg)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
+.tools{justify-self:end;display:flex;align-items:center;gap:8px}
+.lsel{position:relative}
+.lcur,.acc{height:38px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);background:none;border-radius:999px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;font:500 11.5px var(--sans);letter-spacing:.12em;transition:border-color .25s,background .25s}
+.acc{width:38px;padding:0;justify-content:center}
+.lcur:hover,.acc:hover{border-color:currentColor}
+.lcur .chev{transition:transform .3s}
+.lsel.open .chev{transform:rotate(180deg)}
+.lpop{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:16px;padding:8px;min-width:170px;box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.3s var(--ease)}
+.lsel.open .lpop{opacity:1;visibility:visible;transform:none}
+.lpop button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.lpop button:hover{background:var(--ivory)}
+.lpop button[aria-pressed=true]::after{content:"✓";font-size:12px}
+.hcta{min-height:38px!important;padding:0 18px!important;font-size:12.5px!important;background:#fff!important;color:var(--ink)!important;border-color:#fff!important}
+.hd.solid .hcta{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.burger{display:none;border:0;background:none;align-items:center;gap:10px;height:38px;padding:0 0 0 6px;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.bi{position:relative;width:22px;height:12px}
+.bi i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease),width .45s}
+.bi i:first-child{top:0}.bi i:last-child{top:10px;width:70%;left:auto}
+.menu-open .bi i:first-child{top:5px;transform:rotate(45deg)}.menu-open .bi i:last-child{top:5px;width:100%;transform:rotate(-45deg)}
 .mnav{display:none}
-@media(max-width:900px){
- .nav,.hd .lang,.hd .acc{display:none}
- .burger{display:block}
- .hd .in{gap:10px}
- .mnav{display:block;position:fixed;inset:64px 0 0;background:#fff;color:var(--ink);padding:28px 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.35s var(--ease);z-index:49;overflow:auto}
- .menu-open .mnav{opacity:1;visibility:visible;transform:none}
- .menu-open .hd{background:#fff;color:var(--ink)}
- .menu-open .hd .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
- .mnav a.big{display:block;font:500 34px/1.25 var(--serif);padding:6px 0;border-bottom:1px solid var(--line)}
- .mnav .row{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
- .mnav .lang button{font-size:13px}
- .mnav .contact{margin-top:28px;font-size:14px;color:var(--soft);line-height:2}
+@media(max-width:1020px){
+ .hd .in{grid-template-columns:1fr auto}
+ .nav,.lsel,.acc{display:none}
+ .burger{display:inline-flex}
+ .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:49;background:#0b0b0b;color:#fff;padding:100px 28px max(28px,env(safe-area-inset-bottom));overflow:auto;clip-path:circle(0 at calc(100% - 40px) 34px);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+ .menu-open .mnav{clip-path:circle(160% at calc(100% - 40px) 34px);visibility:visible;transition:clip-path .8s var(--ease),visibility 0s}
+ .menu-open{overflow:hidden}
+ .menu-open .hd{background:transparent!important;color:#fff!important;box-shadow:none!important;backdrop-filter:none}
+ .menu-open .hcta{opacity:0;pointer-events:none}
+ .mlinks a{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 clamp(34px,10vw,46px)/1.1 var(--serif)}
+ .mlinks small{font:400 11px var(--sans);letter-spacing:.14em;color:rgba(255,255,255,.4);width:20px}
+ .mlinks a,.mfoot>*{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+ .menu-open .mlinks a,.menu-open .mfoot>*{opacity:1;transform:none;transition-delay:calc(.18s + var(--i)*.05s)}
+ .mfoot{margin-top:auto;padding-top:34px;display:grid;gap:18px}
+ .mfoot .btn{width:100%}
+ .mrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .seg{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px}
+ .seg button{border:0;background:none;color:rgba(255,255,255,.6);padding:8px 14px;border-radius:999px;font:500 11.5px var(--sans);letter-spacing:.12em}
+ .seg button[aria-pressed=true]{background:#fff;color:#0b0b0b}
+ .macc{border:0;background:none;color:#fff;display:inline-flex;align-items:center;gap:8px;font-size:14px;opacity:.85}
+ .mcontact{display:grid;gap:4px;font-size:13px;color:rgba(255,255,255,.5)}
 }
-@media(max-width:420px){.hd .btn .long{display:none}}
-@media(min-width:421px){.hd .btn .short{display:none}}
+@media(max-width:380px){.hcta{padding:0 13px!important}.bl{display:none}}
 /* Hero */
-.hero{position:relative;background:radial-gradient(120% 80% at 70% 10%,#2a2620 0,#111 55%,#0a0a0a 100%);color:#fff;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero{position:relative;background:radial-gradient(90% 70% at 75% 35%,#1c1c1c 0,#0b0b0b 60%);color:#fff;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
 .hero .kick{color:rgba(255,255,255,.55)}
 .hero h1{font-size:clamp(50px,7.6vw,108px);margin:22px 0 26px}
-.hero h1 em{color:#e7d3ad}
+.hero h1 em{color:rgba(255,255,255,.62)}
 .hero .lead{color:rgba(255,255,255,.72)}
 .hero .btns{margin-top:36px}
 .assure{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;font-size:13px;color:rgba(255,255,255,.6)}
 .assure li{display:flex;align-items:center;gap:8px}
-.assure li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.assure li::before{content:"";width:4px;height:4px;border-radius:50%;background:#fff}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,87,.28),transparent 65%);top:50%;left:50%;transform:translate(-50%,-55%);filter:blur(10px);pointer-events:none}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%);top:50%;left:50%;transform:translate(-50%,-55%);filter:blur(10px);pointer-events:none}
 /* Phone */
 .phone{position:relative;width:290px;aspect-ratio:9/19;border-radius:46px;background:#000;padding:11px;box-shadow:0 0 0 1.5px #3a3a3a,0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px #222}
 .phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000;z-index:5}
 .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:#111}
 .hero .phone{transform:rotate(-2deg);transition:transform 1s var(--ease)}
 .hero .phone:hover{transform:rotate(0)}
-.mini{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:scale(1.04);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+@font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(/offre/f/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:"DM Serif";font-display:swap;src:url(/offre/f/dm-serif-display-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"DM Serif";font-style:italic;font-display:swap;src:url(/offre/f/dm-serif-display-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(/offre/f/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(/offre/f/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Bebas Neue";font-display:swap;src:url(/offre/f/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-display:swap;src:url(/offre/f/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-style:italic;font-display:swap;src:url(/offre/f/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(/offre/f/caveat-latin-600-normal.woff2) format('woff2')}
+.mini{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:scale(1.035);transition:opacity .9s var(--ease),transform 1.2s var(--ease);overflow:hidden;font-family:var(--sans)}
 .mini.on{opacity:1;transform:none}
-.mini .bar{display:flex;justify-content:space-between;align-items:center;padding:52px 18px 12px;font:600 15px var(--serif)}
-.mini .bar span{font:500 9px var(--sans);letter-spacing:.14em;opacity:.6}
-.mini .top{padding:22px 20px 26px;color:#fff}
-.mini .top small{font:500 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
-.mini .top b{display:block;font:500 31px/1.05 var(--serif);margin:8px 0 8px}
-.mini .top p{font-size:11.5px;line-height:1.5;opacity:.85}
-.mini .cta{display:inline-block;margin-top:14px;padding:9px 15px;border-radius:30px;font:500 11px var(--sans);background:#fff;color:#111}
-.mini .rows{padding:14px 16px;display:grid;gap:9px;font-size:11.5px}
-.mini .rows div{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#f3f1ec}
-.mini .rows i{font-style:normal;font-weight:500}
-.mini .pill{align-self:center;margin:auto 0 18px;font:500 10px var(--sans);letter-spacing:.06em;color:#777}
+.mini h3{margin:0}
+.m-nav{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:50px 18px 10px}
+.m-nav b{margin-right:auto}
+.m-burg{width:18px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.m-bag{width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px 3px 4px 4px;position:relative}
+.m-bag::before{content:"";position:absolute;left:3px;right:3px;top:-6px;height:7px;border:1.5px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0}
+.m-lg{font-size:8.5px;letter-spacing:.14em;opacity:.6}
+.m-cta{display:inline-block;border-radius:30px;padding:10px 16px;font:500 11px var(--sans);letter-spacing:.02em}
+.m-kick{font:500 8.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+/* Ti Café */
+.s-cafe{background:#16301f;color:#f4efe3}
+.s-cafe .m-nav b{font:700 17px Playfair,Georgia,serif}
+.s-cafe .m-hero{position:relative;text-align:center;padding:8px 18px 0}
+.s-cafe .leaf{position:absolute;top:-10px;width:70px;opacity:.9}
+.s-cafe .leaf.l{left:-22px;transform:rotate(-12deg)}.s-cafe .leaf.r{right:-22px;transform:scaleX(-1) rotate(-12deg)}
+.m-script{font:600 18px Caveat,cursive;color:#e9c27a;position:relative}
+.s-cafe h3{font:700 46px/1 Playfair,Georgia,serif;margin:2px 0 6px;position:relative}
+.s-cafe .m-sub{font-size:11px;opacity:.82;max-width:190px;margin:0 auto;position:relative}
+.m-pz{width:128px;margin:14px auto 12px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-cafe .m-cta{background:#c4562b;color:#fff}
+.m-open{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;margin:14px 0 10px;opacity:.85}
+.m-open i{width:6px;height:6px;border-radius:50%;background:#7ddc9a;box-shadow:0 0 0 3px rgba(125,220,154,.2)}
+.m-cards{display:flex;gap:8px;padding:0 14px 18px;margin-top:auto}
+.m-cards div{flex:1;background:#f4efe3;color:#16301f;border-radius:12px;padding:8px;text-align:center}
+.m-cards svg{width:38px;margin:0 auto 4px}
+.m-cards b{display:block;font:700 10.5px Playfair,serif}
+.m-cards span{font-size:9.5px;opacity:.7}
+/* Maison Iris */
+.s-iris{background:#f6ece8;color:#4a2c35;padding:0 0 18px}
+.s-iris .m-nav b{font:italic 400 19px "DM Serif",Georgia,serif}
+.m-arch{margin:2px 18px 14px;height:190px;border-radius:110px 110px 14px 14px;overflow:hidden}
+.m-arch svg{width:100%;height:100%}
+.s-iris .m-kick,.s-iris h3,.s-iris .m-cta{margin-left:18px;margin-right:18px}
+.s-iris h3{font:400 33px/1 "DM Serif",Georgia,serif;margin-top:6px;margin-bottom:12px}
+.s-iris h3 em{font-style:italic;color:#a2596a}
+.s-iris .m-cta{background:#4a2c35;color:#f6ece8;align-self:flex-start}
+.m-svc{margin:14px 18px 0;font-size:11px}
+.m-svc li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(74,44,53,.15)}
+.m-svc span{font-family:"DM Serif",serif;font-size:13px}
+/* Atelier Sable */
+.s-sable{background:#efe5d4;color:#3b3127;padding:0 18px 18px}
+.s-sable .m-nav{padding-left:0;padding-right:0}
+.s-sable .m-nav b{font:500 12px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.m-still{background:radial-gradient(circle at 50% 60%,#f8f1e5 0,#e7d8bf 70%);border-radius:18px;padding:16px 8px 6px;margin-bottom:14px}
+.s-sable h3{font:300 34px/1.02 Jost,sans-serif;letter-spacing:-.01em;margin:6px 0 12px}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.m-grid div{background:#f8f2e8;border-radius:10px;padding:8px;font-size:10px}
+.m-grid i{display:block;height:34px;border-radius:7px;margin-bottom:6px;opacity:.85}
+.m-grid b{display:block;font:500 10.5px Jost,sans-serif}
+.s-sable .m-cta{background:#3b3127;color:#efe5d4;text-align:center;margin-top:auto}
+/* Morne Bâtiment */
+.s-morne{background:#14181d;color:#e9ecef;padding:0 18px 18px}
+.s-morne .m-nav{padding-left:0;padding-right:0}
+.s-morne .m-nav b{font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em}
+.s-morne .m-nav b span{color:#f2b705;margin-left:5px}
+.m-plan{border:1px solid rgba(242,183,5,.25);border-radius:10px;padding:10px;margin:4px 0 14px;background:linear-gradient(rgba(242,183,5,.07) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(242,183,5,.07) 1px,transparent 1px) 0 0/14px 14px}
+.s-morne h3{font:400 48px/.9 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em}
+.s-morne h3 span{color:#f2b705}
+.s-morne .m-sub{font-size:11px;opacity:.7;margin:10px 0 14px}
+.s-morne .m-cta{background:#f2b705;color:#14181d;border-radius:4px;align-self:flex-start;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.m-tags{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.m-tags span{font-size:9.5px;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:5px 8px}
+/* Villa Alizé */
+.s-villa{background:#fbf6ef;color:#1d3540}
+.m-scene{position:relative;height:300px;color:#fff}
+.m-scene svg{position:absolute;inset:0;width:100%;height:100%}
+.s-villa .m-nav b{font:400 17px Fraunces,Georgia,serif}
+.m-title{position:absolute;left:18px;right:18px;top:96px;color:#1d3540}
+.m-title p{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.m-title h3{font:italic 400 38px/1 Fraunces,Georgia,serif;margin-top:4px}
+.s-villa .m-nav{color:#1d3540}
+.m-sheet{position:relative;margin-top:-26px;background:#fbf6ef;border-radius:22px 22px 0 0;padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.m-facts{display:flex;justify-content:space-between;font-size:9.5px;opacity:.85;padding-bottom:12px;border-bottom:1px solid rgba(29,53,64,.12);margin-bottom:10px}
+.m-facts b{display:block;font:400 18px Fraunces,serif}
+.m-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 14px;font-size:10px;text-align:center}
+.m-cal i{font-style:normal;padding:5px 0;border-radius:6px;background:#e3f1ef}
+.m-cal i.x{background:none;text-decoration:line-through;opacity:.35}
+.m-price{font-size:10.5px;opacity:.75;margin-top:auto;margin-bottom:10px;text-align:center}.m-price b{font:400 15px Fraunces,serif}
+.s-villa .m-cta{background:#1d3540;color:#fff;text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px;position:relative}
 .chips button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px;font-size:12.5px;transition:.25s}
 .chips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
@@ -150,24 +246,26 @@ section{position:relative}
 @media(max-width:600px){.quest{gap:6px;margin:-24px -12px 30px}.quest li{font-size:12px;padding:6px 12px 6px 6px;gap:7px}.quest li b{width:22px;height:22px;font-size:11px}}
 .quest li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;transition:.4s var(--ease)}
 .quest li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);font:500 12px var(--sans);transition:.4s}
-.quest li.ok{border-color:var(--green);color:var(--green)}
-.quest li.ok b{background:var(--green);color:#fff;font-size:0}
+.quest li.ok{border-color:var(--ink);color:var(--ink)}
+.quest li.ok b{background:var(--ink);color:#fff;font-size:0}
 .quest li.ok b::after{content:"✓";font-size:13px}
-.demo{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.demo{display:grid;grid-template-columns:auto minmax(0,720px);justify-content:center;gap:48px;align-items:center;max-width:1100px;margin:0 auto}
 .dtabs{display:none}
 .side-l{display:flex;flex-direction:column;align-items:center;gap:16px}
 .side-l .cap,.side-r .cap{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 /* client site inside the phone */
 .tc{position:absolute;inset:0;display:flex;flex-direction:column;background:#f4efe3;color:#1f3a2b;font-size:13px}
-.tc .tb{display:flex;justify-content:space-between;align-items:center;padding:50px 18px 10px;font:600 17px var(--serif)}
+.tc .tb{display:flex;justify-content:space-between;align-items:center;padding:50px 18px 10px;font:700 16px Playfair,Georgia,serif}
 .tc .tb small{font:500 9px var(--sans);letter-spacing:.14em;opacity:.55}
 .tc .ann{margin:0 12px;padding:8px 12px;border-radius:10px;background:#c4562b;color:#fff;font-size:11.5px;line-height:1.4;transition:.4s}
 .tc .ann:empty{display:none}
 .tc .closed{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:#1f3a2b;color:#fff;font-size:11.5px;display:none}
 .tc.is-closed .closed{display:block}
-.tc .hero2{margin:10px 12px;border-radius:18px;padding:22px 18px;background:#1f3a2b;color:#f4efe3}
-.tc .hero2 small{font:500 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#e9c27a}
-.tc .hero2 b{display:block;font:500 34px/1 var(--serif);margin:6px 0}
+.tc .hero2{position:relative;overflow:hidden;margin:10px 12px;border-radius:18px;padding:22px 18px;background:#16301f;color:#f4efe3}
+.tc .hero2 .pz2{position:absolute;right:-34px;bottom:-34px;width:120px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:spin 40s linear infinite}
+.tc .hero2>*:not(.pz2){position:relative;max-width:150px}
+.tc .hero2 small{font:600 16px Caveat,cursive;color:#e9c27a}
+.tc .hero2 b{display:block;font:700 32px/1 Playfair,Georgia,serif;margin:6px 0}
 .tc .hero2 p{font-size:11.5px;opacity:.85}
 .tc .acts{display:grid;gap:8px;padding:4px 12px}
 .tc .acts button{border:0;border-radius:12px;padding:13px;font:500 13px var(--sans);background:#c4562b;color:#fff;transition:.2s}
@@ -197,7 +295,8 @@ section{position:relative}
 .done.on .ck{transform:none;opacity:1}
 .done p{font-size:12.5px;opacity:.75;max-width:210px;margin:6px auto 20px}
 /* Dashboard */
-.side-r{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side-r{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}
+.side-r .cap{text-align:center}
 .tab{border-radius:22px;background:#0f0f0f;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
 .dash{border-radius:14px;background:#f6f7f8;color:#1a1a1a;display:grid;grid-template-columns:168px 1fr;min-height:500px;overflow:hidden;position:relative;font-size:13px}
 .dash nav{background:#fff;border-right:1px solid #eceef0;padding:18px 10px;display:flex;flex-direction:column;gap:2px}
@@ -255,7 +354,7 @@ section{position:relative}
  .dtabs{display:flex;justify-content:center;gap:6px;margin:0 auto 26px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;width:max-content}
  .dtabs button{border:0;background:none;padding:10px 18px;border-radius:999px;font-size:13.5px;position:relative}
  .dtabs button[aria-selected=true]{background:var(--ink);color:#fff}
- .dtabs .n{position:absolute;top:2px;right:4px;background:#c4562b;color:#fff;border-radius:10px;font-size:10px;padding:0 6px;display:none}
+ .dtabs .n{position:absolute;top:2px;right:4px;background:#e5484d;color:#fff;border-radius:10px;font-size:10px;padding:0 6px;display:none}
  .dtabs .n.on{display:block}
  .demo[data-v=client] .side-r,.demo[data-v=gestion] .side-l{display:none}
  .side-l .cap,.side-r .cap{display:none}
@@ -280,7 +379,7 @@ section{position:relative}
 .tile .ico svg{width:22px;height:22px}
 .tile h3{font-size:28px;margin:28px 0 8px}
 .tile p{font-size:14.5px;color:var(--soft)}
-.tile .big{font:500 64px/1 var(--serif);margin:24px 0 6px;color:var(--gold)}
+.tile .big{font:500 64px/1 var(--serif);margin:24px 0 6px}
 @media(max-width:900px){.bento{grid-template-columns:1fr 1fr;gap:10px}.tile{grid-column:span 1;min-height:0;padding:20px 18px;border-radius:18px}.tile.w3{grid-column:span 2}.tile h3{font-size:22px;margin-top:18px}.tile p{font-size:13.5px}.tile .ico{width:36px;height:36px}.tile .big{font-size:52px;margin-top:10px}}
 /* Métiers */
 .metiers{display:grid;grid-template-columns:320px 1fr;gap:56px}
@@ -295,22 +394,22 @@ section{position:relative}
 .mpanel .lead{margin-bottom:30px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
 .feat li{background:var(--ink);padding:18px 20px;font-size:14.5px;display:flex;gap:12px}
-.feat li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
+.feat li::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;margin-top:9px;flex:none}
 @media(max-width:900px){.metiers{grid-template-columns:1fr;gap:30px}.mlist{flex-direction:row;overflow-x:auto;border:0;gap:8px;scrollbar-width:none;margin:0 -24px;padding:0 24px}.mlist button{flex:none}.mlist button{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 16px;font:400 14px var(--sans);white-space:nowrap}.mlist button[aria-selected=true]{background:#fff;color:#111}.mlist button::after{display:none}.feat{grid-template-columns:1fr}}
 /* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:s}
 .steps::before{content:"";position:absolute;top:27px;left:0;right:0;height:1px;background:var(--line)}
 .steps .prog{position:absolute;top:27px;left:0;height:1px;background:var(--ink);width:0;transition:width 1.8s var(--ease)}
 .steps.in .prog{width:100%}
 .step{padding-right:34px;position:relative}
 .step .num{width:55px;height:55px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center;font:500 20px var(--serif);position:relative;transition:background .4s,color .4s;transition-delay:var(--d)}
 .steps.in .step .num{background:var(--ink);color:#fff}
-.step h3{font-size:30px;margin:26px 0 10px}
+.step h3{font-size:27px;margin:26px 0 10px}
 .step p{color:var(--soft);font-size:15px}
-.step .tag{display:inline-block;margin-top:14px;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.step .tag{display:inline-block;margin-top:14px;font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .promise{margin-top:64px;padding:30px 34px;border-radius:20px;background:var(--ivory);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .promise p{font:500 clamp(22px,2.4vw,30px)/1.25 var(--serif);max-width:640px}
-@media(max-width:800px){.steps{grid-template-columns:1fr;gap:38px}.steps::before{top:0;bottom:0;left:27px;right:auto;width:1px;height:auto}.steps .prog{top:0;left:27px;width:1px;height:0;transition:height 1.8s var(--ease)}.steps.in .prog{width:1px;height:100%}.step{padding:0 0 0 80px}.step .num{position:absolute;left:0;top:0}.step h3{margin-top:8px}}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:38px}.steps::before{top:0;bottom:0;left:27px;right:auto;width:1px;height:auto}.steps .prog{top:0;left:27px;width:1px;height:0;transition:height 1.8s var(--ease)}.steps.in .prog{width:1px;height:100%}.step{padding:0 0 0 80px}.step .num{position:absolute;left:0;top:0}.step h3{margin-top:8px}}
 /* Pricing */
 .prices{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;max-width:980px;margin:0 auto}
 .price{border-radius:24px;padding:38px 36px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
@@ -323,7 +422,7 @@ section{position:relative}
 .price .sub{font-size:14px;opacity:.7}
 .price ul{margin:26px 0 30px;display:grid;gap:10px;font-size:14.5px}
 .price li{display:flex;gap:10px}
-.price li::before{content:"✓";color:var(--gold);font-weight:500}
+.price li::before{content:"✓";opacity:.55;font-weight:500}
 .price .btns{margin-top:auto}
 .price .btn{flex:1}
 .price.main .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
@@ -341,9 +440,9 @@ section{position:relative}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq .ans{padding:0 44px 26px 0;color:var(--soft);font-size:15.5px;max-width:680px}
 /* Final CTA */
-.final{text-align:center;padding:clamp(110px,14vw,180px) 0;background:radial-gradient(90% 90% at 50% 0,#2a2620 0,#0e0e0e 70%);color:#fff;overflow:hidden}
+.final{text-align:center;padding:clamp(110px,14vw,180px) 0;background:radial-gradient(80% 90% at 50% 0,#1c1c1c 0,#0b0b0b 70%);color:#fff;overflow:hidden}
 .final h2{font-size:clamp(46px,7vw,96px);margin:18px auto 24px;max-width:900px}
-.final h2 em{color:#e7d3ad}
+.final h2 em{color:rgba(255,255,255,.62)}
 .final .lead{margin:0 auto;color:rgba(255,255,255,.65)}
 .final .btns{justify-content:center;margin-top:40px}
 .final .dos{display:inline-block;margin-top:28px;font-size:13.5px;color:rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
@@ -362,6 +461,11 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
 </style>
 </head>
 <body data-site="kapicua">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pzc" cx="50%" cy="45%" r="55%"><stop offset=".78" stop-color="#e9b96e"/><stop offset="1" stop-color="#b9772e"/></radialGradient>
+<symbol id="pizza" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="url(#pzc)"/><circle cx="100" cy="100" r="78" fill="#c8402a"/><circle cx="100" cy="100" r="78" fill="none" stroke="#a3301e" stroke-width="3" opacity=".4"/><g fill="#fbf3e2"><path d="M62 70c10-8 26-4 28 8s-12 18-24 14-12-15-4-22z"/><path d="M118 56c12-4 24 4 22 15s-16 14-24 8-8-19 2-23z"/><path d="M128 112c12-6 26 2 24 14s-16 16-26 10-10-19 2-24z"/><path d="M64 120c11-5 24 3 22 14s-15 14-24 8-9-17 2-22z"/><path d="M96 92c8-4 18 2 16 10s-12 10-18 6-6-13 2-16z"/></g><g fill="#2f7a3a"><path d="M86 66c6-10 18-10 22-4-8 4-14 6-22 4z"/><path d="M140 96c8-6 18-2 18 6-8 0-12-2-18-6z"/><path d="M78 148c4-10 16-12 22-6-8 4-14 6-22 6z"/><path d="M110 132c2-8 12-12 18-8-6 4-10 7-18 8z"/></g><g fill="#5a1d12" opacity=".5"><circle cx="70" cy="100" r="2.5"/><circle cx="150" cy="80" r="2.5"/><circle cx="108" cy="150" r="2.5"/><circle cx="120" cy="88" r="2"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 100 200"><path d="M50 200 C46 140 40 80 10 10 C60 40 90 110 50 200Z" fill="#2f6b45"/><path d="M50 200 C46 140 36 80 10 10" fill="none" stroke="#1f4a30" stroke-width="2"/><g stroke="#1f4a30" stroke-width="1.2" opacity=".7"><path d="M44 150 L70 128M40 120 L68 98M34 90 L60 70M28 62 L48 46"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span></a>
 
 <header class="hd" id="hd">
@@ -375,24 +479,34 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
    <a href="#tarifs"><span lang="fr">Tarifs</span><span lang="en">Pricing</span><span lang="es">Tarifas</span></a>
    <a href="#questions"><span lang="fr">Questions</span><span lang="en">FAQ</span><span lang="es">Preguntas</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
-  <button type="button" class="acc" data-ks-open aria-label="Mon espace"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-  <a class="btn" href="#contact" data-ks-open="pilote"><span class="long"><span lang="fr">Mon site pilote</span><span lang="en">My pilot site</span><span lang="es">Mi sitio piloto</span></span><span class="short"><span lang="fr">Pilote</span><span lang="en">Pilot</span><span lang="es">Piloto</span></span></a>
-  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
+  <div class="tools">
+   <div class="lsel" id="lsel">
+    <button type="button" class="lcur" id="lcurB" aria-expanded="false" aria-controls="lpop" aria-label="Langue / Language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lcur">FR</span><svg class="chev" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button>
+    <div class="lpop lang" id="lpop" role="group"><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>
+   </div>
+   <button type="button" class="acc" data-ks-open aria-label="Mon espace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+   <a class="btn hcta" href="#contact" data-ks-open="pilote"><span lang="fr">Mon site pilote</span><span lang="en">My pilot site</span><span lang="es">Mi sitio piloto</span></a>
+   <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav"><span class="bl"><span lang="fr">Menu</span><span lang="en">Menu</span><span lang="es">Menú</span></span><span class="bi"><i></i><i></i></span></button>
+  </div>
  </div>
 </header>
 <div class="mnav" id="mnav">
- <a class="big" href="#essayer"><span lang="fr">Essayer</span><span lang="en">Try it</span><span lang="es">Probar</span></a>
- <a class="big" href="#inclus"><span lang="fr">Ce qui est inclus</span><span lang="en">What's included</span><span lang="es">Qué incluye</span></a>
- <a class="big" href="#metiers"><span lang="fr">Votre métier</span><span lang="en">Your industry</span><span lang="es">Su oficio</span></a>
- <a class="big" href="#methode"><span lang="fr">La méthode</span><span lang="en">The method</span><span lang="es">El método</span></a>
- <a class="big" href="#tarifs"><span lang="fr">Tarifs</span><span lang="en">Pricing</span><span lang="es">Tarifas</span></a>
- <a class="big" href="#questions"><span lang="fr">Questions</span><span lang="en">FAQ</span><span lang="es">Preguntas</span></a>
- <div class="row">
-  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
-  <button type="button" class="btn ghost" data-ks-open style="min-height:40px"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></button>
+ <nav class="mlinks" aria-label="Menu">
+  <a href="#essayer" style="--i:0"><small>01</small><span><span lang="fr">Essayer</span><span lang="en">Try it</span><span lang="es">Probar</span></span></a>
+  <a href="#inclus" style="--i:1"><small>02</small><span><span lang="fr">Ce qui est inclus</span><span lang="en">What's included</span><span lang="es">Qué incluye</span></span></a>
+  <a href="#metiers" style="--i:2"><small>03</small><span><span lang="fr">Votre métier</span><span lang="en">Your industry</span><span lang="es">Su oficio</span></span></a>
+  <a href="#methode" style="--i:3"><small>04</small><span><span lang="fr">La méthode</span><span lang="en">The method</span><span lang="es">El método</span></span></a>
+  <a href="#tarifs" style="--i:4"><small>05</small><span><span lang="fr">Tarifs</span><span lang="en">Pricing</span><span lang="es">Tarifas</span></span></a>
+  <a href="#questions" style="--i:5"><small>06</small><span><span lang="fr">Questions</span><span lang="en">FAQ</span><span lang="es">Preguntas</span></span></a>
+ </nav>
+ <div class="mfoot">
+  <a class="btn light" href="#contact" data-ks-open="pilote" style="--i:6"><span lang="fr">Recevoir mon site pilote</span><span lang="en">Get my pilot site</span><span lang="es">Recibir mi sitio piloto</span> <span class="ar">→</span></a>
+  <div class="mrow" style="--i:7">
+   <div class="seg lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+   <button type="button" class="macc" data-ks-open><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></button>
+  </div>
+  <p class="mcontact" style="--i:8"><a class="wa" href="https://wa.me/590690391800">WhatsApp · +590 690 39 18 00</a><a href="mailto:cedric.behmann@assistant-rabe.com">cedric.behmann@assistant-rabe.com</a></p>
  </div>
- <div class="contact"><a class="wa" href="https://wa.me/590690391800">WhatsApp · +590 690 39 18 00</a><br><a href="mailto:cedric.behmann@assistant-rabe.com">cedric.behmann@assistant-rabe.com</a></div>
 </div>
 
 <main id="main">
@@ -400,47 +514,71 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
 <section class="hero" id="top">
  <div class="wrap grid">
   <div>
-   <p class="kick" data-rv><span lang="fr">Saint-Barthélemy · Caraïbes · France</span><span lang="en">St Barth · Caribbean · France</span><span lang="es">San Bartolomé · Caribe · Francia</span></p>
+   <p class="kick" data-rv><span lang="fr">De Saint-Barthélemy au monde entier</span><span lang="en">From St Barth to the whole world</span><span lang="es">De San Bartolomé al mundo entero</span></p>
    <h1 data-rv style="--d:.1s"><span lang="fr">Votre entreprise, <em>enfin en ligne.</em></span><span lang="en">Your business, <em>finally online.</em></span><span lang="es">Su empresa, <em>por fin en línea.</em></span></h1>
-   <p class="lead" data-rv style="--d:.2s"><span lang="fr">Un site à votre image, et derrière lui l'espace qui gère vos réservations, vos ventes, votre stock et vos clients. Nous préparons votre site pilote, offert. Vous décidez ensuite.</span><span lang="en">A website that looks like you, and behind it the space that runs your bookings, sales, stock and customers. We prepare your pilot site for free. Then you decide.</span><span lang="es">Un sitio a su imagen y, detrás, el espacio que gestiona sus reservas, ventas, inventario y clientes. Preparamos su sitio piloto, gratis. Después usted decide.</span></p>
+   <p class="lead" data-rv style="--d:.2s"><span lang="fr">Un site à votre image, et derrière lui l'espace qui gère vos réservations, vos ventes, votre stock et vos clients. Nous préparons votre site pilote, puis nous le retravaillons ensemble jusqu'à ce qu'il vous ressemble.</span><span lang="en">A website that looks like you, and behind it the space that runs your bookings, sales, stock and customers. We prepare your pilot site, then refine it together until it truly feels like you.</span><span lang="es">Un sitio a su imagen y, detrás, el espacio que gestiona sus reservas, ventas, inventario y clientes. Preparamos su sitio piloto y luego lo trabajamos juntos hasta que se le parezca.</span></p>
    <div class="btns" data-rv style="--d:.3s">
     <a class="btn light" href="#contact" data-ks-open="pilote"><span lang="fr">Recevoir mon site pilote</span><span lang="en">Get my pilot site</span><span lang="es">Recibir mi sitio piloto</span> <span class="ar">→</span></a>
     <a class="btn line-light" href="#essayer"><span lang="fr">Essayer la démo</span><span lang="en">Try the demo</span><span lang="es">Probar la demo</span></a>
    </div>
    <ul class="assure" data-rv style="--d:.4s">
-    <li><span lang="fr">Pilote offert</span><span lang="en">Free pilot</span><span lang="es">Piloto gratis</span></li>
-    <li><span lang="fr">Sans engagement</span><span lang="en">No commitment</span><span lang="es">Sin compromiso</span></li>
+    <li><span lang="fr">Conçu avec vous</span><span lang="en">Designed with you</span><span lang="es">Diseñado con usted</span></li>
     <li><span lang="fr">Site à votre nom</span><span lang="en">Site in your name</span><span lang="es">Sitio a su nombre</span></li>
-    <li><span lang="fr">Français · English · Español</span><span lang="en">Français · English · Español</span><span lang="es">Français · English · Español</span></li>
+    <li><span lang="fr">Dans la langue de vos clients</span><span lang="en">In your customers' language</span><span lang="es">En el idioma de sus clientes</span></li>
    </ul>
   </div>
   <div class="stage" data-rv style="--d:.25s">
    <div class="glow"></div>
    <div class="phone" aria-hidden="true"><div class="scr" id="heroScr">
-    <div class="mini on" data-k="resto">
-     <div class="bar">Ti Café <span>FR · EN</span></div>
-     <div class="top" style="background:#1f3a2b"><small>Gustavia</small><b>Ti Café</b><p>Pizzas au feu de bois et cuisine du marché.</p><span class="cta" style="background:#c4562b;color:#fff">Réserver une table</span></div>
-     <div class="rows"><div>Ce soir <i>19:00 · 20:30</i></div><div>Click &amp; collect <i>Ouvert</i></div><div>La carte <i>→</i></div></div>
+    <div class="mini s-cafe on" data-k="resto">
+     <div class="m-nav"><b>Ti Café</b><span class="m-lg">FR · EN</span><i class="m-burg"></i></div>
+     <div class="m-hero">
+      <svg class="leaf l" viewBox="0 0 100 200"><use href="#leaf"/></svg><svg class="leaf r" viewBox="0 0 100 200"><use href="#leaf"/></svg>
+      <p class="m-script">Gustavia · Saint-Barth</p>
+      <h3>Ti Café</h3>
+      <p class="m-sub">Pizzas au feu de bois &amp; cuisine du marché</p>
+      <svg class="m-pz" viewBox="0 0 200 200"><use href="#pizza"/></svg>
+      <span class="m-cta">Réserver une table</span>
+     </div>
+     <p class="m-open"><i></i>Ouvert ce soir · 19:00 – 22:30</p>
+     <div class="m-cards"><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Margherita</b><span>14 €</span></div><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Reine</b><span>16 €</span></div><div><svg viewBox="0 0 200 200"><use href="#pizza"/></svg><b>Diavola</b><span>17 €</span></div></div>
     </div>
-    <div class="mini" data-k="salon">
-     <div class="bar">Maison Iris <span>FR · EN</span></div>
-     <div class="top" style="background:#7a4f5c"><small>Coiffure &amp; soins</small><b>Maison Iris</b><p>Coupe, couleur et soins, sur rendez-vous.</p><span class="cta">Prendre rendez-vous</span></div>
-     <div class="rows"><div>Mardi <i>10:00 · 14:30</i></div><div>Mercredi <i>9:30 · 16:00</i></div><div>Prestations <i>→</i></div></div>
+    <div class="mini s-iris" data-k="salon">
+     <div class="m-nav"><b>Maison Iris</b><i class="m-burg"></i></div>
+     <div class="m-arch"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c6bf"/><stop offset="1" stop-color="#a86f78"/></linearGradient></defs><rect width="200" height="240" fill="url(#ig)"/><circle cx="140" cy="70" r="34" fill="#f6e3dc" opacity=".7"/><g fill="none" stroke="#5b3440" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M60 240 C62 190 70 150 96 112"/><path d="M96 112 c-14 -6 -26 -2 -34 8 c12 6 24 4 34 -8z"/><path d="M84 140 c16 -10 30 -8 40 2 c-14 8 -28 8 -40 -2z"/><path d="M72 176 c-16 -8 -30 -4 -38 6 c14 6 28 4 38 -6z"/><path d="M68 206 c16 -8 32 -6 42 4 c-16 8 -30 6 -42 -4z"/><path d="M96 112 c4 -16 14 -26 28 -30"/></g></svg></div>
+     <p class="m-kick">Coiffure · Soins · Couleur</p>
+     <h3>Révélez<br><em>votre éclat.</em></h3>
+     <span class="m-cta">Prendre rendez-vous</span>
+     <ul class="m-svc"><li>Coupe &amp; brushing<span>65 €</span></li><li>Balayage lumière<span>140 €</span></li><li>Soin profond<span>45 €</span></li></ul>
     </div>
-    <div class="mini" data-k="boutique">
-     <div class="bar">Atelier Sable <span>FR · EN</span></div>
-     <div class="top" style="background:#b08d57"><small>Boutique</small><b>Atelier Sable</b><p>Sandales, sacs et lin, fabriqués en petites séries.</p><span class="cta">Commander, retirer en boutique</span></div>
-     <div class="rows"><div>Sandales Anse <i>89 €</i></div><div>Panier tressé <i>54 €</i></div><div>Nouveautés <i>→</i></div></div>
+    <div class="mini s-sable" data-k="boutique">
+     <div class="m-nav"><b>Atelier Sable</b><i class="m-bag"></i></div>
+     <div class="m-still"><svg viewBox="0 0 240 170"><ellipse cx="120" cy="150" rx="104" ry="14" fill="#d9c7aa"/><g transform="translate(26 70)"><path d="M6 60 C2 40 18 24 40 26 L96 30 C116 32 120 52 104 62 Z" fill="#8a5a3b"/><path d="M28 30 C34 10 70 8 78 32" fill="none" stroke="#5a3a26" stroke-width="7" stroke-linecap="round"/><path d="M48 28 L56 56" stroke="#5a3a26" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(130 22)"><path d="M10 50 L84 50 L74 126 L20 126 Z" fill="#c9a26b"/><g stroke="#a7834f" stroke-width="2.5"><path d="M14 66 H80M16 82 H78M18 98 H76M19 112 H75"/><path d="M30 50 L34 126M47 50 L47 126M64 50 L60 126"/></g><path d="M24 50 C24 18 70 18 70 50" fill="none" stroke="#7a5a33" stroke-width="5"/></g></svg></div>
+     <p class="m-kick">Collection été</p>
+     <h3>L'été,<br>fait main.</h3>
+     <div class="m-grid"><div><i style="background:#8a5a3b"></i><b>Mules en cuir</b><span>89 €</span></div><div><i style="background:#c9a26b"></i><b>Panier tressé</b><span>54 €</span></div></div>
+     <span class="m-cta">Commander · retrait en boutique</span>
     </div>
-    <div class="mini" data-k="artisan">
-     <div class="bar">Morne Bâtiment <span>FR · EN</span></div>
-     <div class="top" style="background:#2c3e50"><small>Maçonnerie · Rénovation</small><b>Morne Bâtiment</b><p>Gros œuvre, rénovation et location de matériel.</p><span class="cta">Demander un devis</span></div>
-     <div class="rows"><div>Mini-pelle <i>Disponible</i></div><div>Bétonnière <i>Disponible</i></div><div>Réalisations <i>→</i></div></div>
+    <div class="mini s-morne" data-k="artisan">
+     <div class="m-nav"><b>MORNE<span>BÂTIMENT</span></b><i class="m-burg"></i></div>
+     <div class="m-plan"><svg viewBox="0 0 240 150"><g fill="none" stroke="#f2b705" stroke-width="2" stroke-linejoin="round"><path d="M40 130 V80 L100 44 L160 80 V130 Z"/><path d="M28 86 L100 38 L172 86"/><path d="M84 130 V100 H116 V130"/><rect x="56" y="92" width="18" height="16"/><rect x="128" y="92" width="18" height="16"/><path d="M190 130 V20 M190 26 H232 M190 26 L176 40 M226 26 V46" /><path d="M226 46 v8 h-6 v6"/></g><path d="M10 130 H232" stroke="#f2b705" stroke-width="2"/><g fill="#f2b705" font-family="Bebas Neue" font-size="10" letter-spacing="1"><text x="40" y="146">12,40 M</text><text x="150" y="146">R+1</text></g></svg></div>
+     <h3>Construire.<br><span>Rénover.</span></h3>
+     <p class="m-sub">Gros œuvre, rénovation et location de matériel.</p>
+     <span class="m-cta">Demander un devis →</span>
+     <div class="m-tags"><span>Maçonnerie</span><span>Toiture</span><span>Mini-pelle</span></div>
     </div>
-    <div class="mini" data-k="location">
-     <div class="bar">Villa Alizé <span>FR · EN</span></div>
-     <div class="top" style="background:#1d5f7a"><small>Location</small><b>Villa Alizé</b><p>3 chambres, vue mer, piscine à débordement.</p><span class="cta">Vérifier les disponibilités</span></div>
-     <div class="rows"><div>Décembre <i>2 semaines libres</i></div><div>Janvier <i>Disponible</i></div><div>Photos <i>→</i></div></div>
+    <div class="mini s-villa" data-k="location">
+     <div class="m-scene"><svg viewBox="0 0 240 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79a"/><stop offset=".6" stop-color="#fae3c9"/><stop offset="1" stop-color="#fdf0e0"/></linearGradient><linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0b8"/><stop offset="1" stop-color="#16708a"/></linearGradient></defs><rect width="240" height="230" fill="url(#vs)"/><circle cx="176" cy="150" r="18" fill="#fff3df"/><path d="M0 156 C60 152 180 152 240 156 V230 H0Z" fill="url(#vsea)"/><g stroke="#fff" stroke-width="1.4" opacity=".6"><path d="M150 166 h34M60 170 h26M196 172 h22"/></g><path d="M0 186 L240 180 V230 H0Z" fill="#fbf6ef"/><path d="M10 196 L230 190 V210 L10 214Z" fill="#5cc6d6"/><path d="M10 196 L230 190" stroke="#fff" stroke-width="2"/><g fill="#22333b"><path d="M214 192 C214 160 208 130 196 112" stroke="#22333b" stroke-width="3.5" fill="none"/><path d="M196 112 C180 106 166 112 160 122 C174 116 186 116 196 114Z"/><path d="M196 112 C206 100 222 100 232 106 C220 108 208 110 197 114Z"/><path d="M196 112 C190 98 178 92 168 94 C182 100 190 106 196 113Z"/><path d="M197 113 C212 114 222 122 226 132 C216 124 206 118 197 115Z"/></g></svg>
+      <div class="m-nav"><b>Villa Alizé</b><i class="m-burg"></i></div>
+      <div class="m-title"><p>Pointe Milou · Vue mer</p><h3>Villa Alizé</h3></div>
+     </div>
+     <div class="m-sheet">
+      <div class="m-facts"><span><b>3</b>chambres</span><span><b>6</b>personnes</span><span><b>12 m</b>piscine</span></div>
+      <p class="m-kick">Janvier</p>
+      <div class="m-cal"><i class="x">5</i><i class="x">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i class="x">14</i><i class="x">15</i><i class="x">16</i><i>17</i><i>18</i></div>
+      <p class="m-price">Dès <b>950 €</b> la nuit · 3 nuits min.</p>
+      <span class="m-cta">Vérifier les dates</span>
+     </div>
     </div>
    </div></div>
    <div class="chips" role="group" aria-label="Exemples">
@@ -481,7 +619,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
       <div class="tb">Ti Café <small>FR · EN</small></div>
       <div class="ann" id="tcAnn"></div>
       <div class="closed" id="tcClosed"></div>
-      <div class="hero2"><small>Gustavia</small><b>Ti Café</b><p data-t="tcTag"></p></div>
+      <div class="hero2"><svg class="pz2" viewBox="0 0 200 200" aria-hidden="true"><use href="#pizza"/></svg><small>Gustavia</small><b>Ti Café</b><p data-t="tcTag"></p></div>
       <div class="acts">
        <button type="button" id="tcBook" data-t="tcBook"></button>
        <button type="button" class="alt" id="tcOrder" data-t="tcOrder"></button>
@@ -567,9 +705,9 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   </div>
   <div class="bento">
    <div class="tile w3 dk" data-rv>
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e7d3ad" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
     <h3><span lang="fr">Un site sur mesure</span><span lang="en">A bespoke website</span><span lang="es">Un sitio a medida</span></h3>
-    <p><span lang="fr">Vos couleurs, vos photos, vos mots. Rapide sur téléphone, pensé pour Google, en français, anglais et espagnol.</span><span lang="en">Your colours, photos and words. Fast on mobile, built for Google, in French, English and Spanish.</span><span lang="es">Sus colores, fotos y palabras. Rápido en el teléfono, pensado para Google, en francés, inglés y español.</span></p>
+    <p><span lang="fr">Vos couleurs, vos photos, vos mots. Rapide sur téléphone, pensé pour Google, dans toutes les langues de vos clients.</span><span lang="en">Your colours, photos and words. Fast on mobile, built for Google, in every language your customers speak.</span><span lang="es">Sus colores, fotos y palabras. Rápido en el teléfono, pensado para Google, en todos los idiomas de sus clientes.</span></p>
    </div>
    <div class="tile w3" data-rv style="--d:.08s">
     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
@@ -660,7 +798,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     <div class="mpanel" id="m5" role="tabpanel">
      <h3><span lang="fr">Louez en direct, sans commission.</span><span lang="en">Rent direct, without commission.</span><span lang="es">Alquile directo, sin comisión.</span></h3>
      <p class="lead"><span lang="fr">Villa, voiture ou bateau : vos disponibilités en ligne et les demandes qui arrivent directement chez vous.</span><span lang="en">Villa, car or boat: your availability online and requests coming straight to you.</span><span lang="es">Villa, coche o barco: su disponibilidad en línea y las solicitudes directamente para usted.</span></p>
-     <ul class="feat"><li><span lang="fr">Disponibilités en ligne</span><span lang="en">Online availability</span><span lang="es">Disponibilidad en línea</span></li><li><span lang="fr">Demandes de réservation directes</span><span lang="en">Direct booking requests</span><span lang="es">Solicitudes de reserva directas</span></li><li><span lang="fr">Galerie photos</span><span lang="en">Photo gallery</span><span lang="es">Galería de fotos</span></li><li><span lang="fr">Trois langues pour les visiteurs</span><span lang="en">Three languages for visitors</span><span lang="es">Tres idiomas para los visitantes</span></li><li><span lang="fr">Fichier clients</span><span lang="en">Customer file</span><span lang="es">Fichero de clientes</span></li><li><span lang="fr">Recettes et dépenses</span><span lang="en">Income and expenses</span><span lang="es">Ingresos y gastos</span></li></ul>
+     <ul class="feat"><li><span lang="fr">Disponibilités en ligne</span><span lang="en">Online availability</span><span lang="es">Disponibilidad en línea</span></li><li><span lang="fr">Demandes de réservation directes</span><span lang="en">Direct booking requests</span><span lang="es">Solicitudes de reserva directas</span></li><li><span lang="fr">Galerie photos</span><span lang="en">Photo gallery</span><span lang="es">Galería de fotos</span></li><li><span lang="fr">Dans la langue de vos visiteurs</span><span lang="en">In your visitors' language</span><span lang="es">En el idioma de sus visitantes</span></li><li><span lang="fr">Fichier clients</span><span lang="en">Customer file</span><span lang="es">Fichero de clientes</span></li><li><span lang="fr">Recettes et dépenses</span><span lang="en">Income and expenses</span><span lang="es">Ingresos y gastos</span></li></ul>
     </div>
     <div class="mpanel" id="m6" role="tabpanel">
      <h3><span lang="fr">Une présence sérieuse, des rendez-vous simples.</span><span lang="en">A serious presence, simple appointments.</span><span lang="es">Una presencia seria, citas sencillas.</span></h3>
@@ -677,16 +815,17 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
  <div class="wrap">
   <div class="sec-h">
    <p class="kick" data-rv><span lang="fr">La méthode</span><span lang="en">The method</span><span lang="es">El método</span></p>
-   <h2 data-rv><span lang="fr">Vous voyez d'abord. <em>Vous décidez ensuite.</em></span><span lang="en">See it first. <em>Decide after.</em></span><span lang="es">Primero lo ve. <em>Después decide.</em></span></h2>
+   <h2 data-rv><span lang="fr">Pensé avec vous, <em>jusqu'au bout.</em></span><span lang="en">Shaped with you, <em>all the way.</em></span><span lang="es">Pensado con usted, <em>hasta el final.</em></span></h2>
   </div>
   <div class="steps" id="steps">
    <i class="prog"></i>
    <div class="step" style="--d:.1s"><div class="num">1</div><h3><span lang="fr">Vous nous parlez de vous</span><span lang="en">Tell us about you</span><span lang="es">Háblenos de usted</span></h3><p><span lang="fr">Votre activité, votre ville, votre Instagram ou votre fiche Google. Deux minutes suffisent.</span><span lang="en">Your business, your town, your Instagram or Google listing. Two minutes is enough.</span><span lang="es">Su actividad, su ciudad, su Instagram o su ficha de Google. Bastan dos minutos.</span></p><span class="tag"><span lang="fr">2 minutes</span><span lang="en">2 minutes</span><span lang="es">2 minutos</span></span></div>
-   <div class="step" style="--d:.7s"><div class="num">2</div><h3><span lang="fr">Nous préparons votre pilote</span><span lang="en">We build your pilot</span><span lang="es">Preparamos su piloto</span></h3><p><span lang="fr">Un vrai site à votre nom, avec son espace de gestion. Vous suivez l'avancement depuis votre espace.</span><span lang="en">A real site in your name, with its back office. Follow progress from your account.</span><span lang="es">Un sitio real a su nombre, con su espacio de gestión. Siga el avance desde su cuenta.</span></p><span class="tag"><span lang="fr">Offert</span><span lang="en">Free</span><span lang="es">Gratis</span></span></div>
-   <div class="step" style="--d:1.3s"><div class="num">3</div><h3><span lang="fr">Vous décidez</span><span lang="en">You decide</span><span lang="es">Usted decide</span></h3><p><span lang="fr">Il vous plaît : nous le mettons en ligne. Il ne vous plaît pas : vous ne payez rien.</span><span lang="en">You like it: we put it online. You don't: you pay nothing.</span><span lang="es">Le gusta: lo publicamos. No le gusta: no paga nada.</span></p><span class="tag"><span lang="fr">Sans engagement</span><span lang="en">No commitment</span><span lang="es">Sin compromiso</span></span></div>
+   <div class="step" style="--d:.5s"><div class="num">2</div><h3><span lang="fr">Nous préparons votre pilote</span><span lang="en">We build your pilot</span><span lang="es">Preparamos su piloto</span></h3><p><span lang="fr">Un vrai site à votre nom, avec son espace de gestion. Vous suivez l'avancement depuis votre espace.</span><span lang="en">A real site in your name, with its back office. Follow progress from your account.</span><span lang="es">Un sitio real a su nombre, con su espacio de gestión. Siga el avance desde su cuenta.</span></p><span class="tag"><span lang="fr">Offert</span><span lang="en">Free</span><span lang="es">Gratis</span></span></div>
+   <div class="step" style="--d:.9s"><div class="num">3</div><h3><span lang="fr">Nous le retravaillons ensemble</span><span lang="en">We refine it together</span><span lang="es">Lo trabajamos juntos</span></h3><p><span lang="fr">Vos remarques, vos photos, vos mots : nous ajustons jusqu'à ce qu'il vous ressemble vraiment.</span><span lang="en">Your comments, photos and words: we adjust until it truly feels like you.</span><span lang="es">Sus comentarios, fotos y palabras: ajustamos hasta que realmente se le parezca.</span></p><span class="tag"><span lang="fr">Avec vous</span><span lang="en">With you</span><span lang="es">Con usted</span></span></div>
+   <div class="step" style="--d:1.3s"><div class="num">4</div><h3><span lang="fr">Nous le mettons en ligne</span><span lang="en">We put it online</span><span lang="es">Lo publicamos</span></h3><p><span lang="fr">Quand il vous convient, il est publié à votre nom, et vous en gardez la main.</span><span lang="en">When you're happy, it goes live in your name, and you stay in control.</span><span lang="es">Cuando le convence, se publica a su nombre y usted mantiene el control.</span></p><span class="tag"><span lang="fr">À votre nom</span><span lang="en">In your name</span><span lang="es">A su nombre</span></span></div>
   </div>
   <div class="promise" data-rv>
-   <p><span lang="fr">Le pilote est offert. Vous ne payez que si vous le gardez.</span><span lang="en">The pilot is free. You only pay if you keep it.</span><span lang="es">El piloto es gratis. Solo paga si se lo queda.</span></p>
+   <p><span lang="fr">Nous le retravaillons ensemble. Si nous n'aboutissons pas, aucun paiement ne vous sera demandé.</span><span lang="en">We refine it together. If we don't get there, no payment will be asked of you.</span><span lang="es">Lo trabajamos juntos. Si no llegamos a un resultado, no se le pedirá ningún pago.</span></p>
    <a class="btn" href="#contact" data-ks-open="pilote"><span lang="fr">Demander le mien</span><span lang="en">Request mine</span><span lang="es">Solicitar el mío</span> <span class="ar">→</span></a>
   </div>
  </div>
@@ -706,7 +845,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     <p class="amount">290 €<small><span lang="fr">une fois</span><span lang="en">once</span><span lang="es">una vez</span></small></p>
     <p class="sub"><span lang="fr">145 € à la commande · 145 € à la mise en ligne</span><span lang="en">€145 on order · €145 at launch</span><span lang="es">145 € al encargar · 145 € al publicar</span></p>
     <ul>
-     <li><span lang="fr">Site sur mesure, en trois langues</span><span lang="en">Bespoke site, in three languages</span><span lang="es">Sitio a medida, en tres idiomas</span></li>
+     <li><span lang="fr">Site sur mesure, dans les langues de votre choix</span><span lang="en">Bespoke site, in the languages you choose</span><span lang="es">Sitio a medida, en los idiomas que elija</span></li>
      <li><span lang="fr">Réservations, rendez-vous, click &amp; collect</span><span lang="en">Bookings, appointments, click &amp; collect</span><span lang="es">Reservas, citas, click &amp; collect</span></li>
      <li><span lang="fr">Espace de gestion complet</span><span lang="en">Full back office</span><span lang="es">Espacio de gestión completo</span></li>
      <li><span lang="fr">Prise en main accompagnée</span><span lang="en">Guided onboarding</span><span lang="es">Acompañamiento inicial</span></li>
@@ -733,7 +872,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
    </div>
   </div>
   <div class="secure" data-rv>
-   <div><b><span lang="fr">Pilote offert</span><span lang="en">Free pilot</span><span lang="es">Piloto gratis</span></b><span lang="fr">Rien à payer pour voir.</span><span lang="en">Nothing to pay to see it.</span><span lang="es">Nada que pagar para verlo.</span></div>
+   <div><b><span lang="fr">Conçu ensemble</span><span lang="en">Built together</span><span lang="es">Creado juntos</span></b><span lang="fr">Aucun paiement si nous n'aboutissons pas.</span><span lang="en">No payment if we don't get there.</span><span lang="es">Ningún pago si no llegamos a un resultado.</span></div>
    <div><b><span lang="fr">Paiement sécurisé</span><span lang="en">Secure payment</span><span lang="es">Pago seguro</span></b><span lang="fr">PayPal, carte ou virement.</span><span lang="en">PayPal, card or transfer.</span><span lang="es">PayPal, tarjeta o transferencia.</span></div>
    <div><b><span lang="fr">À votre nom</span><span lang="en">In your name</span><span lang="es">A su nombre</span></b><span lang="fr">Le site vous appartient.</span><span lang="en">The site belongs to you.</span><span lang="es">El sitio es suyo.</span></div>
    <div><b><span lang="fr">Un interlocuteur</span><span lang="en">One contact</span><span lang="es">Un interlocutor</span></b><span lang="fr">Par e-mail ou WhatsApp.</span><span lang="en">By email or WhatsApp.</span><span lang="es">Por correo o WhatsApp.</span></div>
@@ -750,11 +889,12 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
    <h2 data-rv><span lang="fr">Bonnes questions.</span><span lang="en">Good questions.</span><span lang="es">Buenas preguntas.</span></h2>
   </div>
   <div class="faq" data-rv>
-   <details><summary><span lang="fr">Le site pilote est-il vraiment offert ?</span><span lang="en">Is the pilot site really free?</span><span lang="es">¿El sitio piloto es realmente gratis?</span></summary><p class="ans"><span lang="fr">Oui. Nous le préparons, vous le découvrez, sans rien payer ni signer. Vous ne payez que si vous décidez de le garder.</span><span lang="en">Yes. We prepare it and you discover it without paying or signing anything. You only pay if you decide to keep it.</span><span lang="es">Sí. Lo preparamos y usted lo descubre sin pagar ni firmar nada. Solo paga si decide quedárselo.</span></p></details>
+   <details><summary><span lang="fr">Et si le site pilote ne me convient pas ?</span><span lang="en">What if the pilot site isn't right for me?</span><span lang="es">¿Y si el sitio piloto no me convence?</span></summary><p class="ans"><span lang="fr">Nous le retravaillons ensemble : vos remarques, vos photos, vos mots, jusqu'à ce qu'il vous ressemble. Si nous n'aboutissons pas, aucun paiement ne vous sera demandé.</span><span lang="en">We refine it together, with your comments, photos and words, until it feels like you. If we don't get there, no payment will be asked of you.</span><span lang="es">Lo trabajamos juntos, con sus comentarios, fotos y palabras, hasta que se le parezca. Si no llegamos a un resultado, no se le pedirá ningún pago.</span></p></details>
+   <details><summary><span lang="fr">Dans quelles langues ?</span><span lang="en">In which languages?</span><span lang="es">¿En qué idiomas?</span></summary><p class="ans"><span lang="fr">Celles de vos clients, sans limite : français, anglais, espagnol, portugais, italien, allemand… Vous choisissez.</span><span lang="en">Your customers' languages, with no limit: French, English, Spanish, Portuguese, Italian, German… You choose.</span><span lang="es">Los de sus clientes, sin límite: francés, inglés, español, portugués, italiano, alemán… Usted elige.</span></p></details>
    <details><summary><span lang="fr">Combien de temps pour être en ligne ?</span><span lang="en">How long until it's online?</span><span lang="es">¿Cuánto tarda en estar en línea?</span></summary><p class="ans"><span lang="fr">Quelques jours après votre accord, selon les photos et les textes à ajouter.</span><span lang="en">A few days after your approval, depending on the photos and texts to add.</span><span lang="es">Unos días después de su aprobación, según las fotos y textos por añadir.</span></p></details>
    <details><summary><span lang="fr">Faut-il des connaissances techniques ?</span><span lang="en">Do I need technical skills?</span><span lang="es">¿Necesito conocimientos técnicos?</span></summary><p class="ans"><span lang="fr">Non. Tout se fait depuis votre téléphone, y compris en dictant au micro. Nous vous accompagnons une première fois.</span><span lang="en">No. Everything works from your phone, even by voice. We guide you the first time.</span><span lang="es">No. Todo se hace desde su teléfono, incluso dictando por voz. Le acompañamos la primera vez.</span></p></details>
    <details><summary><span lang="fr">J'ai déjà un Instagram ou un vieux site.</span><span lang="en">I already have an Instagram or an old site.</span><span lang="es">Ya tengo un Instagram o un sitio antiguo.</span></summary><p class="ans"><span lang="fr">Parfait : nous partons de ce que vous avez déjà, vos photos et vos textes, pour aller plus vite.</span><span lang="en">Perfect: we start from what you already have, your photos and texts, to go faster.</span><span lang="es">Perfecto: partimos de lo que ya tiene, sus fotos y textos, para ir más rápido.</span></p></details>
-   <details><summary><span lang="fr">Travaillez-vous hors de Saint-Barth ?</span><span lang="en">Do you work outside St Barth?</span><span lang="es">¿Trabajan fuera de San Bartolomé?</span></summary><p class="ans"><span lang="fr">Oui. Tout se fait à distance : dans les Caraïbes, en France et ailleurs.</span><span lang="en">Yes. Everything is done remotely: in the Caribbean, in France and elsewhere.</span><span lang="es">Sí. Todo se hace a distancia: en el Caribe, en Francia y en otros lugares.</span></p></details>
+   <details><summary><span lang="fr">Où travaillez-vous ?</span><span lang="en">Where do you work?</span><span lang="es">¿Dónde trabajan?</span></summary><p class="ans"><span lang="fr">Partout dans le monde. Tout se fait à distance, quel que soit le pays de votre entreprise.</span><span lang="en">All over the world. Everything is done remotely, wherever your business is based.</span><span lang="es">En todo el mundo. Todo se hace a distancia, sea cual sea el país de su empresa.</span></p></details>
    <details><summary><span lang="fr">À qui appartient le site ?</span><span lang="en">Who owns the site?</span><span lang="es">¿De quién es el sitio?</span></summary><p class="ans"><span lang="fr">À vous. Il est publié à votre nom, vos données sont exportables à tout moment, et l'entretien est optionnel, sans durée d'engagement.</span><span lang="en">You. It is published in your name, your data can be exported at any time, and the care plan is optional, with no minimum term.</span><span lang="es">A usted. Se publica a su nombre, sus datos son exportables en cualquier momento y el mantenimiento es opcional, sin permanencia.</span></p></details>
   </div>
  </div>
@@ -1007,14 +1147,20 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     };
   });
 
-  /* ── En-tête, menu, sommaire actif ── */
+  /* ── En-tête, menu, langue ── */
   var hd = $("#hd"), hero = $(".hero");
   function onScroll() { hd.classList.toggle("solid", scrollY > hero.offsetHeight - 70); }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  var burger = $("#burger");
-  burger.onclick = function () { var o = !document.body.classList.contains("menu-open"); document.body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); };
-  $$("#mnav a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", false); }); });
-  $$("#mnav [data-ks-open]").forEach(function (a) { a.setAttribute("data-menu-close", ""); a.addEventListener("click", function () { document.body.classList.remove("menu-open"); }); });
+  var burger = $("#burger"), body = document.body;
+  function menu(o) { body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); }
+  burger.onclick = function () { menu(!body.classList.contains("menu-open")); };
+  $$("#mnav a, #mnav [data-ks-open]").forEach(function (a) { a.addEventListener("click", function () { menu(false); }); });
+  var lsel = $("#lsel"), lb = $("#lcurB");
+  function lpop(o) { lsel.classList.toggle("open", o); lb.setAttribute("aria-expanded", o); }
+  lb.onclick = function (e) { e.stopPropagation(); lpop(!lsel.classList.contains("open")); };
+  $$("#lpop button").forEach(function (b) { b.addEventListener("click", function () { lpop(false); }); });
+  document.addEventListener("click", function (e) { if (!lsel.contains(e.target)) lpop(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { lpop(false); menu(false); } });
 
   /* ── Apparitions ── */
   if ("IntersectionObserver" in window && !reduce) {
@@ -1043,6 +1189,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     L = T[l] ? l : "fr";
     root.lang = L;
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === L); });
+    $("#lcur").textContent = L.toUpperCase();
     var m = MSG[L];
     $$(".wa").forEach(function (a) { a.href = wa(m.wa); });
     $("#payDeposit").href = okPP ? pp("145EUR") : wa(m.deposit);
