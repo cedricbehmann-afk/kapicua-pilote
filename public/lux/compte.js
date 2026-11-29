@@ -25,7 +25,7 @@
       nlTitle: "Newsletter", nlLead: "Nouveautés et conseils, une à deux fois par mois.", nlPh: "Votre e-mail", nlConsent: "J’accepte de recevoir la newsletter. <a href=\"/confidentialite/\">Confidentialité</a>", nlBtn: "S’inscrire", nlOk: "Merci, votre inscription est enregistrée.",
       ck: "Nous utilisons uniquement les cookies nécessaires (connexion à votre espace) et, avec votre accord, une préférence de langue enregistrée sur votre appareil. Aucun traceur publicitaire.",
       ckAccept: "Tout accepter", ckRefuse: "Refuser", ckCustom: "Personnaliser", ckSave: "Enregistrer mes choix", ckNeeded: "Nécessaires — connexion et sécurité (toujours actifs)", ckPrefs: "Préférences — mémoriser la langue choisie", ckMore: "En savoir plus",
-      pTitle: "Demander mon site pilote", pLead: "Quelques informations pour préparer votre site pilote, offert et sans engagement.", sector: "Secteur d’activité", city: "Ville / île", website: "Site, Instagram ou Facebook actuel", message: "Ce que vous souhaitez (réservations, boutique, rendez-vous…)", pSend: "Envoyer ma demande", req: "obligatoire",
+      pTitle: "Demander mon site pilote", pLead: "Quelques choix pour préparer votre site pilote. Nous le retravaillerons ensemble ; si nous n’aboutissons pas, aucun paiement ne vous sera demandé.", sector: "Secteur d’activité", city: "Ville / île", website: "Site, Instagram ou Facebook actuel", message: "Ce que vous souhaitez (réservations, boutique, rendez-vous…)", pSend: "Envoyer ma demande", req: "obligatoire",
       kind: { pilote: "Site pilote", cotizacion: "Devis" },
       st: { "new": "Reçue", preparing: "En préparation", ready: "Site pilote prêt", won: "Validée", closed: "Clôturée", quoted: "Devis envoyé", paid: "Payée", ordered: "Achetée", shipped: "En route", delivered: "Livrée", cancelled: "Annulée" },
       dTitle: "Dossier de mon site", dNone: "Toutes les informations pour créer votre site : textes, horaires, offre, style, photos et logo. Comptez 10 minutes, en plusieurs fois si besoin.", dDraft: "Brouillon enregistré, pas encore envoyé.", dSent: "Envoyé le", dStart: "Remplir mon dossier", dOpen: "Ouvrir mon dossier", phoneWa: "WhatsApp",
@@ -48,7 +48,7 @@
       nlTitle: "Newsletter", nlLead: "News and tips, once or twice a month.", nlPh: "Your email", nlConsent: "I agree to receive the newsletter. <a href=\"/confidentialite/\">Privacy</a>", nlBtn: "Subscribe", nlOk: "Thank you, you are subscribed.",
       ck: "We only use necessary cookies (signing in to your account) and, with your consent, a language preference stored on your device. No advertising trackers.",
       ckAccept: "Accept all", ckRefuse: "Decline", ckCustom: "Customise", ckSave: "Save my choices", ckNeeded: "Necessary — sign-in and security (always on)", ckPrefs: "Preferences — remember the chosen language", ckMore: "Learn more",
-      pTitle: "Request my pilot site", pLead: "A few details to prepare your pilot site, complimentary and with no commitment.", sector: "Line of business", city: "Town / island", website: "Current website, Instagram or Facebook", message: "What you need (bookings, shop, appointments…)", pSend: "Send my request", req: "required",
+      pTitle: "Request my pilot site", pLead: "A few choices to prepare your pilot site. We will refine it together; if we don’t get there, no payment will be asked of you.", sector: "Line of business", city: "Town / island", website: "Current website, Instagram or Facebook", message: "What you need (bookings, shop, appointments…)", pSend: "Send my request", req: "required",
       kind: { pilote: "Pilot site", cotizacion: "Quote" },
       st: { "new": "Received", preparing: "In preparation", ready: "Pilot site ready", won: "Confirmed", closed: "Closed", quoted: "Quote sent", paid: "Paid", ordered: "Purchased", shipped: "On its way", delivered: "Delivered", cancelled: "Cancelled" },
       dTitle: "My website file", dNone: "Everything we need to build your site: texts, hours, offer, style, photos and logo. Allow 10 minutes, in several sittings if needed.", dDraft: "Draft saved, not sent yet.", dSent: "Sent on", dStart: "Fill in my file", dOpen: "Open my file", phoneWa: "WhatsApp",
@@ -71,7 +71,7 @@
       nlTitle: "Boletín", nlLead: "Novedades y consejos, una o dos veces al mes.", nlPh: "Tu correo", nlConsent: "Acepto recibir el boletín. <a href=\"/confidentialite/\">Privacidad</a>", nlBtn: "Suscribirme", nlOk: "Gracias, tu suscripción está registrada.",
       ck: "Solo usamos las cookies necesarias (inicio de sesión en tu cuenta) y, con tu permiso, una preferencia de idioma guardada en tu dispositivo. Ningún rastreador publicitario.",
       ckAccept: "Aceptar todo", ckRefuse: "Rechazar", ckCustom: "Personalizar", ckSave: "Guardar mis opciones", ckNeeded: "Necesarias — inicio de sesión y seguridad (siempre activas)", ckPrefs: "Preferencias — recordar el idioma elegido", ckMore: "Más información",
-      pTitle: "Solicitar mi sitio piloto", pLead: "Algunos datos para preparar su sitio piloto, de cortesía y sin compromiso.", sector: "Sector de actividad", city: "Ciudad / isla", website: "Sitio, Instagram o Facebook actual", message: "Lo que necesita (reservas, tienda, citas…)", pSend: "Enviar mi solicitud", req: "obligatorio",
+      pTitle: "Solicitar mi sitio piloto", pLead: "Algunas opciones para preparar su sitio piloto. Lo trabajaremos juntos; si no llegamos a un resultado, no se le pedirá ningún pago.", sector: "Sector de actividad", city: "Ciudad / isla", website: "Sitio, Instagram o Facebook actual", message: "Lo que necesita (reservas, tienda, citas…)", pSend: "Enviar mi solicitud", req: "obligatorio",
       kind: { pilote: "Sitio piloto", cotizacion: "Cotización" },
       st: { "new": "Recibido", preparing: "En preparación", ready: "Sitio piloto listo", won: "Validado", closed: "Cerrado", quoted: "Cotizado", paid: "Pagado", ordered: "Comprado", shipped: "En camino", delivered: "Entregado", cancelled: "Cancelado" },
       dTitle: "Expediente de mi sitio", dNone: "Toda la información para crear su sitio: textos, horarios, oferta, estilo, fotos y logo. Unos 10 minutos, en varias veces si hace falta.", dDraft: "Borrador guardado, aún no enviado.", dSent: "Enviado el", dStart: "Completar mi expediente", dOpen: "Abrir mi expediente", phoneWa: "WhatsApp",
@@ -197,11 +197,100 @@
   }
   function summary(r) {
     var x = t(), d = r.data || {};
-    if (r.kind === "pilote") return '<b>' + esc(d.company) + '</b>' + (d.sector || d.city ? '<span>' + esc([d.sector, d.city].filter(Boolean).join(" · ")) + '</span>' : "");
+    if (r.kind === "pilote") return '<b>' + esc(d.company) + '</b>' + (d.sector || d.city ? '<span>' + esc([d.sector, [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ")) + '</span>' : "");
     var host = ""; try { host = d.link ? new URL(d.link).hostname.replace(/^www\./, "") : ""; } catch (e) {}
     return '<b>' + esc(rd(d.total)) + '</b><span>' + esc([host, d.qty ? "× " + d.qty : "", d.lb ? d.lb + " lb" : ""].filter(Boolean).join(" · ")) + '</span>';
   }
+  /* ---------------- Formulaire « site pilote » : choix guidés, rien de vide ---------------- */
+  var PL = {
+    fr: { sector: "Secteur d’activité", country: "Pays", city: "Ville", presence: "Votre présence en ligne aujourd’hui", link: "Lien ou nom de la page", needs: "Ce dont vous avez besoin", langs: "Langues de votre site", other: "Précisez", msg: "Précisions", opt: "facultatif", multi: "plusieurs choix possibles",
+      e: { company: "Indiquez le vrai nom de votre entreprise.", sector: "Choisissez votre secteur d’activité.", sectorO: "Précisez votre secteur d’activité.", country: "Choisissez votre pays.", countryO: "Précisez votre pays.", city: "Indiquez votre ville.", presence: "Indiquez votre présence en ligne (ou « Aucune »).", link: "Indiquez le lien ou le nom de votre page.", needs: "Choisissez au moins un besoin.", needsO: "Précisez votre besoin.", langs: "Choisissez au moins une langue.", langsO: "Précisez la langue." } },
+    en: { sector: "Line of business", country: "Country", city: "Town / city", presence: "Your online presence today", link: "Link or page name", needs: "What you need", langs: "Languages of your site", other: "Please specify", msg: "Details", opt: "optional", multi: "several choices possible",
+      e: { company: "Please enter your business's real name.", sector: "Please choose your line of business.", sectorO: "Please specify your line of business.", country: "Please choose your country.", countryO: "Please specify your country.", city: "Please enter your town or city.", presence: "Please tell us your online presence (or “None”).", link: "Please enter the link or name of your page.", needs: "Please choose at least one need.", needsO: "Please specify your need.", langs: "Please choose at least one language.", langsO: "Please specify the language." } },
+    es: { sector: "Sector de actividad", country: "País", city: "Ciudad", presence: "Su presencia en línea hoy", link: "Enlace o nombre de la página", needs: "Lo que necesita", langs: "Idiomas de su sitio", other: "Precise", msg: "Detalles", opt: "opcional", multi: "varias opciones posibles",
+      e: { company: "Indique el nombre real de su empresa.", sector: "Elija su sector de actividad.", sectorO: "Precise su sector de actividad.", country: "Elija su país.", countryO: "Precise su país.", city: "Indique su ciudad.", presence: "Indique su presencia en línea (o «Ninguna»).", link: "Indique el enlace o el nombre de su página.", needs: "Elija al menos una necesidad.", needsO: "Precise su necesidad.", langs: "Elija al menos un idioma.", langsO: "Precise el idioma." } }
+  };
+  var O = function (k, fr, en, es) { return { k: k, fr: fr, en: en, es: es }; };
+  var PG = {
+    sector: { multi: false, o: [O("resto", "Restaurant, bar", "Restaurant, bar", "Restaurante, bar"), O("salon", "Salon, beauté, bien-être", "Salon, beauty, wellness", "Salón, belleza, bienestar"), O("shop", "Boutique, commerce", "Shop, retail", "Tienda, comercio"), O("trade", "Artisan, BTP", "Trades, building", "Oficios, construcción"), O("rental", "Location (villa, voiture, bateau)", "Rental (villa, car, boat)", "Alquiler (villa, coche, barco)"), O("hotel", "Hôtel, hébergement", "Hotel, accommodation", "Hotel, alojamiento"), O("services", "Services aux particuliers", "Personal services", "Servicios a particulares"), O("pro", "Profession libérale, conseil", "Professional, consulting", "Profesional, consultoría"), O("other", "Autre", "Other", "Otro")] },
+    country: { multi: false, o: [O("sbh", "Saint-Barthélemy", "St Barthélemy", "San Bartolomé"), O("sxm", "Saint-Martin", "Saint Martin", "San Martín"), O("gp", "Guadeloupe", "Guadeloupe", "Guadalupe"), O("mq", "Martinique", "Martinique", "Martinica"), O("do", "République dominicaine", "Dominican Republic", "República Dominicana"), O("fr", "France", "France", "Francia"), O("us", "États-Unis", "United States", "Estados Unidos"), O("other", "Autre pays", "Other country", "Otro país")] },
+    presence: { multi: true, none: "none", o: [O("none", "Aucune", "None", "Ninguna"), O("ig", "Instagram", "Instagram", "Instagram"), O("fb", "Facebook", "Facebook", "Facebook"), O("google", "Fiche Google", "Google listing", "Ficha de Google"), O("site", "Site internet", "Website", "Sitio web"), O("tiktok", "TikTok", "TikTok", "TikTok")] },
+    needs: { multi: true, o: [O("booking", "Réservations", "Bookings", "Reservas"), O("appt", "Rendez-vous", "Appointments", "Citas"), O("cc", "Click & collect", "Click & collect", "Click & collect"), O("shop", "Boutique en ligne", "Online shop", "Tienda en línea"), O("quote", "Demandes de devis", "Quote requests", "Solicitudes de presupuesto"), O("menu", "Carte ou catalogue", "Menu or catalogue", "Carta o catálogo"), O("cash", "Caisse et dépenses", "Till and expenses", "Caja y gastos"), O("stock", "Stock", "Stock", "Inventario"), O("clients", "Fichier clients", "Customer file", "Fichero de clientes"), O("other", "Autre", "Other", "Otro")] },
+    langs: { multi: true, o: [O("fr", "Français", "French", "Francés"), O("en", "Anglais", "English", "Inglés"), O("es", "Espagnol", "Spanish", "Español"), O("pt", "Portugais", "Portuguese", "Portugués"), O("it", "Italien", "Italian", "Italiano"), O("de", "Allemand", "German", "Alemán"), O("other", "Autre", "Other", "Otro")] }
+  };
+  var pf = null;
+  function pfReset() { pf = { company: (state.user && state.user.company) || "", city: "", link: "", msg: "", o: {}, sel: { sector: [], country: [], presence: [], needs: [], langs: [lang()] }, bad: "" }; }
+  function meaningful(s) {
+    s = String(s || "").trim();
+    var letters = s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+    if (letters.length < 2) return false;
+    if (/^(.)\1+$/i.test(letters)) return false;
+    return !/^(test|essai|prueba|asdf|qwerty|azerty|na|nd|none|aucun|aucune|rien|nada|ninguno|ninguna|xx+|abc)$/i.test(letters);
+  }
+  function chipGroup(g, x, req) {
+    var L = PL[lang()], def = PG[g], sel = pf.sel[g], bad = pf.bad === g || pf.bad === g + "O";
+    var h = '<fieldset class="ks-g' + (bad ? " ks-bad" : "") + '" data-g="' + g + '"><legend>' + esc(L[g]) + (req ? ' <em>' + esc(x.req) + '</em>' : "") + (def.multi ? ' <i>' + esc(L.multi) + '</i>' : "") + '</legend><div class="ks-chips">';
+    def.o.forEach(function (o) { h += '<button type="button" class="ks-chip" data-chip="' + g + '" data-v="' + o.k + '" aria-pressed="' + (sel.indexOf(o.k) > -1) + '">' + esc(o[lang()]) + '</button>'; });
+    h += '</div>';
+    if (def.o.some(function (o) { return o.k === "other"; })) h += '<input class="ks-other" id="ks-o-' + g + '" type="text" maxlength="80" placeholder="' + esc(L.other) + '" value="' + esc(pf.o[g] || "") + '"' + (sel.indexOf("other") > -1 ? "" : " hidden") + '>';
+    return h + '</fieldset>';
+  }
+  function pfForm(x) {
+    if (!pf) pfReset();
+    var L = PL[lang()], showLink = pf.sel.presence.some(function (k) { return k !== "none"; });
+    var f = function (id, key, label, req, v, extra, bad) { return '<label class="ks-f' + (bad ? " ks-bad" : "") + '"><span>' + esc(label) + (req ? ' <em>' + esc(x.req) + '</em>' : ' <em>' + esc(L.opt) + '</em>') + '</span><input id="' + id + '" type="text" value="' + esc(v) + '"' + (extra || "") + '></label>'; };
+    return '<form class="ks-form" data-f="pilote" novalidate>' +
+      f("ks-pc", "company", x.company, true, pf.company, ' maxlength="120" autocomplete="organization"', pf.bad === "company") +
+      chipGroup("sector", x, true) + chipGroup("country", x, true) +
+      f("ks-pv", "city", L.city, true, pf.city, ' maxlength="80" autocomplete="address-level2"', pf.bad === "city") +
+      chipGroup("presence", x, true) +
+      '<div class="ks-linkw"' + (showLink ? "" : " hidden") + '>' + f("ks-pw2", "link", L.link, true, pf.link, ' maxlength="300" placeholder="instagram.com/… · @…"', pf.bad === "link") + '</div>' +
+      chipGroup("needs", x, true) + chipGroup("langs", x, true) +
+      '<label class="ks-f"><span>' + esc(L.msg) + ' <em>' + esc(L.opt) + '</em></span><textarea id="ks-pm" rows="3" maxlength="1500">' + esc(pf.msg) + '</textarea></label>' +
+      '<button class="ks-b ks-full" type="submit">' + esc(x.pSend) + '</button></form>';
+  }
+  function pfSave() {
+    if (!pf) return;
+    pf.company = val("ks-pc"); pf.city = val("ks-pv"); pf.link = val("ks-pw2"); pf.msg = val("ks-pm");
+    ["sector", "country", "needs", "langs"].forEach(function (g) { var e = document.getElementById("ks-o-" + g); if (e) pf.o[g] = e.value.trim(); });
+  }
+  function pfChip(btn) {
+    var g = btn.getAttribute("data-chip"), v = btn.getAttribute("data-v"), def = PG[g], sel = pf.sel[g];
+    var on = sel.indexOf(v) > -1;
+    if (!def.multi) pf.sel[g] = on ? [] : [v];
+    else if (on) sel.splice(sel.indexOf(v), 1);
+    else { if (def.none) { if (v === def.none) sel.length = 0; else if (sel.indexOf(def.none) > -1) sel.splice(sel.indexOf(def.none), 1); } sel.push(v); }
+    var box = btn.closest(".ks-g");
+    box.querySelectorAll(".ks-chip").forEach(function (b) { b.setAttribute("aria-pressed", pf.sel[g].indexOf(b.getAttribute("data-v")) > -1); });
+    box.classList.remove("ks-bad");
+    var oth = document.getElementById("ks-o-" + g);
+    if (oth) { var show = pf.sel[g].indexOf("other") > -1; oth.hidden = !show; if (show && !on) oth.focus(); }
+    if (g === "presence") { var w = panel.querySelector(".ks-linkw"); if (w) w.hidden = !pf.sel.presence.some(function (k) { return k !== "none"; }); }
+  }
+  function pfLabels(g) {
+    return pf.sel[g].map(function (k) { if (k === "other") return pf.o[g] || ""; var o = PG[g].o.filter(function (z) { return z.k === k; })[0]; return o ? o.fr : ""; }).filter(Boolean);
+  }
+  function pfCheck() {
+    var L = PL[lang()].e;
+    var need = function (g) { return pf.sel[g].length > 0; };
+    var oth = function (g) { return pf.sel[g].indexOf("other") < 0 || meaningful(pf.o[g]); };
+    if (!meaningful(pf.company)) return ["company", L.company];
+    if (!need("sector")) return ["sector", L.sector];
+    if (!oth("sector")) return ["sectorO", L.sectorO];
+    if (!need("country")) return ["country", L.country];
+    if (!oth("country")) return ["countryO", L.countryO];
+    if (!meaningful(pf.city)) return ["city", L.city];
+    if (!need("presence")) return ["presence", L.presence];
+    if (pf.sel.presence.some(function (k) { return k !== "none"; }) && !/[A-Za-z0-9]{3,}/.test(pf.link.replace(/https?:\/\/|www\.|instagram\.com|facebook\.com|tiktok\.com/gi, ""))) return ["link", L.link];
+    if (!need("needs")) return ["needs", L.needs];
+    if (!oth("needs")) return ["needsO", L.needsO];
+    if (!need("langs")) return ["langs", L.langs];
+    if (!oth("langs")) return ["langsO", L.langsO];
+    return null;
+  }
+
   function render(focus) {
+    if (pf && panel && panel.querySelector('[data-f="pilote"]')) pfSave();
     var x = t(), v = state.view, h = "";
     panel.querySelector(".ks-brand").textContent = SITE === "kapicua" ? "Kapicua" : "Encárgalo";
     panel.querySelector(".ks-x").setAttribute("aria-label", x.close);
@@ -220,8 +309,7 @@
         (reg ? "" : '<p class="ks-small">' + esc(x.forgot) + '</p>');
     } else if (v === "pilote") {
       h = '<p class="ks-caps">' + esc(x.account) + '</p><h2 id="ks-h">' + esc(x.pTitle) + '</h2><p class="ks-lead">' + esc(x.pLead) + '</p>' + notes() +
-        '<form class="ks-form" data-f="pilote" novalidate>' + field("ks-pc", x.company, "text", state.user && state.user.company, true, ' maxlength="120"') + field("ks-ps", x.sector, "text", "", false, ' maxlength="60"') + field("ks-pv", x.city, "text", "", false, ' maxlength="80"') + field("ks-pw2", x.website, "text", "", false, ' maxlength="300"') +
-        '<label class="ks-f"><span>' + esc(x.message) + '</span><textarea id="ks-pm" rows="4" maxlength="1500"></textarea></label><button class="ks-b ks-full" type="submit">' + esc(x.pSend) + '</button></form>' +
+        pfForm(x) +
         '<button type="button" class="ks-link" data-go="home">← ' + esc(x.myRequests) + '</button>';
     } else {
       var u = state.user || {};
@@ -279,15 +367,22 @@
       api("register", "POST", { site: SITE, email: val("ks-email"), password: pw, name: val("ks-name"), company: val("ks-company"), phone: val("ks-phone"), lang: lang(), newsletter: document.getElementById("ks-nl").checked, terms: true })
         .then(done).then(function (r) { if (r.ok) afterAuth(); });
     } else if (f === "pilote") {
-      var d = { company: val("ks-pc"), sector: val("ks-ps"), city: val("ks-pv"), website: val("ks-pw2"), message: val("ks-pm") };
-      if (!d.company) { busy(form, false); state.err = x.e.invalid_request; return render(); }
-      api("request", "POST", { site: SITE, kind: "pilote", data: d }).then(done).then(function (r) { if (r.ok) { state.msg = x.sent; load().then(function () { state.view = "home"; render(true); }); } });
+      pfSave();
+      var bad = pfCheck();
+      if (bad) { busy(form, false); pf.bad = bad[0]; state.err = bad[1]; render(); var el = panel.querySelector(".ks-bad"); if (el) { el.scrollIntoView({ block: "center" }); var i = el.querySelector("input:not([hidden])"); if (i) i.focus(); } return; }
+      pf.bad = "";
+      var co = pfLabels("country");
+      var d = { company: pf.company, sector: pfLabels("sector").join(", "), country: co.join(", "), city: pf.city, presence: pfLabels("presence"), website: pf.sel.presence.some(function (k) { return k !== "none"; }) ? pf.link : "", needs: pfLabels("needs"), langs: pfLabels("langs"), message: pf.msg };
+      api("request", "POST", { site: SITE, kind: "pilote", data: d }).then(done).then(function (r) { if (r.ok) { pf = null; state.msg = x.sent; load().then(function () { state.view = "home"; render(true); }); } });
     } else if (f === "profile") {
       api("me?site=" + SITE, "PATCH", { name: val("ks-name"), company: SITE === "kapicua" ? val("ks-company") : undefined, phone: val("ks-phone"), lang: lang() }).then(done).then(function (r) { if (r.ok) { state.msg = x.saved; load().then(function () { render(); }); } });
     }
   }
   function onClick(ev) {
+    var chip = ev.target.closest("[data-chip]");
+    if (chip && pf) { pfChip(chip); return; }
     var go = ev.target.closest("[data-go]"), act = ev.target.closest("[data-act]");
+    if (go && go.getAttribute("data-go") === "pilote") pf = null;
     if (go) {
       var v = go.getAttribute("data-go");
       state.err = ""; state.msg = ""; state.armed = false;

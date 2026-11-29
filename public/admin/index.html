@@ -84,7 +84,7 @@ td a{color:#111}
       return '<div class="data"><span class="tag">Dossier complet</span>\n' + BL.map(function (k) { var v = x[k[0]]; if (Array.isArray(v)) v = v.join(", "); if (!v) return ""; return "<b>" + k[1] + " :</b> " + (/^https?:\/\//.test(v) ? safeLink(v) : esc(v)); }).filter(Boolean).join("\n") +
         (x.logo ? "\n<b>Logo :</b>\n" + img(x.logo) : "") + (x.photos && x.photos.length ? "\n<b>Photos (" + x.photos.length + ") :</b>\n" + x.photos.map(function (id) { return img(id); }).join("") : "") + "</div>";
     }
-    if (r.kind === "pilote") return '<div class="data"><b>' + esc(x.company) + "</b>" + (x.sector ? "\nSecteur : " + esc(x.sector) : "") + (x.city ? "\nVille : " + esc(x.city) : "") + (x.website ? "\nSite / réseaux : " + esc(x.website) : "") + (x.message ? "\n\n" + esc(x.message) : "") + "</div>";
+    if (r.kind === "pilote") return '<div class="data"><b>' + esc(x.company) + "</b>" + (x.sector ? "\nSecteur : " + esc(x.sector) : "") + (x.city ? "\nVille : " + esc(x.city) : "") + (x.country ? "\nPays : " + esc(x.country) : "") + (x.presence && x.presence.length ? "\nPrésence : " + esc(x.presence.join(", ")) : "") + (x.website ? "\nSite / réseaux : " + esc(x.website) : "") + (x.needs && x.needs.length ? "\nBesoins : " + esc(x.needs.join(", ")) : "") + (x.langs && x.langs.length ? "\nLangues : " + esc(x.langs.join(", ")) : "") + (x.message ? "\n\n" + esc(x.message) : "") + "</div>";
     return '<div class="data">' + safeLink(x.link) + "\nPrix : US$" + esc(x.price) + " × " + esc(x.qty) + " · " + esc(x.lb) + " lb\nLivraison : " + (x.delivery ? "à domicile" : "retrait") + "\nTotal estimé : <b>" + rd(x.total) + "</b>" + (x.notes ? "\n" + esc(x.notes) : "") + "</div>";
   }
   function csv(rows, cols) {

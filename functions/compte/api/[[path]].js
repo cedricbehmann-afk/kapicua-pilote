@@ -80,11 +80,17 @@ async function sessionUser(db, req, scope) {
 function publicUser(u) {
   return { email: u.email, name: u.name, company: u.company, phone: u.phone, lang: u.lang, newsletter: !!u.newsletter, created_at: u.created_at };
 }
+function meaningful(v) {
+  const letters = String(v || "").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+  if (letters.length < 2 || /^(.)\1+$/i.test(letters)) return false;
+  return !/^(test|essai|prueba|asdf|qwerty|azerty|na|nd|none|aucun|aucune|rien|nada|ninguno|ninguna|xx+|abc)$/i.test(letters);
+}
 function cleanRequest(site, kind, d) {
   d = d && typeof d === "object" ? d : {};
   if (site === "kapicua" && kind === "pilote") {
-    const out = { company: str(d.company, 120), sector: str(d.sector, 60), city: str(d.city, 80), website: str(d.website, 300), message: str(d.message, 1500) };
-    if (!out.company) return null;
+    const list = (v) => (Array.isArray(v) ? v : []).slice(0, 12).map((x) => str(x, 80)).filter(Boolean);
+    const out = { company: str(d.company, 120), sector: str(d.sector, 120), country: str(d.country, 80), city: str(d.city, 80), presence: list(d.presence), website: str(d.website, 300), needs: list(d.needs), langs: list(d.langs), message: str(d.message, 1500) };
+    if (!meaningful(out.company) || !out.sector || !out.country || !meaningful(out.city) || !out.needs.length || !out.langs.length) return null;
     return out;
   }
   if (site === "encargalo" && kind === "cotizacion") {

@@ -131,9 +131,9 @@ h1 em,h2 em{font-style:italic}
 .hero .phone:hover{transform:rotate(0)}
 @font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(/offre/f/playfair-display-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(/offre/f/caveat-latin-600-normal.woff2) format('woff2')}
-.mini{position:absolute;inset:0;padding-top:38px;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.mini{position:absolute;inset:0;padding-top:36px;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .mini.on{opacity:1;transform:none}
-.mini img{width:100%;height:auto}
+.mini video{display:block;width:100%;height:auto;aspect-ratio:390/800;object-fit:cover}
 @keyframes spin{to{transform:rotate(360deg)}}
 .excap{position:relative;max-width:340px;margin:14px auto 0;min-height:44px;text-align:center;font-size:13px;line-height:1.5;color:rgba(255,255,255,.66)}
 .excap p{display:none}.excap p.on{display:block;animation:fade .5s var(--ease)}
@@ -449,9 +449,9 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   <div class="stage" data-rv style="--d:.25s">
    <div class="glow"></div>
    <div class="phone"><div class="scr" id="heroScr">
-    <div class="mini on" data-k="rabe" style="background:#faf7ef"><img lang="fr" src="/offre/img/ex-rabe-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe : réponse sur les pharmacies de garde"><img lang="en" src="/offre/img/ex-rabe-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe: answer about on-call pharmacies"><img lang="es" src="/offre/img/ex-rabe-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Assistant Rabe: respuesta sobre farmacias de guardia"></div>
-    <div class="mini" data-k="kol" style="background:#fdd49b"><img lang="fr" src="/offre/img/ex-kol-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado : la boutique en ligne d'un colmado"><img lang="en" src="/offre/img/ex-kol-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado: a colmado's online shop"><img lang="es" src="/offre/img/ex-kol-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Kolmado: la tienda en línea de un colmado"></div>
-    <div class="mini" data-k="enc" style="background:#111111"><img lang="fr" src="/offre/img/ex-enc-fr.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo : achat sur commande"><img lang="en" src="/offre/img/ex-enc-en.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo: shop-to-order service"><img lang="es" src="/offre/img/ex-enc-es.webp" width="546" height="1120" loading="lazy" decoding="async" alt="Encárgalo: compras por encargo"></div>
+    <div class="mini on" data-k="rabe" style="background:#faf7ef"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-rabe-fr.webp" data-src="/offre/img/clip-rabe-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-rabe-en.webp" data-src="/offre/img/clip-rabe-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-rabe-es.webp" data-src="/offre/img/clip-rabe-es.mp4" aria-hidden="true"></video></div>
+    <div class="mini" data-k="kol" style="background:#fdd49b"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-kol-fr.webp" data-src="/offre/img/clip-kol-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-kol-en.webp" data-src="/offre/img/clip-kol-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-kol-es.webp" data-src="/offre/img/clip-kol-es.mp4" aria-hidden="true"></video></div>
+    <div class="mini" data-k="enc" style="background:#111111"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-enc-fr.webp" data-src="/offre/img/clip-enc-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-enc-en.webp" data-src="/offre/img/clip-enc-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-enc-es.webp" data-src="/offre/img/clip-enc-es.mp4" aria-hidden="true"></video></div>
    </div></div>
    <div class="chips" role="group" aria-label="Réalisations">
     <button type="button" data-k="rabe" aria-pressed="true">Assistant Rabe</button>
@@ -1003,16 +1003,31 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     };
   });
 
-  /* ── Hero : exemples par métier ── */
-  var keys = ["rabe", "kol", "enc"], hi = 0, auto;
+  /* ── Hero : clips des réalisations ── */
+  var keys = ["rabe", "kol", "enc"], hi = 0, chosen = false;
+  function heroVideos() {
+    $$("#heroScr video").forEach(function (v) {
+      var on = v.closest(".mini").classList.contains("on") && v.getAttribute("lang") === L;
+      if (on && !reduce) {
+        if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
+        v.loop = chosen;
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else if (!v.paused) v.pause();
+    });
+  }
   function heroShow(k) {
     hi = keys.indexOf(k);
     $$("#heroScr .mini").forEach(function (m) { m.classList.toggle("on", m.getAttribute("data-k") === k); });
     $$(".chips button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k); });
     $$(".excap p").forEach(function (q) { q.classList.toggle("on", q.getAttribute("data-k") === k); });
+    heroVideos();
   }
-  $$(".chips button").forEach(function (b) { b.onclick = function () { clearInterval(auto); heroShow(b.getAttribute("data-k")); }; });
-  if (!reduce) auto = setInterval(function () { heroShow(keys[(hi + 1) % keys.length]); }, 3600);
+  $$(".chips button").forEach(function (b) { b.onclick = function () { chosen = true; heroShow(b.getAttribute("data-k")); }; });
+  $$("#heroScr video").forEach(function (v) { v.addEventListener("ended", function () { if (!chosen) setTimeout(function () { heroShow(keys[(hi + 1) % keys.length]); }, 700); }); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { var v = $("#heroScr .mini.on video[lang=" + L + "]"); if (!v) return; if (e.isIntersecting) heroVideos(); else v.pause(); }); }).observe($("#heroScr"));
+  }
 
   /* ── Métiers ── */
   $$(".mlist [role=tab]").forEach(function (b) {
@@ -1075,6 +1090,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     if (!keepAnn) S.ann = null;
     seedKeep();
     paintStatic();
+    if (typeof heroVideos === "function") heroVideos();
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("kap-lang", L); } catch (e) {}
   }
   function seedKeep() {
