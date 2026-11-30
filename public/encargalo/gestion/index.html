@@ -41,6 +41,7 @@ main{padding:28px 0 80px}
 .alerts{display:grid;gap:8px;margin-bottom:20px}
 .alert{border-left:3px solid var(--warn);background:#fbf6ea;padding:10px 14px;font-size:13.5px}
 .alert.bad{border-color:var(--bad);background:#fbeeee}
+.alert.set{border-color:var(--ok);background:#f3f7f3}.alert summary{cursor:pointer}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-bottom:24px}
 .card{background:var(--ivory);padding:20px 22px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
@@ -153,7 +154,22 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     if (!s.paypal) al.append(el("div", "alert", "PayPal n'est pas encore branché : ajoutez PAYPAL_CLIENT_ID et PAYPAL_SECRET dans Cloudflare Pages (Production et Preview)."));
     else if (!s.webhook) al.append(el("div", "alert", "Webhook PayPal non configuré (PAYPAL_WEBHOOK_ID) : le retour du client marche, mais pas le passage automatique s'il ferme la page."));
     if (s.paypal && s.paypalEnv !== "live") al.append(el("div", "alert", "PayPal est en mode test (sandbox). Mettez PAYPAL_ENV = live pour encaisser pour de vrai."));
-    if (!s.bank) al.append(el("div", "alert", "Coordonnées de virement non renseignées (ENC_BANK_INFO) : le client voit « nous vous envoyons les coordonnées sur WhatsApp »."));
+    // Coordonnées de virement, modifiables ici (montrées au client une fois le prix confirmé)
+    {
+      const box = el(s.bank ? "details" : "div", "alert" + (s.bank ? " set" : ""));
+      if (s.bank) box.append(el("summary", null, "Coordonnées de virement (montrées au client) · modifier"));
+      else box.append(el("p", null, "Coordonnées de virement à renseigner : tant que c'est vide, le client voit « nous vous envoyons les coordonnées sur WhatsApp »."));
+      const ta = el("textarea"); ta.value = s.bankText || ""; ta.rows = 5; ta.style.marginTop = "8px";
+      ta.placeholder = "Banco : …\nTitular : …\nCuenta : …\nTipo : Ahorros / Corriente\nCédula / RNC : …";
+      const sv = el("button", "p", "Enregistrer"); sv.type = "button"; sv.style.marginTop = "8px";
+      sv.addEventListener("click", async () => {
+        sv.disabled = true;
+        const r = await api("/encargalo/api/admin/settings", { method: "POST", body: JSON.stringify({ bank: ta.value }) });
+        sv.disabled = false;
+        if (r.ok) { toast("Coordonnées enregistrées"); load(); } else toast("Erreur (" + (r.error || r.status) + ")");
+      });
+      box.append(ta, sv); al.append(box);
+    }
     if (!s.mail) al.append(el("div", "alert bad", "Aucun service d'e-mail branché : les clients ne reçoivent pas les e-mails d'étape."));
     (D.problems || []).slice(0, 4).forEach((p) => al.append(el("div", "alert bad", dt(p.at) + " · " + p.number + " · " + p.kind + " · " + p.detail)));
     // Aujourd'hui

@@ -64,8 +64,15 @@ async function ensure(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS enc_ev_at ON enc_events (at)"),
     db.prepare("CREATE INDEX IF NOT EXISTS enc_ord_status ON enc_orders (status, created_at)"),
     db.prepare("CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, since INTEGER NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS enc_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at TEXT NOT NULL)"),
   ]);
   ready = true;
+}
+// Coordonnées de virement : saisies dans la page de gestion (table enc_settings), sinon variable ENC_BANK_INFO
+async function bankInfo(db, env) {
+  const r = await db.prepare("SELECT v FROM enc_settings WHERE k = 'bank'").first();
+  const v = (r && r.v) || (env.ENC_BANK_INFO ? String(env.ENC_BANK_INFO) : "");
+  return v.trim() || null;
 }
 const event = (db, number, kind, detail = "") => db.prepare("INSERT INTO enc_events (at, number, kind, detail) VALUES (?, ?, ?, ?)").bind(now(), number, kind, String(detail).slice(0, 400)).run();
 const getOrder = (db, n) => db.prepare("SELECT * FROM enc_orders WHERE number = ?").bind(n).first();
@@ -240,7 +247,7 @@ async function setStatus(ctx, o, to, extra = {}, by = "admin") {
   return fresh;
 }
 
-function publicView(o, env) {
+function publicView(o, env, bank = null) {
   const hist = JSON.parse(o.history || "[]");
   const fee = Number(env.ENC_PAYPAL_FEE_PCT) || 0;
   const confirmed = !!o.confirmed_at;
@@ -252,7 +259,7 @@ function publicView(o, env) {
     adjusted: confirmed && o.total !== o.estimate, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
     pay: payable ? {
       paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), usd: (Math.ceil((o.total / CFG.rate) * (1 + fee) * 100) / 100).toFixed(2),
-      bank: env.ENC_BANK_INFO ? String(env.ENC_BANK_INFO) : null, receipt: o.receipt_at ? "pending" : null,
+      bank, receipt: o.receipt_at ? "pending" : null,
     } : null,
   };
 }
@@ -402,7 +409,7 @@ export async function onRequest(ctx) {
       let b = null;
       if (method === "POST") { b = await body(req); key = b && b.k; }
       if (!o || typeof key !== "string" || key.length !== o.akey.length || key !== o.akey) return fail("not_found", 404);
-      if (!pub[2] && method === "GET") return json({ ok: true, order: publicView(o, env) });
+      if (!pub[2] && method === "GET") return json({ ok: true, order: publicView(o, env, await bankInfo(db, env)) });
 
       if (pub[2] === "receipt" && method === "POST") {
         if (!o.confirmed_at || o.status !== "received") return fail("not_payable", 409);
@@ -485,13 +492,21 @@ export async function onRequest(ctx) {
     if (path.startsWith("admin/")) {
       if (!(await isAdmin(db, req))) return fail("login_required", 401);
 
+      if (path === "admin/settings" && method === "POST") {
+        const b = await body(req); if (!b || typeof b.bank !== "string") return fail("bad_request");
+        const v = b.bank.replace(/\r/g, "").trim().slice(0, 800);
+        if (v) await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES ('bank', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(v, now()).run();
+        else await db.prepare("DELETE FROM enc_settings WHERE k = 'bank'").run();
+        return json({ ok: true });
+      }
       if (path === "admin/orders" && method === "GET") {
+        const bank = await bankInfo(db, env);
         const rows = (await db.prepare("SELECT o.*, (SELECT COUNT(*) FROM enc_receipts r WHERE r.number = o.number) AS has_receipt FROM enc_orders o ORDER BY o.seq DESC LIMIT 1000").all()).results;
         const mails = (await db.prepare("SELECT number, kind, detail, at FROM enc_events WHERE kind IN ('mail_fail','paypal_error','paypal_mismatch','paypal_webhook_fail','paypal_return_fail') ORDER BY at DESC LIMIT 10").all()).results;
         return json({
           ok: true, orders: rows.map((o) => ({ ...o, history: JSON.parse(o.history || "[]") })), steps: STEPS, miami: MIAMI, cfg: CFG,
           today: await summary(db, sdDayStart(0)), problems: mails,
-          setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!env.ENC_BANK_INFO,
+          setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!bank, bankText: bank || "",
             mail: env.GMAIL_REFRESH_TOKEN ? "gmail" : env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
         });
       }
