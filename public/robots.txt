@@ -1,5 +1,11 @@
 User-agent: *
+Disallow: /encargalo/gestion/
+Disallow: /encargalo/pedido/
+Disallow: /encargalo/api/
 Allow: /encargalo/
 Allow: /offre/
+Allow: /cgv/
 Allow: /confidentialite/
 Disallow: /
+
+Sitemap: https://kapicua.company/sitemap.xml
