@@ -1,7 +1,7 @@
 /* Dossier de création de site — /offre/dossier/ */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "es"];
+  var LANGS = ["fr", "en", "es", "pt", "it", "de"];
   var M = {
     fr: { saving: "Enregistrement…", saved: "Enregistré à ", offline: "Non enregistré : vérifiez votre connexion.", req: "Ce champ est obligatoire.", contact: "Indiquez au moins un téléphone, un WhatsApp ou un e-mail.", droits: "Merci de confirmer que vous pouvez utiliser ces images.",
       fmt: "Format non pris en charge. Utilisez une photo JPG ou PNG.", big: "Image trop lourde, même après compression.", maxp: "12 photos maximum.", upfail: "L’envoi de l’image a échoué. Réessayez.", del: "Supprimer",
@@ -14,7 +14,19 @@
     es: { saving: "Guardando…", saved: "Guardado a las ", offline: "No guardado: revise su conexión.", req: "Este campo es obligatorio.", contact: "Indique al menos un teléfono, un WhatsApp o un correo.", droits: "Confirme que puede usar estas imágenes.",
       fmt: "Formato no compatible. Use una foto JPG o PNG.", big: "Imagen demasiado pesada, incluso comprimida.", maxp: "Máximo 12 fotos.", upfail: "No se pudo enviar la imagen. Inténtelo de nuevo.", del: "Eliminar",
       sent: "Expediente enviado. ¡Gracias! Preparamos su sitio piloto y le contactamos muy pronto.", sentOn: "Expediente enviado el ", changed: "Ha modificado su expediente desde el envío: recuerde enviar los cambios.", draft: "Borrador guardado. Envíelo cuando esté listo.",
-      resend: "Enviar los cambios", missing: "Por completar", edit: "completar", empty: "—", photos: "Fotos", logo: "Logo", none: "Ninguna", yes: "Sí", no: "No", fail: "No se pudo enviar. Inténtelo de nuevo en un momento.", next: "Continuar", last: "Ver el resumen" }
+      resend: "Enviar los cambios", missing: "Por completar", edit: "completar", empty: "—", photos: "Fotos", logo: "Logo", none: "Ninguna", yes: "Sí", no: "No", fail: "No se pudo enviar. Inténtelo de nuevo en un momento.", next: "Continuar", last: "Ver el resumen" },
+    pt: { saving: "A guardar…", saved: "Guardado às ", offline: "Não guardado: verifique a sua ligação.", req: "Este campo é obrigatório.", contact: "Indique pelo menos um telefone, um WhatsApp ou um e-mail.", droits: "Confirme que pode usar estas imagens.",
+      fmt: "Formato não suportado. Use uma foto JPG ou PNG.", big: "Imagem demasiado pesada, mesmo comprimida.", maxp: "Máximo de 12 fotos.", upfail: "O envio da imagem falhou. Tente novamente.", del: "Eliminar",
+      sent: "Dossiê enviado. Obrigado! Estamos a preparar o seu site piloto e entramos em contacto muito em breve.", sentOn: "Dossiê enviado a ", changed: "Alterou o seu dossiê desde o envio: não se esqueça de enviar as alterações.", draft: "Rascunho guardado. Envie-o quando estiver pronto.",
+      resend: "Enviar as alterações", missing: "A completar", edit: "completar", empty: "—", photos: "Fotos", logo: "Logótipo", none: "Nenhuma", yes: "Sim", no: "Não", fail: "O envio falhou. Tente novamente dentro de instantes.", next: "Continuar", last: "Ver o resumo" },
+    it: { saving: "Salvataggio…", saved: "Salvato alle ", offline: "Non salvato: controlli la connessione.", req: "Questo campo è obbligatorio.", contact: "Indichi almeno un telefono, un WhatsApp o un'e-mail.", droits: "Confermi di poter usare queste immagini.",
+      fmt: "Formato non supportato. Usi una foto JPG o PNG.", big: "Immagine troppo pesante, anche compressa.", maxp: "Massimo 12 foto.", upfail: "Invio dell'immagine non riuscito. Riprovi.", del: "Elimina",
+      sent: "Dossier inviato. Grazie! Stiamo preparando il suo sito pilota e la ricontattiamo molto presto.", sentOn: "Dossier inviato il ", changed: "Ha modificato il dossier dopo l'invio: ricordi di inviare le modifiche.", draft: "Bozza salvata. La invii quando è pronta.",
+      resend: "Invia le modifiche", missing: "Da completare", edit: "completare", empty: "—", photos: "Foto", logo: "Logo", none: "Nessuna", yes: "Sì", no: "No", fail: "Invio non riuscito. Riprovi tra un momento.", next: "Continua", last: "Vedi il riepilogo" },
+    de: { saving: "Wird gespeichert …", saved: "Gespeichert um ", offline: "Nicht gespeichert: Bitte Verbindung prüfen.", req: "Dieses Feld ist erforderlich.", contact: "Bitte geben Sie mindestens eine Telefonnummer, WhatsApp oder E-Mail an.", droits: "Bitte bestätigen Sie, dass Sie diese Bilder verwenden dürfen.",
+      fmt: "Format nicht unterstützt. Bitte ein JPG- oder PNG-Foto verwenden.", big: "Bild zu groß, auch nach der Komprimierung.", maxp: "Maximal 12 Fotos.", upfail: "Das Hochladen des Bildes ist fehlgeschlagen. Bitte erneut versuchen.", del: "Entfernen",
+      sent: "Dossier gesendet. Vielen Dank! Wir bereiten Ihre Pilot-Website vor und melden uns sehr bald.", sentOn: "Dossier gesendet am ", changed: "Sie haben Ihr Dossier seit dem Senden geändert: Denken Sie daran, die Änderungen zu senden.", draft: "Entwurf gespeichert. Senden Sie ihn, wenn er fertig ist.",
+      resend: "Änderungen senden", missing: "Noch auszufüllen", edit: "ergänzen", empty: "—", photos: "Fotos", logo: "Logo", none: "Keine", yes: "Ja", no: "Nein", fail: "Senden fehlgeschlagen. Bitte gleich erneut versuchen.", next: "Weiter", last: "Zur Zusammenfassung" }
   };
   var L = "fr";
   function m() { return M[L]; }
@@ -27,10 +39,12 @@
     L = LANGS.indexOf(l) >= 0 ? l : "fr";
     document.documentElement.lang = L;
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === L); });
+    var ls = document.querySelector(".lsel"); if (ls) ls.value = L;
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("kap-lang", L); } catch (e) {}
     if (ready) { show(cur, true); status(); }
   }
   document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
+  var lsel = document.querySelector(".lsel"); if (lsel) lsel.addEventListener("change", function () { setLang(lsel.value); });
   var start = "fr";
   try { var n = (navigator.language || "fr").slice(0, 2).toLowerCase(); start = localStorage.getItem("kap-lang") || (LANGS.indexOf(n) >= 0 ? n : "fr"); } catch (e) {}
   setLang(start);
@@ -61,7 +75,7 @@
   }
 
   /* ---------- Enregistrement automatique ---------- */
-  function hhmm(d) { try { return new Date(d).toLocaleTimeString({ fr: "fr-FR", en: "en-GB", es: "es-DO" }[L], { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function hhmm(d) { try { return new Date(d).toLocaleTimeString({ fr: "fr-FR", en: "en-GB", es: "es-DO", pt: "pt-PT", it: "it-IT", de: "de-DE" }[L], { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function saveNow(keep) {
     if (!ready) return Promise.resolve();
     clearTimeout(timer);
@@ -172,7 +186,7 @@
     var s = $("status"), x = m();
     if (!meta.submitted_at) { s.hidden = !meta.updated_at || cur !== steps.length - 1; s.textContent = x.draft; return; }
     s.hidden = false;
-    var d = new Date(meta.submitted_at).toLocaleDateString({ fr: "fr-FR", en: "en-GB", es: "es-DO" }[L], { day: "numeric", month: "long", year: "numeric" });
+    var d = new Date(meta.submitted_at).toLocaleDateString({ fr: "fr-FR", en: "en-GB", es: "es-DO", pt: "pt-PT", it: "it-IT", de: "de-DE" }[L], { day: "numeric", month: "long", year: "numeric" });
     s.textContent = x.sentOn + d + "." + (meta.updated_at && meta.updated_at > meta.submitted_at ? " " + x.changed : "");
   }
 
