@@ -316,7 +316,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 
 <script>
 {
-  const CFG = { whatsapp: "18098778484", rate: 62, usTax: 0.07, courierPerLb: 4, feePct: 0.15, feeMin: 400, deMinimis: 200 };
+  const CFG = { whatsapp: "18098778484", rate: 62, usTax: 0.07, courierRDPerLb: 215, /* Extremepaq 11/2026 : 185 RD$/lb fret ITBIS inclus + ~30 RD$/lb de marge pour le manejo aduanal (Domipack 07/2026 : 246,59 tout compris) */ feePct: 0.15, feeMin: 400, deMinimis: 200 };
   const T = {
     es: { r1: "Artículo e impuesto de tienda", r2: "Envío Miami – Santo Domingo, {lb} lb", r3: "Servicio Encárgalo", r4: "Entrega", free: "Sin costo", from: "Desde", delivered: "entregado", view: "Ver", err: "El enlace no parece válido. Cópialo completo desde la tienda.",
       c1: "Accesorios y maquillaje", c2: "Moda y perfumería", c3: "Belleza y juguetes", c4: "Calzado", c5: "Hogar y pequeños aparatos", c6: "Otro, indico el peso",
@@ -348,7 +348,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   const wa = t => "https://wa.me/" + waNum + "?text=" + encodeURIComponent(t);
   function quote(price, qty, lb, del) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
-    const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierPerLb * CFG.rate;
+    const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
     const fee = Math.max(CFG.feeMin, goodsRD * CFG.feePct);
     return { sub, lbs, goodsRD, courierRD, fee, del, total: Math.ceil((goodsRD + courierRD + fee + del) / 50) * 50, over: sub > CFG.deMinimis };
   }
