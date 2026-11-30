@@ -38,6 +38,7 @@
   function setLang(l) {
     L = LANGS.indexOf(l) >= 0 ? l : "fr";
     document.documentElement.lang = L;
+    document.title = "Kapicua · " + ({ fr: "Le dossier de votre site", en: "Your website file", es: "El expediente de su sitio", pt: "O dossiê do seu site", it: "Il dossier del suo sito", de: "Das Dossier Ihrer Website" })[L];
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === L); });
     var ls = document.querySelector(".lsel"); if (ls) ls.value = L;
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("kap-lang", L); } catch (e) {}
