@@ -126,14 +126,18 @@ h1 em,h2 em{font-style:italic}
 /* Phone */
 .phone{position:relative;width:290px;aspect-ratio:9/19;border-radius:46px;background:#000;padding:11px;box-shadow:0 0 0 1.5px #3a3a3a,0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px #222}
 .phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000;z-index:5}
-.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:#111}
-.hero .phone{transform:rotate(-2deg);transition:transform 1s var(--ease)}
-.hero .phone:hover{transform:rotate(0)}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:#111;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+
 @font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(/offre/f/playfair-display-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(/offre/f/caveat-latin-600-normal.woff2) format('woff2')}
-.mini{position:absolute;inset:0;padding-top:36px;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.mini{position:absolute;inset:0;padding-top:40px;background:#000!important;display:flex;flex-direction:column;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .mini.on{opacity:1;transform:none}
-.mini video{display:block;width:100%;height:auto;aspect-ratio:390/800;object-fit:cover}
+.mini video{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:center top;transform:translateZ(0)}
+.sbar{position:absolute;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 22px 0 26px;color:#fff;font:600 12px var(--sans);z-index:4;pointer-events:none}
+.sbar i{display:flex;gap:4px;align-items:center}
+.sbar i b{display:block;width:3px;background:#fff;border-radius:1px}
+.sbar i u{display:block;width:20px;height:10px;border:1.3px solid rgba(255,255,255,.8);border-radius:3px;margin-left:4px;position:relative}
+.sbar i u::after{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:1px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .excap{position:relative;max-width:340px;margin:14px auto 0;min-height:44px;text-align:center;font-size:13px;line-height:1.5;color:rgba(255,255,255,.66)}
 .excap p{display:none}.excap p.on{display:block;animation:fade .5s var(--ease)}
@@ -449,6 +453,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   <div class="stage" data-rv style="--d:.25s">
    <div class="glow"></div>
    <div class="phone"><div class="scr" id="heroScr">
+    <div class="sbar" aria-hidden="true"><span>9:41</span><i><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:10px"></b><u></u></i></div>
     <div class="mini on" data-k="rabe" style="background:#faf7ef"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-rabe-fr.webp" data-src="/offre/img/clip-rabe-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-rabe-en.webp" data-src="/offre/img/clip-rabe-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-rabe-es.webp" data-src="/offre/img/clip-rabe-es.mp4" aria-hidden="true"></video></div>
     <div class="mini" data-k="kol" style="background:#fdd49b"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-kol-fr.webp" data-src="/offre/img/clip-kol-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-kol-en.webp" data-src="/offre/img/clip-kol-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-kol-es.webp" data-src="/offre/img/clip-kol-es.mp4" aria-hidden="true"></video></div>
     <div class="mini" data-k="enc" style="background:#111111"><video lang="fr" muted playsinline preload="none" poster="/offre/img/clip-enc-fr.webp" data-src="/offre/img/clip-enc-fr.mp4" aria-hidden="true"></video><video lang="en" muted playsinline preload="none" poster="/offre/img/clip-enc-en.webp" data-src="/offre/img/clip-enc-en.mp4" aria-hidden="true"></video><video lang="es" muted playsinline preload="none" poster="/offre/img/clip-enc-es.webp" data-src="/offre/img/clip-enc-es.mp4" aria-hidden="true"></video></div>
