@@ -5,7 +5,10 @@
 //   PAYPAL_CLIENT_ID, PAYPAL_SECRET (secrets), PAYPAL_WEBHOOK_ID, PAYPAL_ENV = "live" (sinon sandbox)
 //   ENC_BANK_INFO        coordonnées de virement montrées au client une fois le prix confirmé
 //   ENC_PAYPAL_FEE_PCT   optionnel, ex. 0.054 pour répercuter les frais PayPal (défaut 0)
-//   E-mails : RESEND_API_KEY (+ ENC_MAIL_FROM), sinon Cloudflare Email Service (CF_EMAIL_TOKEN + CF_ACCOUNT_ID, déjà en place)
+//   E-mails, par ordre de priorité :
+//     1. Gmail (API Gmail, compte Google Workspace) : GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (secrets), GMAIL_FROM optionnel
+//     2. Resend : RESEND_API_KEY (+ ENC_MAIL_FROM)
+//     3. Cloudflare Email Service (CF_EMAIL_TOKEN + CF_ACCOUNT_ID) — sur le forfait gratuit, seulement vers ta propre adresse
 // Aucune donnée de carte n'arrive ici : PayPal encaisse chez lui, on ne garde que la référence PayPal.
 // La photo d'un reçu de virement est effacée dès qu'elle est validée ou refusée.
 
@@ -140,7 +143,42 @@ const MAIL = {
 const siteOrigin = (env, origin) => origin || env.ENC_SITE_URL || "https://kapicua.company";
 const orderUrl = (origin, o) => origin + "/encargalo/pedido/?n=" + o.number + "&k=" + o.akey;
 
+// ---------- Gmail ----------
+const b64u = (bytes) => { let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const b64 = (s) => { const u = enc.encode(s); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(bin); };
+const mimeWord = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : "=?UTF-8?B?" + b64(s) + "?=");
+let gTok = null;
+async function gmailToken(env) {
+  if (gTok && gTok.exp > Date.now() + 60000) return gTok.t;
+  const r = await fetch(env.GOOGLE_TOKEN_URL || "https://oauth2.googleapis.com/token", {
+    method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: env.GMAIL_CLIENT_ID, client_secret: env.GMAIL_CLIENT_SECRET, refresh_token: env.GMAIL_REFRESH_TOKEN, grant_type: "refresh_token" }).toString(),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.access_token) throw new Error("gmail_auth " + r.status + " " + (d.error || ""));
+  gTok = { t: d.access_token, exp: Date.now() + (Number(d.expires_in) || 3000) * 1000 };
+  return gTok.t;
+}
+async function sendGmail(env, to, subject, text, html) {
+  const from = env.GMAIL_FROM || env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
+  const bd = "enc" + hex(crypto.getRandomValues(new Uint8Array(8)));
+  const mime = [
+    "From: " + mimeWord("Encárgalo") + " <" + from + ">", "To: " + to, "Subject: " + mimeWord(subject), "MIME-Version: 1.0",
+    'Content-Type: multipart/alternative; boundary="' + bd + '"', "",
+    "--" + bd, "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(text).replace(/.{76}/g, "$&\r\n"),
+    "--" + bd, "Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(html).replace(/.{76}/g, "$&\r\n"),
+    "--" + bd + "--", "",
+  ].join("\r\n");
+  const r = await fetch((env.GMAIL_API || "https://gmail.googleapis.com") + "/gmail/v1/users/me/messages/send", {
+    method: "POST", headers: { authorization: "Bearer " + (await gmailToken(env)), "content-type": "application/json" },
+    body: JSON.stringify({ raw: b64u(enc.encode(mime)) }),
+  });
+  if (r.status === 401) gTok = null;
+  return r.ok ? { ok: true, detail: "gmail → " + to } : { ok: false, detail: "gmail " + r.status + " " + (await r.text()).slice(0, 200) };
+}
+
 async function sendMail(env, to, subject, text, html) {
+  if (env.GMAIL_CLIENT_ID && env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN) return sendGmail(env, to, subject, text, html);
   const from = env.ENC_MAIL_FROM || env.NOTIF_FROM || "demandes@kapicua.company";
   if (env.RESEND_API_KEY) {
     const r = await fetch((env.RESEND_API || "https://api.resend.com") + "/emails", {
@@ -453,7 +491,7 @@ export async function onRequest(ctx) {
           ok: true, orders: rows.map((o) => ({ ...o, history: JSON.parse(o.history || "[]") })), steps: STEPS, miami: MIAMI, cfg: CFG,
           today: await summary(db, sdDayStart(0)), problems: mails,
           setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!env.ENC_BANK_INFO,
-            mail: env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
+            mail: env.GMAIL_REFRESH_TOKEN ? "gmail" : env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
         });
       }
       if (path === "admin/summary" && method === "GET") return json({ ok: true, ...(await summary(db, url.searchParams.get("since") || sdDayStart(1))) });
