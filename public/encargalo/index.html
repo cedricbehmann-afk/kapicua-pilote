@@ -95,6 +95,12 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--ink)}
 button.btn{cursor:pointer}
 .btn.o{background:#fff;color:var(--ink);margin-top:12px}
 .btn.o:hover{background:var(--ink);color:#fff}
+.obox,.odone{margin-top:30px;padding-top:28px;border-top:1px solid var(--ink)}
+.obox .ohd,.odone .caps{margin:0 0 18px}
+.odone h3{font:500 clamp(40px,4.4vw,54px)/1 "Cormorant Garamond",serif;margin:4px 0 14px}
+.odone p{color:var(--soft);margin:0 0 6px}
+@media(max-width:700px){.obox .row{grid-template-columns:minmax(0,1fr);gap:0}}
+[hidden]{display:none!important}
 .fnl{max-width:520px;margin:0 0 72px}
 .ckb{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
@@ -165,6 +171,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
       <a href="#info" style="--i:4"><span lang="fr">Questions</span><span lang="en">Questions</span><span lang="es">Preguntas</span></a>
+      <a href="/encargalo/pedido/" style="--i:5"><span lang="fr">Suivre ma commande</span><span lang="en">Track my order</span><span lang="es">Seguir mi pedido</span></a>
       <a href="#cuenta" data-ks-open style="--i:5"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></a>
     </nav>
     <div class="ov-foot caps"><a class="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>Santo Domingo</span></div>
@@ -196,7 +203,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   <div class="w bar">
     <div class="lft"><button class="menu-btn" type="button" data-menu-open aria-expanded="false"><b></b><span class="mt">Menu</span></button></div>
     <a class="mark" href="#top" aria-label="Encárgalo">Encárgalo</a>
-    <div class="act caps"><a class="hide" href="#info"><span lang="fr">Informations</span><span lang="en">Information</span><span lang="es">Información</span></a><a class="hide wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="ks-acc" data-ks-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="ks-al"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></span></button></div>
+    <div class="act caps"><a href="/encargalo/pedido/"><span lang="fr">Ma commande</span><span lang="en">My order</span><span lang="es">Mi pedido</span></a><a class="hide" href="#info"><span lang="fr">Informations</span><span lang="en">Information</span><span lang="es">Información</span></a><a class="hide wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="ks-acc" data-ks-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="ks-al"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></span></button></div>
   </div>
 </header>
 
@@ -259,7 +266,28 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
         <div class="tot"><span class="caps">Total</span><strong id="total">RD$0</strong></div>
         <p class="small"><span lang="fr">Prix estimé. Nous vous confirmons le total avant tout paiement.</span><span lang="en">Estimated price. We confirm the total before any payment.</span><span lang="es">Precio estimado. Te confirmamos el total antes de cualquier pago.</span></p>
         <p class="warn" id="warn"><span lang="fr">Votre achat dépasse 200 US$ par envoi : la douane applique des taxes au-delà. Nous vous envoyons le total exact avant paiement.</span><span lang="en">Your purchase exceeds US$200 per shipment: customs charges duties above that amount. We send you the exact total before payment.</span><span lang="es">Tu compra supera US$200 por envío: Aduanas aplica impuestos a partir de ese monto. Te enviamos el total exacto antes de pagar.</span></p>
-        <button class="btn" id="save" type="button"><span lang="fr">Enregistrer et commander depuis mon espace</span><span lang="en">Save and order from my account</span><span lang="es">Guardar y pedir desde mi cuenta</span></button>
+        <button class="btn" id="save" type="button"><span lang="fr">Commander cet article</span><span lang="en">Order this item</span><span lang="es">Pedir este artículo</span></button>
+        <div class="obox" id="obox" hidden>
+          <p class="caps ohd"><span lang="fr">Vos coordonnées</span><span lang="en">Your details</span><span lang="es">Tus datos</span></p>
+          <div class="f"><label for="oName"><span lang="fr">Nom et prénom</span><span lang="en">Full name</span><span lang="es">Nombre y apellido</span></label><input id="oName" type="text" autocomplete="name" maxlength="100"></div>
+          <div class="row">
+            <div class="f"><label for="oWa">WhatsApp</label><input id="oWa" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="809 000 0000"></div>
+            <div class="f"><label for="oMail"><span lang="fr">E-mail (suivi par e-mail)</span><span lang="en">Email (updates by email)</span><span lang="es">Correo (avisos por correo)</span></label><input id="oMail" type="email" inputmode="email" autocomplete="email" maxlength="254" autocapitalize="off" spellcheck="false"></div>
+          </div>
+          <div class="f" id="oAddrF"><label for="oAddr"><span lang="fr">Adresse de livraison (secteur, rue, repère)</span><span lang="en">Delivery address (sector, street, landmark)</span><span lang="es">Dirección de entrega (sector, calle, referencia)</span></label><input id="oAddr" type="text" autocomplete="street-address" maxlength="300"></div>
+          <div class="err" id="oErr" aria-live="polite"></div>
+          <button class="btn" id="oSend" type="button"><span lang="fr">Confirmer ma commande</span><span lang="en">Confirm my order</span><span lang="es">Confirmar mi pedido</span></button>
+          <p class="small" style="margin-top:14px"><span lang="fr">Rien à payer maintenant : nous vérifions l'article et vous confirmons le prix final, puis vous payez par virement en RD ou PayPal. Vos données servent uniquement à votre commande (</span><span lang="en">Nothing to pay now: we check the item and confirm the final price, then you pay by transfer in the DR or PayPal. Your details are only used for your order (</span><span lang="es">No pagas nada ahora: revisamos el artículo y te confirmamos el precio final; luego pagas por transferencia en RD o PayPal. Tus datos solo sirven para tu pedido (</span><a href="/confidentialite/" style="text-decoration:underline"><span lang="fr">confidentialité</span><span lang="en">privacy</span><span lang="es">privacidad</span></a>).</p>
+        </div>
+        <div class="odone" id="odone" hidden>
+          <p class="caps"><span lang="fr">Commande enregistrée</span><span lang="en">Order received</span><span lang="es">Pedido recibido</span></p>
+          <h3 id="dNum"></h3>
+          <p><span lang="fr">Gardez ce numéro. Nous vérifions l'article et vous confirmons le prix final avant tout paiement.</span><span lang="en">Keep this number. We check the item and confirm the final price before any payment.</span><span lang="es">Guarda este número. Revisamos el artículo y te confirmamos el precio final antes de cualquier pago.</span></p>
+          <p id="dMail" hidden><span lang="fr">Un e-mail de confirmation est parti à votre adresse.</span><span lang="en">A confirmation email is on its way.</span><span lang="es">Te enviamos un correo de confirmación.</span></p>
+          <a class="btn" id="dGo" href="/encargalo/pedido/"><span lang="fr">Suivre ma commande</span><span lang="en">Track my order</span><span lang="es">Seguir mi pedido</span></a>
+          <a class="btn o" id="dWa" href="#" target="_blank" rel="noopener noreferrer"><span lang="fr">Prévenir sur WhatsApp (facultatif)</span><span lang="en">Tell us on WhatsApp (optional)</span><span lang="es">Avisar por WhatsApp (opcional)</span></a>
+          <button class="btn o" id="dNew" type="button"><span lang="fr">Commander un autre article</span><span lang="en">Order another item</span><span lang="es">Pedir otro artículo</span></button>
+        </div>
         <a class="btn o" id="order" href="#" target="_blank" rel="noopener noreferrer"><span lang="fr">Ou envoyer sur WhatsApp</span><span lang="en">Or send on WhatsApp</span><span lang="es">O enviar por WhatsApp</span></a>
       </div>
     </form>
@@ -273,7 +301,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   </div>
 </section>
 
-<section class="how story" id="como"><div class="w"><p class="caps" data-rv><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></p><h2 data-mask style="font-size:clamp(34px,4vw,54px);line-height:1.05;margin-top:18px"><span lang="fr">Quatre étapes, <i>rien de plus.</i></span><span lang="en">Four steps, <i>nothing more.</i></span><span lang="es">Cuatro pasos, <i>nada más.</i></span></h2></div><div class="w story-grid"><div class="story-media"><figure><span class="big-num">01</span></figure><figure><span class="big-num">02</span></figure><figure><span class="big-num">03</span></figure><figure><span class="big-num">04</span></figure><div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="story-steps"><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 01</p><h3><span lang="fr">Vous envoyez le lien</span><span lang="en">You send the link</span><span lang="es">Envías el enlace</span></h3><p class="d"><span lang="fr">Depuis votre espace en ligne ou sur WhatsApp, avec la taille et la couleur.</span><span lang="en">From your online account or on WhatsApp, with size and colour.</span><span lang="es">Desde tu cuenta en línea o por WhatsApp, con talla y color.</span></p><div class="st-img"><span class="big-num">01</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 02</p><h3><span lang="fr">Nous confirmons votre prix</span><span lang="en">We confirm your price</span><span lang="es">Confirmamos tu precio</span></h3><p class="d"><span lang="fr">Un total en pesos, tout compris. S’il ne vous convient pas, rien n’est dû.</span><span lang="en">One total in pesos, all included. If it does not suit you, nothing is owed.</span><span lang="es">Un total en pesos, todo incluido. Si no te conviene, no pasa nada.</span></p><div class="st-img"><span class="big-num">02</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 03</p><h3><span lang="fr">Vous payez, nous achetons</span><span lang="en">You pay, we buy</span><span lang="es">Pagas y compramos</span></h3><p class="d"><span lang="fr">Vous suivez chaque étape dans votre espace : achat, facture de la boutique, numéro de suivi.</span><span lang="en">You follow each step in your account: purchase, store invoice, tracking number.</span><span lang="es">Sigues cada paso en tu cuenta: compra, factura de la tienda, número de rastreo.</span></p><div class="st-img"><span class="big-num">03</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 04</p><h3><span lang="fr">Vous recevez</span><span lang="en">You receive</span><span lang="es">Lo recibes</span></h3><p class="d"><span lang="fr">À domicile à Saint-Domingue, ou en retrait, en 7 à 12 jours.</span><span lang="en">At your door in Santo Domingo, or by pickup, in 7 to 12 days.</span><span lang="es">En tu casa en Santo Domingo, o lo retiras, en 7 a 12 días.</span></p><div class="st-img"><span class="big-num">04</span></div></div></div></div></section>
+<section class="how story" id="como"><div class="w"><p class="caps" data-rv><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></p><h2 data-mask style="font-size:clamp(34px,4vw,54px);line-height:1.05;margin-top:18px"><span lang="fr">Quatre étapes, <i>rien de plus.</i></span><span lang="en">Four steps, <i>nothing more.</i></span><span lang="es">Cuatro pasos, <i>nada más.</i></span></h2></div><div class="w story-grid"><div class="story-media"><figure><span class="big-num">01</span></figure><figure><span class="big-num">02</span></figure><figure><span class="big-num">03</span></figure><figure><span class="big-num">04</span></figure><div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="story-steps"><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 01</p><h3><span lang="fr">Vous envoyez le lien</span><span lang="en">You send the link</span><span lang="es">Envías el enlace</span></h3><p class="d"><span lang="fr">Ici même ou sur WhatsApp, avec la taille et la couleur. Vous recevez aussitôt votre numéro de commande.</span><span lang="en">Right here or on WhatsApp, with size and colour. You get your order number straight away.</span><span lang="es">Aquí mismo o por WhatsApp, con talla y color. Recibes al instante tu número de pedido.</span></p><div class="st-img"><span class="big-num">01</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 02</p><h3><span lang="fr">Nous confirmons votre prix</span><span lang="en">We confirm your price</span><span lang="es">Confirmamos tu precio</span></h3><p class="d"><span lang="fr">Un total en pesos, tout compris. S’il ne vous convient pas, rien n’est dû.</span><span lang="en">One total in pesos, all included. If it does not suit you, nothing is owed.</span><span lang="es">Un total en pesos, todo incluido. Si no te conviene, no pasa nada.</span></p><div class="st-img"><span class="big-num">02</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 03</p><h3><span lang="fr">Vous payez, nous achetons</span><span lang="en">You pay, we buy</span><span lang="es">Pagas y compramos</span></h3><p class="d"><span lang="fr">Virement en RD ou PayPal. Vous suivez chaque étape sur la page de votre commande, avec un e-mail à chaque étape.</span><span lang="en">Bank transfer in the DR or PayPal. You follow each step on your order page, with an email at every step.</span><span lang="es">Transferencia en RD o PayPal. Sigues cada paso en la página de tu pedido, con un correo en cada etapa.</span></p><div class="st-img"><span class="big-num">03</span></div></div><div class="st"><p class="caps"><span lang="fr">Étape</span><span lang="en">Step</span><span lang="es">Paso</span> 04</p><h3><span lang="fr">Vous recevez</span><span lang="en">You receive</span><span lang="es">Lo recibes</span></h3><p class="d"><span lang="fr">À domicile à Saint-Domingue, ou en retrait, en 7 à 12 jours.</span><span lang="en">At your door in Santo Domingo, or by pickup, in 7 to 12 days.</span><span lang="es">En tu casa en Santo Domingo, o lo retiras, en 7 a 12 días.</span></p><div class="st-img"><span class="big-num">04</span></div></div></div></div></section>
 
 <section class="serv" id="servicio">
   <div class="w sgrid">
@@ -292,7 +320,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <details data-rv><summary><span lang="fr">Taxes de douane</span><span lang="en">Customs duties</span><span lang="es">Impuestos de Aduanas</span></summary><div class="ans"><p><span lang="fr">Les achats personnels jusqu'à 200 US$ par envoi entrent sans taxes. Au-delà, nous vous indiquons les taxes avant le paiement.</span><span lang="en">Personal purchases up to US$200 per shipment enter duty-free. Above that, we tell you the duties before payment.</span><span lang="es">Las compras personales de hasta US$200 por envío entran sin impuestos. Por encima, te indicamos los impuestos antes del pago.</span></p></div></details>
       <details data-rv><summary><span lang="fr">Échanges et réclamations</span><span lang="en">Returns and claims</span><span lang="es">Cambios y reclamos</span></summary><div class="ans"><p><span lang="fr">Si l'article arrive abîmé ou ne correspond pas, nous gérons la réclamation avec la boutique. Les échanges de taille dépendent de chaque boutique, nous vous le précisons avant l'achat.</span><span lang="en">If the item arrives damaged or is not what you ordered, we handle the claim with the store. Size exchanges depend on each store; we tell you before buying.</span><span lang="es">Si el artículo llega dañado o no corresponde, gestionamos el reclamo con la tienda. Los cambios de talla dependen de cada tienda y te lo indicamos antes de comprar.</span></p></div></details>
       <details data-rv><summary><span lang="fr">Articles non acceptés</span><span lang="en">Items we cannot ship</span><span lang="es">Artículos no admitidos</span></summary><div class="ans"><p><span lang="fr">Armes et répliques, médicaments sur ordonnance, liquides inflammables, aérosols, batteries seules, produits frais, plantes et contrefaçons.</span><span lang="en">Weapons and replicas, prescription drugs, flammable liquids, aerosols, loose batteries, fresh food, plants and counterfeits.</span><span lang="es">Armas y réplicas, medicamentos con receta, líquidos inflamables, aerosoles, baterías sueltas, alimentos frescos, plantas y falsificaciones.</span></p></div></details>
-      <details data-rv><summary><span lang="fr">Paiement</span><span lang="en">Payment</span><span lang="es">Pago</span></summary><div class="ans"><p><span lang="fr">Par virement sur un compte en République dominicaine, dont nous vous communiquons les coordonnées avec le prix final, dans votre espace ou par WhatsApp, ou par PayPal depuis l'étranger.</span><span lang="en">By transfer to an account in the Dominican Republic, whose details we give you with the final price, in your account or on WhatsApp, or by PayPal from abroad.</span><span lang="es">Por transferencia a una cuenta en República Dominicana, cuyos datos te damos con el precio final, en tu cuenta o por WhatsApp, o por PayPal desde el extranjero.</span></p></div></details>
+      <details data-rv><summary><span lang="fr">Paiement</span><span lang="en">Payment</span><span lang="es">Pago</span></summary><div class="ans"><p><span lang="fr">Une fois le prix confirmé, sur la page de votre commande : par virement sur un compte en République dominicaine (vous envoyez la photo du reçu), ou par PayPal, en dollars, avec ou sans compte PayPal. Nous ne voyons ni ne gardons jamais vos données de carte.</span><span lang="en">Once the price is confirmed, on your order page: by transfer to an account in the Dominican Republic (you send a photo of the receipt), or with PayPal, in dollars, with or without a PayPal account. We never see or keep your card details.</span><span lang="es">Una vez confirmado el precio, en la página de tu pedido: por transferencia a una cuenta en República Dominicana (envías la foto del comprobante), o con PayPal, en dólares, con o sin cuenta PayPal. Nunca vemos ni guardamos los datos de tu tarjeta.</span></p></div></details>
     </div>
   </div>
 </section>
@@ -303,7 +331,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <div class="fnl" data-ks-newsletter></div>
     <div class="fgrid">
       <div><p class="caps" style="color:#fff">Encárgalo</p><p><span lang="fr">Achats sur commande aux États-Unis, livrés à Saint-Domingue.</span><span lang="en">Shopping on request in the United States, delivered in Santo Domingo.</span><span lang="es">Compras por encargo desde Estados Unidos, entregadas en Santo Domingo.</span></p></div>
-      <div><p class="caps" style="color:#fff"><span lang="fr">Service</span><span lang="en">Service</span><span lang="es">Servicio</span></p><a href="#cotiza"><span lang="fr">Devis</span><span lang="en">Quote</span><span lang="es">Cotización</span></a><a href="#seleccion"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a><a href="#servicio"><span lang="fr">Le service</span><span lang="en">The service</span><span lang="es">El servicio</span></a></div>
+      <div><p class="caps" style="color:#fff"><span lang="fr">Service</span><span lang="en">Service</span><span lang="es">Servicio</span></p><a href="#cotiza"><span lang="fr">Devis</span><span lang="en">Quote</span><span lang="es">Cotización</span></a><a href="#seleccion"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a><a href="#servicio"><span lang="fr">Le service</span><span lang="en">The service</span><span lang="es">El servicio</span></a><a href="/encargalo/pedido/"><span lang="fr">Suivre ma commande</span><span lang="en">Track my order</span><span lang="es">Seguir mi pedido</span></a></div>
       <div><p class="caps" style="color:#fff"><span lang="fr">Informations</span><span lang="en">Information</span><span lang="es">Información</span></p><a href="#info"><span lang="fr">Questions fréquentes</span><span lang="en">Questions</span><span lang="es">Preguntas frecuentes</span></a><a href="#info"><span lang="fr">Paiement</span><span lang="en">Payment</span><span lang="es">Pago</span></a><a href="#info"><span lang="fr">Douane</span><span lang="en">Customs</span><span lang="es">Aduanas</span></a></div>
       <div><p class="caps" style="color:#fff"><span lang="fr">Contact</span><span lang="en">Contact</span><span lang="es">Contacto</span></p><a class="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><p id="fwa"></p></div>
     </div>
@@ -436,7 +464,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   ["link", "price", "qty", "lb", "notes"].forEach(id => $(id).addEventListener("input", render));
   $("link").addEventListener("blur", () => { const v = findLink($("link").value); if (v && v !== $("link").value.trim()) { $("link").value = v; render(); } });
   $("link").addEventListener("paste", () => setTimeout(() => { const v = findLink($("link").value); if (v !== $("link").value.trim()) { $("link").value = v; render(); } }, 0));
-  document.querySelectorAll("input[name=del]").forEach(r => r.addEventListener("change", render));
+  document.querySelectorAll("input[name=del]").forEach(r => r.addEventListener("change", () => { render(); syncAddr(); }));
   $("calc").addEventListener("submit", e => e.preventDefault());
   function saveQuote() {
     render();
@@ -446,8 +474,62 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       setTimeout(() => (last && last.link ? $("price") : $("link")).focus({ preventScroll: true }), 500);
       return;
     }
-    if (window.KS) window.KS.save("cotizacion", last);
+    openOrder();
   }
+  /* ---------- Commande enregistrée en ligne (numéro EN-xxxx) ---------- */
+  const OT = {
+    es: { name: "Escribe tu nombre y apellido.", whatsapp: "Escribe tu número de WhatsApp.", email: "Este correo no parece válido.", address: "Indica tu dirección de entrega (o elige retiro).", link: T.es.need, price: "Indica el precio en tienda.", too_many: "Demasiados pedidos seguidos. Prueba de nuevo en un rato o escríbenos por WhatsApp.", net: "Sin conexión. Prueba de nuevo o envía el pedido por WhatsApp.", wa: "Hola Encárgalo, acabo de hacer el pedido {n} ({t})." },
+    fr: { name: "Indiquez votre nom et prénom.", whatsapp: "Indiquez votre numéro WhatsApp.", email: "Cet e-mail ne semble pas valide.", address: "Indiquez votre adresse de livraison (ou choisissez le retrait).", link: T.fr.need, price: "Indiquez le prix en boutique.", too_many: "Trop de commandes d'affilée. Réessayez dans un moment ou écrivez-nous sur WhatsApp.", net: "Pas de connexion. Réessayez ou envoyez la commande sur WhatsApp.", wa: "Bonjour Encárgalo, je viens de passer la commande {n} ({t})." },
+    en: { name: "Enter your full name.", whatsapp: "Enter your WhatsApp number.", email: "This email does not look valid.", address: "Enter your delivery address (or choose pickup).", link: T.en.need, price: "Enter the store price.", too_many: "Too many orders in a row. Try again shortly or message us on WhatsApp.", net: "No connection. Try again or send the order on WhatsApp.", wa: "Hello Encárgalo, I just placed order {n} ({t})." }
+  };
+  let prefilled = false;
+  function syncAddr() { $("oAddrF").hidden = document.querySelector("input[name=del]:checked").value === "0"; }
+  function openOrder() {
+    $("odone").hidden = true; $("obox").hidden = false; $("save").hidden = true; syncAddr();
+    if (!prefilled) {
+      prefilled = true;
+      fetch("/compte/api/me?site=encargalo", { credentials: "same-origin" }).then(r => r.json()).then(d => {
+        const u = d && d.user; if (!u) return;
+        if (!$("oName").value && u.name) $("oName").value = u.name;
+        if (!$("oMail").value && u.email) $("oMail").value = u.email;
+        if (!$("oWa").value && u.phone) $("oWa").value = u.phone;
+      }).catch(() => {});
+    }
+    setTimeout(() => { $("obox").scrollIntoView({ behavior: "smooth", block: "center" }); $("oName").focus({ preventScroll: true }); }, 50);
+  }
+  async function sendOrder() {
+    render();
+    const o = OT[L], err = $("oErr"), btn = $("oSend"); err.textContent = "";
+    if (!last || !last.link) { $("linkErr").textContent = T[L].need; $("link").focus(); return; }
+    const del = last.delivery ? "home" : "pickup";
+    const data = { lang: L, name: $("oName").value.trim(), whatsapp: $("oWa").value.trim(), email: $("oMail").value.trim(), link: last.link, notes: last.notes,
+      price: num($("price"), 0), qty: last.qty, lb: num($("lb"), 1), delivery: del, address: del === "home" ? $("oAddr").value.trim() : "" };
+    const miss = [];
+    if (data.name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) miss.push("name");
+    if (data.whatsapp.replace(/\D/g, "").length < 7) miss.push("whatsapp");
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) miss.push("email");
+    if (del === "home" && data.address.length < 5) miss.push("address");
+    if (!(data.price > 0)) miss.push("price");
+    if (miss.length) { err.textContent = o[miss[0]]; ({ name: $("oName"), whatsapp: $("oWa"), email: $("oMail"), address: $("oAddr"), price: $("price") })[miss[0]].focus(); return; }
+    btn.disabled = true; btn.style.opacity = ".5";
+    try {
+      const r = await fetch("/encargalo/api/order", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify(data) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) {
+        $("obox").hidden = true; $("odone").hidden = false; $("order").hidden = true;
+        $("dNum").textContent = d.number; $("dGo").href = d.url; $("dMail").hidden = !data.email;
+        $("dWa").href = wa(o.wa.replace("{n}", d.number).replace("{t}", fmt(d.total)));
+        $("odone").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        const f = (d.fields || [])[0];
+        err.textContent = r.status === 429 ? o.too_many : (f && o[f]) || o.net;
+      }
+    } catch (e) { err.textContent = o.net; }
+    btn.disabled = false; btn.style.opacity = "";
+  }
+  $("oSend").addEventListener("click", sendOrder);
+  $("dNew").addEventListener("click", () => { $("odone").hidden = true; $("save").hidden = false; $("order").hidden = false; ["link", "notes"].forEach(id => { $(id).value = ""; }); render(); $("link").focus(); $("cotiza").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
   $("save").addEventListener("click", saveQuote);
   $("stOrder").addEventListener("click", e => { e.preventDefault(); saveQuote(); });
   document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));

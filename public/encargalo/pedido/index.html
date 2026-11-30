@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi pedido · Encárgalo</title>
+<link rel="icon" href="/encargalo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/encargalo/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/fonts-lux/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+:root{--ink:#111;--soft:#5b5b5b;--mute:#8d8d8d;--line:#dcdcdc;--bg:#fff;--ivory:#f6f4f0;--ok:#1f6b3a;--bad:#9b1c1c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.75 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.caps{font:400 11px/1.4 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.w{max-width:1100px;margin:0 auto;padding:0 40px}
+.strip{background:var(--ink);color:#fff}
+.strip .w{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:12px}
+.langs{display:flex;gap:14px}
+.langs button{background:none;border:0;color:#9a9a9a;font:400 11px Inter,sans-serif;letter-spacing:.2em;padding:8px 0;cursor:pointer;border-bottom:1px solid transparent}
+.langs button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:78px}
+.mark{font:500 28px/1 "Cormorant Garamond",serif;letter-spacing:.34em;text-transform:uppercase;text-decoration:none}
+.bar .caps a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+main{padding:72px 0 120px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--ink)}
+.hd h1{font-size:clamp(44px,6vw,76px);line-height:1}
+.hd .st{text-align:right}
+.hd .st strong{display:block;font:500 clamp(26px,3vw,36px)/1.1 "Cormorant Garamond",serif;margin-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:88px;margin-top:56px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:16px;padding:0 0 26px;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:6px;top:20px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{width:13px;height:13px;border:1px solid #bdbdbd;border-radius:50%;margin-top:6px;background:#fff}
+.tl li.done{color:var(--ink)}
+.tl li.done .dot{background:var(--ink);border-color:var(--ink)}
+.tl li.done::before{background:var(--ink)}
+.tl li.cur .dot{box-shadow:0 0 0 5px rgba(17,17,17,.12)}
+.tl li.cur b{font-weight:500}
+.tl .d{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tl .x{grid-column:2/4;font-size:13px;color:var(--soft);margin-top:-4px}
+.box{background:var(--ivory);padding:32px;margin-bottom:28px}
+.box h2{font-size:30px;line-height:1.1;margin:10px 0 14px}
+.box p{margin:0 0 12px;color:var(--soft)}
+.lines{border-top:1px solid var(--ink);margin-top:10px}
+.lines div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.lines span:last-child{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 6px}
+.tot strong{font:500 44px/1 "Cormorant Garamond",serif}
+.small{font-size:12.5px;color:var(--mute)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;margin-top:16px;background:var(--ink);color:#fff;font:400 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.5;cursor:wait}
+.bank{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:16px;font:400 14px/1.6 Inter,sans-serif;color:var(--ink);margin:10px 0 0}
+.or{display:flex;align-items:center;gap:14px;margin:26px 0 8px;color:var(--mute)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{border-left:2px solid var(--ink);padding:4px 0 4px 16px;margin:0 0 28px;color:var(--soft)}
+.flash{padding:16px 20px;margin:0 0 32px;border:1px solid var(--ink)}
+.flash.ok{border-color:var(--ok);color:var(--ok)}
+.flash.bad{border-color:var(--bad);color:var(--bad)}
+label{display:block;font:400 10.5px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+input{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid #bdbdbd;border-radius:0;background:transparent;font:300 17px Inter,sans-serif;color:var(--ink)}
+input:focus{outline:none;border-bottom-color:var(--ink)}
+.f{margin-bottom:24px}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin-top:8px}
+.lookup{max-width:520px}
+.lookup h1{font-size:clamp(44px,6vw,72px);line-height:1;margin:16px 0 18px}
+.lookup p{color:var(--soft)}
+.file{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;border:1px dashed #9a9a9a;cursor:pointer;font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:48px}.hd{grid-template-columns:minmax(0,1fr)}.hd .st{text-align:left}}
+@media(max-width:600px){.strip p{display:none}.strip .w{justify-content:flex-end}.w{padding:0 22px}.mark{font-size:20px;letter-spacing:.22em}.bar{height:64px}main{padding:44px 0 90px}.box{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="w">
+  <p class="caps" data-t="tag" style="margin:0">Compras en EE. UU., entregadas en Santo Domingo</p>
+  <div class="langs" role="group" aria-label="Idioma"><button type="button" data-l="es">ES</button><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+</div></div>
+<header><div class="w bar"><a class="mark" href="/encargalo/">Encárgalo</a><span class="caps"><a href="/encargalo/#cotiza" data-t="newOrder">Nuevo pedido</a></span></div></header>
+
+<main><div class="w">
+  <section id="look" class="lookup" hidden>
+    <p class="caps" data-t="mine">Mi pedido</p>
+    <h1 data-t="lookTitle">Sigue tu pedido</h1>
+    <p data-t="lookLead">Escribe tu número de pedido y el correo o el WhatsApp que usaste al pedir.</p>
+    <form id="lf" novalidate>
+      <div class="f"><label for="ln" data-t="num">Número de pedido</label><input id="ln" placeholder="EN-1001" autocomplete="off" autocapitalize="characters" maxlength="12"></div>
+      <div class="f"><label for="lc" data-t="contact">Correo o WhatsApp</label><input id="lc" autocomplete="email" maxlength="254"></div>
+      <div class="err" id="lerr" aria-live="polite"></div>
+      <button class="btn" type="submit" data-t="see">Ver mi pedido</button>
+    </form>
+  </section>
+
+  <section id="view" hidden>
+    <div id="flash" aria-live="polite"></div>
+    <div class="hd">
+      <div><p class="caps" data-t="mine">Mi pedido</p><h1 id="num"></h1></div>
+      <div class="st"><span class="caps live"><i></i><span data-t="live">Se actualiza solo</span></span><strong id="stl"></strong></div>
+    </div>
+    <div class="grid">
+      <div>
+        <div id="msg"></div>
+        <div id="pay"></div>
+        <p class="caps" style="margin:0 0 22px" data-t="steps">Etapas</p>
+        <ol class="tl" id="tl"></ol>
+      </div>
+      <div>
+        <div class="box">
+          <p class="caps" data-t="summary">Resumen</p>
+          <h2 id="item"></h2>
+          <p id="det"></p>
+          <div class="lines" id="lines"></div>
+          <div class="tot"><span class="caps">Total</span><strong id="total"></strong></div>
+          <p class="small" id="totNote"></p>
+        </div>
+        <a class="btn o" id="wa" href="#" target="_blank" rel="noopener noreferrer" data-t="waBtn">Escribirnos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="w caps"><span>Encárgalo · Santo Domingo</span><a href="/confidentialite/" data-t="privacy">Privacidad</a></div></footer>
+
+<script>
+{
+  const WA = "18098778484";
+  const T = {
+    es: { tag: "Compras en EE. UU., entregadas en Santo Domingo", newOrder: "Nuevo pedido", mine: "Mi pedido", lookTitle: "Sigue tu pedido", lookLead: "Escribe tu número de pedido y el correo o el WhatsApp que usaste al pedir.", num: "Número de pedido", contact: "Correo o WhatsApp", see: "Ver mi pedido", notFound: "No encontramos ese pedido. Revisa el número y el correo o WhatsApp.", tooMany: "Demasiados intentos. Prueba de nuevo en unos minutos.", net: "Sin conexión. Prueba de nuevo.",
+      live: "Se actualiza solo", steps: "Etapas", summary: "Resumen", waBtn: "Escribirnos por WhatsApp", privacy: "Privacidad",
+      st: { received: "Recibido", paid: "Pagado", purchased: "Comprado", miami: "En Miami", santo_domingo: "En Santo Domingo", ready_pickup: "Listo para retirar", ready_home: "En camino a tu casa", delivered: "Entregado", cancelled: "Cancelado" },
+      sx: { received: "Revisamos tu artículo y confirmamos el precio.", paid: "Pago recibido.", purchased: "Compramos tu artículo en la tienda.", miami: "Llegó a nuestro casillero en Miami.", santo_domingo: "Llegó a Santo Domingo.", ready_pickup: "Te escribimos para el retiro.", ready_home: "Te escribimos para coordinar la entrega.", delivered: "¡Gracias por comprar con Encárgalo!" },
+      r1: "Artículo e impuesto de tienda", r2: "Envío Miami – Santo Domingo, {lb} lb", r3: "Servicio Encárgalo", r4: "Entrega", free: "Sin costo", home: "Entrega a domicilio", pickup: "Retiro", qty: "Cantidad", store: "Precio en tienda",
+      est: "Total estimado. Te confirmamos el precio final antes de cualquier pago.", conf: "Precio confirmado, todo incluido.", adj: "Precio final confirmado después de revisar tu artículo (estimado: {e}).", over: "Tu compra supera US$200: el total confirmado incluye los impuestos de Aduanas.",
+      wait: "Estamos revisando tu artículo. Te confirmamos el precio final por correo o WhatsApp; luego podrás pagar aquí mismo.",
+      payT: "Pagar tu pedido", payL: "Tu precio está confirmado. Elige cómo pagar:", pp: "Pagar US${u} con PayPal", ppNote: "Pagas en dólares con PayPal o con tarjeta, en la página segura de PayPal. Tu pedido pasa a «Pagado» automáticamente.", tr: "Transferencia en RD", bankNone: "Te enviamos los datos de la cuenta por WhatsApp.", trAmt: "Monto a transferir: {t}. Indica {n} como concepto.", up: "Enviar la foto del comprobante", upNote: "Foto o PDF del comprobante. Lo validamos y tu pedido pasa a «Pagado».", sending: "Enviando…", rcpt: "Comprobante recibido. Lo validamos en breve y te avisamos.", badFile: "Archivo no válido. Envía una foto (JPG o PNG) o un PDF.", big: "El archivo es demasiado grande (máx. 1 MB para un PDF).",
+      ok: "¡Pago recibido! Gracias. Ahora compramos tu artículo.", pend: "PayPal todavía está procesando tu pago. Esta página se actualiza sola.", cxl: "Pago con PayPal cancelado. Puedes intentarlo de nuevo cuando quieras.", ppErr: "PayPal no está disponible en este momento. Prueba de nuevo o paga por transferencia.",
+      paidBy: { paypal: "Pagado con PayPal.", virement: "Pagado por transferencia.", manuel: "Pago registrado." }, msgT: "Mensaje de Encárgalo", waMsg: "Hola Encárgalo, sobre mi pedido {n}: " },
+    fr: { tag: "Achats aux États-Unis, livrés à Saint-Domingue", newOrder: "Nouvelle commande", mine: "Ma commande", lookTitle: "Suivre ma commande", lookLead: "Indiquez votre numéro de commande et l'e-mail ou le WhatsApp utilisé pour commander.", num: "Numéro de commande", contact: "E-mail ou WhatsApp", see: "Voir ma commande", notFound: "Commande introuvable. Vérifiez le numéro et l'e-mail ou le WhatsApp.", tooMany: "Trop de tentatives. Réessayez dans quelques minutes.", net: "Pas de connexion. Réessayez.",
+      live: "Mise à jour automatique", steps: "Étapes", summary: "Récapitulatif", waBtn: "Nous écrire sur WhatsApp", privacy: "Confidentialité",
+      st: { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "À Saint-Domingue", ready_pickup: "Prête à retirer", ready_home: "En route vers chez vous", delivered: "Livrée", cancelled: "Annulée" },
+      sx: { received: "Nous vérifions l'article et confirmons le prix.", paid: "Paiement reçu.", purchased: "Article acheté en boutique.", miami: "Arrivée à notre casier de Miami.", santo_domingo: "Arrivée à Saint-Domingue.", ready_pickup: "Nous vous écrivons pour le retrait.", ready_home: "Nous vous écrivons pour la livraison.", delivered: "Merci d'avoir commandé avec Encárgalo !" },
+      r1: "Article et taxe boutique", r2: "Envoi Miami – Saint-Domingue, {lb} lb", r3: "Service Encárgalo", r4: "Livraison", free: "Sans frais", home: "Livraison à domicile", pickup: "Retrait", qty: "Quantité", store: "Prix en boutique",
+      est: "Total estimé. Nous vous confirmons le prix final avant tout paiement.", conf: "Prix confirmé, tout compris.", adj: "Prix final confirmé après vérification de l'article (estimation : {e}).", over: "Votre achat dépasse 200 US$ : le total confirmé inclut les taxes de douane.",
+      wait: "Nous vérifions votre article. Nous vous confirmons le prix final par e-mail ou WhatsApp ; vous pourrez ensuite payer ici même.",
+      payT: "Payer votre commande", payL: "Votre prix est confirmé. Choisissez comment payer :", pp: "Payer {u} US$ avec PayPal", ppNote: "Vous payez en dollars avec PayPal ou par carte, sur la page sécurisée de PayPal. Votre commande passe en « Payée » automatiquement.", tr: "Virement en RD", bankNone: "Nous vous envoyons les coordonnées du compte sur WhatsApp.", trAmt: "Montant à virer : {t}. Indiquez {n} en libellé.", up: "Envoyer la photo du reçu", upNote: "Photo ou PDF du reçu. Nous le validons et votre commande passe en « Payée ».", sending: "Envoi…", rcpt: "Reçu bien reçu. Nous le validons rapidement et vous prévenons.", badFile: "Fichier non valide. Envoyez une photo (JPG ou PNG) ou un PDF.", big: "Fichier trop lourd (1 Mo maximum pour un PDF).",
+      ok: "Paiement reçu, merci ! Nous achetons maintenant votre article.", pend: "PayPal traite encore votre paiement. Cette page se met à jour toute seule.", cxl: "Paiement PayPal annulé. Vous pouvez réessayer quand vous voulez.", ppErr: "PayPal n'est pas disponible pour le moment. Réessayez ou payez par virement.",
+      paidBy: { paypal: "Payée avec PayPal.", virement: "Payée par virement.", manuel: "Paiement enregistré." }, msgT: "Message d'Encárgalo", waMsg: "Bonjour Encárgalo, à propos de ma commande {n} : " },
+    en: { tag: "US shopping, delivered in Santo Domingo", newOrder: "New order", mine: "My order", lookTitle: "Track your order", lookLead: "Enter your order number and the email or WhatsApp you used to order.", num: "Order number", contact: "Email or WhatsApp", see: "View my order", notFound: "We could not find that order. Check the number and the email or WhatsApp.", tooMany: "Too many attempts. Try again in a few minutes.", net: "No connection. Try again.",
+      live: "Updates automatically", steps: "Steps", summary: "Summary", waBtn: "Message us on WhatsApp", privacy: "Privacy",
+      st: { received: "Received", paid: "Paid", purchased: "Purchased", miami: "In Miami", santo_domingo: "In Santo Domingo", ready_pickup: "Ready for pickup", ready_home: "On its way to you", delivered: "Delivered", cancelled: "Cancelled" },
+      sx: { received: "We check your item and confirm the price.", paid: "Payment received.", purchased: "We bought your item in the store.", miami: "Reached our Miami locker.", santo_domingo: "Arrived in Santo Domingo.", ready_pickup: "We will message you about pickup.", ready_home: "We will message you to arrange delivery.", delivered: "Thank you for shopping with Encárgalo!" },
+      r1: "Item and store tax", r2: "Shipping Miami – Santo Domingo, {lb} lb", r3: "Encárgalo service", r4: "Delivery", free: "Free", home: "Home delivery", pickup: "Pickup", qty: "Quantity", store: "Store price",
+      est: "Estimated total. We confirm the final price before any payment.", conf: "Price confirmed, all included.", adj: "Final price confirmed after checking your item (estimate: {e}).", over: "Your purchase exceeds US$200: the confirmed total includes customs duties.",
+      wait: "We are checking your item. We confirm the final price by email or WhatsApp; then you can pay right here.",
+      payT: "Pay for your order", payL: "Your price is confirmed. Choose how to pay:", pp: "Pay US${u} with PayPal", ppNote: "You pay in dollars with PayPal or a card, on PayPal's secure page. Your order switches to “Paid” automatically.", tr: "Bank transfer in the DR", bankNone: "We send you the account details on WhatsApp.", trAmt: "Amount to transfer: {t}. Use {n} as the reference.", up: "Send a photo of the receipt", upNote: "Photo or PDF of the receipt. We validate it and your order switches to “Paid”.", sending: "Sending…", rcpt: "Receipt received. We validate it shortly and let you know.", badFile: "Invalid file. Send a photo (JPG or PNG) or a PDF.", big: "The file is too large (1 MB max for a PDF).",
+      ok: "Payment received, thank you! We are now buying your item.", pend: "PayPal is still processing your payment. This page updates by itself.", cxl: "PayPal payment cancelled. You can try again whenever you like.", ppErr: "PayPal is not available right now. Try again or pay by transfer.",
+      paidBy: { paypal: "Paid with PayPal.", virement: "Paid by bank transfer.", manuel: "Payment recorded." }, msgT: "Message from Encárgalo", waMsg: "Hello Encárgalo, about my order {n}: " }
+  };
+  const LANGS = ["es", "fr", "en"];
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const qs = new URLSearchParams(location.search);
+  let N = (qs.get("n") || "").toUpperCase(), K = qs.get("k") || "", O = null, L = null, flash = qs.get("pago") || "", busy = false;
+  const t = () => T[L || "es"];
+
+  function setLang(l, save) {
+    L = LANGS.includes(l) ? l : "es";
+    document.documentElement.lang = L;
+    document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === L));
+    document.querySelectorAll("[data-t]").forEach((e) => { const v = t()[e.dataset.t]; if (typeof v === "string") e.textContent = v; });
+    document.title = t().mine + " · Encárgalo";
+    if (save) { try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {} }
+    if (O) render();
+  }
+  function dt(iso) { try { return new Date(iso).toLocaleDateString(L === "en" ? "en-US" : L === "fr" ? "fr-FR" : "es-DO", { day: "numeric", month: "short" }) + " " + new Date(iso).toLocaleTimeString(L === "en" ? "en-US" : "fr-FR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  const stKey = (s) => s === "ready" ? (O && O.delivery === "pickup" ? "ready_pickup" : "ready_home") : s;
+
+  function render() {
+    const x = t(), o = O;
+    $("num").textContent = o.number;
+    $("stl").textContent = x.st[stKey(o.status)];
+    // Bandeau après PayPal
+    const fl = $("flash"); fl.textContent = "";
+    const fm = { ok: ["ok", x.ok], pendiente: ["", x.pend], cancelado: ["", x.cxl], error: ["bad", x.ppErr] }[flash];
+    if (fm && !(flash === "pendiente" && o.status !== "received")) { const d = el("div", "flash " + fm[0], o.status !== "received" && flash !== "ok" ? x.ok : fm[1]); fl.append(d); }
+    // Message de Cédric
+    const mg = $("msg"); mg.textContent = "";
+    if (o.client_msg) { const d = el("div", "note"); d.append(el("p", "caps", x.msgT)); d.append(el("p", null, o.client_msg)); d.lastChild.style.margin = "6px 0 0"; d.lastChild.style.color = "#111"; mg.append(d); }
+    if (o.status === "received" && !o.confirmed) mg.append(el("p", "note", x.wait));
+    if (o.paid_method && o.status !== "received" && o.status !== "cancelled") mg.append(el("p", "note", x.paidBy[o.paid_method] || x.paidBy.manuel));
+    renderPay();
+    // Étapes
+    const tl = $("tl"); tl.textContent = "";
+    const at = {}; (o.history || []).forEach((h) => { at[h.s] = h.at; });
+    const steps = o.status === "cancelled" ? o.steps.filter((s) => at[s]).concat(["cancelled"]) : o.steps;
+    const curI = steps.indexOf(o.status);
+    steps.forEach((s, i) => {
+      const li = el("li", (i <= curI ? "done" : "") + (i === curI ? " cur" : ""));
+      li.append(el("span", "dot"), el("b", null, x.st[stKey(s)]), el("span", "d", at[s] && i <= curI ? dt(at[s]) : ""));
+      if (i === curI && x.sx[stKey(s)]) li.append(el("span", "x", x.sx[stKey(s)]));
+      if (i === curI) li.setAttribute("aria-current", "step");
+      tl.append(li);
+    });
+    // Récapitulatif
+    let host = ""; try { host = new URL(o.link).hostname.replace(/^www\./, ""); } catch (e) {}
+    const it = $("item"); it.textContent = "";
+    if (o.link) { const a = el("a", null, host || o.link); a.href = o.link; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; it.append(a); }
+    $("det").textContent = [o.notes, x.store + " US$" + Number(o.price).toFixed(2) + " × " + o.qty, o.delivery === "home" ? x.home + (o.address ? " · " + o.address : "") : x.pickup].filter(Boolean).join(" · ");
+    const box = $("lines"); box.textContent = "";
+    [[x.r1, o.lines.goods], [x.r2.replace("{lb}", o.lbs), o.lines.courier], [x.r3, o.lines.fee], [x.r4, o.lines.delivery]].forEach((r) => { const d = el("div"); d.append(el("span", null, r[0]), el("span", null, r[1] ? fmt(r[1]) : x.free)); box.append(d); });
+    $("total").textContent = fmt(o.total);
+    $("totNote").textContent = (o.confirmed ? (o.adjusted ? x.adj.replace("{e}", fmt(o.estimate)) : x.conf) : x.est) + (o.over && !o.confirmed ? " " + x.over : "");
+    $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(x.waMsg.replace("{n}", o.number));
+  }
+
+  function renderPay() {
+    const x = t(), o = O, p = $("pay"); p.textContent = "";
+    if (!o.pay) return;
+    const b = el("div", "box");
+    b.append(el("p", "caps", x.payT), el("h2", null, fmt(o.total)), el("p", null, x.payL));
+    if (o.pay.paypal) {
+      const btn = el("button", "btn", x.pp.replace("{u}", o.pay.usd)); btn.type = "button";
+      btn.addEventListener("click", () => payPal(btn));
+      b.append(btn, el("p", "small", x.ppNote));
+      b.lastChild.style.marginTop = "10px";
+      b.append(el("p", "or caps", x.tr));
+    } else b.append(el("p", "caps", x.tr));
+    b.append(el("p", null, x.trAmt.replace("{t}", fmt(o.total)).replace("{n}", o.number)));
+    b.append(o.pay.bank ? el("p", "bank", o.pay.bank) : el("p", "small", x.bankNone));
+    if (o.pay.receipt === "pending") b.append(el("p", "flash ok", x.rcpt));
+    else {
+      const lab = el("label", "file"); const sp = el("span", null, x.up); const inp = document.createElement("input");
+      inp.type = "file"; inp.accept = "image/*,application/pdf"; inp.setAttribute("aria-label", x.up);
+      inp.addEventListener("change", () => upload(inp, sp));
+      lab.append(sp, inp); b.append(lab, el("p", "small", x.upNote));
+      b.lastChild.style.marginTop = "10px";
+    }
+    b.append(el("div", "err")); b.lastChild.id = "perr"; b.lastChild.setAttribute("aria-live", "polite");
+    p.append(b);
+  }
+
+  async function api(path, opts) {
+    const r = await fetch("/encargalo/api/" + path, Object.assign({ headers: { "content-type": "application/json" }, credentials: "same-origin", cache: "no-store" }, opts || {}));
+    let d = {}; try { d = await r.json(); } catch (e) {}
+    return Object.assign({ status: r.status }, d);
+  }
+  async function load(first) {
+    if (busy) return;
+    try {
+      const r = await api("order/" + encodeURIComponent(N) + "?k=" + encodeURIComponent(K));
+      if (!r.ok) { if (first) showLookup(t().notFound); return; }
+      const was = O && O.status; O = r.order;
+      if (first) { let l = null; try { l = localStorage.getItem("enc-lang"); } catch (e) {} setLang(qs.get("lang") || l || O.lang || "es"); }
+      $("look").hidden = true; $("view").hidden = false;
+      if (was && was !== O.status && flash === "pendiente") flash = "ok";
+      render();
+    } catch (e) { if (first) showLookup(t().net); }
+  }
+  function showLookup(err) { $("view").hidden = true; $("look").hidden = false; $("lerr").textContent = err || ""; if (N) $("ln").value = N; }
+
+  async function payPal(btn) {
+    btn.disabled = true; $("perr").textContent = "";
+    try {
+      const r = await api("order/" + encodeURIComponent(N) + "/paypal", { method: "POST", body: JSON.stringify({ k: K }) });
+      if (r.ok && r.approve) { location.href = r.approve; return; }
+      $("perr").textContent = t().ppErr;
+    } catch (e) { $("perr").textContent = t().net; }
+    btn.disabled = false;
+  }
+  const readAsData = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+  // Les photos sont réduites dans le navigateur (1600 px, JPEG) avant l'envoi.
+  // (data: et pas blob:, car la politique de sécurité du site n'autorise que data: pour les images)
+  async function shrink(file) {
+    const src = await readAsData(file);
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => { const s = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.82)); };
+      img.onerror = () => rej(new Error("img"));
+      img.src = src;
+    });
+  }
+  async function upload(inp, sp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const x = t(), err = $("perr"); err.textContent = "";
+    let data;
+    try {
+      if (f.type === "application/pdf") { if (f.size > 1000000) { err.textContent = x.big; return; } data = await readAsData(f); }
+      else if (/^image\//.test(f.type)) data = await shrink(f);
+      else { err.textContent = x.badFile; return; }
+    } catch (e) { err.textContent = x.badFile; return; }
+    sp.textContent = x.sending; busy = true;
+    try {
+      const r = await api("order/" + encodeURIComponent(N) + "/receipt", { method: "POST", body: JSON.stringify({ k: K, data }) });
+      busy = false;
+      if (r.ok) { await load(); return; }
+      err.textContent = r.error === "file_too_big" ? x.big : r.error === "too_many" ? x.tooMany : x.badFile;
+    } catch (e) { busy = false; err.textContent = x.net; }
+    sp.textContent = x.up; inp.value = "";
+  }
+
+  $("lf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const b = e.target.querySelector("button"); b.disabled = true; $("lerr").textContent = "";
+    try {
+      const r = await api("lookup", { method: "POST", body: JSON.stringify({ number: $("ln").value, contact: $("lc").value }) });
+      if (r.ok) { N = r.number; K = r.key; flash = ""; history.replaceState(null, "", "?n=" + N + "&k=" + K); await load(true); }
+      else $("lerr").textContent = r.status === 429 ? t().tooMany : t().notFound;
+    } catch (x) { $("lerr").textContent = t().net; }
+    b.disabled = false;
+  });
+  document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l, true)));
+
+  let start = "es";
+  try { const s = localStorage.getItem("enc-lang"); const n = (navigator.language || "es").slice(0, 2).toLowerCase(); start = qs.get("lang") || s || (LANGS.includes(n) ? n : "es"); } catch (e) {}
+  setLang(start);
+  if (N && K) load(true); else showLookup("");
+  // Suivi en temps réel : nouvelle lecture toutes les 20 s quand la page est visible.
+  setInterval(() => { if (O && document.visibilityState === "visible" && !["delivered", "cancelled"].includes(O.status)) load(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (O && document.visibilityState === "visible") load(); });
+}
+</script>
+</body>
+</html>

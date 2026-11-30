@@ -1,0 +1,530 @@
+// Encárgalo — commandes, paiements (PayPal + virement RD), suivi client « Mi pedido » et tableau de bord.
+// Base D1 liée sous le nom DB (kapicua-comptes). Les tables enc_* se créent toutes seules (voir schema-encargalo.sql).
+//
+// Réglages Cloudflare Pages > Settings > Variables and Secrets (à poser en Production ET en Preview) :
+//   PAYPAL_CLIENT_ID, PAYPAL_SECRET (secrets), PAYPAL_WEBHOOK_ID, PAYPAL_ENV = "live" (sinon sandbox)
+//   ENC_BANK_INFO        coordonnées de virement montrées au client une fois le prix confirmé
+//   ENC_PAYPAL_FEE_PCT   optionnel, ex. 0.054 pour répercuter les frais PayPal (défaut 0)
+//   E-mails : RESEND_API_KEY (+ ENC_MAIL_FROM), sinon Cloudflare Email Service (CF_EMAIL_TOKEN + CF_ACCOUNT_ID, déjà en place)
+// Aucune donnée de carte n'arrive ici : PayPal encaisse chez lui, on ne garde que la référence PayPal.
+// La photo d'un reçu de virement est effacée dès qu'elle est validée ou refusée.
+
+const CFG = { rate: 62, usTax: 0.07, courierRDPerLb: 215, feePct: 0.15, feeMin: 400, deMinimis: 200, delivery: 250 };
+const STEPS = ["received", "paid", "purchased", "miami", "santo_domingo", "ready", "delivered"];
+const ALL = [...STEPS, "cancelled"];
+const LANGS = ["es", "fr", "en"];
+const WA = "18098778484";
+const MIAMI = {
+  casillero: "EP-194194",
+  lines: ["Cedric BEHMANN RAMIREZ (EP-194194)", "2160 NW 135th Ave, EP-194194", "Miami, FL 33182-1930", "USA", "Tel. 786-803-8022"],
+  portal: "https://extremepaq.com.do/portal.html",
+  sucursal: "Bella Vista (Santo Domingo)",
+};
+
+const enc = new TextEncoder();
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const now = () => new Date().toISOString();
+const sha256 = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const digits = (v) => String(v || "").replace(/\D/g, "");
+const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...h } });
+const fail = (code, s = 400) => json({ ok: false, error: code }, s);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const validEmail = (e) => /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-zA-Z]{2,}$/.test(e) && e.length <= 254;
+const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
+
+function quote(price, qty, lb, del) {
+  const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
+  const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
+  const fee = Math.max(CFG.feeMin, goods * CFG.feePct);
+  return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: Math.round(fee), del, total: Math.ceil((goods + courier + fee + del) / 50) * 50, over: sub > CFG.deMinimis };
+}
+
+// ---------- Base ----------
+let ready = false;
+async function ensure(db) {
+  if (ready) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_orders (
+      seq INTEGER PRIMARY KEY, number TEXT NOT NULL UNIQUE, akey TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es',
+      name TEXT NOT NULL, whatsapp TEXT NOT NULL, email TEXT NOT NULL DEFAULT '',
+      link TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '', price REAL NOT NULL, qty INTEGER NOT NULL, lb REAL NOT NULL, lbs INTEGER NOT NULL,
+      delivery TEXT NOT NULL, address TEXT NOT NULL DEFAULT '',
+      goods_rd INTEGER NOT NULL, courier_rd INTEGER NOT NULL, fee_rd INTEGER NOT NULL, delivery_rd INTEGER NOT NULL, total INTEGER NOT NULL, estimate INTEGER NOT NULL, over INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'received', confirmed_at TEXT, paid_at TEXT,
+      pay_method TEXT NOT NULL DEFAULT '', pay_ref TEXT NOT NULL DEFAULT '', pay_usd TEXT NOT NULL DEFAULT '', receipt_at TEXT,
+      tracking TEXT NOT NULL DEFAULT '', admin_note TEXT NOT NULL DEFAULT '', client_msg TEXT NOT NULL DEFAULT '',
+      history TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`),
+    db.prepare("CREATE TABLE IF NOT EXISTS enc_receipts (number TEXT PRIMARY KEY, mime TEXT NOT NULL, b64 TEXT NOT NULL, created_at TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS enc_events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, number TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '')"),
+    db.prepare("CREATE INDEX IF NOT EXISTS enc_ev_at ON enc_events (at)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS enc_ord_status ON enc_orders (status, created_at)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, since INTEGER NOT NULL)"),
+  ]);
+  ready = true;
+}
+const event = (db, number, kind, detail = "") => db.prepare("INSERT INTO enc_events (at, number, kind, detail) VALUES (?, ?, ?, ?)").bind(now(), number, kind, String(detail).slice(0, 400)).run();
+const getOrder = (db, n) => db.prepare("SELECT * FROM enc_orders WHERE number = ?").bind(n).first();
+const normNum = (v) => { const m = /^\s*(?:EN)?[-\s]?(\d{4,7})\s*$/i.exec(String(v || "")); return m ? "EN-" + m[1] : ""; };
+
+async function limited(db, key, max, windowSec) {
+  const t = Math.floor(Date.now() / 1000);
+  const row = await db.prepare("SELECT n, since FROM attempts WHERE k = ?").bind(key).first();
+  if (!row || t - row.since > windowSec) {
+    await db.prepare("INSERT INTO attempts (k, n, since) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = 1, since = excluded.since").bind(key, t).run();
+    return false;
+  }
+  if (row.n >= max) return true;
+  await db.prepare("UPDATE attempts SET n = n + 1 WHERE k = ?").bind(key).run();
+  return false;
+}
+
+// Session d'administration : la même que /admin/ (cookie __Host-ks_admin posé par /compte/api/admin/login).
+async function isAdmin(db, req) {
+  const c = req.headers.get("cookie") || "";
+  let token = "";
+  for (const part of c.split(";")) { const [k, ...v] = part.trim().split("="); if (k === "__Host-ks_admin") token = v.join("="); }
+  if (!/^[0-9a-f]{64}$/.test(token)) return false;
+  const row = await db.prepare("SELECT user_id, expires_at FROM sessions WHERE token_hash = ?").bind(await sha256(token)).first();
+  return !!row && row.user_id === "admin" && row.expires_at > now();
+}
+
+// ---------- Textes clients (e-mails) ----------
+const ST = {
+  es: { received: "Recibido", paid: "Pagado", purchased: "Comprado", miami: "En Miami", santo_domingo: "En Santo Domingo", ready: "Listo", delivered: "Entregado", cancelled: "Cancelado" },
+  fr: { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "À Saint-Domingue", ready: "Prête", delivered: "Livrée", cancelled: "Annulée" },
+  en: { received: "Received", paid: "Paid", purchased: "Purchased", miami: "In Miami", santo_domingo: "In Santo Domingo", ready: "Ready", delivered: "Delivered", cancelled: "Cancelled" },
+};
+const MAIL = {
+  es: {
+    hi: (n) => "Hola " + n + ",", follow: "Sigue tu pedido aquí:", msg: "Mensaje de Encárgalo:", sign: "Encárgalo · WhatsApp +1 809 877 8484",
+    created: (o) => ["Pedido " + o.number + " recibido", "Recibimos tu pedido " + o.number + ". Total estimado: " + rd(o.total) + ".", "Revisamos el artículo y te confirmamos el precio final antes de cualquier pago."],
+    confirmed: (o) => ["Precio confirmado: " + rd(o.total) + " · " + o.number, "Tu precio está confirmado: " + rd(o.total) + ", todo incluido.", "Puedes pagar por transferencia en RD o con PayPal desde tu página de pedido."],
+    paid: (o) => ["Pago recibido · " + o.number, "Recibimos tu pago de " + rd(o.total) + ". Ahora compramos tu artículo."],
+    purchased: (o) => ["Compramos tu artículo · " + o.number, "Tu artículo ya fue comprado en la tienda. Te avisamos cuando llegue a Miami."],
+    miami: (o) => ["Tu pedido llegó a Miami · " + o.number, "Tu pedido llegó a nuestro casillero en Miami y sale hacia Santo Domingo."],
+    santo_domingo: (o) => ["Tu pedido está en Santo Domingo · " + o.number, "Tu pedido llegó a Santo Domingo. Te avisamos en cuanto esté listo."],
+    ready: (o) => o.delivery === "pickup" ? ["Tu pedido está listo para retirar · " + o.number, "Tu pedido está listo para retirar. Te escribimos por WhatsApp para coordinar el retiro."] : ["Tu pedido sale a entrega · " + o.number, "Tu pedido está listo y sale hacia tu dirección. Te escribimos por WhatsApp para coordinar la entrega."],
+    delivered: (o) => ["Pedido entregado · " + o.number, "Tu pedido fue entregado. ¡Gracias por comprar con Encárgalo!"],
+    cancelled: (o) => ["Pedido cancelado · " + o.number, "Tu pedido " + o.number + " fue cancelado. Si ya pagaste, te devolvemos el importe completo."],
+    receipt_no: (o) => ["Comprobante no validado · " + o.number, "No pudimos validar tu comprobante de transferencia. Envía uno nuevo desde tu página de pedido o escríbenos por WhatsApp."],
+  },
+  fr: {
+    hi: (n) => "Bonjour " + n + ",", follow: "Suivez votre commande ici :", msg: "Message d'Encárgalo :", sign: "Encárgalo · WhatsApp +1 809 877 8484",
+    created: (o) => ["Commande " + o.number + " reçue", "Nous avons bien reçu votre commande " + o.number + ". Total estimé : " + rd(o.total) + ".", "Nous vérifions l'article et vous confirmons le prix final avant tout paiement."],
+    confirmed: (o) => ["Prix confirmé : " + rd(o.total) + " · " + o.number, "Votre prix est confirmé : " + rd(o.total) + ", tout compris.", "Vous pouvez payer par virement en République dominicaine ou par PayPal depuis la page de votre commande."],
+    paid: (o) => ["Paiement reçu · " + o.number, "Nous avons reçu votre paiement de " + rd(o.total) + ". Nous achetons maintenant votre article."],
+    purchased: (o) => ["Article acheté · " + o.number, "Votre article est acheté. Nous vous prévenons dès son arrivée à Miami."],
+    miami: (o) => ["Votre commande est à Miami · " + o.number, "Votre commande est arrivée à notre casier de Miami et part vers Saint-Domingue."],
+    santo_domingo: (o) => ["Votre commande est à Saint-Domingue · " + o.number, "Votre commande est arrivée à Saint-Domingue. Nous vous prévenons dès qu'elle est prête."],
+    ready: (o) => o.delivery === "pickup" ? ["Votre commande est prête à retirer · " + o.number, "Votre commande est prête à être retirée. Nous vous écrivons sur WhatsApp pour convenir du retrait."] : ["Votre commande part en livraison · " + o.number, "Votre commande est prête et part vers votre adresse. Nous vous écrivons sur WhatsApp pour convenir de la livraison."],
+    delivered: (o) => ["Commande livrée · " + o.number, "Votre commande est livrée. Merci d'avoir commandé avec Encárgalo !"],
+    cancelled: (o) => ["Commande annulée · " + o.number, "Votre commande " + o.number + " est annulée. Si vous avez déjà payé, nous vous remboursons intégralement."],
+    receipt_no: (o) => ["Reçu non validé · " + o.number, "Nous n'avons pas pu valider votre reçu de virement. Envoyez-en un nouveau depuis la page de votre commande ou écrivez-nous sur WhatsApp."],
+  },
+  en: {
+    hi: (n) => "Hello " + n + ",", follow: "Track your order here:", msg: "Message from Encárgalo:", sign: "Encárgalo · WhatsApp +1 809 877 8484",
+    created: (o) => ["Order " + o.number + " received", "We received your order " + o.number + ". Estimated total: " + rd(o.total) + ".", "We check the item and confirm the final price before any payment."],
+    confirmed: (o) => ["Price confirmed: " + rd(o.total) + " · " + o.number, "Your price is confirmed: " + rd(o.total) + ", all included.", "You can pay by bank transfer in the Dominican Republic or with PayPal from your order page."],
+    paid: (o) => ["Payment received · " + o.number, "We received your payment of " + rd(o.total) + ". We are now buying your item."],
+    purchased: (o) => ["Item purchased · " + o.number, "Your item has been purchased. We will let you know when it reaches Miami."],
+    miami: (o) => ["Your order is in Miami · " + o.number, "Your order reached our Miami locker and is leaving for Santo Domingo."],
+    santo_domingo: (o) => ["Your order is in Santo Domingo · " + o.number, "Your order arrived in Santo Domingo. We will tell you as soon as it is ready."],
+    ready: (o) => o.delivery === "pickup" ? ["Your order is ready for pickup · " + o.number, "Your order is ready for pickup. We will message you on WhatsApp to arrange it."] : ["Your order is out for delivery · " + o.number, "Your order is ready and heading to your address. We will message you on WhatsApp to arrange delivery."],
+    delivered: (o) => ["Order delivered · " + o.number, "Your order has been delivered. Thank you for shopping with Encárgalo!"],
+    cancelled: (o) => ["Order cancelled · " + o.number, "Your order " + o.number + " has been cancelled. If you already paid, we refund the full amount."],
+    receipt_no: (o) => ["Receipt not validated · " + o.number, "We could not validate your transfer receipt. Send a new one from your order page or message us on WhatsApp."],
+  },
+};
+
+const siteOrigin = (env, origin) => origin || env.ENC_SITE_URL || "https://kapicua.company";
+const orderUrl = (origin, o) => origin + "/encargalo/pedido/?n=" + o.number + "&k=" + o.akey;
+
+async function sendMail(env, to, subject, text, html) {
+  const from = env.ENC_MAIL_FROM || env.NOTIF_FROM || "demandes@kapicua.company";
+  if (env.RESEND_API_KEY) {
+    const r = await fetch((env.RESEND_API || "https://api.resend.com") + "/emails", {
+      method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ from: "Encárgalo <" + from + ">", to: [to], subject, text, html }),
+    });
+    return r.ok ? { ok: true, detail: "resend → " + to } : { ok: false, detail: "resend " + r.status + " " + (await r.text()).slice(0, 200) };
+  }
+  if (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID) {
+    const r = await fetch((env.CF_API || "https://api.cloudflare.com") + "/client/v4/accounts/" + env.CF_ACCOUNT_ID + "/email/sending/send", {
+      method: "POST", headers: { authorization: "Bearer " + env.CF_EMAIL_TOKEN, "content-type": "application/json" },
+      body: JSON.stringify({ to, from: { address: from, name: "Encárgalo" }, subject, text, html }),
+    });
+    const t = await r.text();
+    return r.ok ? { ok: true, detail: "cloudflare → " + to } : { ok: false, detail: "cloudflare " + r.status + " " + t.slice(0, 200) };
+  }
+  return { ok: false, detail: "aucun service d'e-mail configuré" };
+}
+
+async function mailClient(env, db, o, kind, origin) {
+  if (!o.email) return;
+  const M = MAIL[LANGS.includes(o.lang) ? o.lang : "es"];
+  const [subject, ...body] = M[kind](o);
+  const url = orderUrl(siteOrigin(env, origin), o);
+  const first = String(o.name || "").split(/\s+/)[0] || "";
+  const extra = o.client_msg && kind !== "created" ? [M.msg + " " + o.client_msg] : [];
+  const text = [M.hi(first), "", ...body, ...extra, "", M.follow, url, "", M.sign].join("\n");
+  const html = '<div style="font-family:Georgia,serif;font-size:26px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 24px">Encárgalo</div>' +
+    '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111;max-width:560px">' +
+    "<p>" + esc(M.hi(first)) + "</p>" + body.map((l) => "<p>" + esc(l) + "</p>").join("") + extra.map((l) => '<p style="border-left:2px solid #111;padding-left:12px">' + esc(l) + "</p>").join("") +
+    '<p style="margin:28px 0"><a href="' + esc(url) + '" style="background:#111;color:#fff;padding:14px 22px;text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:12px">' + esc(o.number) + " · " + esc(ST[o.lang] ? ST[o.lang][o.status] : o.status) + "</a></p>" +
+    '<p style="color:#8d8d8d;font-size:12px">' + esc(M.sign) + "</p></div>";
+  const r = await sendMail(env, o.email, subject, text, html).catch((e) => ({ ok: false, detail: String(e && e.message || e) }));
+  await event(db, o.number, r.ok ? "mail" : "mail_fail", kind + " · " + r.detail);
+}
+async function mailAdmin(env, db, o, title, origin) {
+  const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
+  const dash = siteOrigin(env, origin) + "/encargalo/gestion/#" + o.number;
+  const lines = [title, "", "Client : " + o.name + " · WhatsApp " + o.whatsapp + (o.email ? " · " + o.email : ""), "Article : " + (o.link || "—"), "Détails : " + (o.notes || "—"),
+    "Prix boutique : US$" + o.price + " × " + o.qty + " · " + o.lbs + " lb", "Total : " + rd(o.total) + " · " + (o.delivery === "home" ? "livraison : " + o.address : "retrait"), "", "Tableau de bord : " + dash];
+  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + lines.map((l) => esc(l)).join("<br>") + "</div>";
+  const r = await sendMail(env, to, title + " · " + o.number, lines.join("\n"), html).catch((e) => ({ ok: false, detail: String(e && e.message || e) }));
+  await event(db, o.number, r.ok ? "mail" : "mail_fail", "admin · " + r.detail);
+}
+
+// ---------- Statuts ----------
+async function setStatus(ctx, o, to, extra = {}, by = "admin") {
+  const { env } = ctx; const db = env.DB;
+  const hist = JSON.parse(o.history || "[]");
+  hist.push({ s: to, at: now(), by });
+  const fields = { status: to, history: JSON.stringify(hist), updated_at: now(), ...extra };
+  const keys = Object.keys(fields);
+  await db.prepare("UPDATE enc_orders SET " + keys.map((k) => k + " = ?").join(", ") + " WHERE number = ?").bind(...keys.map((k) => fields[k]), o.number).run();
+  await event(db, o.number, "status", to + (extra.pay_method ? " · " + extra.pay_method : "") + " · " + by);
+  const fresh = { ...o, ...fields };
+  const jobs = mailClient(env, db, fresh, to, ctx.origin).then(() => (to === "paid" && by !== "admin" ? mailAdmin(env, db, fresh, "Paiement reçu (" + (extra.pay_method || "") + ") — à acheter", ctx.origin) : null));
+  if (ctx.waitUntil) ctx.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
+  return fresh;
+}
+
+function publicView(o, env) {
+  const hist = JSON.parse(o.history || "[]");
+  const fee = Number(env.ENC_PAYPAL_FEE_PCT) || 0;
+  const confirmed = !!o.confirmed_at;
+  const payable = confirmed && o.status === "received";
+  return {
+    number: o.number, status: o.status, steps: STEPS, history: hist, created_at: o.created_at, lang: o.lang,
+    name: String(o.name).split(/\s+/)[0], link: o.link, notes: o.notes, price: o.price, qty: o.qty, lbs: o.lbs, delivery: o.delivery,
+    address: o.address, lines: { goods: o.goods_rd, courier: o.courier_rd, fee: o.fee_rd, delivery: o.delivery_rd }, estimate: o.estimate, total: o.total, over: !!o.over,
+    adjusted: confirmed && o.total !== o.estimate, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
+    pay: payable ? {
+      paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), usd: (Math.ceil((o.total / CFG.rate) * (1 + fee) * 100) / 100).toFixed(2),
+      bank: env.ENC_BANK_INFO ? String(env.ENC_BANK_INFO) : null, receipt: o.receipt_at ? "pending" : null,
+    } : null,
+  };
+}
+
+// ---------- PayPal ----------
+const ppBase = (env) => env.PAYPAL_API || (env.PAYPAL_ENV === "live" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com");
+async function ppToken(env) {
+  const r = await fetch(ppBase(env) + "/v1/oauth2/token", {
+    method: "POST", headers: { authorization: "Basic " + btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_SECRET), "content-type": "application/x-www-form-urlencoded" },
+    body: "grant_type=client_credentials",
+  });
+  if (!r.ok) throw new Error("paypal_auth " + r.status);
+  return (await r.json()).access_token;
+}
+async function pp(env, token, path, method = "GET", bodyObj, extraHeaders = {}) {
+  const r = await fetch(ppBase(env) + path, { method, headers: { authorization: "Bearer " + token, "content-type": "application/json", ...extraHeaders }, body: bodyObj ? JSON.stringify(bodyObj) : undefined });
+  let data = null; try { data = await r.json(); } catch (e) {}
+  return { status: r.status, ok: r.ok, data };
+}
+// Capture (idempotente) puis passage en « payée » si tout concorde.
+async function ppSettle(ctx, ppOrderId) {
+  const { env } = ctx; const db = env.DB;
+  const token = await ppToken(env);
+  let r = await pp(env, token, "/v2/checkout/orders/" + encodeURIComponent(ppOrderId) + "/capture", "POST", {}, { "PayPal-Request-Id": "cap-" + ppOrderId });
+  if (!r.ok) r = await pp(env, token, "/v2/checkout/orders/" + encodeURIComponent(ppOrderId));
+  const d = r.data || {};
+  const unit = (d.purchase_units || [])[0] || {};
+  const cap = ((unit.payments || {}).captures || [])[0];
+  const number = unit.custom_id || unit.reference_id || (cap && cap.custom_id);
+  if (!number) return { ok: false, why: "no_reference" };
+  const o = await getOrder(db, number);
+  if (!o) return { ok: false, why: "unknown_order" };
+  if (!cap || cap.status !== "COMPLETED") { await event(db, number, "paypal_pending", (cap && cap.status) || d.status || r.status); return { ok: false, why: "not_completed", o }; }
+  const amount = cap.amount || {};
+  if (amount.currency_code !== "USD" || Number(amount.value) + 0.001 < Number(o.pay_usd || 0)) { await event(db, number, "paypal_mismatch", amount.currency_code + " " + amount.value + " vs " + o.pay_usd); return { ok: false, why: "amount", o }; }
+  if (o.status !== "received") return { ok: true, o, already: true };
+  const fresh = await setStatus(ctx, o, "paid", { paid_at: now(), pay_method: "paypal", pay_ref: cap.id, receipt_at: null }, "paypal");
+  await db.prepare("DELETE FROM enc_receipts WHERE number = ?").bind(number).run();
+  return { ok: true, o: fresh };
+}
+
+// ---------- Utilitaires ----------
+function sniff(b) {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "image/webp";
+  if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return "application/pdf";
+  return null;
+}
+function b64bytes(s) { const bin = atob(s); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+async function body(req) { try { const b = await req.json(); return b && typeof b === "object" ? b : null; } catch (e) { return null; } }
+const csvCell = (v) => { const s = String(v == null ? "" : v); return /[",;\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"' : s; };
+// Jour en cours à Saint-Domingue (UTC-4, sans heure d'été).
+const sdDayStart = (daysAgo = 0) => { const t = new Date(Date.now() - 4 * 3600e3); t.setUTCHours(0, 0, 0, 0); return new Date(t.getTime() + 4 * 3600e3 - daysAgo * 864e5).toISOString(); };
+
+async function summary(db, since) {
+  const ev = (await db.prepare("SELECT kind, number, detail, at FROM enc_events WHERE at >= ? AND kind IN ('created','status','receipt') ORDER BY at").bind(since).all()).results;
+  const created = ev.filter((e) => e.kind === "created").map((e) => e.number);
+  const paid = ev.filter((e) => e.kind === "status" && e.detail.startsWith("paid")).map((e) => e.number);
+  const arrived = ev.filter((e) => e.kind === "status" && /^(miami|santo_domingo)/.test(e.detail)).map((e) => e.number + " " + e.detail.split(" ")[0]);
+  const receipts = ev.filter((e) => e.kind === "receipt").map((e) => e.number);
+  const open = (await db.prepare("SELECT status, COUNT(*) n FROM enc_orders WHERE status NOT IN ('delivered','cancelled') GROUP BY status").all()).results;
+  const toConfirm = (await db.prepare("SELECT COUNT(*) n FROM enc_orders WHERE status = 'received' AND confirmed_at IS NULL").first()).n;
+  return { since, created, paid, arrived, receipts, open, toConfirm };
+}
+
+// ---------- Routeur ----------
+export async function onRequest(ctx) {
+  const { request: req, env, params } = ctx;
+  const db = env.DB;
+  if (!db) return fail("not_configured", 503);
+  const url = new URL(req.url);
+  const path = (Array.isArray(params.path) ? params.path : [params.path]).filter(Boolean).join("/");
+  const method = req.method;
+  const c = { env, waitUntil: ctx.waitUntil ? ctx.waitUntil.bind(ctx) : null, origin: url.origin };
+  const ip = (await sha256("enc:" + (req.headers.get("cf-connecting-ip") || "local"))).slice(0, 24);
+
+  // Le webhook PayPal arrive sans en-tête Origin ; tout le reste en POST doit venir du site.
+  if (method !== "GET" && path !== "paypal/webhook") {
+    const origin = req.headers.get("origin");
+    if (!origin || new URL(origin).host !== url.host) return fail("bad_origin", 403);
+  }
+
+  try {
+    await ensure(db);
+
+    // ---------- Nouvelle commande ----------
+    if (path === "order" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      const lang = LANGS.includes(b.lang) ? b.lang : "es";
+      const name = str(b.name, 100), whatsapp = str(b.whatsapp, 40), email = str(b.email, 254).toLowerCase();
+      let link = str(b.link, 800);
+      if (link && !/^https?:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(link)) return fail("bad_link");
+      const notes = str(b.notes, 400);
+      const price = Math.round(Math.min(100000, Math.max(0, Number(b.price) || 0)) * 100) / 100;
+      const qty = Math.min(20, Math.max(1, Math.round(Number(b.qty) || 1)));
+      const lb = Math.round(Math.min(500, Math.max(0.1, Number(b.lb) || 1)) * 10) / 10;
+      const delivery = b.delivery === "pickup" ? "pickup" : "home";
+      const address = delivery === "home" ? str(b.address, 300) : "";
+      const errs = [];
+      if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
+      if (digits(whatsapp).length < 7) errs.push("whatsapp");
+      if (email && !validEmail(email)) errs.push("email");
+      if (!link) errs.push("link");
+      if (!(price > 0)) errs.push("price");
+      if (delivery === "home" && address.length < 5) errs.push("address");
+      if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
+      if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
+      const q = quote(price, qty, lb, delivery === "home" ? CFG.delivery : 0);
+      const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
+      const t = now();
+      const hist = JSON.stringify([{ s: "received", at: t, by: "client" }]);
+      let row = null;
+      for (let i = 0; i < 3 && !row; i++) {
+        try {
+          row = await db.prepare(`INSERT INTO enc_orders (seq, number, akey, lang, name, whatsapp, email, link, notes, price, qty, lb, lbs, delivery, address,
+            goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at)
+            SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
+            RETURNING *`).bind(akey, lang, name, whatsapp, email, link, notes, price, qty, lb, q.lbs, delivery, address,
+            q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t).first();
+        } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
+      }
+      if (!row) return fail("server_busy", 503);
+      await event(db, row.number, "created", rd(row.total) + " · " + name);
+      const jobs = mailClient(env, db, row, "created", url.origin).then(() => mailAdmin(env, db, row, "Nouvelle commande Encárgalo", url.origin));
+      if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
+      return json({ ok: true, number: row.number, key: row.akey, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
+    }
+
+    // ---------- Retrouver sa commande (numéro + e-mail ou WhatsApp) ----------
+    if (path === "lookup" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      if (await limited(db, "enc-look:" + ip, 20, 900)) return fail("too_many", 429);
+      const n = normNum(b.number), contact = str(b.contact, 254).toLowerCase();
+      const o = n ? await getOrder(db, n) : null;
+      const d = digits(contact), w = o ? digits(o.whatsapp) : "";
+      const ok = o && contact && ((o.email && contact === o.email) || (d.length >= 7 && w.length >= 7 && d.slice(-7) === w.slice(-7)));
+      if (!ok) return fail("not_found", 404);
+      return json({ ok: true, number: o.number, key: o.akey });
+    }
+
+    // ---------- Page « Mi pedido » ----------
+    const pub = /^order\/(EN-\d{4,7})(?:\/(receipt|paypal))?$/.exec(path);
+    if (pub) {
+      const o = await getOrder(db, pub[1]);
+      let key = url.searchParams.get("k") || "";
+      let b = null;
+      if (method === "POST") { b = await body(req); key = b && b.k; }
+      if (!o || typeof key !== "string" || key.length !== o.akey.length || key !== o.akey) return fail("not_found", 404);
+      if (!pub[2] && method === "GET") return json({ ok: true, order: publicView(o, env) });
+
+      if (pub[2] === "receipt" && method === "POST") {
+        if (!o.confirmed_at || o.status !== "received") return fail("not_payable", 409);
+        if (await limited(db, "enc-rcpt:" + o.number, 8, 86400)) return fail("too_many", 429);
+        const m = /^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(typeof b.data === "string" ? b.data : "");
+        if (!m) return fail("bad_file");
+        if (m[2].length > 1400000) return fail("file_too_big", 413);
+        let bytes; try { bytes = b64bytes(m[2]); } catch (e) { return fail("bad_file"); }
+        const mime = sniff(bytes); if (!mime) return fail("bad_file");
+        await db.batch([
+          db.prepare("INSERT INTO enc_receipts (number, mime, b64, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(number) DO UPDATE SET mime = excluded.mime, b64 = excluded.b64, created_at = excluded.created_at").bind(o.number, mime, m[2], now()),
+          db.prepare("UPDATE enc_orders SET receipt_at = ?, updated_at = ? WHERE number = ?").bind(now(), now(), o.number),
+        ]);
+        await event(db, o.number, "receipt", mime);
+        const job = mailAdmin(env, db, o, "Reçu de virement à valider", url.origin);
+        if (c.waitUntil) c.waitUntil(job.catch(() => {})); else await job.catch(() => {});
+        return json({ ok: true });
+      }
+
+      if (pub[2] === "paypal" && method === "POST") {
+        if (!o.confirmed_at || o.status !== "received") return fail("not_payable", 409);
+        if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET) return fail("paypal_off", 503);
+        if (await limited(db, "enc-pp:" + o.number, 20, 86400)) return fail("too_many", 429);
+        const usd = publicView(o, env).pay.usd;
+        const token = await ppToken(env);
+        const back = url.origin + "/encargalo/api/paypal/return?n=" + o.number + "&k=" + o.akey;
+        const locale = { es: "es-DO", fr: "fr-FR", en: "en-US" }[o.lang] || "es-DO";
+        const r = await pp(env, token, "/v2/checkout/orders", "POST", {
+          intent: "CAPTURE",
+          purchase_units: [{ reference_id: o.number, custom_id: o.number, description: ("Encárgalo " + o.number).slice(0, 127), amount: { currency_code: "USD", value: usd } }],
+          payment_source: { paypal: { experience_context: { brand_name: "Encárgalo", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING", locale, return_url: back, cancel_url: url.origin + "/encargalo/pedido/?n=" + o.number + "&k=" + o.akey + "&pago=cancelado" } } },
+        }, { "PayPal-Request-Id": "ord-" + o.number + "-" + usd + "-" + Math.floor(Date.now() / 600000) });
+        if (!r.ok) { await event(db, o.number, "paypal_error", r.status + " " + JSON.stringify(r.data || {}).slice(0, 200)); return fail("paypal_error", 502); }
+        const link = ((r.data.links || []).find((l) => l.rel === "payer-action" || l.rel === "approve") || {}).href;
+        if (!link || !/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(link) && !env.PAYPAL_API) return fail("paypal_error", 502);
+        await db.prepare("UPDATE enc_orders SET pay_ref = ?, pay_usd = ?, updated_at = ? WHERE number = ?").bind(r.data.id, usd, now(), o.number).run();
+        await event(db, o.number, "paypal_start", "US$" + usd + " · " + r.data.id);
+        return json({ ok: true, approve: link });
+      }
+      return fail("not_found", 404);
+    }
+
+    // ---------- Retour de PayPal après validation par le client ----------
+    if (path === "paypal/return" && method === "GET") {
+      const n = normNum(url.searchParams.get("n")), k = url.searchParams.get("k") || "", tok = str(url.searchParams.get("token") || "", 64);
+      const o = n ? await getOrder(db, n) : null;
+      const page = (q) => Response.redirect(url.origin + "/encargalo/pedido/?n=" + n + "&k=" + encodeURIComponent(k) + q, 302);
+      if (!o || k !== o.akey) return Response.redirect(url.origin + "/encargalo/pedido/", 302);
+      if (!tok || tok !== o.pay_ref) return page("&pago=error");
+      const r = await ppSettle(c, tok).catch((e) => ({ ok: false, why: String(e && e.message || e) }));
+      if (!r.ok) await event(db, n, "paypal_return_fail", r.why);
+      return page(r.ok ? "&pago=ok" : "&pago=pendiente");
+    }
+
+    // ---------- Webhook PayPal (signature vérifiée par PayPal) ----------
+    if (path === "paypal/webhook" && method === "POST") {
+      if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET || !env.PAYPAL_WEBHOOK_ID) return fail("paypal_off", 503);
+      const raw = await req.text();
+      if (raw.length > 100000) return fail("too_big", 413);
+      let evt; try { evt = JSON.parse(raw); } catch (e) { return fail("bad_request"); }
+      const h = (n) => req.headers.get(n) || "";
+      const token = await ppToken(env);
+      const v = await pp(env, token, "/v1/notifications/verify-webhook-signature", "POST", {
+        auth_algo: h("paypal-auth-algo"), cert_url: h("paypal-cert-url"), transmission_id: h("paypal-transmission-id"),
+        transmission_sig: h("paypal-transmission-sig"), transmission_time: h("paypal-transmission-time"), webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: evt,
+      });
+      if (!v.ok || !v.data || v.data.verification_status !== "SUCCESS") return fail("bad_signature", 400);
+      const res = evt.resource || {};
+      let ppOrderId = null;
+      if (evt.event_type === "CHECKOUT.ORDER.APPROVED") ppOrderId = res.id;
+      if (evt.event_type === "PAYMENT.CAPTURE.COMPLETED") ppOrderId = ((res.supplementary_data || {}).related_ids || {}).order_id;
+      if (ppOrderId) {
+        const r = await ppSettle(c, ppOrderId).catch((e) => ({ ok: false, why: String(e && e.message || e) }));
+        if (!r.ok && r.o) await event(db, r.o.number, "paypal_webhook_fail", r.why);
+      }
+      return json({ ok: true });
+    }
+
+    // ---------- Tableau de bord (session admin) ----------
+    if (path.startsWith("admin/")) {
+      if (!(await isAdmin(db, req))) return fail("login_required", 401);
+
+      if (path === "admin/orders" && method === "GET") {
+        const rows = (await db.prepare("SELECT o.*, (SELECT COUNT(*) FROM enc_receipts r WHERE r.number = o.number) AS has_receipt FROM enc_orders o ORDER BY o.seq DESC LIMIT 1000").all()).results;
+        const mails = (await db.prepare("SELECT number, kind, detail, at FROM enc_events WHERE kind IN ('mail_fail','paypal_error','paypal_mismatch','paypal_webhook_fail','paypal_return_fail') ORDER BY at DESC LIMIT 10").all()).results;
+        return json({
+          ok: true, orders: rows.map((o) => ({ ...o, history: JSON.parse(o.history || "[]") })), steps: STEPS, miami: MIAMI, cfg: CFG,
+          today: await summary(db, sdDayStart(0)), problems: mails,
+          setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!env.ENC_BANK_INFO,
+            mail: env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
+        });
+      }
+      if (path === "admin/summary" && method === "GET") return json({ ok: true, ...(await summary(db, url.searchParams.get("since") || sdDayStart(1))) });
+
+      if (path === "admin/receipt" && method === "GET") {
+        const r = await db.prepare("SELECT mime, b64 FROM enc_receipts WHERE number = ?").bind(normNum(url.searchParams.get("n"))).first();
+        if (!r) return fail("not_found", 404);
+        return new Response(b64bytes(r.b64), { headers: { "content-type": r.mime, "cache-control": "no-store", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'", "content-disposition": "inline" } });
+      }
+
+      if (path === "admin/export.csv" && method === "GET") {
+        const rows = (await db.prepare("SELECT * FROM enc_orders ORDER BY seq").all()).results;
+        const cols = ["number", "created_at", "status", "name", "whatsapp", "email", "link", "notes", "price", "qty", "lbs", "delivery", "address", "goods_rd", "courier_rd", "fee_rd", "delivery_rd", "estimate", "total", "confirmed_at", "paid_at", "pay_method", "pay_ref", "pay_usd", "tracking", "client_msg", "admin_note"];
+        const csv = "﻿" + [cols.join(";"), ...rows.map((r) => cols.map((k) => csvCell(r[k])).join(";"))].join("\r\n");
+        return new Response(csv, { headers: { "content-type": "text/csv; charset=utf-8", "cache-control": "no-store", "content-disposition": 'attachment; filename="encargalo-commandes-' + now().slice(0, 10) + '.csv"' } });
+      }
+
+      if (path === "admin/action" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        const o = await getOrder(db, normNum(b.number));
+        if (!o) return fail("not_found", 404);
+        const a = b.action;
+        if (a === "confirm") {
+          if (o.status !== "received") return fail("bad_state", 409);
+          const total = b.total == null || b.total === "" ? o.total : Math.round(Number(b.total));
+          if (!(total > 0) || total > 10000000) return fail("bad_total");
+          const msg = b.client_msg !== undefined ? str(b.client_msg, 600) : o.client_msg;
+          await db.prepare("UPDATE enc_orders SET total = ?, client_msg = ?, confirmed_at = ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ?").bind(total, msg, now(), now(), o.number).run();
+          await event(db, o.number, "confirmed", rd(total));
+          const fresh = { ...o, total, client_msg: msg, confirmed_at: now() };
+          const job = mailClient(env, db, fresh, "confirmed", url.origin);
+          if (c.waitUntil) c.waitUntil(job.catch(() => {})); else await job.catch(() => {});
+          return json({ ok: true });
+        }
+        if (a === "status") {
+          if (!ALL.includes(b.to) || b.to === o.status) return fail("bad_status");
+          const extra = {};
+          if (b.to === "paid" && !o.paid_at) { extra.paid_at = now(); extra.pay_method = o.pay_method || "manuel"; }
+          await setStatus(c, o, b.to, extra, "admin");
+          return json({ ok: true });
+        }
+        if (a === "receipt_ok" || a === "receipt_no") {
+          if (!o.receipt_at) return fail("no_receipt", 409);
+          await db.prepare("DELETE FROM enc_receipts WHERE number = ?").bind(o.number).run();
+          if (a === "receipt_ok") {
+            if (o.status !== "received") return fail("bad_state", 409);
+            await setStatus(c, o, "paid", { paid_at: now(), pay_method: "virement", receipt_at: null }, "admin");
+          } else {
+            await db.prepare("UPDATE enc_orders SET receipt_at = NULL, updated_at = ? WHERE number = ?").bind(now(), o.number).run();
+            await event(db, o.number, "receipt_rejected");
+            const job = mailClient(env, db, o, "receipt_no", url.origin);
+            if (c.waitUntil) c.waitUntil(job.catch(() => {})); else await job.catch(() => {});
+          }
+          return json({ ok: true });
+        }
+        if (a === "save") {
+          await db.prepare("UPDATE enc_orders SET tracking = ?, admin_note = ?, client_msg = ?, updated_at = ? WHERE number = ?")
+            .bind(b.tracking !== undefined ? str(b.tracking, 120) : o.tracking, b.admin_note !== undefined ? str(b.admin_note, 1000) : o.admin_note, b.client_msg !== undefined ? str(b.client_msg, 600) : o.client_msg, now(), o.number).run();
+          return json({ ok: true });
+        }
+        if (a === "delete") {
+          if (o.status !== "cancelled") return fail("cancel_first", 409);
+          await db.batch([db.prepare("DELETE FROM enc_receipts WHERE number = ?").bind(o.number), db.prepare("DELETE FROM enc_orders WHERE number = ?").bind(o.number), db.prepare("DELETE FROM enc_events WHERE number = ?").bind(o.number)]);
+          return json({ ok: true });
+        }
+        return fail("bad_action");
+      }
+    }
+    return fail("not_found", 404);
+  } catch (e) {
+    try { await event(db, "-", "error", path + " · " + String(e && e.message || e)); } catch (x) {}
+    return fail("server_error", 500);
+  }
+}
