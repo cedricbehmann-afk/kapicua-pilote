@@ -39,8 +39,9 @@ const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
 function quote(price, qty, lb, del) {
   const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
   const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
-  const fee = Math.max(CFG.feeMin, goods * CFG.feePct);
-  return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: Math.round(fee), del, total: Math.ceil((goods + courier + fee + del) / 50) * 50, over: sub > CFG.deMinimis };
+  const fee0 = Math.max(CFG.feeMin, goods * CFG.feePct), total = Math.ceil((goods + courier + fee0 + del) / 50) * 50;
+  // L'arrondi à 50 va dans le service : les lignes tombent juste sur le total
+  return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: total - Math.round(goods) - Math.round(courier) - del, del, total, over: sub > CFG.deMinimis };
 }
 
 // ---------- Base ----------
