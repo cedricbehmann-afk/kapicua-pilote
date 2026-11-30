@@ -2,7 +2,7 @@
 // Base D1 liée sous le nom DB (voir wrangler.toml). Mots de passe : PBKDF2-SHA256, 100 000 itérations.
 
 const SITES = ["kapicua", "encargalo"];
-const LANGS = ["fr", "en", "es"];
+const LANGS = ["fr", "en", "es", "pt", "it", "de"];
 const SESSION_DAYS = 30;
 const ADMIN_SALT = "0dbe051502294bbb51f3401dd920219c";
 const ADMIN_HASH = "8a825bfe86b0a818c2164b4240f422adff09778f53fff91f2ca30adfb6303f4e";
@@ -120,7 +120,7 @@ const BRIEF_TEXT = { nom: 120, activite: 80, slogan: 160, description: 3000, cli
   raison_sociale: 160, siret: 40, rappel: 120, notes: 3000, droits: 5 };
 const BRIEF_LISTS = {
   fonctions: ["reservations", "rdv", "click", "boutique", "devis", "galerie", "avis", "evenements", "menu", "newsletter", "livraison", "acces"],
-  langues: ["fr", "en", "es"],
+  langues: ["fr", "en", "es", "pt", "it", "de"],
 };
 const MAX_FILES = 15;
 function cleanBrief(d) {
