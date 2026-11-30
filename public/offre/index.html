@@ -850,7 +850,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
    <div><b><span lang="fr">À votre nom</span><span lang="en">In your name</span><span lang="es">A su nombre</span><span lang="pt">Em seu nome</span><span lang="it">A suo nome</span><span lang="de">Auf Ihren Namen</span></b><span lang="fr">Le site vous appartient.</span><span lang="en">The site belongs to you.</span><span lang="es">El sitio es suyo.</span><span lang="pt">O site pertence-lhe.</span><span lang="it">Il sito è suo.</span><span lang="de">Die Website gehört Ihnen.</span></div>
    <div><b><span lang="fr">Un interlocuteur</span><span lang="en">One contact</span><span lang="es">Un interlocutor</span><span lang="pt">Um interlocutor</span><span lang="it">Un unico referente</span><span lang="de">Ein Ansprechpartner</span></b><span lang="fr">Par e-mail ou WhatsApp.</span><span lang="en">By email or WhatsApp.</span><span lang="es">Por correo o WhatsApp.</span><span lang="pt">Por e-mail ou WhatsApp.</span><span lang="it">Via e-mail o WhatsApp.</span><span lang="de">Per E-Mail oder WhatsApp.</span></div>
   </div>
-  <p class="pnote pxnote" id="pxnote" hidden><span lang="fr">≈ Conversion indicative. Le règlement se fait en euros.</span><span lang="en">≈ Indicative conversion. Payment is made in euros.</span><span lang="es">≈ Conversión indicativa. El pago se realiza en euros.</span><span lang="pt">≈ Conversão indicativa. O pagamento é feito em euros.</span><span lang="it">≈ Conversione indicativa. Il pagamento avviene in euro.</span><span lang="de">≈ Unverbindliche Umrechnung. Die Zahlung erfolgt in Euro.</span></p>
+  <p class="pnote pxnote" id="pxnote" hidden><span lang="fr">Prix arrondis dans votre monnaie. Le règlement se fait en euros.</span><span lang="en">Prices rounded in your currency. Payment is made in euros.</span><span lang="es">Precios redondeados en su moneda. El pago se realiza en euros.</span><span lang="pt">Preços arredondados na sua moeda. O pagamento é feito em euros.</span><span lang="it">Prezzi arrotondati nella sua valuta. Il pagamento avviene in euro.</span><span lang="de">Gerundete Preise in Ihrer Währung. Die Zahlung erfolgt in Euro.</span></p>
   <p class="pnote"><span lang="fr">Les paiements par carte passent par la page sécurisée de PayPal. Nous ne voyons ni ne conservons vos numéros de carte.</span><span lang="en">Card payments go through PayPal's secure page. We never see or keep your card details.</span><span lang="es">Los pagos con tarjeta pasan por la página segura de PayPal. Nunca vemos ni guardamos los datos de su tarjeta.</span><span lang="pt">Os pagamentos com cartão passam pela página segura do PayPal. Nunca vemos nem guardamos os dados do seu cartão.</span><span lang="it">I pagamenti con carta passano dalla pagina sicura di PayPal. Non vediamo né conserviamo mai i dati della sua carta.</span><span lang="de">Kartenzahlungen laufen über die sichere Seite von PayPal. Wir sehen und speichern Ihre Kartendaten nie.</span></p>
  </div>
 </section>
@@ -1223,7 +1223,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   var SYM = { EUR: "€", USD: "US$", GBP: "£", CAD: "CA$", CHF: "CHF ", DOP: "RD$", BRL: "R$" };
   var LOC = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT", it: "it-IT", de: "de-DE" };
   var CUR = "EUR";
-  function rnd(v) { return v < 100 ? Math.round(v) : v < 10000 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100; }
+  function rnd(v) { return v < 100 ? Math.round(v) : v < 1000 ? Math.round(v / 10) * 10 : v < 10000 ? Math.round(v / 50) * 50 : Math.round(v / 1000) * 1000; }
   function esc2(x) { return String(x).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
   function paintPx() {
     $$(".px").forEach(function (el) {
@@ -1231,7 +1231,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
       if (CUR === "EUR") { el.textContent = el.getAttribute("data-o"); return; }
       var e = +el.getAttribute("data-eur"), v = e === 145 ? rnd(290 * RATE[CUR]) / 2 : rnd(e * RATE[CUR]);
       var num = v.toLocaleString(CUR === "DOP" ? "es-DO" : CUR === "BRL" ? "pt-BR" : (LOC[L] || "fr-FR"));
-      el.innerHTML = '<i class="pxa">≈ ' + esc2(SYM[CUR].trim()) + '</i>' + (SYM[CUR].length > 3 ? " " : "") + esc2(num);
+      el.innerHTML = '<i class="pxa">' + esc2(SYM[CUR].trim()) + '</i>' + (SYM[CUR].length > 3 ? " " : "") + esc2(num);
     });
     var n = $("#pxnote"); if (n) n.hidden = CUR === "EUR";
     $$("#lpop button[data-c]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === CUR); });
