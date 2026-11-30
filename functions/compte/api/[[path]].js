@@ -81,8 +81,12 @@ function publicUser(u) {
   return { email: u.email, name: u.name, company: u.company, phone: u.phone, lang: u.lang, newsletter: !!u.newsletter, created_at: u.created_at };
 }
 function meaningful(v) {
-  const letters = String(v || "").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
-  if (letters.length < 2 || /^(.)\1+$/i.test(letters)) return false;
+  if (/^[A-Z0-9&.' -]{2,8}$/.test(String(v || "").trim()) && /[A-Z]{2}/.test(String(v))) return true;
+  const letters = String(v || "").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "").toLowerCase();
+  if (letters.length < 2 || /^(.)\1+$/.test(letters)) return false;
+  if (!/[aeiouyàâäéèêëîïôöùûüÿáíóú]/.test(letters)) return false;
+  if (letters.length >= 4 && /^(.{1,3})\1+.{0,2}$/.test(letters)) return false;
+  if (letters.length >= 5 && new Set(letters).size <= 2) return false;
   return !/^(test|essai|prueba|asdf|qwerty|azerty|na|nd|none|aucun|aucune|rien|nada|ninguno|ninguna|xx+|abc)$/i.test(letters);
 }
 function cleanRequest(site, kind, d) {
@@ -161,7 +165,15 @@ async function body(req) {
 
 // Prévient Cédric par e-mail à chaque nouvelle demande (Cloudflare Email Service, API REST).
 // Réglages Cloudflare Pages : CF_EMAIL_TOKEN (secret), CF_ACCOUNT_ID, et en option NOTIF_TO / NOTIF_FROM.
+async function notifLog(db, ok, detail) {
+  try {
+    await db.prepare("CREATE TABLE IF NOT EXISTS notif_log (at TEXT, ok INTEGER, detail TEXT)").run();
+    await db.prepare("INSERT INTO notif_log (at, ok, detail) VALUES (?, ?, ?)").bind(new Date().toISOString(), ok ? 1 : 0, String(detail || "").slice(0, 400)).run();
+  } catch (e) {}
+}
 async function notify(env, site, kind, d, u, origin) {
+  const miss = ["CF_EMAIL_TOKEN", "CF_ACCOUNT_ID"].filter((k) => !env[k]);
+  if (miss.length) return { ok: false, detail: "non configuré : variable(s) absente(s) dans Cloudflare Pages : " + miss.join(", ") };
   const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
   const from = env.NOTIF_FROM || "demandes@kapicua.company";
   const label = site === "kapicua" ? (kind === "pilote" ? "Demande de site pilote" : "Demande Kapicua") : "Commande Encárgalo";
@@ -177,7 +189,8 @@ async function notify(env, site, kind, d, u, origin) {
     headers: { authorization: "Bearer " + env.CF_EMAIL_TOKEN, "content-type": "application/json" },
     body: JSON.stringify({ to, from: { address: from, name: "Kapicua" }, subject, text, html })
   });
-  if (!r.ok) console.log("notify failed", r.status, await r.text());
+  const t = await r.text();
+  return r.ok ? { ok: true, detail: "e-mail envoyé à " + to } : { ok: false, detail: "refusé par Cloudflare (" + r.status + ") : " + t.slice(0, 300) };
 }
 function escHtml(v) { return String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 
@@ -301,9 +314,11 @@ export async function onRequest(ctx) {
       const id = rid();
       await db.prepare("INSERT INTO requests (id, site, user_id, kind, data, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'new', ?, ?)")
         .bind(id, site, uid, str(b.kind, 20), JSON.stringify(data), now(), now()).run();
-      if (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID) {
+      {
         const u = await db.prepare("SELECT name, email, phone FROM users WHERE id = ?").bind(uid).first();
-        const job = notify(env, site, str(b.kind, 20), data, u || {}, url.origin).catch(() => {});
+        const job = notify(env, site, str(b.kind, 20), data, u || {}, url.origin)
+          .then((r) => notifLog(db, r.ok, r.detail))
+          .catch((e) => notifLog(db, false, "erreur : " + String(e && e.message || e)));
         if (ctx.waitUntil) ctx.waitUntil(job); else await job;
       }
       return json({ ok: true, id }, 201);
@@ -396,7 +411,9 @@ export async function onRequest(ctx) {
         const users = await db.prepare("SELECT site, email, name, company, phone, lang, newsletter, created_at FROM users ORDER BY created_at DESC LIMIT 1000").all();
         const subs = await db.prepare("SELECT site, email, lang, created_at FROM subscribers ORDER BY created_at DESC LIMIT 2000").all();
         const files = await db.prepare("SELECT id, user_id, kind, name, mime, size FROM files ORDER BY created_at").all();
-        return json({ ok: true, requests: reqs.results.map((r) => ({ ...r, data: JSON.parse(r.data) })), users: users.results, subscribers: subs.results, files: files.results, statuses: STATUSES });
+        let notif = [];
+        try { notif = (await db.prepare("SELECT at, ok, detail FROM notif_log ORDER BY at DESC LIMIT 5").all()).results; } catch (e) {}
+        return json({ ok: true, requests: reqs.results.map((r) => ({ ...r, data: JSON.parse(r.data) })), users: users.results, subscribers: subs.results, files: files.results, statuses: STATUSES, notif, notifConfigured: !!(env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID) });
       }
       if (path === "admin/request" && method === "PATCH") {
         const b = await body(req); if (!b) return fail("bad_request");

@@ -197,7 +197,7 @@
   }
   function summary(r) {
     var x = t(), d = r.data || {};
-    if (r.kind === "pilote") return '<b>' + esc(d.company) + '</b>' + (d.sector || d.city ? '<span>' + esc([d.sector, [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ")) + '</span>' : "");
+    if (r.kind === "pilote") return '<b>' + esc(d.company) + '</b>' + (d.sector || d.city ? '<span>' + esc([pfTr("sector", d.sector), [d.city, pfTr("country", d.country)].filter(Boolean).join(", ")].filter(Boolean).join(" · ")) + '</span>' : "");
     var host = ""; try { host = d.link ? new URL(d.link).hostname.replace(/^www\./, "") : ""; } catch (e) {}
     return '<b>' + esc(rd(d.total)) + '</b><span>' + esc([host, d.qty ? "× " + d.qty : "", d.lb ? d.lb + " lb" : ""].filter(Boolean).join(" · ")) + '</span>';
   }
@@ -222,9 +222,13 @@
   function pfReset() { pf = { company: (state.user && state.user.company) || "", city: "", link: "", msg: "", o: {}, sel: { sector: [], country: [], presence: [], needs: [], langs: [lang()] }, bad: "" }; }
   function meaningful(s) {
     s = String(s || "").trim();
-    var letters = s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+    if (/^[A-Z0-9&.' -]{2,8}$/.test(s) && /[A-Z]{2}/.test(s)) return true;
+    var letters = s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "").toLowerCase();
     if (letters.length < 2) return false;
-    if (/^(.)\1+$/i.test(letters)) return false;
+    if (/^(.)\1+$/.test(letters)) return false;
+    if (!/[aeiouyàâäéèêëîïôöùûüÿáíóú]/.test(letters)) return false;
+    if (letters.length >= 4 && /^(.{1,3})\1+.{0,2}$/.test(letters)) return false;
+    if (letters.length >= 5 && new Set(letters.split("")).size <= 2) return false;
     return !/^(test|essai|prueba|asdf|qwerty|azerty|na|nd|none|aucun|aucune|rien|nada|ninguno|ninguna|xx+|abc)$/i.test(letters);
   }
   function chipGroup(g, x, req) {
@@ -266,6 +270,13 @@
     var oth = document.getElementById("ks-o-" + g);
     if (oth) { var show = pf.sel[g].indexOf("other") > -1; oth.hidden = !show; if (show && !on) oth.focus(); }
     if (g === "presence") { var w = panel.querySelector(".ks-linkw"); if (w) w.hidden = !pf.sel.presence.some(function (k) { return k !== "none"; }); }
+  }
+  function pfTr(g, s) {
+    if (!s) return "";
+    var opts = PG[g].o, l = lang();
+    var one = function (t) { var o = opts.filter(function (z) { return z.fr === t; })[0]; return o ? o[l] : t; };
+    var whole = one(s); if (whole !== s) return whole;
+    return s.split(", ").map(one).join(", ");
   }
   function pfLabels(g) {
     return pf.sel[g].map(function (k) { if (k === "other") return pf.o[g] || ""; var o = PG[g].o.filter(function (z) { return z.k === k; })[0]; return o ? o.fr : ""; }).filter(Boolean);
