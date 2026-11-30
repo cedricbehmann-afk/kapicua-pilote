@@ -6,3 +6,8 @@ compatibility_date = "2025-09-01"
 binding = "DB"
 database_name = "kapicua-comptes"
 database_id = "bd7f5100-ac78-4a6f-855d-dbeb63391bbd"
+
+[vars]
+CF_ACCOUNT_ID = "acc40db7cecf4fd85a486a673df0ec80"
+NOTIF_TO = "cedric.behmann@assistant-rabe.com"
+NOTIF_FROM = "demandes@kapicua.company"
