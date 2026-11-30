@@ -320,6 +320,81 @@ section{position:relative}
 .tile p{font-size:14.5px;color:var(--soft)}
 .tile .big{font:500 64px/1 var(--serif);margin:24px 0 6px}
 @media(max-width:900px){.bento{grid-template-columns:1fr 1fr;gap:10px}.tile{grid-column:span 1;min-height:0;padding:20px 18px;border-radius:18px}.tile.w3{grid-column:span 2}.tile h3{font-size:22px;margin-top:18px}.tile p{font-size:13.5px}.tile .ico{width:36px;height:36px}.tile .big{font-size:52px;margin-top:10px}}
+
+/* Vignettes des tuiles */
+.viz{margin-bottom:auto;height:112px;border-radius:14px;background:var(--ivory);position:relative;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:8px;font:500 11px var(--sans);color:var(--ink)}
+.tile.dk .viz{background:#1c1c1c;color:#fff}
+.tile.w3 .viz{height:132px}
+.v-site{flex-direction:row;align-items:stretch;gap:12px}
+.vs-w{display:none}
+.vs-b{flex:0 0 74px;border-radius:10px;background:#2a2a2a;padding:9px 8px;display:flex;flex-direction:column;gap:5px}
+.vs-b b{height:26px;border-radius:6px;background:linear-gradient(135deg,#f0e6d6,#bda887)}
+.vs-b u{height:4px;border-radius:2px;background:#555}.vs-b u.s{width:60%}
+.vs-b em{margin-top:auto;height:12px;border-radius:5px;background:#fff}
+.vs-l{display:flex;flex-wrap:wrap;gap:6px;align-content:center}
+.vs-l span{padding:5px 9px;border-radius:999px;border:1px solid #3a3a3a;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.8);animation:lg 6s steps(1,end) infinite}
+.vs-l span:nth-child(2){animation-delay:1s}.vs-l span:nth-child(3){animation-delay:2s}.vs-l span:nth-child(4){animation-delay:3s}.vs-l span:nth-child(5){animation-delay:4s}.vs-l span:nth-child(6){animation-delay:5s}.vs-l span:nth-child(7){animation:none;border-color:transparent}
+@keyframes lg{0%{background:#fff;color:#0e0e0e;border-color:#fff}16.6%,100%{background:transparent;color:rgba(255,255,255,.8);border-color:#3a3a3a}}
+.vc-d,.vc-s{display:flex;gap:5px;flex-wrap:wrap}
+.vc-d span{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#fff;font-size:10.5px;color:var(--mute)}
+.vc-d span.on{background:var(--ink);color:#fff}
+.vc-s span{padding:5px 8px;border-radius:8px;background:#fff;font-size:10.5px}
+.vc-s span.x{text-decoration:line-through;color:#bbb;background:transparent}
+.vc-s span.on{background:var(--ink);color:#fff;animation:pul 2.4s infinite}
+@keyframes pul{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.25)}50%{box-shadow:0 0 0 5px rgba(0,0,0,0)}}
+.v-bag{background:#fff;border:1px solid var(--line)}
+.vb-t{display:flex;justify-content:space-between;font-size:12px}.vb-t span{color:var(--mute)}
+.vb-r{display:flex;gap:8px;align-items:center}.vb-r i{width:16px;height:16px;border-radius:5px;background:var(--ivory)}.vb-r u{height:5px;border-radius:3px;background:#e6e2da;flex:1}.vb-r u.s{flex:.6}
+.vb-ok{position:absolute;right:12px;bottom:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.v-bars{flex-direction:row;align-items:flex-end;justify-content:space-between}
+.vbr{display:flex;align-items:flex-end;gap:6px;height:100%;flex:1}
+.vbr i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:#dcd7cd;transform-origin:bottom;animation:gr 1.2s var(--ease) both}
+.vbr i.on{background:var(--ink)}
+.vbr i:nth-child(2){animation-delay:.08s}.vbr i:nth-child(3){animation-delay:.16s}.vbr i:nth-child(4){animation-delay:.24s}.vbr i:nth-child(5){animation-delay:.32s}.vbr i:nth-child(6){animation-delay:.4s}
+@keyframes gr{from{transform:scaleY(.1)}}
+.v-bars .up{position:absolute;top:12px;right:12px;font-size:11px;padding:3px 8px;border-radius:999px;background:#fff}
+.vk{height:9px;border-radius:5px;background:#fff;position:relative}
+.vk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:5px;background:var(--ink)}
+.vk.low i{background:#c0392b;animation:blink 1.6s infinite}
+.vk.low b{position:absolute;right:-2px;top:-8px;width:22px;height:22px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;font-size:12px}
+@keyframes blink{50%{opacity:.45}}
+.v-stock{gap:14px;padding-right:22px}
+.v-cli{flex-direction:row;align-items:center;justify-content:space-between}
+.av{display:flex}.av i{width:34px;height:34px;border-radius:50%;margin-left:-8px;border:2px solid var(--ivory);display:grid;place-items:center;font:500 12px var(--sans);font-style:normal;background:#d9d3c7}
+.av i:first-child{margin-left:0;background:#0e0e0e;color:#fff}.av i:nth-child(2){background:#bda887;color:#fff}.av i:nth-child(3){background:#8a8a8a;color:#fff}.av i:nth-child(5){background:#fff}
+.v-cli b{font:500 34px/1 var(--serif)}
+.v-exp{flex-direction:row;align-items:center;gap:10px}
+.ex-f{width:52px;height:66px;border-radius:8px;background:#fff;border:1px solid var(--line);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10.5px}
+.ex-f::before{content:"";position:absolute;top:10px;left:9px;right:9px;height:4px;border-radius:2px;background:#e6e2da;box-shadow:0 8px 0 #e6e2da,0 16px 0 #e6e2da}
+.ex-f.b{transform:translateY(8px) rotate(4deg)}
+.ex-a{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.v-app{align-items:center}
+.ap-p{width:76px;height:118px;border-radius:16px;background:#0e0e0e;padding:16px 9px;margin-top:18px}
+.ap-g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ap-g i{aspect-ratio:1;border-radius:4px;background:#333}
+.ap-g i.k{background:#fff;color:#0e0e0e;font:600 8px var(--sans);font-style:normal;display:grid;place-items:center;animation:pul 2.4s infinite}
+.v-mic{flex-direction:row;align-items:center;gap:14px}
+.mc-b{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.mc-b svg{width:22px}
+.wv{display:flex;align-items:center;gap:4px;height:48px;flex:1}
+.wv i{flex:0 0 4px;border-radius:3px;background:var(--ink);height:20%;animation:wv 1.1s ease-in-out infinite}
+.wv i:nth-child(2n){animation-delay:.15s}.wv i:nth-child(3n){animation-delay:.3s}.wv i:nth-child(4n){animation-delay:.45s}.wv i:nth-child(5n){animation-delay:.6s}
+@keyframes wv{50%{height:90%}}
+.v-url{align-items:flex-start}
+.v-url b{font:500 52px/1 var(--serif)}
+.v-url .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#fff;font-size:12.5px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.bprog{display:none}
+@media(max-width:900px){
+ .bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:6px 24px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .bento::-webkit-scrollbar{display:none}
+ .tile,.tile.w3{flex:0 0 80%;scroll-snap-align:center;min-height:0;padding:14px 14px 22px}
+ .tile .viz,.tile.w3 .viz{height:200px;margin-bottom:6px}
+ .tile h3{margin-top:14px!important}
+ .wv{overflow:hidden}
+ .tile:hover{transform:none;box-shadow:none}
+ .bprog{display:block;height:2px;border-radius:2px;background:var(--line);margin:8px auto 0;width:120px;overflow:hidden}
+ .bprog i{display:block;height:100%;width:10%;background:var(--ink);border-radius:2px;transition:transform .2s}
+}
 /* Métiers */
 .metiers{display:grid;grid-template-columns:320px 1fr;gap:56px}
 .mlist{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)}
@@ -600,58 +675,59 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
    <h2 data-rv><span lang="fr">Un seul outil. <em>Toute l'entreprise.</em></span><span lang="en">One tool. <em>The whole business.</em></span><span lang="es">Una herramienta. <em>Toda la empresa.</em></span><span lang="pt">Uma só ferramenta. <em>Toda a empresa.</em></span><span lang="it">Un solo strumento. <em>Tutta l'azienda.</em></span><span lang="de">Ein Werkzeug. <em>Das ganze Unternehmen.</em></span></h2>
    <p class="lead" data-rv><span lang="fr">Fini les cahiers, les tableurs éparpillés et les messages perdus. Le site et la gestion parlent le même langage.</span><span lang="en">No more notebooks, scattered spreadsheets and lost messages. Your site and your management speak the same language.</span><span lang="es">Se acabaron los cuadernos, las hojas de cálculo dispersas y los mensajes perdidos. El sitio y la gestión hablan el mismo idioma.</span><span lang="pt">Acabaram-se os cadernos, as folhas de cálculo dispersas e as mensagens perdidas. O site e a gestão falam a mesma língua.</span><span lang="it">Basta quaderni, fogli di calcolo sparsi e messaggi persi. Il sito e la gestione parlano la stessa lingua.</span><span lang="de">Schluss mit Notizbüchern, verstreuten Tabellen und verlorenen Nachrichten. Website und Verwaltung sprechen dieselbe Sprache.</span></p>
   </div>
-  <div class="bento">
+  <div class="bento" id="bento">
    <div class="tile w3 dk" data-rv>
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <div class="viz v-site" aria-hidden="true"><div class="vs-w"><i></i><i></i><i></i></div><div class="vs-b"><b></b><u></u><u class="s"></u><em></em></div><div class="vs-l"><span>FR</span><span>EN</span><span>ES</span><span>PT</span><span>IT</span><span>DE</span><span>…</span></div></div>
     <h3><span lang="fr">Un site sur mesure</span><span lang="en">A bespoke website</span><span lang="es">Un sitio a medida</span><span lang="pt">Um site à medida</span><span lang="it">Un sito su misura</span><span lang="de">Eine maßgeschneiderte Website</span></h3>
     <p><span lang="fr">Vos couleurs, vos photos, vos mots. Rapide sur téléphone, pensé pour Google, dans toutes les langues de vos clients.</span><span lang="en">Your colours, photos and words. Fast on mobile, built for Google, in every language your customers speak.</span><span lang="es">Sus colores, fotos y palabras. Rápido en el teléfono, pensado para Google, en todos los idiomas de sus clientes.</span><span lang="pt">As suas cores, as suas fotos, as suas palavras. Rápido no telemóvel, pensado para o Google, em todas as línguas dos seus clientes.</span><span lang="it">I suoi colori, le sue foto, le sue parole. Veloce sul telefono, pensato per Google, in tutte le lingue dei suoi clienti.</span><span lang="de">Ihre Farben, Ihre Fotos, Ihre Worte. Schnell auf dem Handy, für Google gemacht, in allen Sprachen Ihrer Kunden.</span></p>
    </div>
    <div class="tile w3" data-rv style="--d:.08s">
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+    <div class="viz v-cal" aria-hidden="true"><div class="vc-d"><span>L</span><span>M</span><span class="on">M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="vc-s"><span>09:00</span><span class="x">10:30</span><span class="on">12:00</span><span>14:30</span><span class="x">16:00</span><span>18:30</span></div></div>
     <h3><span lang="fr">Réservations &amp; rendez-vous</span><span lang="en">Bookings &amp; appointments</span><span lang="es">Reservas y citas</span><span lang="pt">Reservas &amp; marcações</span><span lang="it">Prenotazioni &amp; appuntamenti</span><span lang="de">Buchungen &amp; Termine</span></h3>
     <p><span lang="fr">Par créneaux, jour et nuit. Chaque demande arrive dans votre espace, prête à confirmer.</span><span lang="en">By time slot, day and night. Every request lands in your back office, ready to confirm.</span><span lang="es">Por franjas, día y noche. Cada solicitud llega a su espacio, lista para confirmar.</span><span lang="pt">Por horários, dia e noite. Cada pedido chega ao seu espaço, pronto a confirmar.</span><span lang="it">Per fasce orarie, giorno e notte. Ogni richiesta arriva nel suo spazio, pronta da confermare.</span><span lang="de">Nach Zeitfenstern, Tag und Nacht. Jede Anfrage landet in Ihrem Bereich, bereit zur Bestätigung.</span></p>
    </div>
    <div class="tile" data-rv>
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>
+    <div class="viz v-bag" aria-hidden="true"><div class="vb-t"><b>#1042</b><span>18:30</span></div><div class="vb-r"><i></i><u></u></div><div class="vb-r"><i></i><u class="s"></u></div><div class="vb-ok">✓</div></div>
     <h3>Click &amp; collect</h3>
     <p><span lang="fr">Commande en ligne, retrait sur place.</span><span lang="en">Order online, pick up in store.</span><span lang="es">Pedido en línea, retiro en tienda.</span><span lang="pt">Encomenda online, levantamento no local.</span><span lang="it">Ordine online, ritiro in negozio.</span><span lang="de">Online bestellen, vor Ort abholen.</span></p>
    </div>
    <div class="tile" data-rv style="--d:.08s">
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <div class="viz v-bars" aria-hidden="true"><div class="vbr"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i class="on" style="--h:92%"></i></div><b class="up">+12 %</b></div>
     <h3><span lang="fr">Caisse &amp; résultat</span><span lang="en">Till &amp; profit</span><span lang="es">Caja y resultado</span><span lang="pt">Caixa &amp; resultado</span><span lang="it">Cassa &amp; risultato</span><span lang="de">Kasse &amp; Ergebnis</span></h3>
     <p><span lang="fr">Ventes, dépenses et résultat du mois, d'un coup d'œil.</span><span lang="en">Sales, expenses and monthly profit at a glance.</span><span lang="es">Ventas, gastos y resultado del mes, de un vistazo.</span><span lang="pt">Vendas, despesas e resultado do mês, num relance.</span><span lang="it">Vendite, spese e risultato del mese, a colpo d'occhio.</span><span lang="de">Umsätze, Ausgaben und Monatsergebnis auf einen Blick.</span></p>
    </div>
    <div class="tile" data-rv style="--d:.16s">
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div>
+    <div class="viz v-stock" aria-hidden="true"><div class="vk"><i style="--w:82%"></i></div><div class="vk"><i style="--w:64%"></i></div><div class="vk low"><i style="--w:14%"></i><b>!</b></div></div>
     <h3><span lang="fr">Stock &amp; fournisseurs</span><span lang="en">Stock &amp; suppliers</span><span lang="es">Inventario y proveedores</span><span lang="pt">Stock &amp; fornecedores</span><span lang="it">Magazzino &amp; fornitori</span><span lang="de">Bestand &amp; Lieferanten</span></h3>
     <p><span lang="fr">Une alerte avant la rupture.</span><span lang="en">An alert before you run out.</span><span lang="es">Una alerta antes de quedarse sin nada.</span><span lang="pt">Um alerta antes da rutura.</span><span lang="it">Un avviso prima che finisca.</span><span lang="de">Eine Warnung, bevor etwas ausgeht.</span></p>
    </div>
    <div class="tile" data-rv>
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.3 2.3 3.8 5"/></svg></div>
+    <div class="viz v-cli" aria-hidden="true"><div class="av"><i>A</i><i>M</i><i>J</i><i>S</i><i>+</i></div><b>248</b></div>
     <h3><span lang="fr">Fichier clients</span><span lang="en">Customer file</span><span lang="es">Fichero de clientes</span><span lang="pt">Ficheiro de clientes</span><span lang="it">Archivio clienti</span><span lang="de">Kundenkartei</span></h3>
     <p><span lang="fr">L'historique de chacun, au même endroit.</span><span lang="en">Everyone's history, in one place.</span><span lang="es">El historial de cada uno, en un solo lugar.</span><span lang="pt">O histórico de cada um, no mesmo lugar.</span><span lang="it">La storia di ognuno, in un unico posto.</span><span lang="de">Die Historie jedes Kunden an einem Ort.</span></p>
    </div>
    <div class="tile" data-rv style="--d:.08s">
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l3 3 3-3M12 10v7"/></svg></div>
+    <div class="viz v-exp" aria-hidden="true"><div class="ex-f"><span>.xlsx</span></div><div class="ex-f b"><span>.csv</span></div><div class="ex-a">↓</div></div>
     <h3><span lang="fr">Export comptable</span><span lang="en">Accountant export</span><span lang="es">Exportación contable</span><span lang="pt">Exportação contabilística</span><span lang="it">Esportazione contabile</span><span lang="de">Export für die Buchhaltung</span></h3>
     <p><span lang="fr">En fin de mois, un fichier prêt pour votre expert-comptable.</span><span lang="en">At month end, a file ready for your accountant.</span><span lang="es">A fin de mes, un archivo listo para su contador.</span><span lang="pt">No fim do mês, um ficheiro pronto para o seu contabilista.</span><span lang="it">A fine mese, un file pronto per il suo commercialista.</span><span lang="de">Am Monatsende eine Datei, fertig für Ihren Steuerberater.</span></p>
    </div>
    <div class="tile" data-rv style="--d:.16s">
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+    <div class="viz v-app" aria-hidden="true"><div class="ap-p"><div class="ap-g"><i></i><i></i><i></i><i class="k">K</i><i></i><i></i><i></i><i></i></div></div></div>
     <h3><span lang="fr">Dans votre poche</span><span lang="en">In your pocket</span><span lang="es">En su bolsillo</span><span lang="pt">No seu bolso</span><span lang="it">In tasca</span><span lang="de">In Ihrer Tasche</span></h3>
     <p><span lang="fr">L'espace s'installe comme une application.</span><span lang="en">The back office installs like an app.</span><span lang="es">El espacio se instala como una aplicación.</span><span lang="pt">O espaço instala-se como uma aplicação.</span><span lang="it">Lo spazio si installa come un'app.</span><span lang="de">Der Bereich lässt sich wie eine App installieren.</span></p>
    </div>
    <div class="tile w3" data-rv>
-    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    <div class="viz v-mic" aria-hidden="true"><div class="mc-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <h3><span lang="fr">Vous gardez la main</span><span lang="en">You stay in control</span><span lang="es">Usted tiene el control</span><span lang="pt">Mantém o controlo</span><span lang="it">Lei mantiene il controllo</span><span lang="de">Sie behalten die Kontrolle</span></h3>
     <p><span lang="fr">Horaires, carte, photos, annonces, fermeture exceptionnelle : vous modifiez tout en quelques secondes, même en dictant au micro.</span><span lang="en">Hours, menu, photos, notices, an unexpected closure: change it all in seconds, even by voice.</span><span lang="es">Horarios, carta, fotos, avisos, un cierre excepcional: lo cambia todo en segundos, incluso dictando por voz.</span><span lang="pt">Horários, menu, fotos, avisos, fecho excecional: altera tudo em segundos, até ditando ao microfone.</span><span lang="it">Orari, menù, foto, avvisi, chiusura straordinaria: modifica tutto in pochi secondi, anche dettando al microfono.</span><span lang="de">Öffnungszeiten, Karte, Fotos, Hinweise, außerplanmäßige Schließung: Sie ändern alles in Sekunden, sogar per Spracheingabe.</span></p>
    </div>
    <div class="tile w3" data-rv style="--d:.08s">
-    <p class="big">100 %</p>
-    <h3 style="margin-top:0"><span lang="fr">À votre nom</span><span lang="en">In your name</span><span lang="es">A su nombre</span><span lang="pt">Em seu nome</span><span lang="it">A suo nome</span><span lang="de">Auf Ihren Namen</span></h3>
+    <div class="viz v-url"><b>100 %</b><span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>azur-hotel.com</span></div>
+    <h3><span lang="fr">À votre nom</span><span lang="en">In your name</span><span lang="es">A su nombre</span><span lang="pt">Em seu nome</span><span lang="it">A suo nome</span><span lang="de">Auf Ihren Namen</span></h3>
     <p><span lang="fr">Nom de domaine, hébergement sécurisé (HTTPS) et données exportables à tout moment. Vous êtes libre de partir quand vous voulez.</span><span lang="en">Domain name, secure hosting (HTTPS) and data you can export anytime. You are free to leave whenever you like.</span><span lang="es">Dominio, alojamiento seguro (HTTPS) y datos exportables en cualquier momento. Es libre de irse cuando quiera.</span><span lang="pt">Nome de domínio, alojamento seguro (HTTPS) e dados exportáveis a qualquer momento. É livre de sair quando quiser.</span><span lang="it">Nome di dominio, hosting sicuro (HTTPS) e dati esportabili in qualsiasi momento. È libero di andarsene quando vuole.</span><span lang="de">Domainname, sicheres Hosting (HTTPS) und jederzeit exportierbare Daten. Sie können jederzeit gehen.</span></p>
    </div>
   </div>
+  <div class="bprog" aria-hidden="true"><i id="bprog"></i></div>
  </div>
 </section>
 
@@ -1029,6 +1105,12 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     };
   });
 
+  /* Inclus : défilement horizontal sur mobile */
+  (function () {
+    var bt = $("#bento"), bp = $("#bprog"); if (!bt || !bp) return;
+    function upd() { var m = bt.scrollWidth - bt.clientWidth; var r = m > 0 ? bt.scrollLeft / m : 0; bp.style.transform = "translateX(" + (r * 900) + "%)"; }
+    bt.addEventListener("scroll", upd, { passive: true }); upd();
+  })();
   /* ── Hero : clips des réalisations ── */
   var keys = ["rabe", "enc", "kol"], hi = 0, chosen = false;
   function heroVideos() {
