@@ -8,10 +8,10 @@
 <meta name="description" content="Compras en Estados Unidos, entregadas en Santo Domingo. Un solo precio, en pesos, todo incluido.">
 <meta property="og:title" content="Encárgalo · Santo Domingo">
 <meta property="og:description" content="Compras en Estados Unidos, entregadas en Santo Domingo. Un solo precio, en pesos, todo incluido.">
-<meta property="og:image" content="https://kapicua-pilote.pages.dev/encargalo/og.jpg">
-<link rel="canonical" href="https://kapicua-pilote.pages.dev/encargalo/">
+<meta property="og:image" content="https://kapicua.company/encargalo/og.jpg">
+<link rel="canonical" href="https://kapicua.company/encargalo/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kapicua-pilote.pages.dev/encargalo/">
+<meta property="og:url" content="https://kapicua.company/encargalo/">
 <meta property="og:locale" content="es_DO">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
@@ -158,6 +158,8 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .qv-body .meta2 strong{font:500 30px/1 "Cormorant Garamond",serif}
 .egrid figcaption .q{border-bottom:1px solid currentColor}
 @media(max-width:900px){.how .story-media{display:none}.how .st .st-img{order:-1;justify-content:flex-start;margin:0 0 10px}.how .st .st-img .big-num{font-size:96px;line-height:1;margin-bottom:6px}.how .st{padding:44px 0}}
+@media(max-width:480px){.mark{font-size:17px;letter-spacing:.16em;padding-left:.16em}.act{gap:12px}.act a,.act .ks-acc{white-space:nowrap;font-size:10px;letter-spacing:.1em}}
+@media(max-width:419px){.act>a:first-child{display:none}}
 </style>
 </head>
 <body data-site="encargalo">
@@ -377,8 +379,10 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   function quote(price, qty, lb, del) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
     const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
-    const fee = Math.max(CFG.feeMin, goodsRD * CFG.feePct);
-    return { sub, lbs, goodsRD, courierRD, fee, del, total: Math.ceil((goodsRD + courierRD + fee + del) / 50) * 50, over: sub > CFG.deMinimis };
+    const fee0 = Math.max(CFG.feeMin, goodsRD * CFG.feePct), total = Math.ceil((goodsRD + courierRD + fee0 + del) / 50) * 50;
+    /* L'arrondi à 50 va dans le service : les lignes affichées tombent juste sur le total */
+    const fee = total - Math.round(goodsRD) - Math.round(courierRD) - del;
+    return { sub, lbs, goodsRD: Math.round(goodsRD), courierRD: Math.round(courierRD), fee, del, total, over: sub > CFG.deMinimis };
   }
   /* Lien collé depuis une appli (texte + lien), ou sans https:// */
   function findLink(v) {
