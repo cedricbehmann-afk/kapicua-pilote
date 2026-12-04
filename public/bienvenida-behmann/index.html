@@ -128,7 +128,7 @@ function invMsg(inv, kind) {
   const v = villaById(inv.villa_id), c = clientById(inv.client_id);
   const lang = (c && c.lang) || "fr", name = c ? c.name.split(" ")[0] : "", villa = v ? v.name : "", tot = eur(inv.total);
   const per = fechaCorta(inv.period_from) + " – " + fechaCorta(inv.period_to);
-  const sign = D.settings.biz_owner || "Bienvenida Behmann", biz = D.settings.biz_name || "EURL Behmann Bienvenida";
+  const sign = D.settings.biz_owner || "Bienvenida Behmann", biz = D.settings.biz_name || "Bienvenida Behmann – EI";
   const T = {
     fr: { send: `Bonjour${name ? " " + name : ""},\n\nVoici la facture ${inv.number} pour ${villa} (du ${per}) : ${tot}.\n\nVous pouvez la consulter et l'imprimer ici :\n${invLink(inv)}\n\nMerci beaucoup et belle journée,\n${sign}\n${biz}`,
           rem: `Bonjour${name ? " " + name : ""},\n\nPetit rappel : la facture ${inv.number} pour ${villa} (${tot}), envoyée le ${fechaCorta(inv.sent_at || inv.date)}, n'est pas encore réglée.\n\nLa voici :\n${invLink(inv)}\n\nMerci d'avance,\n${sign}\n${biz}` },
