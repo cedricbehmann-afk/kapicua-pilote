@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Facture · Behmann Services</title>
+<title>Facture · Behmann Bienvenida</title>
 <style>
 :root{--ink:#1d2421;--soft:#5d6863;--line:#e4ded4;--brand:#0f5e5a;--bg:#f6f3ee}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -40,8 +40,8 @@ fetch("../api/invoice/public?n=" + encodeURIComponent(q.get("n") || "") + "&k=" 
   const p = document.getElementById("p");
   if (!r.ok) { p.innerHTML = "<p>Facture introuvable. Vérifiez le lien reçu.</p>"; return; }
   const i = r.invoice, b = i.biz || {}, c = i.client || {};
-  document.title = "Facture " + i.number + " · " + (b.name || "Behmann Services");
-  p.innerHTML = `<div class="top"><div><h1>${esc(b.name || "Behmann Services")}</h1><div class="muted">${esc(b.owner)}<br>${esc(b.address).replace(/\n/g, "<br>")}<br>${esc(b.siret)}${b.phone ? "<br>Tél. " + esc(b.phone) : ""}${b.email ? "<br>" + esc(b.email) : ""}</div></div>
+  document.title = "Facture " + i.number + " · " + (b.name || "Behmann Bienvenida");
+  p.innerHTML = `<div class="top"><div><h1>${esc(b.name || "Behmann Bienvenida")}</h1><div class="muted">${esc(b.owner)}<br>${esc(b.address).replace(/\n/g, "<br>")}<br>${esc(b.siret)}${b.phone ? "<br>Tél. " + esc(b.phone) : ""}${b.email ? "<br>" + esc(b.email) : ""}</div></div>
     <div class="right"><div style="font:700 22px Georgia,serif">FACTURE</div><div><b>N° ${esc(i.number)}</b></div><div>Date : ${d(i.date)}</div>${i.status === "paid" ? `<div style="margin-top:8px"><span class="paid">PAYÉE${i.paid_at ? " le " + d(i.paid_at) : ""}</span></div>` : ""}${i.status === "cancelled" ? '<div style="margin-top:8px"><span class="paid" style="border-color:#b23a3a;color:#b23a3a">ANNULÉE</span></div>' : ""}</div></div>
     <div class="top"><div class="box"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Facturé à</div><b>${esc(c.name)}</b><br>${esc(c.address).replace(/\n/g, "<br>")}</div>
     <div class="box"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Prestation</div>Ménage et entretien · <b>${esc(i.villa)}</b><br>Du ${d(i.period_from)} au ${d(i.period_to)}</div></div>

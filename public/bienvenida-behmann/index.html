@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f5e5a">
-<title>Behmann Services</title>
+<title>Behmann Bienvenida</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -128,14 +128,14 @@ function invMsg(inv, kind) {
   const v = villaById(inv.villa_id), c = clientById(inv.client_id);
   const lang = (c && c.lang) || "fr", name = c ? c.name.split(" ")[0] : "", villa = v ? v.name : "", tot = eur(inv.total);
   const per = fechaCorta(inv.period_from) + " – " + fechaCorta(inv.period_to);
-  const sign = D.settings.biz_owner || "Bienvenida Behmann";
+  const sign = D.settings.biz_owner || "Bienvenida Behmann", biz = D.settings.biz_name || "EURL Behmann Bienvenida";
   const T = {
-    fr: { send: `Bonjour${name ? " " + name : ""},\n\nVoici la facture ${inv.number} pour ${villa} (du ${per}) : ${tot}.\n\nVous pouvez la consulter et l'imprimer ici :\n${invLink(inv)}\n\nMerci beaucoup et belle journée,\n${sign}\nBehmann Services`,
-          rem: `Bonjour${name ? " " + name : ""},\n\nPetit rappel : la facture ${inv.number} pour ${villa} (${tot}), envoyée le ${fechaCorta(inv.sent_at || inv.date)}, n'est pas encore réglée.\n\nLa voici :\n${invLink(inv)}\n\nMerci d'avance,\n${sign}\nBehmann Services` },
-    en: { send: `Hello${name ? " " + name : ""},\n\nPlease find invoice ${inv.number} for ${villa} (${per}): ${tot}.\n\nYou can view and print it here:\n${invLink(inv)}\n\nThank you very much,\n${sign}\nBehmann Services`,
-          rem: `Hello${name ? " " + name : ""},\n\nA friendly reminder: invoice ${inv.number} for ${villa} (${tot}), sent on ${fechaCorta(inv.sent_at || inv.date)}, is still unpaid.\n\nHere it is:\n${invLink(inv)}\n\nThank you in advance,\n${sign}\nBehmann Services` },
-    es: { send: `Hola${name ? " " + name : ""},\n\nLe envío la factura ${inv.number} de ${villa} (del ${per}): ${tot}.\n\nPuede verla e imprimirla aquí:\n${invLink(inv)}\n\nMuchas gracias,\n${sign}\nBehmann Services`,
-          rem: `Hola${name ? " " + name : ""},\n\nUn pequeño recordatorio: la factura ${inv.number} de ${villa} (${tot}), enviada el ${fechaCorta(inv.sent_at || inv.date)}, todavía no está pagada.\n\nAquí está:\n${invLink(inv)}\n\nGracias de antemano,\n${sign}\nBehmann Services` },
+    fr: { send: `Bonjour${name ? " " + name : ""},\n\nVoici la facture ${inv.number} pour ${villa} (du ${per}) : ${tot}.\n\nVous pouvez la consulter et l'imprimer ici :\n${invLink(inv)}\n\nMerci beaucoup et belle journée,\n${sign}\n${biz}`,
+          rem: `Bonjour${name ? " " + name : ""},\n\nPetit rappel : la facture ${inv.number} pour ${villa} (${tot}), envoyée le ${fechaCorta(inv.sent_at || inv.date)}, n'est pas encore réglée.\n\nLa voici :\n${invLink(inv)}\n\nMerci d'avance,\n${sign}\n${biz}` },
+    en: { send: `Hello${name ? " " + name : ""},\n\nPlease find invoice ${inv.number} for ${villa} (${per}): ${tot}.\n\nYou can view and print it here:\n${invLink(inv)}\n\nThank you very much,\n${sign}\n${biz}`,
+          rem: `Hello${name ? " " + name : ""},\n\nA friendly reminder: invoice ${inv.number} for ${villa} (${tot}), sent on ${fechaCorta(inv.sent_at || inv.date)}, is still unpaid.\n\nHere it is:\n${invLink(inv)}\n\nThank you in advance,\n${sign}\n${biz}` },
+    es: { send: `Hola${name ? " " + name : ""},\n\nLe envío la factura ${inv.number} de ${villa} (del ${per}): ${tot}.\n\nPuede verla e imprimirla aquí:\n${invLink(inv)}\n\nMuchas gracias,\n${sign}\n${biz}`,
+          rem: `Hola${name ? " " + name : ""},\n\nUn pequeño recordatorio: la factura ${inv.number} de ${villa} (${tot}), enviada el ${fechaCorta(inv.sent_at || inv.date)}, todavía no está pagada.\n\nAquí está:\n${invLink(inv)}\n\nGracias de antemano,\n${sign}\n${biz}` },
   };
   const txt = (T[lang] || T.fr)[kind];
   return "https://wa.me/" + (c && c.phone ? waNumber(c.phone) : "") + "?text=" + encodeURIComponent(txt);
@@ -477,7 +477,7 @@ function csvYear() {
   for (const i of D.invoices) if (i.date.startsWith(y) && i.status !== "cancelled") { const v = villaById(i.villa_id), c = clientById(i.client_id); rows.push(["Facture", i.date, i.number, v ? v.name : "", c ? c.name : "", String(i.total).replace(".", ","), i.status === "paid" ? "Payée" : "À encaisser", (i.paid_at || "").slice(0, 10), ""]); }
   for (const e of D.expenses) if (e.date.startsWith(y)) { const v = villaById(e.villa_id); rows.push(["Dépense", e.date, "", v ? v.name : "Général", "", String(e.amount).replace(".", ","), "", "", e.note]); }
   const blob = new Blob(["﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "behmann-services-" + y + ".csv"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "behmann-bienvenida-" + y + ".csv"; a.click();
 }
 function scrGastos() {
   const es = D.expenses.filter((e) => e.date.startsWith(MONTH));
@@ -522,7 +522,7 @@ function render() {
   AV = avisos();
   const tabs = [["hablar", "🎤", "Hablar"], ["horas", "⏱", "Horas"], ["facturas", "🧾", "Facturas"], ["gastos", "📷", "Gastos"], ["mas", "☰", "Más"]];
   const scr = { hablar: scrHablar, horas: scrHoras, facturas: scrFacturas, gastos: scrGastos, mas: scrMas }[TAB]();
-  app.innerHTML = `<header><b>${esc(D.settings.biz_name || "Behmann Services")}</b><button id="bell">🔔${AV.length ? `<span class="badge">${AV.length}</span>` : ""}</button></header><main>${scr}</main>
+  app.innerHTML = `<header><b>${esc(D.settings.biz_name || "Behmann Bienvenida")}</b><button id="bell">🔔${AV.length ? `<span class="badge">${AV.length}</span>` : ""}</button></header><main>${scr}</main>
     <nav>${tabs.map(([k, i, l]) => `<button data-tab="${k}" class="${TAB === k ? "on" : ""}"><span>${i}</span>${l}</button>`).join("")}</nav>`;
   document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { TAB = b.dataset.tab; PENDING = null; render(); window.scrollTo(0, 0); });
   $("#bell").onclick = showAvisos;
@@ -549,7 +549,7 @@ function render() {
 }
 function renderLogin() {
   let pin = "";
-  app.innerHTML = `<header><b>Behmann Services</b></header><main style="text-align:center"><h2 style="margin-top:20px">Tu código</h2><div class="dots" id="dots">${"<i></i>".repeat(4)}</div><div id="err" class="muted" style="min-height:24px"></div>
+  app.innerHTML = `<header><b>Behmann Bienvenida</b></header><main style="text-align:center"><h2 style="margin-top:20px">Tu código</h2><div class="dots" id="dots">${"<i></i>".repeat(4)}</div><div id="err" class="muted" style="min-height:24px"></div>
     <div class="pin">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map((k) => k === "" ? "<span></span>" : `<button data-k="${k}">${k}</button>`).join("")}</div></main>`;
   const draw = () => { $("#dots").innerHTML = Array.from({ length: Math.max(4, pin.length) }, (_, i) => `<i class="${i < pin.length ? "f" : ""}"></i>`).join(""); };
   document.querySelectorAll("[data-k]").forEach((b) => b.onclick = async () => {
