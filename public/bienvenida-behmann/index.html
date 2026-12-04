@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f5e5a">
+<title>Behmann Services</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d2421;--soft:#5d6863;--line:#e4ded4;--brand:#0f5e5a;--brand2:#e9f3f1;--ok:#1f8a4c;--okbg:#e6f5ec;--warn:#b8641a;--warnbg:#fdf0e3;--bad:#b23a3a;--badbg:#fbeaea;--wa:#1faa59}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:14px 18px;background:var(--brand2);color:var(--brand);font-weight:700;min-height:52px}
+button.main{background:var(--brand);color:#fff}button.ok{background:var(--ok);color:#fff}button.no{background:var(--badbg);color:var(--bad)}button.wa{background:var(--wa);color:#fff}
+button.ghost{background:transparent;color:var(--brand);padding:8px 10px;min-height:40px}button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:52px}
+textarea{min-height:90px}label{display:block;font-weight:700;margin:14px 0 6px;color:var(--soft);font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header b{font-size:19px;flex:1}header button{background:rgba(255,255,255,.15);color:#fff;min-height:44px;padding:8px 14px;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:#ffb020;color:#1d2421;border-radius:99px;font-size:13px;min-width:22px;height:22px;line-height:22px;padding:0 6px}
+main{padding:16px 16px 110px;max-width:640px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--soft);padding:6px 2px;min-height:58px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+nav button span{font-size:24px;line-height:1}nav button.on{color:var(--brand);background:var(--brand2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+h2{font-size:22px;margin:4px 0 12px}h3{font-size:18px;margin:0 0 8px}
+.muted{color:var(--soft);font-size:16px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.wrap{flex-wrap:wrap}
+.mic{display:block;margin:6px auto 8px;width:170px;height:170px;border-radius:50%;background:var(--brand);color:#fff;font-size:64px;box-shadow:0 10px 30px rgba(15,94,90,.35)}
+.mic.live{background:#c0392b;animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.06)}}
+.said{text-align:center;font-style:italic;color:var(--soft);min-height:28px}
+.big{font-size:26px;font-weight:800}.money{font-variant-numeric:tabular-nums;font-weight:800}
+.chip{display:inline-block;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:700;background:var(--brand2);color:var(--brand)}
+.chip.x2{background:var(--warnbg);color:var(--warn)}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.grey{background:#eee;color:#666}
+.list .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.list .it:first-child{border-top:0}
+.it .grow{flex:1;min-width:0}.it .t{font-weight:700}
+.av{border-left:6px solid var(--brand)}.av.warn{border-left-color:var(--warn)}.av.bad{border-left-color:var(--bad)}.av.ok{border-left-color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:320px;margin:20px auto}.pin button{font-size:30px;min-height:72px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:14px;margin:18px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--brand)}.dots i.f{background:var(--brand)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:16px;right:16px;bottom:96px;z-index:30;background:#1d2421;color:#fff;padding:14px 16px;border-radius:14px;text-align:center;max-width:600px;margin:0 auto}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eee;flex:none}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.sum b{display:block;font-size:22px}
+.seg{display:flex;gap:6px;margin:0 0 12px}.seg button{flex:1;min-height:44px;padding:8px}.seg button.on{background:var(--brand);color:#fff}
+.hint{font-size:15px;color:var(--soft);background:var(--brand2);border-radius:12px;padding:10px 12px;margin-top:10px}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="voz.js"></script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const API = "api/";
+let D = null, TAB = "hablar", PENDING = null, MONTH = null, SUB = "villas";
+const app = $("#app");
+
+// ---------- Utilitaires ----------
+const eur = (n) => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const eurVoz = (n) => { n = Math.round((Number(n) || 0) * 100) / 100; const e = Math.floor(n), c = Math.round((n - e) * 100); return e + " euros" + (c ? " con " + c : ""); };
+const horasVoz = (h) => { const e = Math.floor(h), r = Math.round((h - e) * 60); return (e ? (e === 1 ? "una hora" : e + " horas") : "") + (r === 30 ? (e ? " y media" : "media hora") : r ? (e ? " y " : "") + r + " minutos" : ""); };
+const horas = (h) => { const e = Math.floor(h), r = Math.round((h - e) * 60); return e + " h" + (r ? " " + String(r).padStart(2, "0") : ""); };
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const fecha = (d) => { const x = new Date(d + "T12:00:00Z"); return DIAS[x.getUTCDay()] + " " + x.getUTCDate() + " de " + MESES[x.getUTCMonth()]; };
+const fechaCorta = (d) => d ? d.slice(8, 10) + "/" + d.slice(5, 7) : "";
+const daysBetween = (a, b) => Math.round((Date.parse(b.slice(0, 10) + "T12:00:00Z") - Date.parse(a.slice(0, 10) + "T12:00:00Z")) / 864e5);
+const villaById = (id) => D.villas.find((v) => v.id === id);
+const clientById = (id) => D.clients.find((c) => c.id === id);
+const PER = { month: "cada mes", w1: "cada semana", w2: "cada 2 semanas", w3: "cada 3 semanas", w4: "cada 4 semanas" };
+function dayInfo(d) {
+  if (D.holidays[d]) return { x2: true, why: "día feriado (" + D.holidays[d] + ")" };
+  if (new Date(d + "T12:00:00Z").getUTCDay() === 0) return { x2: true, why: "domingo" };
+  return { x2: false, why: "" };
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
+async function api(path, body) {
+  const r = await fetch(API + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" } : { credentials: "same-origin" });
+  const d = await r.json().catch(() => ({ ok: false, error: "red" }));
+  if (r.status === 401 && path !== "login") { D = null; render(); }
+  return d;
+}
+
+// ---------- Voix ----------
+let VOICE = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  VOICE = vs.find((v) => /es[-_](US|MX|DO|419)/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!("speechSynthesis" in window) || !D || D.settings.voice === "0") return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = VOICE ? VOICE.lang : "es-US"; if (VOICE) u.voice = VOICE; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+function listen(onText, btn) {
+  if (!SR) { toast("Este teléfono no permite dictar. Usa Chrome o Safari."); return; }
+  if (listening && rec) { rec.stop(); return; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  rec = new SR(); rec.lang = "es-US"; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
+  let finalText = "";
+  rec.onresult = (e) => { let t = ""; for (const r of e.results) t += r[0].transcript; finalText = t; const s = $("#said"); if (s) s.textContent = "«" + t + "»"; };
+  rec.onend = () => { listening = false; if (btn) btn.classList.remove("live"); if (finalText.trim()) onText(finalText.trim()); };
+  rec.onerror = (e) => { listening = false; if (btn) btn.classList.remove("live"); if (e.error === "not-allowed") toast("Permite el micrófono para este sitio."); };
+  listening = true; if (btn) btn.classList.add("live"); rec.start();
+}
+
+// ---------- Messages WhatsApp ----------
+function waNumber(p) {
+  let d = String(p || "").replace(/[^\d+]/g, "");
+  if (d.startsWith("+")) return d.slice(1);
+  if (d.startsWith("00")) return d.slice(2);
+  if (/^0(590|690|691)/.test(d)) return "590" + d.slice(1);
+  if (/^0[67]\d{8}$/.test(d)) return "33" + d.slice(1);
+  if (/^(809|829|849)\d{7}$/.test(d)) return "1" + d;
+  return d;
+}
+const invLink = (inv) => location.origin + "/bienvenida-behmann/factura/?n=" + inv.number + "&k=" + inv.akey;
+function invMsg(inv, kind) {
+  const v = villaById(inv.villa_id), c = clientById(inv.client_id);
+  const lang = (c && c.lang) || "fr", name = c ? c.name.split(" ")[0] : "", villa = v ? v.name : "", tot = eur(inv.total);
+  const per = fechaCorta(inv.period_from) + " – " + fechaCorta(inv.period_to);
+  const sign = D.settings.biz_owner || "Bienvenida Behmann";
+  const T = {
+    fr: { send: `Bonjour${name ? " " + name : ""},\n\nVoici la facture ${inv.number} pour ${villa} (du ${per}) : ${tot}.\n\nVous pouvez la consulter et l'imprimer ici :\n${invLink(inv)}\n\nMerci beaucoup et belle journée,\n${sign}\nBehmann Services`,
+          rem: `Bonjour${name ? " " + name : ""},\n\nPetit rappel : la facture ${inv.number} pour ${villa} (${tot}), envoyée le ${fechaCorta(inv.sent_at || inv.date)}, n'est pas encore réglée.\n\nLa voici :\n${invLink(inv)}\n\nMerci d'avance,\n${sign}\nBehmann Services` },
+    en: { send: `Hello${name ? " " + name : ""},\n\nPlease find invoice ${inv.number} for ${villa} (${per}): ${tot}.\n\nYou can view and print it here:\n${invLink(inv)}\n\nThank you very much,\n${sign}\nBehmann Services`,
+          rem: `Hello${name ? " " + name : ""},\n\nA friendly reminder: invoice ${inv.number} for ${villa} (${tot}), sent on ${fechaCorta(inv.sent_at || inv.date)}, is still unpaid.\n\nHere it is:\n${invLink(inv)}\n\nThank you in advance,\n${sign}\nBehmann Services` },
+    es: { send: `Hola${name ? " " + name : ""},\n\nLe envío la factura ${inv.number} de ${villa} (del ${per}): ${tot}.\n\nPuede verla e imprimirla aquí:\n${invLink(inv)}\n\nMuchas gracias,\n${sign}\nBehmann Services`,
+          rem: `Hola${name ? " " + name : ""},\n\nUn pequeño recordatorio: la factura ${inv.number} de ${villa} (${tot}), enviada el ${fechaCorta(inv.sent_at || inv.date)}, todavía no está pagada.\n\nAquí está:\n${invLink(inv)}\n\nGracias de antemano,\n${sign}\nBehmann Services` },
+  };
+  const txt = (T[lang] || T.fr)[kind];
+  return "https://wa.me/" + (c && c.phone ? waNumber(c.phone) : "") + "?text=" + encodeURIComponent(txt);
+}
+async function sendInvoice(inv, kind) {
+  window.open(invMsg(inv, kind), "_blank", "noopener");
+  await api("invoice/status", { id: inv.id, action: kind === "rem" ? "reminded" : "sent" });
+  await load(false);
+}
+
+// ---------- Avisos ----------
+function avisos() {
+  const out = [], t = D.today;
+  for (const inv of D.invoices) {
+    if (inv.status !== "open") continue;
+    const v = villaById(inv.villa_id), c = clientById(inv.client_id), who = c ? c.name : "el cliente";
+    if (!inv.sent_at) out.push({ k: "send", cls: "", inv, txt: `Factura lista para mandar: <b>${esc(v ? v.name : "")}</b> · ${eur(inv.total)}${c ? " · para " + esc(c.name) : ""}`, voz: `La factura de ${v ? v.name : ""} está lista para mandar. Son ${eurVoz(inv.total)}.` });
+    else {
+      const last = inv.reminded_at || inv.sent_at;
+      if (daysBetween(last, t) >= 10) out.push({ k: "paid?", cls: "warn", inv, txt: `¿<b>${esc(who)}</b> ya te pagó la factura de ${esc(v ? v.name : "")} (${eur(inv.total)})? La mandaste hace ${daysBetween(inv.sent_at, t)} días.`, voz: `¿${who} ya te pagó la factura de ${v ? v.name : ""}? Son ${eurVoz(inv.total)}.` });
+    }
+  }
+  for (const r of D.reminders) {
+    const d = daysBetween(t, r.due);
+    if (d <= 7) out.push({ k: "rem", cls: d < 0 ? "bad" : "warn", r, txt: `${d < 0 ? "Atrasado" : d === 0 ? "Hoy" : "En " + d + " días"}: pagar <b>${esc(r.name)}</b>${r.amount ? " · " + eur(r.amount) : ""} · ${fecha(r.due)}`, voz: `${d < 0 ? "Está atrasado" : d === 0 ? "Hoy hay que pagar" : "En " + d + " días hay que pagar"} ${r.name}.` });
+  }
+  for (const v of D.villas) {
+    if (!v.active) continue;
+    if (!(v.rate > 0)) out.push({ k: "fix", cls: "bad", v, txt: `Falta el <b>precio de la hora</b> de ${esc(v.name)}.`, voz: `Falta el precio de la hora de ${v.name}.` });
+    else if (!v.client_id) out.push({ k: "fix", cls: "warn", v, txt: `Falta <b>a quién mandar la factura</b> de ${esc(v.name)}.`, voz: `Falta a quién mandar la factura de ${v.name}.` });
+  }
+  return out;
+}
+function avisoHtml(a, i) {
+  let btns = "";
+  if (a.k === "send") btns = `<button class="wa" data-act="send" data-i="${i}">📲 Mandar por WhatsApp</button><button data-act="ver" data-i="${i}">👁 Ver</button>`;
+  if (a.k === "paid?") btns = a.no ? `<p class="muted">Aquí está el mensaje para recordarle. Toca el botón verde:</p><button class="wa" data-act="remind" data-i="${i}">📲 Mandar recordatorio</button>` : `<button class="ok" data-act="paid" data-i="${i}">✅ Sí, ya pagó</button><button class="no" data-act="notpaid" data-i="${i}">❌ No, todavía no</button>`;
+  if (a.k === "rem") btns = `<button class="ok" data-act="rempaid" data-i="${i}">✅ Ya pagué</button>`;
+  if (a.k === "fix") btns = `<button data-act="fix" data-i="${i}">✏️ Arreglar</button>`;
+  return `<div class="card av ${a.cls}"><div>${a.txt}</div><div class="row wrap" style="margin-top:10px">${btns}</div></div>`;
+}
+let AV = [];
+function bindAvisos(root) {
+  root.querySelectorAll("[data-act]").forEach((b) => b.onclick = async () => {
+    const a = AV[Number(b.dataset.i)], act = b.dataset.act;
+    if (act === "send") await sendInvoice(a.inv, "send");
+    if (act === "ver") window.open(invLink(a.inv), "_blank", "noopener");
+    if (act === "paid") { await api("invoice/status", { id: a.inv.id, action: "paid" }); speak("Muy bien. La anoté como pagada."); toast("✅ Factura pagada"); await load(false); }
+    if (act === "notpaid") { a.no = true; speak("De acuerdo. Aquí está el mensaje para recordarle. Toca el botón verde."); b.closest(".card").outerHTML = avisoHtml(a, Number(b.dataset.i)); bindAvisos(root); }
+    if (act === "remind") await sendInvoice(a.inv, "rem");
+    if (act === "rempaid") { await api("reminder/action", { id: a.r.id, action: "paid" }); speak("Muy bien. Ya está anotado."); toast("✅ Anotado. Cédric recibe un aviso."); await load(false); }
+    if (act === "fix") { closeModal(); villaForm(a.v); }
+  });
+}
+function showAvisos() {
+  AV = avisos();
+  modal(`<h2>🔔 Avisos</h2>${AV.length ? AV.map(avisoHtml).join("") : '<div class="card">Todo está al día. 👍</div>'}<button class="main" style="width:100%" id="close">Cerrar</button>`);
+  bindAvisos($(".sheet")); $("#close").onclick = closeModal;
+  speak(AV.length ? (AV.length === 1 ? "Tienes un aviso. " : "Tienes " + AV.length + " avisos. ") + AV.map((a) => a.voz).join(" ") : "Todo está al día.");
+}
+
+// ---------- Modal ----------
+function modal(html) { closeModal(); const m = document.createElement("div"); m.className = "modal"; m.innerHTML = `<div class="sheet">${html}</div>`; m.onclick = (e) => { if (e.target === m) closeModal(); }; document.body.appendChild(m); }
+function closeModal() { const m = $(".modal"); if (m) m.remove(); }
+
+// ---------- Compréhension et actions ----------
+async function handle(text) {
+  const r = Voz.understand(text, D.villas.filter((v) => v.active), D.today);
+  if ((r.intent === "yes" || r.intent === "no") && PENDING) return r.intent === "yes" ? confirmPending() : cancelPending();
+  if (r.intent === "avisos") return showAvisos();
+  if (!r.villa && r.unknownName && ["hours", "rate", "period"].includes(r.intent)) return askNewVilla(r);
+  if (r.intent === "invoice") {
+    if (!r.villa) return chooseVilla("¿De qué villa quieres la factura?", (v) => doInvoice(v));
+    return doInvoice(r.villa);
+  }
+  if (r.intent === "period") {
+    if (!r.villa) return chooseVilla("¿Para qué villa?", (v) => setPeriod(v, r.period));
+    return setPeriod(r.villa, r.period);
+  }
+  if (r.intent === "rate") {
+    if (!r.villa) return chooseVilla("¿Para qué villa es ese precio?", (v) => setRate(v, r.rate));
+    return setRate(r.villa, r.rate);
+  }
+  if (r.intent === "expense") { TAB = "gastos"; render(); return expenseForm({ amount: r.amount, villa_id: r.villa ? r.villa.id : null, note: text, date: r.date }, true); }
+  // Heures
+  const p = { type: "hours", villa: r.villa, hours: r.hours, date: r.date || D.today, raw: text };
+  if (!p.villa) return chooseVilla("¿En qué villa trabajaste?", (v) => { p.villa = v; proposeHours(p); });
+  proposeHours(p);
+}
+function chooseVilla(q, cb) {
+  speak(q);
+  const vs = D.villas.filter((v) => v.active);
+  modal(`<h2>${esc(q)}</h2><div class="grid2">${vs.map((v) => `<button data-v="${v.id}">${esc(v.name)}</button>`).join("")}</div>
+    <button class="main" style="width:100%;margin-top:12px" id="nv">➕ Villa nueva</button><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
+  document.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { closeModal(); cb(villaById(Number(b.dataset.v))); });
+  $("#nv").onclick = () => { closeModal(); villaForm(null, (v) => cb(v)); };
+  $("#cx").onclick = closeModal;
+}
+function askNewVilla(r) {
+  speak(`No conozco ${r.unknownName}. ¿Es una villa nueva?`);
+  modal(`<h2>¿${esc(r.unknownName)} es una villa nueva?</h2><p class="muted">Dijiste: «${esc(r.raw)}»</p>
+    <div class="row"><button class="ok" id="y">✅ Sí, crearla</button><button id="other">Es otra villa</button></div>`);
+  $("#y").onclick = async () => {
+    const d = await api("villa", { name: r.unknownName, rate: r.intent === "rate" ? r.rate : 0, period: r.intent === "period" ? r.period : "month" });
+    if (!d.ok) return toast("No se pudo crear.");
+    await load(false); closeModal();
+    const v = villaById(d.villa.id);
+    if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, date: r.date || D.today });
+    else { speak(`Listo. Creé ${v.name}.`); villaForm(v); }
+  };
+  $("#other").onclick = () => { closeModal(); const rr = { ...r, unknownName: "" }; chooseVilla("¿Cuál villa es?", (v) => { rr.villa = v; if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, date: r.date || D.today }); else if (r.intent === "rate") setRate(v, r.rate); else setPeriod(v, r.period); }); };
+}
+function proposeHours(p) {
+  if (!p.hours) {
+    speak(`¿Cuántas horas en ${p.villa.name}?`);
+    modal(`<h2>¿Cuántas horas en ${esc(p.villa.name)}?</h2><div class="grid3">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((h) => `<button data-h="${h}">${h} h</button>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button data-h="0.5">½ h</button><button data-add="0.5">+ ½ h</button></div><div class="big" style="text-align:center;margin:12px" id="hh"></div>`);
+    let base = 0;
+    document.querySelectorAll("[data-h]").forEach((b) => b.onclick = () => { base = Number(b.dataset.h); closeModal(); p.hours = base; proposeHours(p); });
+    $("[data-add]").onclick = () => { base += 0.5; $("#hh").textContent = horas(base); };
+    return;
+  }
+  const info = dayInfo(p.date), rate = p.villa.rate, f = info.x2 ? Number(D.settings.factor) || 2 : 1, amount = p.hours * rate * f;
+  PENDING = p;
+  const cuando = p.date === D.today ? "hoy" : daysBetween(p.date, D.today) === 1 ? "ayer" : "el " + fecha(p.date);
+  const say = `Anoto ${horasVoz(p.hours)} en ${p.villa.name}, ${cuando}. ` + (info.x2 ? `Es ${info.why.split(" (")[0]}, cuenta doble. ` : "") + (rate > 0 ? `Son ${eurVoz(amount)}. ` : `Falta el precio de la hora de ${p.villa.name}. `) + "¿Está bien?";
+  speak(say);
+  $("#prop").innerHTML = `<div class="card av ok"><h3>¿Está bien?</h3>
+    <div class="big">${horas(p.hours)} · ${esc(p.villa.name)}</div>
+    <div>${fecha(p.date)} ${info.x2 ? `<span class="chip x2">×${f} ${esc(info.why.split(" (")[0])}</span>` : ""}</div>
+    <div class="money" style="font-size:22px;margin:6px 0">${rate > 0 ? eur(amount) : '<span class="chip bad">Falta el precio de la hora</span>'}</div>
+    <div class="row"><button class="ok" id="yes">✅ Sí</button><button class="no" id="no">❌ No</button></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="chg">✏️ Cambiar</button></div></div>`;
+  $("#yes").onclick = confirmPending; $("#no").onclick = cancelPending;
+  $("#prop").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("#chg").onclick = () => { const q = PENDING; cancelPending(true); hourForm({ villa_id: q.villa.id, hours: q.hours, date: q.date }); };
+}
+async function confirmPending() {
+  const p = PENDING; if (!p) return; PENDING = null;
+  const d = await api("hour", { villa_id: p.villa.id, hours: p.hours, date: p.date });
+  if (!d.ok) { speak("No se pudo guardar. Inténtalo otra vez."); return toast("Error: " + (d.error || "")); }
+  speak("Listo, anotado." + (p.villa.rate > 0 ? "" : ` Ahora dime el precio de la hora de ${p.villa.name}.`));
+  await load(false);
+}
+function cancelPending(silent) { PENDING = null; const e = $("#prop"); if (e) e.innerHTML = ""; if (!silent) speak("De acuerdo, no anoto nada."); }
+async function doInvoice(v) {
+  const d = await api("invoice", { villa_id: v.id });
+  if (!d.ok) { const m = d.error === "nothing_to_invoice" ? `No hay horas sin facturar en ${v.name}.` : "No se pudo hacer la factura."; speak(m); return toast(m); }
+  await load(false);
+  const inv = D.invoices.find((i) => i.id === d.invoice.id);
+  speak(`Lista la factura de ${v.name}. Son ${eurVoz(inv.total)}. Toca el botón verde para mandarla por WhatsApp.`);
+  modal(`<h2>🧾 Factura lista</h2><div class="card"><div class="big">${esc(v.name)}</div><div class="money" style="font-size:24px">${eur(inv.total)}</div><div class="muted">${inv.number} · ${fechaCorta(inv.period_from)} – ${fechaCorta(inv.period_to)}</div></div>
+    <button class="wa" style="width:100%" id="s">📲 Mandar por WhatsApp</button><div class="row" style="margin-top:10px"><button id="v">👁 Ver la factura</button><button class="ghost" id="c">Más tarde</button></div>`);
+  $("#s").onclick = async () => { closeModal(); await sendInvoice(inv, "send"); };
+  $("#v").onclick = () => window.open(invLink(inv), "_blank", "noopener");
+  $("#c").onclick = closeModal;
+}
+async function setPeriod(v, period) {
+  await api("villa", { ...v, period });
+  await load(false);
+  speak(`Listo. ${v.name} se factura ${PER[period]}.`); toast(`${v.name}: factura ${PER[period]}`);
+}
+async function setRate(v, rate) {
+  await api("villa", { ...v, rate, apply_rate: true });
+  await load(false);
+  speak(`Listo. ${v.name} a ${eurVoz(rate)} la hora.`); toast(`${v.name}: ${eur(rate)} / hora`);
+}
+
+// ---------- Formulaires ----------
+function opts(list, sel, empty) { return (empty ? `<option value="">${esc(empty)}</option>` : "") + list.map((x) => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.name)}</option>`).join(""); }
+function micBtn(target) { return `<button type="button" class="ghost" data-mic="${target}" style="float:right;margin-top:-4px">🎤 Dictar</button>`; }
+function bindMics(root) { root.querySelectorAll("[data-mic]").forEach((b) => b.onclick = () => listen((t) => { const el = $("#" + b.dataset.mic); el.value = (el.value ? el.value + " " : "") + t; }, b)); }
+function hourForm(h) {
+  modal(`<h2>${h.id ? "Cambiar horas" : "Añadir horas"}</h2>
+    <label>Villa</label><select id="fv">${opts(D.villas.filter((v) => v.active || v.id === h.villa_id), h.villa_id)}</select>
+    <label>Día</label><input type="date" id="fd" value="${h.date || D.today}" max="${D.today}">
+    <label>Horas</label><div class="row"><button id="m">−</button><input id="fh" inputmode="decimal" value="${h.hours || 1}" style="text-align:center;font-size:24px;font-weight:800"><button id="p">+</button></div>
+    <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button>${h.id ? '<button class="no" id="del">Borrar</button>' : ""}</div><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
+  const fh = $("#fh"); const st = (x) => fh.value = String(Math.max(0.5, Math.round((Number(String(fh.value).replace(",", ".")) + x) * 2) / 2));
+  $("#m").onclick = () => st(-0.5); $("#p").onclick = () => st(0.5); $("#cx").onclick = closeModal;
+  $("#sv").onclick = async () => {
+    const d = await api("hour", { id: h.id, villa_id: Number($("#fv").value), date: $("#fd").value, hours: Number(String(fh.value).replace(",", ".")) });
+    if (!d.ok) return toast(d.error === "invoiced" ? "Ya está en una factura." : "Error");
+    closeModal(); toast("✅ Guardado"); await load(false);
+  };
+  if (h.id) $("#del").onclick = async () => { if (!confirm("¿Borrar estas horas?")) return; const d = await api("hour/delete", { id: h.id }); if (!d.ok) return toast("Ya está en una factura."); closeModal(); await load(false); };
+}
+function villaForm(v, after) {
+  v = v || { name: "", aliases: "", client_id: null, rate: "", period: "month", active: 1 };
+  modal(`<h2>${v.id ? "Villa" : "Villa nueva"}</h2>
+    <label>Nombre ${micBtn("vn")}</label><input id="vn" value="${esc(v.name)}" placeholder="Villa ...">
+    <label>Precio de la hora (€)</label><input id="vr" inputmode="decimal" value="${v.rate || ""}" placeholder="25">
+    <label>La factura se manda a</label><select id="vc">${opts(D.clients, v.client_id, "— elegir —")}</select>
+    <button class="ghost" id="nc">➕ Persona nueva (propietario, manager…)</button>
+    <label>Hacer la factura</label><select id="vp">${Object.entries(PER).map(([k, l]) => `<option value="${k}" ${v.period === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <label>Otros nombres (separados por comas) ${micBtn("va")}</label><input id="va" value="${esc(v.aliases)}" placeholder="como la llamas tú">
+    ${v.id ? `<label><input type="checkbox" id="vx" ${v.active ? "" : "checked"} style="width:auto;min-height:0"> Ya no trabajo en esta villa</label>` : ""}
+    <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button><button class="ghost" id="cx">Cancelar</button></div>`);
+  bindMics($(".sheet")); $("#cx").onclick = closeModal;
+  $("#nc").onclick = () => clientForm(null, async (c) => { villaForm({ ...v, name: $("#vn") ? $("#vn").value : v.name, client_id: c.id }, after); });
+  $("#sv").onclick = async () => {
+    const body = { id: v.id, name: $("#vn").value, rate: Number(String($("#vr").value).replace(",", ".")) || 0, client_id: Number($("#vc").value) || null, period: $("#vp").value, aliases: $("#va").value, active: !($("#vx") && $("#vx").checked), apply_rate: true };
+    const d = await api("villa", body);
+    if (!d.ok) return toast("Falta el nombre.");
+    closeModal(); await load(false); toast("✅ Guardado");
+    if (after) after(villaById(d.villa.id));
+  };
+}
+function clientForm(c, after) {
+  c = c || { name: "", role: "", phone: "", email: "", address: "", lang: "fr" };
+  modal(`<h2>${c.id ? "Contacto" : "Contacto nuevo"}</h2><p class="muted">Propietario, manager, agencia… la persona a quien mandas la factura.</p>
+    <label>Nombre ${micBtn("cn")}</label><input id="cn" value="${esc(c.name)}">
+    <label>Es</label><select id="cr">${["Propietario", "Manager", "Agencia", "Conserje", "Otro"].map((r) => `<option ${c.role === r ? "selected" : ""}>${r}</option>`).join("")}</select>
+    <label>WhatsApp</label><input id="cp" inputmode="tel" value="${esc(c.phone)}" placeholder="0690 12 34 56">
+    <label>Idioma de los mensajes</label><select id="cl"><option value="fr" ${c.lang === "fr" ? "selected" : ""}>Francés</option><option value="en" ${c.lang === "en" ? "selected" : ""}>Inglés</option><option value="es" ${c.lang === "es" ? "selected" : ""}>Español</option></select>
+    <label>Dirección (para la factura) ${micBtn("ca")}</label><textarea id="ca">${esc(c.address)}</textarea>
+    <label>Correo (opcional)</label><input id="ce" inputmode="email" value="${esc(c.email)}">
+    <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button><button class="ghost" id="cx">Cancelar</button></div>`);
+  bindMics($(".sheet")); $("#cx").onclick = closeModal;
+  $("#sv").onclick = async () => {
+    const d = await api("client", { id: c.id, name: $("#cn").value, role: $("#cr").value, phone: $("#cp").value, lang: $("#cl").value, address: $("#ca").value, email: $("#ce").value });
+    if (!d.ok) return toast("Falta el nombre.");
+    closeModal(); await load(false); toast("✅ Guardado"); if (after) after(d.client);
+  };
+}
+function reminderForm(r) {
+  r = r || { name: "", amount: "", every: "quarter", due: D.today, note: "" };
+  modal(`<h2>${r.id ? "Recordatorio" : "Recordatorio nuevo"}</h2><p class="muted">Cotizaciones, seguro, contador… Te aviso una semana antes.</p>
+    <label>Qué hay que pagar ${micBtn("rn")}</label><input id="rn" value="${esc(r.name)}">
+    <label>Monto (€)</label><input id="ra" inputmode="decimal" value="${r.amount || ""}">
+    <label>Cada cuánto</label><select id="re">${[["month", "Cada mes"], ["quarter", "Cada 3 meses"], ["year", "Cada año"], ["once", "Una sola vez"]].map(([k, l]) => `<option value="${k}" ${r.every === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <label>Próxima fecha</label><input type="date" id="rd" value="${r.due}">
+    <label>Nota</label><textarea id="ro">${esc(r.note)}</textarea>
+    <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button>${r.id ? '<button class="no" id="del">Quitar</button>' : ""}</div><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
+  bindMics($(".sheet")); $("#cx").onclick = closeModal;
+  $("#sv").onclick = async () => { const d = await api("reminder", { id: r.id, name: $("#rn").value, amount: Number(String($("#ra").value).replace(",", ".")) || 0, every: $("#re").value, due: $("#rd").value, note: $("#ro").value }); if (!d.ok) return toast("Falta el nombre."); closeModal(); await load(false); };
+  if (r.id) $("#del").onclick = async () => { await api("reminder/action", { id: r.id, action: "delete" }); closeModal(); await load(false); };
+}
+function compress(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.62)); };
+    img.onerror = rej; img.src = url;
+  });
+}
+function expenseForm(e, fromVoice) {
+  e = e || {};
+  let photo = null;
+  modal(`<h2>📷 Gasto</h2>
+    <label class="main" style="display:block;text-align:center;background:var(--brand);color:#fff;border-radius:14px;padding:16px;font-size:20px;cursor:pointer">📷 Foto del ticket<input type="file" accept="image/*" capture="environment" id="ph" style="display:none"></label>
+    <img id="pv" style="display:none;width:100%;border-radius:12px;margin-top:10px">
+    <label>Monto (€)</label><input id="ea" inputmode="decimal" value="${e.amount || ""}">
+    <label>¿Para qué villa?</label><select id="ev">${opts(D.villas.filter((v) => v.active || v.id === e.villa_id), e.villa_id, "General (no es de una villa)")}</select>
+    <label>Qué es ${micBtn("en")}</label><textarea id="en" placeholder="productos, gasolina, material…">${esc(e.note || "")}</textarea>
+    <label>Día</label><input type="date" id="ed" value="${e.date || D.today}" max="${D.today}">
+    <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button>${e.id ? '<button class="no" id="del">Borrar</button>' : ""}</div><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
+  bindMics($(".sheet")); $("#cx").onclick = closeModal;
+  if (fromVoice) speak("Toma la foto del ticket y toca guardar.");
+  $("#ph").onchange = async (ev) => { const f = ev.target.files[0]; if (!f) return; try { photo = await compress(f); $("#pv").src = photo; $("#pv").style.display = "block"; } catch (x) { toast("No se pudo leer la foto."); } };
+  $("#sv").onclick = async () => {
+    $("#sv").disabled = true;
+    const d = await api("expense", { id: e.id, amount: Number(String($("#ea").value).replace(",", ".")) || 0, villa_id: Number($("#ev").value) || null, note: $("#en").value, date: $("#ed").value, photo });
+    $("#sv").disabled = false;
+    if (!d.ok) return toast(d.error === "empty" ? "Pon la foto o el monto." : d.error === "photo_too_big" ? "La foto es muy grande." : "Error");
+    closeModal(); speak("Gasto guardado."); toast("✅ Gasto guardado"); await load(false);
+  };
+  if (e.id) $("#del").onclick = async () => { if (!confirm("¿Borrar este gasto?")) return; await api("expense/delete", { id: e.id }); closeModal(); await load(false); };
+}
+
+// ---------- Écrans ----------
+function monthNav() {
+  const [y, m] = MONTH.split("-").map(Number);
+  return `<div class="row" style="margin-bottom:12px"><button class="ghost" id="mp" style="flex:none">◀</button><b style="text-align:center;font-size:20px">${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} ${y}</b><button class="ghost" id="mn" style="flex:none">▶</button></div>`;
+}
+function bindMonth() {
+  const sh = (k) => { const [y, m] = MONTH.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + k, 1)); MONTH = d.toISOString().slice(0, 7); render(); };
+  $("#mp").onclick = () => sh(-1); $("#mn").onclick = () => sh(1);
+}
+function scrHablar() {
+  AV = avisos();
+  const todays = D.hours.filter((h) => h.date === D.today);
+  const mh = D.hours.filter((h) => h.date.startsWith(D.today.slice(0, 7)));
+  const name = (D.settings.biz_owner || "Bienvenida").split(" ")[0];
+  return `<h2>Hola ${esc(name)} 👋</h2>
+    ${AV.slice(0, 3).map(avisoHtml).join("")}${AV.length > 3 ? `<button class="ghost" id="more">Ver los ${AV.length} avisos</button>` : ""}
+    <div class="card" style="text-align:center"><button class="mic" id="mic" aria-label="Hablar">🎤</button><div class="said" id="said">Toca y habla</div></div>
+    <div id="prop"></div>
+    <div class="card"><h3>Hoy · ${fecha(D.today)}</h3>${todays.length ? `<div class="list">${todays.map(hourRow).join("")}</div>` : '<p class="muted">Todavía nada.</p>'}
+      <button style="width:100%;margin-top:8px" id="add">➕ Añadir horas sin hablar</button></div>
+    <div class="sum"><div>Este mes<b>${horas(mh.reduce((a, h) => a + h.hours, 0))}</b></div><div>Trabajado<b class="money">${eur(mh.reduce((a, h) => a + h.amount, 0))}</b></div></div>
+    <div class="hint"><b>Puedes decir:</b><br>«Hoy 4 horas en Villa Mango»<br>«Ayer de 8 a 12 en Villa Mango»<br>«La factura de Villa Mango»<br>«Villa Mango a 25 euros la hora»<br>«Villa Mango cada dos semanas»<br>«Gasté 30 euros en productos para Villa Mango»<br>«Avisos»</div>`;
+}
+function hourRow(h) {
+  const v = villaById(h.villa_id);
+  return `<div class="it" data-hour="${h.id}"><div class="grow"><div class="t">${esc(v ? v.name : "?")}</div><div class="muted">${fecha(h.date)} ${h.factor > 1 ? `<span class="chip x2">×${h.factor} ${esc(h.why)}</span>` : ""} ${h.invoice_id ? '<span class="chip grey">facturado</span>' : ""}</div></div>
+    <div style="text-align:right"><div class="t">${horas(h.hours)}</div><div class="money">${eur(h.amount)}</div></div></div>`;
+}
+function scrHoras() {
+  const hs = D.hours.filter((h) => h.date.startsWith(MONTH));
+  const byDay = {};
+  for (const h of hs) (byDay[h.date] = byDay[h.date] || []).push(h);
+  const tot = hs.reduce((a, h) => a + h.amount, 0), th = hs.reduce((a, h) => a + h.hours, 0);
+  return `<h2>⏱ Mis horas</h2>${monthNav()}<div class="sum" style="margin-bottom:14px"><div>Horas<b>${horas(th)}</b></div><div>Trabajado<b class="money">${eur(tot)}</b></div></div>
+    ${Object.keys(byDay).sort().reverse().map((d) => `<div class="card"><h3>${fecha(d)}</h3><div class="list">${byDay[d].map(hourRow).join("")}</div></div>`).join("") || '<div class="card muted">No hay horas este mes.</div>'}
+    <button class="main" style="width:100%" id="add">➕ Añadir horas</button>`;
+}
+function scrFacturas() {
+  const mk = MONTH;
+  const paid = D.invoices.filter((i) => i.status === "paid" && (i.paid_at || "").slice(0, 7) === mk).reduce((a, i) => a + i.total, 0);
+  const gastos = D.expenses.filter((e) => e.date.startsWith(mk)).reduce((a, e) => a + e.amount, 0);
+  const open = D.invoices.filter((i) => i.status === "open").reduce((a, i) => a + i.total, 0);
+  const pend = {};
+  for (const h of D.hours) if (!h.invoice_id) { pend[h.villa_id] = pend[h.villa_id] || { h: 0, a: 0 }; pend[h.villa_id].h += h.hours; pend[h.villa_id].a += h.amount; }
+  const st = (i) => i.status === "paid" ? '<span class="chip ok">Pagada</span>' : i.status === "cancelled" ? '<span class="chip grey">Anulada</span>' : i.sent_at ? '<span class="chip x2">Esperando pago</span>' : '<span class="chip">Por mandar</span>';
+  return `<h2>🧾 Facturas y cuentas</h2>${monthNav()}
+    <div class="sum" style="margin-bottom:14px"><div>Cobrado<b class="money">${eur(paid)}</b></div><div>Gastos<b class="money">${eur(gastos)}</b></div><div>Queda<b class="money">${eur(paid - gastos)}</b></div><div>Por cobrar (total)<b class="money">${eur(open)}</b></div></div>
+    <div class="card"><h3>Horas sin facturar</h3>${Object.keys(pend).length ? `<div class="list">${Object.entries(pend).map(([vid, p]) => { const v = villaById(Number(vid)); return `<div class="it"><div class="grow"><div class="t">${esc(v ? v.name : "?")}</div><div class="muted">${horas(p.h)} · ${eur(p.a)} · ${v ? PER[v.period] || "" : ""}</div></div><button data-inv="${vid}" style="flex:none">Factura ahora</button></div>`; }).join("")}</div>` : '<p class="muted">Nada pendiente.</p>'}</div>
+    <div class="card"><h3>Facturas</h3>${D.invoices.length ? `<div class="list">${D.invoices.map((i) => { const v = villaById(i.villa_id), c = clientById(i.client_id); return `<div class="it" data-invid="${i.id}"><div class="grow"><div class="t">${esc(v ? v.name : "")} ${st(i)}</div><div class="muted">${i.number} · ${fechaCorta(i.period_from)}–${fechaCorta(i.period_to)}${c ? " · " + esc(c.name) : ""}</div></div><div class="money">${eur(i.total)}</div></div>`; }).join("")}</div>` : '<p class="muted">Todavía no hay facturas.</p>'}</div>
+    <button style="width:100%" id="csv">⬇️ Descargar para el contador (año ${MONTH.slice(0, 4)})</button>`;
+}
+function invoiceSheet(i) {
+  const v = villaById(i.villa_id);
+  modal(`<h2>${esc(v ? v.name : "")}</h2><div class="card"><div class="money big">${eur(i.total)}</div><div class="muted">${i.number} · ${fechaCorta(i.period_from)} – ${fechaCorta(i.period_to)}</div>
+    ${i.sent_at ? `<div class="muted">Mandada el ${fechaCorta(i.sent_at)}${i.reminded_at ? " · recordada el " + fechaCorta(i.reminded_at) : ""}</div>` : ""}${i.paid_at ? `<div class="muted">Pagada el ${fechaCorta(i.paid_at)}</div>` : ""}</div>
+    <button style="width:100%;margin-bottom:10px" id="v">👁 Ver la factura</button>
+    ${i.status === "open" ? `<button class="wa" style="width:100%;margin-bottom:10px" id="s">📲 ${i.sent_at ? "Mandar otra vez" : "Mandar por WhatsApp"}</button>${i.sent_at ? '<button class="wa" style="width:100%;margin-bottom:10px" id="r">📲 Mandar recordatorio</button>' : ""}<button class="ok" style="width:100%;margin-bottom:10px" id="p">✅ Ya me pagaron</button><button class="no" style="width:100%" id="x">Anular esta factura</button>` : ""}
+    ${i.status === "paid" ? '<button style="width:100%" id="u">Marcar como no pagada</button>' : ""}
+    <button class="ghost" style="width:100%" id="cx">Cerrar</button>`);
+  $("#cx").onclick = closeModal; $("#v").onclick = () => window.open(invLink(i), "_blank", "noopener");
+  if ($("#s")) $("#s").onclick = async () => { closeModal(); await sendInvoice(i, "send"); };
+  if ($("#r")) $("#r").onclick = async () => { closeModal(); await sendInvoice(i, "rem"); };
+  if ($("#p")) $("#p").onclick = async () => { await api("invoice/status", { id: i.id, action: "paid" }); closeModal(); speak("Muy bien, anotada como pagada."); await load(false); };
+  if ($("#u")) $("#u").onclick = async () => { await api("invoice/status", { id: i.id, action: "unpaid" }); closeModal(); await load(false); };
+  if ($("#x")) $("#x").onclick = async () => { if (!confirm("¿Anular? Las horas vuelven a «sin facturar».")) return; await api("invoice/status", { id: i.id, action: "cancel" }); closeModal(); await load(false); };
+}
+function csvYear() {
+  const y = MONTH.slice(0, 4), cell = (v) => { const s = String(v == null ? "" : v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = [["Type", "Date", "Numéro", "Villa", "Client", "Montant (€)", "Statut", "Payée le", "Note"]];
+  for (const i of D.invoices) if (i.date.startsWith(y) && i.status !== "cancelled") { const v = villaById(i.villa_id), c = clientById(i.client_id); rows.push(["Facture", i.date, i.number, v ? v.name : "", c ? c.name : "", String(i.total).replace(".", ","), i.status === "paid" ? "Payée" : "À encaisser", (i.paid_at || "").slice(0, 10), ""]); }
+  for (const e of D.expenses) if (e.date.startsWith(y)) { const v = villaById(e.villa_id); rows.push(["Dépense", e.date, "", v ? v.name : "Général", "", String(e.amount).replace(".", ","), "", "", e.note]); }
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "behmann-services-" + y + ".csv"; a.click();
+}
+function scrGastos() {
+  const es = D.expenses.filter((e) => e.date.startsWith(MONTH));
+  return `<h2>📷 Gastos</h2><button class="main" style="width:100%;font-size:20px;min-height:64px;margin-bottom:14px" id="newe">📷 Nuevo gasto (foto del ticket)</button>${monthNav()}
+    <div class="sum" style="margin-bottom:14px"><div>Gastos del mes<b class="money">${eur(es.reduce((a, e) => a + e.amount, 0))}</b></div><div>Tickets<b>${es.length}</b></div></div>
+    <div class="card">${es.length ? `<div class="list">${es.map((e) => { const v = villaById(e.villa_id); return `<div class="it" data-exp="${e.id}">${e.has_photo ? `<img class="thumb" loading="lazy" src="${API}photo?id=${e.id}" alt="">` : '<div class="thumb" style="display:flex;align-items:center;justify-content:center">🧾</div>'}<div class="grow"><div class="t">${esc(v ? v.name : "General")}</div><div class="muted">${fecha(e.date)}${e.note ? " · " + esc(e.note.slice(0, 60)) : ""}</div></div><div class="money">${eur(e.amount)}</div></div>`; }).join("")}</div>` : '<p class="muted">No hay gastos este mes.</p>'}</div>`;
+}
+function scrMas() {
+  const tabs = [["villas", "🏠 Villas"], ["contactos", "👥 Contactos"], ["recordatorios", "⏰ Pagos"], ["ajustes", "⚙️ Ajustes"]];
+  let body = "";
+  if (SUB === "villas") body = `<div class="card"><div class="list">${D.villas.map((v) => { const c = clientById(v.client_id); return `<div class="it" data-villa="${v.id}"><div class="grow"><div class="t">${esc(v.name)} ${v.active ? "" : '<span class="chip grey">ya no</span>'}</div><div class="muted">${v.rate > 0 ? eur(v.rate) + " / hora" : '<span class="chip bad">sin precio</span>'} · ${PER[v.period]}${c ? " · " + esc(c.name) : ""}</div></div><span>›</span></div>`; }).join("") || '<p class="muted">Todavía no hay villas.</p>'}</div></div><button class="main" style="width:100%" id="nv">➕ Villa nueva</button>`;
+  if (SUB === "contactos") body = `<div class="card"><div class="list">${D.clients.map((c) => `<div class="it" data-client="${c.id}"><div class="grow"><div class="t">${esc(c.name)}</div><div class="muted">${esc(c.role || "")}${c.phone ? " · " + esc(c.phone) : ' · <span class="chip bad">sin WhatsApp</span>'} · ${D.villas.filter((v) => v.client_id === c.id).map((v) => esc(v.name)).join(", ")}</div></div>${c.phone ? `<a class="chip" style="background:var(--wa);color:#fff;text-decoration:none;padding:8px 12px" href="https://wa.me/${waNumber(c.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>`).join("") || '<p class="muted">Todavía no hay contactos.</p>'}</div></div><button class="main" style="width:100%" id="nc">➕ Contacto nuevo</button>`;
+  if (SUB === "recordatorios") body = `<div class="card"><div class="list">${D.reminders.map((r) => `<div class="it" data-rem="${r.id}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="muted">${fecha(r.due)}${r.amount ? " · " + eur(r.amount) : ""} · ${({ month: "cada mes", quarter: "cada 3 meses", year: "cada año", once: "una vez" })[r.every]}</div></div><span>›</span></div>`).join("") || '<p class="muted">Sin recordatorios.</p>'}</div></div><button class="main" style="width:100%" id="nr">➕ Recordatorio nuevo</button>`;
+  if (SUB === "ajustes") {
+    const s = D.settings;
+    body = `<div class="card"><h3>La empresa (sale en las facturas)</h3>
+      <label>Nombre de la empresa</label><input id="s_biz_name" value="${esc(s.biz_name)}">
+      <label>Tu nombre</label><input id="s_biz_owner" value="${esc(s.biz_owner)}">
+      <label>SIRET / RCS</label><input id="s_biz_siret" value="${esc(s.biz_siret)}">
+      <label>Dirección</label><textarea id="s_biz_address">${esc(s.biz_address)}</textarea>
+      <label>Teléfono</label><input id="s_biz_phone" value="${esc(s.biz_phone)}">
+      <label>Correo</label><input id="s_biz_email" value="${esc(s.biz_email)}">
+      <label>IBAN (para que te paguen por transferencia)</label><input id="s_biz_iban" value="${esc(s.biz_iban)}">
+      <label>Condiciones de pago</label><textarea id="s_pay_terms">${esc(s.pay_terms)}</textarea>
+      <label>Menciones de la factura</label><textarea id="s_mentions">${esc(s.mentions)}</textarea></div>
+      <div class="card"><h3>Domingos y feriados</h3><label>Multiplicar por</label><input id="s_factor" inputmode="decimal" value="${esc(s.factor)}">
+      <label>Días feriados extra (uno por línea: 2026-08-24 Fiesta)</label><textarea id="s_extra_holidays">${esc(s.extra_holidays)}</textarea>
+      <label>Feriados que NO cuentan doble (fechas)</label><input id="s_removed_holidays" value="${esc(s.removed_holidays)}">
+      <p class="muted">Ya cuentan doble: domingos, feriados de Francia y el 9 de octubre.</p></div>
+      <div class="card"><h3>Voz</h3><select id="s_voice"><option value="1" ${s.voice !== "0" ? "selected" : ""}>Hablarme en voz alta</option><option value="0" ${s.voice === "0" ? "selected" : ""}>No hablar</option></select></div>
+      <button class="ok" style="width:100%;margin-bottom:14px" id="ss">Guardar</button>
+      <div class="card"><h3>Cambiar el código</h3><div class="row"><input id="po" inputmode="numeric" placeholder="Código actual"><input id="pn" inputmode="numeric" placeholder="Código nuevo"></div><button style="width:100%;margin-top:10px" id="pc">Cambiar</button></div>
+      <button class="no" style="width:100%" id="lo">Salir</button>`;
+  }
+  return `<h2>Más</h2><div class="seg">${tabs.map(([k, l]) => `<button data-sub="${k}" class="${SUB === k ? "on" : ""}">${l}</button>`).join("")}</div>${body}`;
+}
+
+// ---------- Rendu ----------
+function render() {
+  if (!D) return renderLogin();
+  if (!MONTH) MONTH = D.today.slice(0, 7);
+  AV = avisos();
+  const tabs = [["hablar", "🎤", "Hablar"], ["horas", "⏱", "Horas"], ["facturas", "🧾", "Facturas"], ["gastos", "📷", "Gastos"], ["mas", "☰", "Más"]];
+  const scr = { hablar: scrHablar, horas: scrHoras, facturas: scrFacturas, gastos: scrGastos, mas: scrMas }[TAB]();
+  app.innerHTML = `<header><b>${esc(D.settings.biz_name || "Behmann Services")}</b><button id="bell">🔔${AV.length ? `<span class="badge">${AV.length}</span>` : ""}</button></header><main>${scr}</main>
+    <nav>${tabs.map(([k, i, l]) => `<button data-tab="${k}" class="${TAB === k ? "on" : ""}"><span>${i}</span>${l}</button>`).join("")}</nav>`;
+  document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { TAB = b.dataset.tab; PENDING = null; render(); window.scrollTo(0, 0); });
+  $("#bell").onclick = showAvisos;
+  bindAvisos(app);
+  const on = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
+  on("mic", () => listen(handle, $("#mic")));
+  on("more", showAvisos);
+  on("add", () => hourForm({}));
+  on("newe", () => expenseForm({}));
+  on("nv", () => villaForm(null)); on("nc", () => clientForm(null)); on("nr", () => reminderForm(null));
+  on("csv", csvYear);
+  if ($("#mp")) bindMonth();
+  document.querySelectorAll("[data-hour]").forEach((e) => e.onclick = () => { const h = D.hours.find((x) => x.id === Number(e.dataset.hour)); if (h.invoice_id) return toast("Ya está en una factura."); hourForm(h); });
+  document.querySelectorAll("[data-inv]").forEach((b) => b.onclick = () => doInvoice(villaById(Number(b.dataset.inv))));
+  document.querySelectorAll("[data-invid]").forEach((e) => e.onclick = () => invoiceSheet(D.invoices.find((i) => i.id === Number(e.dataset.invid))));
+  document.querySelectorAll("[data-exp]").forEach((e) => e.onclick = () => expenseForm(D.expenses.find((x) => x.id === Number(e.dataset.exp))));
+  document.querySelectorAll("[data-villa]").forEach((e) => e.onclick = () => villaForm(villaById(Number(e.dataset.villa))));
+  document.querySelectorAll("[data-client]").forEach((e) => e.onclick = () => clientForm(clientById(Number(e.dataset.client))));
+  document.querySelectorAll("[data-rem]").forEach((e) => e.onclick = () => reminderForm(D.reminders.find((r) => r.id === Number(e.dataset.rem))));
+  document.querySelectorAll("[data-sub]").forEach((b) => b.onclick = () => { SUB = b.dataset.sub; render(); });
+  on("ss", async () => { const b = {}; for (const k of ["biz_name", "biz_owner", "biz_siret", "biz_address", "biz_phone", "biz_email", "biz_iban", "pay_terms", "mentions", "factor", "extra_holidays", "removed_holidays", "voice"]) b[k] = $("#s_" + k).value; await api("settings", b); toast("✅ Guardado"); await load(false); });
+  on("pc", async () => { const d = await api("pin", { old: $("#po").value, pin: $("#pn").value }); toast(d.ok ? "✅ Código cambiado" : "Código actual incorrecto o nuevo inválido (4 cifras)"); });
+  on("lo", async () => { await api("logout", {}); D = null; render(); });
+}
+function renderLogin() {
+  let pin = "";
+  app.innerHTML = `<header><b>Behmann Services</b></header><main style="text-align:center"><h2 style="margin-top:20px">Tu código</h2><div class="dots" id="dots">${"<i></i>".repeat(4)}</div><div id="err" class="muted" style="min-height:24px"></div>
+    <div class="pin">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map((k) => k === "" ? "<span></span>" : `<button data-k="${k}">${k}</button>`).join("")}</div></main>`;
+  const draw = () => { $("#dots").innerHTML = Array.from({ length: Math.max(4, pin.length) }, (_, i) => `<i class="${i < pin.length ? "f" : ""}"></i>`).join(""); };
+  document.querySelectorAll("[data-k]").forEach((b) => b.onclick = async () => {
+    const k = b.dataset.k;
+    if (k === "⌫") pin = pin.slice(0, -1); else if (pin.length < 4) pin += k;
+    draw();
+    if (pin.length === 4) {
+      const d = await api("login", { pin });
+      if (d.ok) return load(true);
+      $("#err").textContent = d.error === "too_many" ? "Demasiados intentos. Espera 15 minutos." : "Código incorrecto";
+      setTimeout(() => { pin = ""; draw(); }, 900);
+    }
+  });
+}
+async function load(first) {
+  const d = await api("data");
+  if (!d.ok) { D = null; render(); return; }
+  D = d; render();
+  if (first) {
+    const nuevas = D.invoices.filter((i) => i.auto && !i.seen && i.status === "open");
+    const av = avisos();
+    let msg = `Hola ${(D.settings.biz_owner || "Bienvenida").split(" ")[0]}.`;
+    if (nuevas.length) msg += ` Tengo ${nuevas.length === 1 ? "lista una factura" : "listas " + nuevas.length + " facturas"}: ${nuevas.map((i) => { const v = villaById(i.villa_id); return (v ? v.name : "") + ", " + eurVoz(i.total); }).join("; ")}.`;
+    if (av.length) msg += ` Tienes ${av.length === 1 ? "un aviso" : av.length + " avisos"}. Toca la campanita para verlos.`;
+    speak(msg);
+    for (const i of nuevas) api("invoice/status", { id: i.id, action: "seen" });
+  }
+}
+load(false);
+</script>
+</body>
+</html>

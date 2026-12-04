@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Facture · Behmann Services</title>
+<style>
+:root{--ink:#1d2421;--soft:#5d6863;--line:#e4ded4;--brand:#0f5e5a;--bg:#f6f3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{background:#fff;max-width:820px;margin:24px auto;padding:40px 44px;border:1px solid var(--line);border-radius:10px}
+h1{font:700 26px/1.2 Georgia,serif;color:var(--brand);margin:0}
+.top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.muted{color:var(--soft)}.right{text-align:right}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:240px}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowrap}
+.total{display:flex;justify-content:flex-end}.total div{min-width:260px;border-top:2px solid var(--ink);padding-top:10px;font-size:20px;font-weight:800;display:flex;justify-content:space-between;gap:20px}
+.foot{margin-top:30px;font-size:13px;color:var(--soft);white-space:pre-line}
+.paid{display:inline-block;border:2px solid #1f8a4c;color:#1f8a4c;font-weight:800;padding:4px 12px;border-radius:6px;transform:rotate(-4deg)}
+.bar{max-width:820px;margin:16px auto 0;display:flex;gap:10px;justify-content:flex-end;padding:0 12px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:var(--brand);color:#fff;cursor:pointer}
+@media (max-width:640px){.page{margin:10px;padding:22px 16px}.right{text-align:left}table{font-size:13px}th,td{padding:7px 4px}.hm{display:none}.sm{display:inline}}
+.sm{display:none}
+@media print{body{background:#fff}.bar{display:none}.page{border:0;margin:0;padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="bar"><button id="print">Imprimer / PDF</button></div>
+<div class="page" id="p"><p class="muted">Chargement…</p></div>
+<script>
+"use strict";
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const eur = (n) => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const d = (s) => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "";
+const h = (x) => { const e = Math.floor(x), m = Math.round((x - e) * 60); return e + " h" + (m ? " " + String(m).padStart(2, "0") : ""); };
+document.getElementById("print").onclick = () => window.print();
+const q = new URLSearchParams(location.search);
+fetch("../api/invoice/public?n=" + encodeURIComponent(q.get("n") || "") + "&k=" + encodeURIComponent(q.get("k") || "")).then((r) => r.json()).then((r) => {
+  const p = document.getElementById("p");
+  if (!r.ok) { p.innerHTML = "<p>Facture introuvable. Vérifiez le lien reçu.</p>"; return; }
+  const i = r.invoice, b = i.biz || {}, c = i.client || {};
+  document.title = "Facture " + i.number + " · " + (b.name || "Behmann Services");
+  p.innerHTML = `<div class="top"><div><h1>${esc(b.name || "Behmann Services")}</h1><div class="muted">${esc(b.owner)}<br>${esc(b.address).replace(/\n/g, "<br>")}<br>${esc(b.siret)}${b.phone ? "<br>Tél. " + esc(b.phone) : ""}${b.email ? "<br>" + esc(b.email) : ""}</div></div>
+    <div class="right"><div style="font:700 22px Georgia,serif">FACTURE</div><div><b>N° ${esc(i.number)}</b></div><div>Date : ${d(i.date)}</div>${i.status === "paid" ? `<div style="margin-top:8px"><span class="paid">PAYÉE${i.paid_at ? " le " + d(i.paid_at) : ""}</span></div>` : ""}${i.status === "cancelled" ? '<div style="margin-top:8px"><span class="paid" style="border-color:#b23a3a;color:#b23a3a">ANNULÉE</span></div>' : ""}</div></div>
+    <div class="top"><div class="box"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Facturé à</div><b>${esc(c.name)}</b><br>${esc(c.address).replace(/\n/g, "<br>")}</div>
+    <div class="box"><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Prestation</div>Ménage et entretien · <b>${esc(i.villa)}</b><br>Du ${d(i.period_from)} au ${d(i.period_to)}</div></div>
+    <table><thead><tr><th>Date</th><th>Détail</th><th class="n">Heures</th><th class="n hm">Prix / h</th><th class="n">Montant</th></tr></thead><tbody>
+    ${i.lines.map((l) => `<tr><td>${d(l.date)}</td><td>Ménage<span class="sm"><br>${eur(l.rate * l.factor)} / h</span>${l.factor > 1 ? `<br><span class="muted">${esc(l.why)} : tarif × ${l.factor}</span>` : ""}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</td><td class="n">${h(l.hours)}</td><td class="n hm">${eur(l.rate * l.factor)}</td><td class="n">${eur(l.amount)}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="total"><div><span>Total</span><span>${eur(i.total)}</span></div></div>
+    <div class="foot">${esc(i.pay_terms)}${b.iban ? "\nRèglement par virement : IBAN " + esc(b.iban) : ""}\n${esc(i.mentions)}</div>`;
+}).catch(() => { document.getElementById("p").innerHTML = "<p>Connexion impossible. Réessayez.</p>"; });
+</script>
+</body>
+</html>
