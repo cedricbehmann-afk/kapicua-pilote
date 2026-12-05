@@ -81,16 +81,54 @@
     return today;
   }
 
-  function parseHours(t) {
-    // Plage horaire : "de 8 a 12", "de 8h30 à 12", "desde las 8 hasta las 12 y media"
-    const tm = "(\\d{1,2})(?:\\s*[h:]\\s*(\\d{2})?)?(\\s+y\\s+media|\\s+et\\s+demie|\\s+y\\s+cuarto)?";
-    const r = new RegExp("\\b(?:de|desde(?: las?)?)\\s+(?:las?\\s+)?" + tm + "\\s+(?:a|à|hasta|jusqu a)\\s+(?:las?\\s+)?" + tm).exec(t);
-    if (r) {
-      const v = (h, mm, extra) => num(h) + (mm ? num(mm) / 60 : 0) + (extra ? (/cuarto/.test(extra) ? 0.25 : 0.5) : 0);
-      let a = v(r[1], r[2], r[3]), b = v(r[4], r[5], r[6]);
-      if (b <= a) b += 12;
-      if (b - a > 0 && b - a <= 16) return Math.round((b - a) * 100) / 100;
+  // Plage horaire dite ("de 8 a 12", "de 7 y media a 3 de la tarde", "empecé a las 8 y terminé a la una",
+  // "entre las 2 y las 6", "de 8h30 à midi"). Renvoie { start, end, hours } en heures décimales (end peut dépasser 24).
+  const TM = "(\\d{1,2})(?:\\s*(?:h|:|\\.)\\s*(\\d{2})?\\b)?(\\s+y\\s+media|\\s+y\\s+cuarto|\\s+y\\s+\\d{1,2}\\b|\\s+menos\\s+cuarto|\\s+menos\\s+\\d{1,2}\\b|\\s+et\\s+demie|\\s+et\\s+quart|\\s+moins\\s+(?:le\\s+)?quart)?(\\s+(?:de la|del|du|de l|en la)\\s+(?:manana|tarde|noche|madrugada|matin|soir|apres.midi)|\\s*(?:am|pm)\\b)?";
+  const NOTDUR = "(?!\\s*(?:horas?|heures?|hrs?\\b|horitas?|euros?|€))";
+  const ART = "(?:(?:las?|les|a las?|a)\\s+)?";
+  function timeVal(h, mm, extra, per) {
+    let v = num(h) + (mm ? num(mm) / 60 : 0);
+    if (extra) {
+      if (/media|demie/.test(extra)) v += 0.5;
+      else if (/menos|moins/.test(extra)) v -= /cuarto|quart/.test(extra) ? 0.25 : num(extra.match(/\d+/)[0]) / 60;
+      else if (/cuarto|quart/.test(extra)) v += 0.25;
+      else v += num(extra.match(/\d+/)[0]) / 60;
     }
+    const p = !per ? "" : /tarde|noche|soir|apres|pm/.test(per) ? "pm" : "am";
+    return { v, p };
+  }
+  function parseRange(t) {
+    t = " " + t + " ";
+    t = t.replace(/\b12\s+(?:del|de l)\s+(?:mediodia|medio dia)\b/g, " 12 ").replace(/\b(?:las|la|les|el)?\s*(?:doce\s+)?(?:del\s+)?(?:mediodia|medio dia|midi)\b/g, " 12 ").replace(/\b(?:la\s+)?(?:medianoche|minuit)\b/g, " 24 ")
+      .replace(/\bla una\b/g, "la 1").replace(/\b(?:a|hasta) una\b/g, "a 1");
+    const pats = [
+      new RegExp("\\b(?:de|desde|entre|depuis|du)\\s+" + ART + TM + "\\s+(?:a|al|hasta|y|et|jusqu a|jusqu au)\\s+" + ART + TM + NOTDUR),
+      new RegExp("\\b(?:empece|empiezo|empezamos|comence|comienzo|entre|llegue|inicie|arranque|commence|j ai commence|arrive|je suis arrive|debute)\\b\\D{0,20}?" + TM + "\\b\\D{0,40}?\\b(?:termine|terminamos|sali|acabe|me fui|fini|j ai fini|termine|parti|sorti|je suis parti)\\b\\D{0,20}?" + TM + NOTDUR),
+      new RegExp("(?:^|\\s)" + TM + "\\s+(?:a|hasta|jusqu a)\\s+" + ART + TM + NOTDUR),
+    ];
+    for (const re of pats) {
+      const r = re.exec(t);
+      if (!r) continue;
+      const a = timeVal(r[1], r[2], r[3], r[4]), b = timeVal(r[5], r[6], r[7], r[8]);
+      let s0 = a.v, e0 = b.v;
+      if (s0 > 24 || e0 > 24 || s0 < 0) continue;
+      if (a.p === "pm" && s0 < 12) s0 += 12;
+      if (b.p === "pm" && e0 < 12) e0 += 12;
+      if (!a.p) {
+        if (b.p === "pm" && s0 < 12 && s0 + 12 < e0) s0 += 12;
+        else if (s0 < 6 && b.p !== "am") s0 += 12;   // "de 2 a 6" = l'après-midi
+      }
+      while (e0 <= s0 && e0 + 12 <= s0 + 16) e0 += 12;
+      const hrs = Math.round((e0 - s0) * 100) / 100;
+      if (hrs > 0 && hrs <= 16) return { start: Math.round(s0 * 100) / 100, end: Math.round(e0 * 100) / 100, hours: hrs };
+    }
+    return null;
+  }
+  const hhmm = (x) => { x = ((x % 24) + 24) % 24; const h = Math.floor(x + 1e-9), m = Math.round((x - h) * 60); return String(h + (m === 60 ? 1 : 0)).padStart(2, "0") + ":" + String(m === 60 ? 0 : m).padStart(2, "0"); };
+
+  function parseHours(t) {
+    const rg = parseRange(t);
+    if (rg) return rg.hours;
     if (/\b(media hora|demi heure|demi-heure)\b/.test(t) && !/\d/.test(t.replace(/\b\d{1,2}\s+de\s+[a-z]+\b/, ""))) return 0.5;
     if (/\b(una hora|une heure|1 hora|1 heure)\s+(y|et)\s+(media|demie)\b|\bhora y media\b/.test(t)) return 1.5;
     let m = /(\d+(?:[.,]\d+)?)\s*(?:h(?:oras?|eures?|rs?)?\b|horitas?)(?:\s*(\d{2})\b)?(\s+y\s+media|\s+et\s+demie|\s+y\s+cuarto|\s+y\s+tres\s+cuartos)?/.exec(t);
@@ -129,13 +167,15 @@
     if (/\b(factura|facturas|facture|factures|cobrar|cuenta de)\b/.test(t) && !/\b(gaste|pague|compre)\b/.test(t)) return { ...base, intent: "invoice" };
     if (/\b(gaste|gasto|gastos|compre|pague|depense|achete|j ai paye|ticket|recibo)\b/.test(t)) return { ...base, intent: "expense", amount: parseMoney(t), date: parseDate(t, today) };
     const rate = /(\d+(?:[.,]\d+)?)\s*(?:€|euros?)\s*(?:la|por|par|de|a la|l)?\s*(?:hora|heure)\b/.exec(t);
-    const hours = parseHours(t.replace(/(\d+(?:[.,]\d+)?)\s*(?:€|euros?)\s*(?:la|por|par|de|a la|l)?\s*(?:hora|heure)\b/, " "));
+    const tt = t.replace(/(\d+(?:[.,]\d+)?)\s*(?:€|euros?)\s*(?:la|por|par|de|a la|l)?\s*(?:hora|heure)\b/, " ");
+    const range = parseRange(tt);
+    const hours = range ? range.hours : parseHours(tt);
     if (rate && !hours) return { ...base, intent: "rate", rate: num(rate[1]) };
     if (/\b(si|oui|vale|ok|okay|correcto|exacto|claro|eso es|d accord)\b/.test(t) && t.split(" ").length <= 3) return { ...base, intent: "yes" };
     if (/^(no|non|nada|cancelar|annuler)\b/.test(t) && t.split(" ").length <= 3) return { ...base, intent: "no" };
-    return { ...base, intent: "hours", hours, date: parseDate(t, today), rate: rate ? num(rate[1]) : null };
+    return { ...base, intent: "hours", hours, start: range ? hhmm(range.start) : "", end: range ? hhmm(range.end) : "", date: parseDate(t, today), rate: rate ? num(rate[1]) : null };
   }
 
-  root.Voz = { understand, findVilla, parseHours, parseDate, parseMoney, norm, words2num, newVillaName };
+  root.Voz = { understand, findVilla, parseHours, parseRange, hhmm, parseDate, parseMoney, norm, words2num, newVillaName };
   if (typeof module !== "undefined") module.exports = root.Voz;
 })(typeof window !== "undefined" ? window : globalThis);

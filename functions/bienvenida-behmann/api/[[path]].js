@@ -62,6 +62,8 @@ async function ensure(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS bb_photos (expense_id INTEGER PRIMARY KEY, mime TEXT NOT NULL, b64 TEXT NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS bb_reminders (id INTEGER PRIMARY KEY, name TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, every TEXT NOT NULL DEFAULT 'month', due TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, last_paid TEXT, created_at TEXT NOT NULL)"),
   ]);
+  // Heure de début et de fin dites par Bienvenida ("de 8 a 12") ; vides pour les anciennes saisies en durée.
+  for (const c of ["start_time", "end_time"]) { try { await db.prepare(`ALTER TABLE bb_hours ADD COLUMN ${c} TEXT NOT NULL DEFAULT ''`).run(); } catch (e) { /* déjà là */ } }
   ready = true;
 }
 async function getSettings(db) {
@@ -129,7 +131,7 @@ async function makeInvoice(db, villa, from, to, auto) {
     biz: { name: s.biz_name, owner: s.biz_owner, siret: s.biz_siret, address: s.biz_address, phone: s.biz_phone, email: s.biz_email, iban: s.biz_iban },
     client: client ? { name: client.name, address: client.address, phone: client.phone, email: client.email, lang: client.lang } : { name: villa.name, address: "", phone: "", email: "" },
     villa: villa.name, pay_terms: s.pay_terms, mentions: s.mentions,
-    lines: rows.map((r) => ({ date: r.date, hours: r.hours, rate: r.rate, factor: r.factor, why: r.why, amount: r.amount, note: r.note })),
+    lines: rows.map((r) => ({ date: r.date, start: r.start_time || "", end: r.end_time || "", hours: r.hours, rate: r.rate, factor: r.factor, why: r.why, amount: r.amount, note: r.note })),
   };
   const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
   const realFrom = rows[0].date, realTo = rows[rows.length - 1].date;
@@ -274,8 +276,20 @@ export async function onRequest(ctx) {
       if (!villa) return fail("no_villa");
       const date = isDate(b.date) ? b.date : today();
       if (date > addDays(today(), 1)) return fail("future_date");
-      const hours = round2(Number(b.hours));
-      if (!(hours > 0 && hours <= 24)) return fail("bad_hours");
+      const HM = /^([01]\d|2[0-3]):([0-5]\d)$/;
+      let st = "", en = "", hours;
+      if (b.start || b.end) {
+        const a = HM.exec(String(b.start || "")), z = HM.exec(String(b.end || ""));
+        if (!a || !z) return fail("bad_time");
+        let m = (Number(z[1]) * 60 + Number(z[2])) - (Number(a[1]) * 60 + Number(a[2]));
+        if (m <= 0) m += 24 * 60; // fin après minuit
+        hours = round2(m / 60);
+        if (!(hours > 0 && hours <= 16)) return fail("bad_hours");
+        st = a[0]; en = z[0];
+      } else {
+        hours = round2(Number(b.hours));
+        if (!(hours > 0 && hours <= 24)) return fail("bad_hours");
+      }
       const s = await getSettings(db);
       const { extra, removed } = parseExtra(s);
       const k = dayKind(date, extra, removed);
@@ -286,10 +300,10 @@ export async function onRequest(ctx) {
         const old = await db.prepare("SELECT * FROM bb_hours WHERE id = ?").bind(Number(b.id)).first();
         if (!old) return fail("not_found", 404);
         if (old.invoice_id) return fail("invoiced", 409);
-        await db.prepare("UPDATE bb_hours SET date = ?, villa_id = ?, hours = ?, rate = ?, factor = ?, why = ?, amount = ?, note = ? WHERE id = ?").bind(date, villa.id, hours, rate, factor, k.why, amount, str(b.note, 300), old.id).run();
+        await db.prepare("UPDATE bb_hours SET date = ?, villa_id = ?, hours = ?, start_time = ?, end_time = ?, rate = ?, factor = ?, why = ?, amount = ?, note = ? WHERE id = ?").bind(date, villa.id, hours, st, en, rate, factor, k.why, amount, str(b.note, 300), old.id).run();
         return json({ ok: true, hour: await db.prepare("SELECT * FROM bb_hours WHERE id = ?").bind(old.id).first() });
       }
-      const row = await db.prepare("INSERT INTO bb_hours (date, villa_id, hours, rate, factor, why, amount, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *").bind(date, villa.id, hours, rate, factor, k.why, amount, str(b.note, 300), now()).first();
+      const row = await db.prepare("INSERT INTO bb_hours (date, villa_id, hours, start_time, end_time, rate, factor, why, amount, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *").bind(date, villa.id, hours, st, en, rate, factor, k.why, amount, str(b.note, 300), now()).first();
       return json({ ok: true, hour: row });
     }
     if (path === "hour/delete" && method === "POST") {

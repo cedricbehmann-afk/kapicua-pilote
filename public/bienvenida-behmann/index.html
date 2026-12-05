@@ -66,6 +66,19 @@ const app = $("#app");
 const eur = (n) => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const eurVoz = (n) => { n = Math.round((Number(n) || 0) * 100) / 100; const e = Math.floor(n), c = Math.round((n - e) * 100); return e + " euros" + (c ? " con " + c : ""); };
 const horasVoz = (h) => { const e = Math.floor(h), r = Math.round((h - e) * 60); return (e ? (e === 1 ? "una hora" : e + " horas") : "") + (r === 30 ? (e ? " y media" : "media hora") : r ? (e ? " y " : "") + r + " minutos" : ""); };
+// Heures de début / fin ("08:30")
+const hDec = (x) => { const m = /^(\d{1,2}):(\d{2})$/.exec(x || ""); return m ? Number(m[1]) + Number(m[2]) / 60 : null; };
+const spanH = (a, b) => { const x = hDec(a), y = hDec(b); if (x == null || y == null) return null; let d = y - x; if (d <= 0) d += 24; return d > 0 && d <= 16 ? Math.round(d * 100) / 100 : null; };
+const hm = (x) => x ? x.replace(/^0(\d)/, "$1") : "";
+const rango = (h) => h.start_time && h.end_time ? hm(h.start_time) + " – " + hm(h.end_time) : "";
+const horaVoz = (x) => {
+  let [H, M] = x.split(":").map(Number), menos = false;
+  if (M === 45) { H = (H + 1) % 24; menos = true; }
+  const h12 = H % 12 || 12, art = h12 === 1 ? "la una" : "las " + h12;
+  const min = menos ? " menos cuarto" : M === 30 ? " y media" : M === 15 ? " y cuarto" : M ? " y " + M : "";
+  const per = H === 12 ? (M || menos ? "" : " del mediodía") : H > 12 && H < 20 ? " de la tarde" : H >= 20 ? " de la noche" : "";
+  return art + min + per;
+};
 const horas = (h) => { const e = Math.floor(h), r = Math.round((h - e) * 60); return e + " h" + (r ? " " + String(r).padStart(2, "0") : ""); };
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -221,7 +234,7 @@ async function handle(text) {
   }
   if (r.intent === "expense") { TAB = "gastos"; render(); return expenseForm({ amount: r.amount, villa_id: r.villa ? r.villa.id : null, note: text, date: r.date }, true); }
   // Heures
-  const p = { type: "hours", villa: r.villa, hours: r.hours, date: r.date || D.today, raw: text };
+  const p = { type: "hours", villa: r.villa, hours: r.hours, start: r.start, end: r.end, date: r.date || D.today, raw: text };
   if (!p.villa) return chooseVilla("¿En qué villa trabajaste?", (v) => { p.villa = v; proposeHours(p); });
   proposeHours(p);
 }
@@ -243,39 +256,49 @@ function askNewVilla(r) {
     if (!d.ok) return toast("No se pudo crear.");
     await load(false); closeModal();
     const v = villaById(d.villa.id);
-    if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, date: r.date || D.today });
+    if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, start: r.start, end: r.end, date: r.date || D.today });
     else { speak(`Listo. Creé ${v.name}.`); villaForm(v); }
   };
-  $("#other").onclick = () => { closeModal(); const rr = { ...r, unknownName: "" }; chooseVilla("¿Cuál villa es?", (v) => { rr.villa = v; if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, date: r.date || D.today }); else if (r.intent === "rate") setRate(v, r.rate); else setPeriod(v, r.period); }); };
+  $("#other").onclick = () => { closeModal(); const rr = { ...r, unknownName: "" }; chooseVilla("¿Cuál villa es?", (v) => { rr.villa = v; if (r.intent === "hours") proposeHours({ type: "hours", villa: v, hours: r.hours, start: r.start, end: r.end, date: r.date || D.today }); else if (r.intent === "rate") setRate(v, r.rate); else setPeriod(v, r.period); }); };
 }
 function proposeHours(p) {
-  if (!p.hours) {
-    speak(`¿Cuántas horas en ${p.villa.name}?`);
-    modal(`<h2>¿Cuántas horas en ${esc(p.villa.name)}?</h2><div class="grid3">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((h) => `<button data-h="${h}">${h} h</button>`).join("")}</div>
-      <div class="row" style="margin-top:10px"><button data-h="0.5">½ h</button><button data-add="0.5">+ ½ h</button></div><div class="big" style="text-align:center;margin:12px" id="hh"></div>`);
-    let base = 0;
-    document.querySelectorAll("[data-h]").forEach((b) => b.onclick = () => { base = Number(b.dataset.h); closeModal(); p.hours = base; proposeHours(p); });
-    $("[data-add]").onclick = () => { base += 0.5; $("#hh").textContent = horas(base); };
-    return;
-  }
+  if (!p.hours) return askTimes(p);
   const info = dayInfo(p.date), rate = p.villa.rate, f = info.x2 ? Number(D.settings.factor) || 2 : 1, amount = p.hours * rate * f;
   PENDING = p;
   const cuando = p.date === D.today ? "hoy" : daysBetween(p.date, D.today) === 1 ? "ayer" : "el " + fecha(p.date);
-  const say = `Anoto ${horasVoz(p.hours)} en ${p.villa.name}, ${cuando}. ` + (info.x2 ? `Es ${info.why.split(" (")[0]}, cuenta doble. ` : "") + (rate > 0 ? `Son ${eurVoz(amount)}. ` : `Falta el precio de la hora de ${p.villa.name}. `) + "¿Está bien?";
+  const say = (p.start ? `Anoto de ${horaVoz(p.start)} a ${horaVoz(p.end)}, son ${horasVoz(p.hours)}, en ${p.villa.name}, ${cuando}. ` : `Anoto ${horasVoz(p.hours)} en ${p.villa.name}, ${cuando}. `) + (info.x2 ? `Es ${info.why.split(" (")[0]}, cuenta doble. ` : "") + (rate > 0 ? `Son ${eurVoz(amount)}. ` : `Falta el precio de la hora de ${p.villa.name}. `) + "¿Está bien?";
   speak(say);
   $("#prop").innerHTML = `<div class="card av ok"><h3>¿Está bien?</h3>
-    <div class="big">${horas(p.hours)} · ${esc(p.villa.name)}</div>
+    ${p.start ? `<div class="big">${hm(p.start)} → ${hm(p.end)}</div><div class="t" style="font-size:20px">= ${horas(p.hours)} · ${esc(p.villa.name)}</div>` : `<div class="big">${horas(p.hours)} · ${esc(p.villa.name)}</div>`}
     <div>${fecha(p.date)} ${info.x2 ? `<span class="chip x2">×${f} ${esc(info.why.split(" (")[0])}</span>` : ""}</div>
     <div class="money" style="font-size:22px;margin:6px 0">${rate > 0 ? eur(amount) : '<span class="chip bad">Falta el precio de la hora</span>'}</div>
     <div class="row"><button class="ok" id="yes">✅ Sí</button><button class="no" id="no">❌ No</button></div>
     <div class="row" style="margin-top:8px"><button class="ghost" id="chg">✏️ Cambiar</button></div></div>`;
   $("#yes").onclick = confirmPending; $("#no").onclick = cancelPending;
   $("#prop").scrollIntoView({ behavior: "smooth", block: "center" });
-  $("#chg").onclick = () => { const q = PENDING; cancelPending(true); hourForm({ villa_id: q.villa.id, hours: q.hours, date: q.date }); };
+  $("#chg").onclick = () => { const q = PENDING; cancelPending(true); hourForm({ villa_id: q.villa.id, hours: q.hours, start_time: q.start, end_time: q.end, date: q.date }); };
+}
+// "¿De qué hora a qué hora?" : elle le dit au micro, ou elle choisit les heures.
+function askTimes(p) {
+  speak(`¿De qué hora a qué hora trabajaste en ${p.villa.name}?`);
+  modal(`<h2>¿De qué hora a qué hora?</h2><p class="muted">${esc(p.villa.name)} · ${fecha(p.date)}</p>
+    <button class="main" style="width:100%" id="tm">🎤 Decirlo: «de 8 a 12»</button>
+    <div class="row" style="margin-top:12px"><div><label>Empecé</label><input type="time" id="ta" value="08:00" step="900"></div><div><label>Terminé</label><input type="time" id="tb" value="12:00" step="900"></div></div>
+    <div class="big" style="text-align:center;margin:12px" id="tt"></div>
+    <button class="ok" style="width:100%" id="tok">Seguir</button><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
+  const upd = () => { const h = spanH($("#ta").value, $("#tb").value); $("#tt").textContent = h ? "= " + horas(h) : "—"; return h; };
+  $("#ta").oninput = upd; $("#tb").oninput = upd; upd();
+  $("#cx").onclick = closeModal;
+  $("#tok").onclick = () => { const h = upd(), st = $("#ta").value, en = $("#tb").value; if (!h) return toast("Revisa las horas."); closeModal(); proposeHours({ ...p, start: st, end: en, hours: h }); };
+  $("#tm").onclick = () => listen((t) => {
+    const rg = Voz.parseRange(Voz.words2num(Voz.norm(t)));
+    if (!rg) { speak("No entendí. Di por ejemplo: de 8 a 12."); return toast("Di por ejemplo: «de 8 a 12»"); }
+    closeModal(); proposeHours({ ...p, start: Voz.hhmm(rg.start), end: Voz.hhmm(rg.end), hours: rg.hours });
+  }, $("#tm"));
 }
 async function confirmPending() {
   const p = PENDING; if (!p) return; PENDING = null;
-  const d = await api("hour", { villa_id: p.villa.id, hours: p.hours, date: p.date });
+  const d = await api("hour", p.start ? { villa_id: p.villa.id, start: p.start, end: p.end, date: p.date } : { villa_id: p.villa.id, hours: p.hours, date: p.date });
   if (!d.ok) { speak("No se pudo guardar. Inténtalo otra vez."); return toast("Error: " + (d.error || "")); }
   speak("Listo, anotado." + (p.villa.rate > 0 ? "" : ` Ahora dime el precio de la hora de ${p.villa.name}.`));
   await load(false);
@@ -312,12 +335,20 @@ function hourForm(h) {
   modal(`<h2>${h.id ? "Cambiar horas" : "Añadir horas"}</h2>
     <label>Villa</label><select id="fv">${opts(D.villas.filter((v) => v.active || v.id === h.villa_id), h.villa_id)}</select>
     <label>Día</label><input type="date" id="fd" value="${h.date || D.today}" max="${D.today}">
-    <label>Horas</label><div class="row"><button id="m">−</button><input id="fh" inputmode="decimal" value="${h.hours || 1}" style="text-align:center;font-size:24px;font-weight:800"><button id="p">+</button></div>
+    <div class="row"><div><label>Empecé</label><input type="time" id="fa" value="${h.start_time || (h.id ? "" : "08:00")}" step="900"></div><div><label>Terminé</label><input type="time" id="fb" value="${h.end_time || (h.id ? "" : "12:00")}" step="900"></div></div>
+    <label>Horas <span class="muted" id="fx"></span></label><div class="row"><button id="m">−</button><input id="fh" inputmode="decimal" value="${h.hours || 4}" style="text-align:center;font-size:24px;font-weight:800"><button id="p">+</button></div>
     <div class="row" style="margin-top:16px"><button class="ok" id="sv">Guardar</button>${h.id ? '<button class="no" id="del">Borrar</button>' : ""}</div><button class="ghost" style="width:100%" id="cx">Cancelar</button>`);
-  const fh = $("#fh"); const st = (x) => fh.value = String(Math.max(0.5, Math.round((Number(String(fh.value).replace(",", ".")) + x) * 2) / 2));
+  const fh = $("#fh"), fa = $("#fa"), fb = $("#fb");
+  const sync = () => { const x = spanH(fa.value, fb.value); if (x) { fh.value = String(x); $("#fx").textContent = "(calculadas)"; } else $("#fx").textContent = ""; return x; };
+  fa.oninput = sync; fb.oninput = sync; sync();
+  // Toucher aux heures à la main efface le début / la fin
+  const st = (x) => { fa.value = ""; fb.value = ""; $("#fx").textContent = ""; fh.value = String(Math.max(0.5, Math.round((Number(String(fh.value).replace(",", ".")) + x) * 2) / 2)); };
+  fh.oninput = () => { fa.value = ""; fb.value = ""; $("#fx").textContent = ""; };
   $("#m").onclick = () => st(-0.5); $("#p").onclick = () => st(0.5); $("#cx").onclick = closeModal;
   $("#sv").onclick = async () => {
-    const d = await api("hour", { id: h.id, villa_id: Number($("#fv").value), date: $("#fd").value, hours: Number(String(fh.value).replace(",", ".")) });
+    const base = { id: h.id, villa_id: Number($("#fv").value), date: $("#fd").value };
+    if ((fa.value || fb.value) && !sync()) return toast("Revisa la hora de inicio y de fin.");
+    const d = await api("hour", fa.value && fb.value ? { ...base, start: fa.value, end: fb.value } : { ...base, hours: Number(String(fh.value).replace(",", ".")) });
     if (!d.ok) return toast(d.error === "invoiced" ? "Ya está en una factura." : "Error");
     closeModal(); toast("✅ Guardado"); await load(false);
   };
@@ -426,11 +457,11 @@ function scrHablar() {
     <div class="card"><h3>Hoy · ${fecha(D.today)}</h3>${todays.length ? `<div class="list">${todays.map(hourRow).join("")}</div>` : '<p class="muted">Todavía nada.</p>'}
       <button style="width:100%;margin-top:8px" id="add">➕ Añadir horas sin hablar</button></div>
     <div class="sum"><div>Este mes<b>${horas(mh.reduce((a, h) => a + h.hours, 0))}</b></div><div>Trabajado<b class="money">${eur(mh.reduce((a, h) => a + h.amount, 0))}</b></div></div>
-    <div class="hint"><b>Puedes decir:</b><br>«Hoy 4 horas en Villa Mango»<br>«Ayer de 8 a 12 en Villa Mango»<br>«La factura de Villa Mango»<br>«Villa Mango a 25 euros la hora»<br>«Villa Mango cada dos semanas»<br>«Gasté 30 euros en productos para Villa Mango»<br>«Avisos»</div>`;
+    <div class="hint"><b>Puedes decir:</b><br>«Hoy de 8 a 12 en Villa Mango»<br>«Ayer de 7 y media a 3 de la tarde en Villa Mango»<br>«La factura de Villa Mango»<br>«Villa Mango a 25 euros la hora»<br>«Villa Mango cada dos semanas»<br>«Gasté 30 euros en productos para Villa Mango»<br>«Avisos»</div>`;
 }
 function hourRow(h) {
   const v = villaById(h.villa_id);
-  return `<div class="it" data-hour="${h.id}"><div class="grow"><div class="t">${esc(v ? v.name : "?")}</div><div class="muted">${fecha(h.date)} ${h.factor > 1 ? `<span class="chip x2">×${h.factor} ${esc(h.why)}</span>` : ""} ${h.invoice_id ? '<span class="chip grey">facturado</span>' : ""}</div></div>
+  return `<div class="it" data-hour="${h.id}"><div class="grow"><div class="t">${esc(v ? v.name : "?")}</div><div class="muted">${fecha(h.date)}${rango(h) ? " · " + rango(h) : ""} ${h.factor > 1 ? `<span class="chip x2">×${h.factor} ${esc(h.why)}</span>` : ""} ${h.invoice_id ? '<span class="chip grey">facturado</span>' : ""}</div></div>
     <div style="text-align:right"><div class="t">${horas(h.hours)}</div><div class="money">${eur(h.amount)}</div></div></div>`;
 }
 function scrHoras() {
