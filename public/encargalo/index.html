@@ -165,6 +165,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .xhead h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05;margin-top:18px}
 .xhead .xsub{max-width:420px;color:var(--soft)}
 .xdl{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--ink);font:400 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.xchips{display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 34px}
+.xchip{background:#fff;border:1px solid var(--line);padding:10px 16px;font:400 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.xchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .xp{background:#fff;border:1px solid var(--line);padding:34px 30px 30px;display:flex;flex-direction:column}
 .xp h3{font-size:34px;line-height:1.1;margin:10px 0 6px}
@@ -283,6 +286,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <div class="xsub" data-rv><p><span lang="fr">Des packs composés d'articles qui arrivent à temps, avec le prix livré chez vous à Saint-Domingue.</span><span lang="en">Packs made of items that arrive in time, with the price delivered to your door in Santo Domingo.</span><span lang="es">Packs armados con artículos que llegan a tiempo, con el precio entregado en tu casa en Santo Domingo.</span></p>
       <p class="xdl"><span lang="fr">Commande et paiement avant le 11 décembre</span><span lang="en">Order and pay before December 11</span><span lang="es">Pide y paga antes del 11 de diciembre</span></p></div>
     </div>
+    <div class="xchips" id="xchips" role="group" aria-label="Regalos"></div>
     <div class="xgrid" id="xgrid"></div>
     <p class="xnote"><span lang="fr">Prix approximatifs constatés dans les boutiques aux États-Unis. Nous vérifions chaque article et vous confirmons le total exact avant tout paiement. Vous pouvez aussi commander un seul article du pack ou en changer un.</span><span lang="en">Approximate prices seen in United States stores. We check every item and confirm the exact total before any payment. You can also order a single item from a pack or swap one.</span><span lang="es">Precios aproximados vistos en tiendas de Estados Unidos. Revisamos cada artículo y te confirmamos el total exacto antes de cualquier pago. También puedes pedir un solo artículo del pack o cambiar uno.</span></p>
   </div>
@@ -516,27 +520,30 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   }
   /* ---------- Packs de Noël (prix US approximatifs, vérifiés à la commande) ---------- */
   const AZ = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+  const PX = "pexels:";
   const PACKS = [
-    { id: "tech", lb: 1.5, n: { es: "Tech", fr: "Tech", en: "Tech" },
-      t: { es: "Música y sonido para quien siempre anda con el celular.", fr: "Du son pour ceux qui ne lâchent jamais leur téléphone.", en: "Sound for the one who never puts the phone down." },
-      it: [["Apple AirPods 4", 129, "Apple AirPods 4", "1606841837239-c5a1a4a07af7"], ["JBL Go 4", 50, "JBL Go 4", "1608043152269-423dbba4e7e1"]] },
-    { id: "belleza", lb: 4, n: { es: "Belleza", fr: "Beauté", en: "Beauty" },
-      t: { es: "Cabello, piel y labios: un ritual completo.", fr: "Cheveux, peau et lèvres : un rituel complet.", en: "Hair, skin and lips: a full ritual." },
+    { id: "mama", lb: 7, n: { es: "Para mamá", fr: "Pour maman", en: "For mom" },
+      t: { es: "Para la que lo hace todo: café caliente, manta y sandwiches en minutos.", fr: "Pour celle qui fait tout : café chaud, plaid et sandwichs en quelques minutes.", en: "For the one who does it all: hot coffee, a cozy throw and sandwiches in minutes." },
+      it: [["Stanley Quencher 40 oz", 45, "Stanley Quencher H2.0 40 oz", "1789276392869-8103c256a501"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 25, "Bedsure fleece throw blanket", "1757969704802-4d0050f038d7"], [{ es: "Sandwichera Hamilton Beach", fr: "Appareil à croque-monsieur Hamilton Beach", en: "Hamilton Beach sandwich maker" }, 28, "Hamilton Beach sandwich maker", PX + "11881950"]] },
+    { id: "papa", lb: 2, n: { es: "Para papá", fr: "Pour papa", en: "For dad" },
+      t: { es: "Clásicos que va a usar todos los días.", fr: "Des classiques qu'il utilisera tous les jours.", en: "Classics he will use every day." },
+      it: [["Casio G-Shock DW5600", 60, "Casio G-Shock DW5600", "1761284976242-d55d1e339805"], ["Philips OneBlade", 45, "Philips Norelco OneBlade", "1762542646947-9ec79964f738"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID", "1579014134953-1580d7f123f3"]] },
+    { id: "ella", lb: 4, n: { es: "Para ella", fr: "Pour elle", en: "For her" },
+      t: { es: "Para la novia, la esposa o la hermana: cabello, piel y labios.", fr: "Pour la copine, l'épouse ou la sœur : cheveux, peau et lèvres.", en: "For your girlfriend, wife or sister: hair, skin and lips." },
       it: [["Revlon One-Step Volumizer", 45, "Revlon One-Step Volumizer", "1580618672591-eb180b1a973f"], [{ es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" }, 35, "CeraVe gift set cleanser moisturizing cream", "1619451427882-6aaaded0cc61"], ["Laneige Lip Sleeping Mask", 24, "Laneige Lip Sleeping Mask", "1768235146463-328c98e7234d"]] },
-    { id: "hogar", lb: 5.5, n: { es: "Hogar", fr: "Maison", en: "Home" },
-      t: { es: "Para la casa nueva, la mamá o el amigo secreto.", fr: "Pour la maison, maman ou l'ami secret.", en: "For the home, mom or the secret Santa." },
-      it: [["Stanley Quencher 40 oz", 45, "Stanley Quencher H2.0 40 oz", "1789276392869-8103c256a501"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 25, "Bedsure fleece throw blanket", "1757969704802-4d0050f038d7"], [{ es: "Mini wafflera Dash", fr: "Mini gaufrier Dash", en: "Dash Mini Waffle Maker" }, 13, "Dash Mini Waffle Maker", "1616709555072-418df2a5b062"]] },
-    { id: "ninos", lb: 5.5, n: { es: "Niños", fr: "Enfants", en: "Kids" },
+    { id: "el", lb: 1.5, n: { es: "Para él", fr: "Pour lui", en: "For him" },
+      t: { es: "Para el novio o el esposo que vive con los audífonos puestos.", fr: "Pour le copain ou le mari qui vit avec ses écouteurs.", en: "For the boyfriend or husband who lives with his earbuds in." },
+      it: [["Apple AirPods 4", 129, "Apple AirPods 4", "1606841837239-c5a1a4a07af7"], ["JBL Go 4", 50, "JBL Go 4", "1608043152269-423dbba4e7e1"]] },
+    { id: "ninos", lb: 5.5, n: { es: "Para los niños", fr: "Pour les enfants", en: "For the kids" },
       t: { es: "Construir, dibujar y jugar, de 4 a 10 años.", fr: "Construire, dessiner et jouer, de 4 à 10 ans.", en: "Build, draw and play, ages 4 to 10." },
       it: [[{ es: "LEGO Classic caja mediana 10696", fr: "LEGO Classic boîte moyenne 10696", en: "LEGO Classic medium box 10696" }, 35, "LEGO Classic 10696", "1587654780291-39c9404d746b"], [{ es: "Maletín de arte Crayola", fr: "Mallette d'art Crayola", en: "Crayola art case" }, 25, "Crayola Inspiration Art Case", "1762746023466-8a3e52165c7b"], [{ es: "Hot Wheels, set de 20 carritos", fr: "Hot Wheels, coffret de 20 voitures", en: "Hot Wheels 20-car pack" }, 25, "Hot Wheels 20 car gift pack", "1778587615149-b5bd97a61b31"]] },
-    { id: "el", lb: 2, n: { es: "Para él", fr: "Pour lui", en: "For him" },
-      t: { es: "Clásicos que se usan todos los días.", fr: "Des classiques qu'on porte tous les jours.", en: "Classics he will use every day." },
-      it: [["Casio G-Shock DW5600", 60, "Casio G-Shock DW5600", "1761284976242-d55d1e339805"], ["Philips OneBlade", 45, "Philips Norelco OneBlade", "1762542646947-9ec79964f738"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID", "1579014134953-1580d7f123f3"]] },
-    { id: "detalles", lb: 1.5, n: { es: "Detalles", fr: "Petites attentions", en: "Small gifts" },
-      t: { es: "Para profesores, compañeros y el intercambio.", fr: "Pour les profs, les collègues et l'échange de cadeaux.", en: "For teachers, coworkers and the gift exchange." },
+    { id: "amigo", lb: 1.5, n: { es: "Amigo secreto", fr: "Échange de cadeaux", en: "Secret Santa" },
+      t: { es: "Para el intercambio, los profes y los compañeros de trabajo.", fr: "Pour l'échange de cadeaux, les profs et les collègues.", en: "For the gift exchange, teachers and coworkers." },
       it: [[{ es: "Squishmallow de peluche", fr: "Peluche Squishmallow", en: "Squishmallow plush" }, 10, "Squishmallows 8 inch", "1567169866456-a0759b6bb0c8"], [{ es: "Set de regalo Burt's Bees", fr: "Coffret Burt's Bees", en: "Burt's Bees gift set" }, 12, "Burt's Bees gift set", "1608145264900-e9905d0d6de8"], ["Laneige Lip Glowy Balm", 18, "Laneige Lip Glowy Balm", "1758605456769-7f3d0939f623"]] }
   ];
-  const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", store: "En tienda US$", one: "Pedir solo este" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", store: "En boutique US$", one: "Commander seulement celui-ci" }, en: { go: "Order this pack", tot: "Delivered to you", store: "In store US$", one: "Order just this one" } };
+  const photo = (id, w, h) => id.startsWith(PX) ? "https://images.pexels.com/photos/" + id.slice(PX.length) + "/pexels-photo-" + id.slice(PX.length) + ".jpeg?auto=compress&cs=tinysrgb&w=" + w + "&h=" + h + "&fit=crop" : "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + h + "&q=70";
+  let packFilter = "all";
+  const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", all: "Todos", gift: "Regalo de Navidad" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", all: "Tous", gift: "Cadeau de Noël" }, en: { go: "Order this pack", tot: "Delivered to you", all: "All", gift: "Christmas gift" } };
   const nm = v => typeof v === "string" ? v : v[L];
   function fillCalc(link, notes, price, lb) {
     $("link").value = link; $("notes").value = notes.slice(0, 200); $("price").value = price; $("qty").value = 1; $("cat").value = "0"; $("lb").value = lb;
@@ -545,16 +552,17 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   function renderPacks() {
     const g = $("xgrid"); if (!g) return; g.textContent = "";
     const x = XT[L];
-    PACKS.forEach((p, i) => {
+    const bar = $("xchips"); if (bar) { bar.textContent = ""; [["all", x.all]].concat(PACKS.map(p => [p.id, p.n[L]])).forEach(([id, label]) => { const c = document.createElement("button"); c.type = "button"; c.className = "xchip"; c.textContent = label; c.setAttribute("aria-pressed", String(packFilter === id)); c.addEventListener("click", () => { packFilter = id; renderPacks(); }); bar.append(c); }); }
+    PACKS.filter(p => packFilter === "all" || p.id === packFilter).forEach((p, i) => {
       const sum = p.it.reduce((a, it) => a + it[1], 0), q = quote(sum, 1, p.lb, 250);
       const card = document.createElement("article"); card.className = "xp"; card.setAttribute("data-rv", ""); card.style.setProperty("--d", (i % 3) * 0.12 + "s"); card.classList.add("in");
-      const c = document.createElement("p"); c.className = "caps"; c.textContent = "Pack " + (i + 1);
+      const c = document.createElement("p"); c.className = "caps"; c.textContent = x.gift;
       const h = document.createElement("h3"); h.textContent = p.n[L];
       const t = document.createElement("p"); t.className = "xt"; t.textContent = p.t[L];
       const ul = document.createElement("ul");
       p.it.forEach(it => {
         const li = document.createElement("li");
-        const im = document.createElement("img"); im.className = "xi"; im.src = "https://images.unsplash.com/photo-" + it[3] + "?auto=format&fit=crop&w=160&h=160&q=70"; im.alt = nm(it[0]); im.width = 56; im.height = 56; im.loading = "lazy"; im.onerror = () => { im.style.visibility = "hidden"; };
+        const im = document.createElement("img"); im.className = "xi"; im.src = photo(it[3], 160, 160); im.alt = nm(it[0]); im.width = 56; im.height = 56; im.loading = "lazy"; im.onerror = () => { im.style.visibility = "hidden"; };
         const a = document.createElement("a"); a.href = AZ(it[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = nm(it[0]);
         const pr = document.createElement("span"); pr.textContent = "US$" + it[1];
         li.append(im, a, pr); ul.append(li);
@@ -564,7 +572,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const tv = document.createElement("strong"); tv.textContent = fmt(q.total);
       tot.append(tl, tv);
       const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.go;
-      b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Pack Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
+      b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Regalo de Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
       card.append(c, h, t, ul, tot, b); g.append(card);
     });
   }
@@ -750,6 +758,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   $("fwa").textContent = "+" + waNum.replace(/^1(\d{3})(\d{3})(\d{4})$/, "1 $1 $2 $3");
   let start = "es";
   try { const s = localStorage.getItem("enc-lang"); const n = (navigator.language || "es").slice(0, 2).toLowerCase(); start = s || (LANGS.includes(n) ? n : "es"); } catch (e) {}
+  try { const pk = new URLSearchParams(location.search).get("pack"); if (pk && PACKS.some(p => p.id === pk)) packFilter = pk; } catch (e) {}
   setLang(start);
 }
 </script>
