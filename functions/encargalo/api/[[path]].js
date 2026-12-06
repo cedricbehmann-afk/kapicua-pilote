@@ -76,6 +76,9 @@ async function ensure(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS enc_requests (id INTEGER PRIMARY KEY, at TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es', q TEXT NOT NULL,
       name TEXT NOT NULL, whatsapp TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', answer TEXT NOT NULL DEFAULT '', answered_at TEXT)`),
   ]);
+  // Jeton secret d'une cotización express : le client lit sa réponse sur le site (lien « Mi cotización »), sans attendre WhatsApp
+  const cols = (await db.prepare("PRAGMA table_info(enc_requests)").all()).results || [];
+  if (!cols.some((x) => x.name === "token")) await db.prepare("ALTER TABLE enc_requests ADD COLUMN token TEXT NOT NULL DEFAULT ''").run().catch(() => null);
   ready = true;
 }
 // Coordonnées de virement : saisies dans la page de gestion (table enc_settings), sinon variable ENC_BANK_INFO
@@ -431,13 +434,25 @@ export async function onRequest(ctx) {
       if (digits(whatsapp).length < 7) errs.push("whatsapp");
       if (errs.length) return json({ ok: false, error: "fields", fields: errs }, 400);
       if (await limited(db, "enc-sol:" + ip, 8, 3600)) return fail("too_many", 429);
-      const r = await db.prepare("INSERT INTO enc_requests (at, lang, q, name, whatsapp) VALUES (?, ?, ?, ?, ?) RETURNING id").bind(now(), lang, q, name, whatsapp).first();
+      const token = hex(crypto.getRandomValues(new Uint8Array(16)));
+      const r = await db.prepare("INSERT INTO enc_requests (at, lang, q, name, whatsapp, token) VALUES (?, ?, ?, ?, ?, ?) RETURNING id").bind(now(), lang, q, name, whatsapp, token).first();
       const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
       const lines = ["Nouvelle cotización express n° " + r.id, "", "Produit : " + q, "Client : " + name + " · WhatsApp " + whatsapp + " · langue " + lang, "",
         "Répondre : https://wa.me/" + digits(whatsapp)];
       const send = sendMail(env, to, "Encárgalo · cotización express : " + q.slice(0, 60), lines.join("\n"), '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + lines.map(esc).join("<br>") + "</div>").catch(() => null);
       if (c.waitUntil) c.waitUntil(send); else await send;
-      return json({ ok: true, id: r.id });
+      return json({ ok: true, id: r.id, token, url: "/encargalo/?cotizacion=" + r.id + "-" + token + "#busca" });
+    }
+    // Le client relit sa cotización : seulement la partie publique de la réponse (avant « \n---\n », la ligne interne de l'agent)
+    if (/^solicitud\/\d{1,9}$/.test(path) && method === "GET") {
+      if (await limited(db, "enc-solget:" + ip, 120, 3600)) return fail("too_many", 429);
+      const t = String(url.searchParams.get("t") || "");
+      if (!/^[0-9a-f]{32}$/.test(t)) return fail("not_found", 404);
+      const row = await db.prepare("SELECT id, at, lang, q, status, answer, answered_at, token FROM enc_requests WHERE id = ?").bind(Number(path.split("/")[1])).first();
+      if (!row || row.token !== t) return fail("not_found", 404);
+      const answered = row.status === "answered" && !!row.answer;
+      return json({ ok: true, id: row.id, q: row.q, lang: row.lang, at: row.at, status: answered ? "answered" : "pending",
+        answer: answered ? String(row.answer).split("\n---\n")[0].trim() : "", answered_at: answered ? row.answered_at : null });
     }
     if (path === "admin/requests" && method === "GET" && (await isAdmin(db, req))) {
       const rows = (await db.prepare("SELECT * FROM enc_requests ORDER BY id DESC LIMIT 300").all()).results;
