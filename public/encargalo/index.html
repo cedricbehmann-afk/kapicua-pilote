@@ -160,6 +160,26 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 @media(max-width:900px){.how .story-media{display:none}.how .st .st-img{order:-1;justify-content:flex-start;margin:0 0 10px}.how .st .st-img .big-num{font-size:96px;line-height:1;margin-bottom:6px}.how .st{padding:44px 0}}
 @media(max-width:480px){.mark{font-size:17px;letter-spacing:.16em;padding-left:.16em}.act{gap:12px}.act a,.act .ks-acc{white-space:nowrap;font-size:10px;letter-spacing:.1em}}
 @media(max-width:419px){.act>a:first-child{display:none}}
+.xmas{background:var(--ivory);padding:120px 0}
+.xhead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.xhead h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05;margin-top:18px}
+.xhead .xsub{max-width:420px;color:var(--soft)}
+.xdl{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--ink);font:400 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.xp{background:#fff;border:1px solid var(--line);padding:34px 30px 30px;display:flex;flex-direction:column}
+.xp h3{font-size:34px;line-height:1.1;margin:10px 0 6px}
+.xp .xt{color:var(--soft);font-size:14px;margin-bottom:18px}
+.xp ul{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--line)}
+.xp li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.xp li a{border-bottom:1px solid var(--line)}
+.xp li a:hover{border-bottom-color:var(--ink)}
+.xp li span:last-child{white-space:nowrap;color:var(--soft)}
+.xp .xtot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.xp .xtot strong{font:500 30px/1 "Cormorant Garamond",serif}
+.xp .btn{margin-top:18px}
+.xnote{margin-top:34px;color:var(--soft);font-size:13px;max-width:760px}
+@media(max-width:1000px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xhead{flex-direction:column;align-items:flex-start;gap:18px}}
+@media(max-width:700px){.xmas{padding:84px 0}.xgrid{grid-template-columns:minmax(0,1fr)}.xp{padding:28px 22px 24px}}
 </style>
 </head>
 <body data-site="encargalo">
@@ -170,6 +190,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <nav class="ov-nav" aria-label="Menu">
       <a href="#top" style="--i:0"><span lang="fr">Accueil</span><span lang="en">Home</span><span lang="es">Inicio</span></a>
       <a href="#cotiza" style="--i:1"><span lang="fr">Devis</span><span lang="en">Quote</span><span lang="es">Cotizar</span></a>
+      <a href="#navidad" style="--i:2"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
       <a href="#info" style="--i:4"><span lang="fr">Questions</span><span lang="en">Questions</span><span lang="es">Preguntas</span></a>
@@ -198,7 +219,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   </div>
 </div>
 <div class="strip"><div class="w">
-  <p class="msg caps"><span lang="fr">Commandes de Noël jusqu'au 12 décembre</span><span lang="en">Christmas orders until December 12</span><span lang="es">Pedidos de Navidad hasta el 12 de diciembre</span></p>
+  <p class="msg caps"><a href="#navidad"><span lang="fr">Commandes de Noël jusqu'au 11 décembre</span><span lang="en">Christmas orders until December 11</span><span lang="es">Pedidos de Navidad hasta el 11 de diciembre</span></a></p>
   <div class="langs" role="group" aria-label="Idioma"><button type="button" data-l="es">ES</button><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
 </div></div>
 <header>
@@ -226,6 +247,19 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   </div>
 </section>
 
+
+<section class="xmas" id="navidad">
+  <div class="w">
+    <div class="xhead">
+      <div><p class="caps" data-rv><span lang="fr">Noël 2026</span><span lang="en">Christmas 2026</span><span lang="es">Navidad 2026</span></p>
+      <h2 data-mask><span lang="fr">Des cadeaux prêts, <i>avant le 24.</i></span><span lang="en">Gifts ready, <i>before the 24th.</i></span><span lang="es">Regalos listos, <i>antes del 24.</i></span></h2></div>
+      <div class="xsub" data-rv><p><span lang="fr">Des packs composés d'articles qui arrivent à temps, avec le prix livré chez vous à Saint-Domingue.</span><span lang="en">Packs made of items that arrive in time, with the price delivered to your door in Santo Domingo.</span><span lang="es">Packs armados con artículos que llegan a tiempo, con el precio entregado en tu casa en Santo Domingo.</span></p>
+      <p class="xdl"><span lang="fr">Commande et paiement avant le 11 décembre</span><span lang="en">Order and pay before December 11</span><span lang="es">Pide y paga antes del 11 de diciembre</span></p></div>
+    </div>
+    <div class="xgrid" id="xgrid"></div>
+    <p class="xnote"><span lang="fr">Prix approximatifs constatés dans les boutiques aux États-Unis. Nous vérifions chaque article et vous confirmons le total exact avant tout paiement. Vous pouvez aussi commander un seul article du pack ou en changer un.</span><span lang="en">Approximate prices seen in United States stores. We check every item and confirm the exact total before any payment. You can also order a single item from a pack or swap one.</span><span lang="es">Precios aproximados vistos en tiendas de Estados Unidos. Revisamos cada artículo y te confirmamos el total exacto antes de cualquier pago. También puedes pedir un solo artículo del pack o cambiar uno.</span></p>
+  </div>
+</section>
 
 <section aria-label="Tiendas"><p class="caps mq-label" data-rv><span lang="fr">Nous achetons dans vos boutiques préférées</span><span lang="en">We shop at your favourite stores</span><span lang="es">Compramos en tus tiendas favoritas</span></p><div class="marquee"><div class="track"><span>Amazon</span><span>SHEIN</span><span>Temu</span><span>Walmart</span><span>Nike</span><span>Sephora</span><span>Zara</span><span>eBay</span><span>Macy's</span><span>Target</span><span>Amazon</span><span>SHEIN</span><span>Temu</span><span>Walmart</span><span>Nike</span><span>Sephora</span><span>Zara</span><span>eBay</span><span>Macy's</span><span>Target</span></div></div></section>
 
@@ -346,7 +380,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 
 <script>
 {
-  const CFG = { whatsapp: "18098778484", rate: 62, usTax: 0.07, courierRDPerLb: 215, /* Extremepaq 11/2026 : 185 RD$/lb fret ITBIS inclus + ~30 RD$/lb de marge pour le manejo aduanal (Domipack 07/2026 : 246,59 tout compris) */ feePct: 0.15, feeMin: 400, deMinimis: 200 };
+  const CFG = { whatsapp: "18098778484", rate: 62.5, usTax: 0.07, courierRDPerLb: 215, /* Extremepaq 11/2026 : 185 RD$/lb fret ITBIS inclus + ~30 RD$/lb de marge pour le manejo aduanal (Domipack 07/2026 : 246,59 tout compris) */ feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200 };
+  /* Service : 10 % jusqu'à 300 US$ d'article, 6,5 % sur la partie au-delà, minimum RD$350 (même calcul que le serveur) */
+  const serviceFee = g => { const cut = CFG.feeHighFromUSD * (1 + CFG.usTax) * CFG.rate; return Math.max(CFG.feeMin, Math.min(g, cut) * CFG.feePct + Math.max(0, g - cut) * CFG.feeHighPct); };
   const T = {
     es: { r1: "Artículo e impuesto de tienda", r2: "Envío Miami – Santo Domingo, {lb} lb", r3: "Servicio Encárgalo", r4: "Entrega", free: "Sin costo", from: "Desde", delivered: "entregado", view: "Ver", err: "El enlace no parece válido. Cópialo completo desde la tienda.",
       c1: "Accesorios y maquillaje", c2: "Moda y perfumería", c3: "Belleza y juguetes", c4: "Calzado", c5: "Hogar y pequeños aparatos", c6: "Otro, indico el peso",
@@ -379,7 +415,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   function quote(price, qty, lb, del) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
     const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
-    const fee0 = Math.max(CFG.feeMin, goodsRD * CFG.feePct), total = Math.ceil((goodsRD + courierRD + fee0 + del) / 50) * 50;
+    const fee0 = serviceFee(goodsRD), total = Math.ceil((goodsRD + courierRD + fee0 + del) / 50) * 50;
     /* L'arrondi à 50 va dans le service : les lignes affichées tombent juste sur le total */
     const fee = total - Math.round(goodsRD) - Math.round(courierRD) - del;
     return { sub, lbs, goodsRD: Math.round(goodsRD), courierRD: Math.round(courierRD), fee, del, total, over: sub > CFG.deMinimis };
@@ -435,6 +471,59 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       g.append(fig);
     });
   }
+  /* ---------- Packs de Noël (prix US approximatifs, vérifiés à la commande) ---------- */
+  const AZ = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+  const PACKS = [
+    { id: "tech", lb: 1.5, n: { es: "Tech", fr: "Tech", en: "Tech" },
+      t: { es: "Música y sonido para quien siempre anda con el celular.", fr: "Du son pour ceux qui ne lâchent jamais leur téléphone.", en: "Sound for the one who never puts the phone down." },
+      it: [["Apple AirPods 4", 129, "Apple AirPods 4"], ["JBL Go 4", 50, "JBL Go 4"]] },
+    { id: "belleza", lb: 4, n: { es: "Belleza", fr: "Beauté", en: "Beauty" },
+      t: { es: "Cabello, piel y labios: un ritual completo.", fr: "Cheveux, peau et lèvres : un rituel complet.", en: "Hair, skin and lips: a full ritual." },
+      it: [["Revlon One-Step Volumizer", 45, "Revlon One-Step Volumizer"], [{ es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" }, 35, "CeraVe gift set cleanser moisturizing cream"], ["Laneige Lip Sleeping Mask", 24, "Laneige Lip Sleeping Mask"]] },
+    { id: "hogar", lb: 5.5, n: { es: "Hogar", fr: "Maison", en: "Home" },
+      t: { es: "Para la casa nueva, la mamá o el amigo secreto.", fr: "Pour la maison, maman ou l'ami secret.", en: "For the home, mom or the secret Santa." },
+      it: [["Stanley Quencher 40 oz", 45, "Stanley Quencher H2.0 40 oz"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 25, "Bedsure fleece throw blanket"], [{ es: "Mini wafflera Dash", fr: "Mini gaufrier Dash", en: "Dash Mini Waffle Maker" }, 13, "Dash Mini Waffle Maker"]] },
+    { id: "ninos", lb: 5.5, n: { es: "Niños", fr: "Enfants", en: "Kids" },
+      t: { es: "Construir, dibujar y jugar, de 4 a 10 años.", fr: "Construire, dessiner et jouer, de 4 à 10 ans.", en: "Build, draw and play, ages 4 to 10." },
+      it: [[{ es: "LEGO Classic caja mediana 10696", fr: "LEGO Classic boîte moyenne 10696", en: "LEGO Classic medium box 10696" }, 35, "LEGO Classic 10696"], [{ es: "Maletín de arte Crayola", fr: "Mallette d'art Crayola", en: "Crayola art case" }, 25, "Crayola Inspiration Art Case"], [{ es: "Hot Wheels, set de 20 carritos", fr: "Hot Wheels, coffret de 20 voitures", en: "Hot Wheels 20-car pack" }, 25, "Hot Wheels 20 car gift pack"]] },
+    { id: "el", lb: 2, n: { es: "Para él", fr: "Pour lui", en: "For him" },
+      t: { es: "Clásicos que se usan todos los días.", fr: "Des classiques qu'on porte tous les jours.", en: "Classics he will use every day." },
+      it: [["Casio G-Shock DW5600", 60, "Casio G-Shock DW5600"], ["Philips OneBlade", 45, "Philips Norelco OneBlade"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID"]] },
+    { id: "detalles", lb: 1.5, n: { es: "Detalles", fr: "Petites attentions", en: "Small gifts" },
+      t: { es: "Para profesores, compañeros y el intercambio.", fr: "Pour les profs, les collègues et l'échange de cadeaux.", en: "For teachers, coworkers and the gift exchange." },
+      it: [[{ es: "Squishmallow de peluche", fr: "Peluche Squishmallow", en: "Squishmallow plush" }, 10, "Squishmallows 8 inch"], [{ es: "Set de regalo Burt's Bees", fr: "Coffret Burt's Bees", en: "Burt's Bees gift set" }, 12, "Burt's Bees gift set"], ["Laneige Lip Glowy Balm", 18, "Laneige Lip Glowy Balm"]] }
+  ];
+  const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", store: "En tienda US$", one: "Pedir solo este" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", store: "En boutique US$", one: "Commander seulement celui-ci" }, en: { go: "Order this pack", tot: "Delivered to you", store: "In store US$", one: "Order just this one" } };
+  const nm = v => typeof v === "string" ? v : v[L];
+  function fillCalc(link, notes, price, lb) {
+    $("link").value = link; $("notes").value = notes.slice(0, 200); $("price").value = price; $("qty").value = 1; $("cat").value = "0"; $("lb").value = lb;
+    render(); saveQuote();
+  }
+  function renderPacks() {
+    const g = $("xgrid"); if (!g) return; g.textContent = "";
+    const x = XT[L];
+    PACKS.forEach((p, i) => {
+      const sum = p.it.reduce((a, it) => a + it[1], 0), q = quote(sum, 1, p.lb, 250);
+      const card = document.createElement("article"); card.className = "xp"; card.setAttribute("data-rv", ""); card.style.setProperty("--d", (i % 3) * 0.12 + "s"); card.classList.add("in");
+      const c = document.createElement("p"); c.className = "caps"; c.textContent = "Pack " + (i + 1);
+      const h = document.createElement("h3"); h.textContent = p.n[L];
+      const t = document.createElement("p"); t.className = "xt"; t.textContent = p.t[L];
+      const ul = document.createElement("ul");
+      p.it.forEach(it => {
+        const li = document.createElement("li");
+        const a = document.createElement("a"); a.href = AZ(it[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = nm(it[0]);
+        const pr = document.createElement("span"); pr.textContent = "US$" + it[1];
+        li.append(a, pr); ul.append(li);
+      });
+      const tot = document.createElement("div"); tot.className = "xtot";
+      const tl = document.createElement("span"); tl.className = "caps"; tl.textContent = x.tot;
+      const tv = document.createElement("strong"); tv.textContent = fmt(q.total);
+      tot.append(tl, tv);
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.go;
+      b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Pack Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
+      card.append(c, h, t, ul, tot, b); g.append(card);
+    });
+  }
   let cur = null;
   function openQV(it) {
     cur = it; const t = T[L], q = quote(it.p, 1, it.lb, 250);
@@ -461,7 +550,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
-    renderItems(); render();
+    renderItems(); renderPacks(); render();
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }
   $("cat").addEventListener("change", () => { const v = parseFloat($("cat").value); if (v > 0) $("lb").value = v; else $("lb").focus(); render(); });

@@ -12,7 +12,12 @@
 // Aucune donnée de carte n'arrive ici : PayPal encaisse chez lui, on ne garde que la référence PayPal.
 // La photo d'un reçu de virement est effacée dès qu'elle est validée ou refusée.
 
-const CFG = { rate: 62, usTax: 0.07, courierRDPerLb: 215, feePct: 0.15, feeMin: 400, deMinimis: 200, delivery: 250 };
+// rate : vente BCRD ~61,65 (03/12/2026) + ~1 % de marge de change. Service : 10 % jusqu'à 300 US$ d'article, 6,5 % au-delà, minimum RD$350.
+const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200, delivery: 250 };
+function serviceFee(goods) {
+  const cut = CFG.feeHighFromUSD * (1 + CFG.usTax) * CFG.rate;
+  return Math.max(CFG.feeMin, Math.min(goods, cut) * CFG.feePct + Math.max(0, goods - cut) * CFG.feeHighPct);
+}
 const STEPS = ["received", "paid", "purchased", "miami", "santo_domingo", "ready", "delivered"];
 const ALL = [...STEPS, "cancelled"];
 const LANGS = ["es", "fr", "en"];
@@ -39,7 +44,7 @@ const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
 function quote(price, qty, lb, del) {
   const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
   const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
-  const fee0 = Math.max(CFG.feeMin, goods * CFG.feePct), total = Math.ceil((goods + courier + fee0 + del) / 50) * 50;
+  const fee0 = serviceFee(goods), total = Math.ceil((goods + courier + fee0 + del) / 50) * 50;
   // L'arrondi à 50 va dans le service : les lignes tombent juste sur le total
   return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: total - Math.round(goods) - Math.round(courier) - del, del, total, over: sub > CFG.deMinimis };
 }
