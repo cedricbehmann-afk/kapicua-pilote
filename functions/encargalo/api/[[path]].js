@@ -539,8 +539,8 @@ export async function onRequest(ctx) {
         const r = await pp(env, token, "/v2/checkout/orders", "POST", {
           intent: "CAPTURE",
           purchase_units: [{ reference_id: o.number, custom_id: o.number, description: ("Encárgalo " + o.number).slice(0, 127), amount: { currency_code: "USD", value: usd } }],
-          payment_source: { paypal: { experience_context: { brand_name: "Encárgalo", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING", locale, return_url: back, cancel_url: url.origin + "/encargalo/pedido/?n=" + o.number + "&k=" + o.akey + "&pago=cancelado" } } },
-        }, { "PayPal-Request-Id": "ord-" + o.number + "-" + usd + "-" + Math.floor(Date.now() / 600000) });
+          payment_source: { paypal: { experience_context: { brand_name: "Encárgalo", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING", locale, landing_page: b && b.mode === "card" ? "GUEST_CHECKOUT" : b && b.mode === "paypal" ? "LOGIN" : "NO_PREFERENCE", return_url: back, cancel_url: url.origin + "/encargalo/pedido/?n=" + o.number + "&k=" + o.akey + "&pago=cancelado" } } },
+        }, { "PayPal-Request-Id": "ord-" + o.number + "-" + usd + "-" + (b && b.mode === "card" ? "c" : "p") + "-" + Math.floor(Date.now() / 600000) });
         if (!r.ok) { await event(db, o.number, "paypal_error", r.status + " " + JSON.stringify(r.data || {}).slice(0, 200)); return fail("paypal_error", 502); }
         const link = ((r.data.links || []).find((l) => l.rel === "payer-action" || l.rel === "approve") || {}).href;
         if (!link || !/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(link) && !env.PAYPAL_API) return fail("paypal_error", 502);
