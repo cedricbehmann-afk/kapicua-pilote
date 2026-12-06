@@ -5,6 +5,7 @@
 //   PAYPAL_CLIENT_ID, PAYPAL_SECRET (secrets), PAYPAL_WEBHOOK_ID, PAYPAL_ENV = "live" (sinon sandbox)
 //   ENC_BANK_INFO        coordonnées de virement montrées au client une fois le prix confirmé
 //   ENC_PAYPAL_FEE_PCT   optionnel, ex. 0.054 pour répercuter les frais PayPal (défaut 0)
+//   SERPAPI_KEY          secret, active le comparateur en direct (serpapi.com). Sans clé, chaque recherche devient une « cotización express ».
 //   E-mails, par ordre de priorité :
 //     1. Gmail (API Gmail, compte Google Workspace) : GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (secrets), GMAIL_FROM optionnel
 //     2. Resend : RESEND_API_KEY (+ ENC_MAIL_FROM)
@@ -70,6 +71,10 @@ async function ensure(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS enc_ord_status ON enc_orders (status, created_at)"),
     db.prepare("CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, since INTEGER NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS enc_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS enc_search_cache (q TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS enc_searches (id INTEGER PRIMARY KEY, at TEXT NOT NULL, q TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es', found INTEGER NOT NULL DEFAULT 0)"),
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_requests (id INTEGER PRIMARY KEY, at TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es', q TEXT NOT NULL,
+      name TEXT NOT NULL, whatsapp TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', answer TEXT NOT NULL DEFAULT '', answered_at TEXT)`),
   ]);
   ready = true;
 }
@@ -93,6 +98,59 @@ async function limited(db, key, max, windowSec) {
   if (row.n >= max) return true;
   await db.prepare("UPDATE attempts SET n = n + 1 WHERE k = ?").bind(key).run();
   return false;
+}
+
+// ---------- Comparateur « Busca tu producto » ----------
+// Prix via SerpApi (Google Shopping) si la clé SERPAPI_KEY est posée dans Cloudflare ; sinon la recherche devient une
+// « cotización express » (table enc_requests) traitée par l'agent ou à la main. Résultats gardés 24 h pour économiser le quota.
+const US_STORES = /^(amazon(\.com)?|walmart|best ?buy|target|the home depot|home depot|lowe'?s|macy'?s|nike|adidas|sephora|ulta( beauty)?|apple|samsung|dell|lenovo|hp|gamestop|kohl'?s|nordstrom|old navy|gap|carter'?s|lego|staples|office depot|newegg|b&h( photo.*)?|crocs|skechers|under armour|puma|new balance|bath & body works|victoria'?s secret|walgreens|cvs( pharmacy)?)$/i;
+const USED = /\b(refurbished|renewed|used|pre-?owned|open box|reacondicionad|usad)/i;
+const WEIGHTS = [
+  [/\b(tv|televisor|monitor|smart tv)\b/i, 25], [/\b(laptop|notebook|macbook|port[aá]til)\b/i, 6], [/\b(ps5|playstation|xbox|nintendo switch|console|consola)\b/i, 9],
+  [/\b(tablet|ipad|kindle)\b/i, 2], [/\b(iphone|galaxy|pixel|phone|tel[eé]fono|celular)\b/i, 1.5], [/\b(airpods|earbuds|aud[ií]fonos|headphones|watch|reloj)\b/i, 1],
+  [/\b(shoes?|sneakers?|tenis|zapatos?|boots?|botas?)\b/i, 3.5], [/\b(perfume|fragrance|colonia)\b/i, 1.5], [/\b(dress|shirt|t-shirt|camisa|vestido|jeans|pantal[oó]n|hoodie|ropa)\b/i, 1.5],
+  [/\b(lego|toy|juguete|doll|mu[nñ]eca)\b/i, 3], [/\b(blender|licuadora|air fryer|freidora|coffee maker|cafetera|microwave)\b/i, 12], [/\b(stanley|tumbler|vaso|termo)\b/i, 2],
+];
+const estLb = (t) => { for (const [re, lb] of WEIGHTS) if (re.test(t)) return lb; return 2; };
+const normQ = (q) => String(q || "").normalize("NFKC").replace(/\s+/g, " ").trim().slice(0, 120);
+async function serp(env, params) {
+  const u = new URL("https://serpapi.com/search.json");
+  for (const [k, v] of Object.entries({ engine: "google_shopping", api_key: env.SERPAPI_KEY, num: "40", ...params })) u.searchParams.set(k, v);
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(u, { signal: ctl.signal });
+    if (!r.ok) return { err: "serpapi " + r.status };
+    const d = await r.json();
+    return { items: d.shopping_results || [] };
+  } catch (e) { return { err: String(e && e.message || e) }; } finally { clearTimeout(t); }
+}
+async function compare(env, db, q) {
+  const key = q.toLowerCase();
+  const hit = await db.prepare("SELECT data, at FROM enc_search_cache WHERE q = ?").bind(key).first();
+  if (hit && Date.now() / 1000 - hit.at < 86400) return { ...JSON.parse(hit.data), cached: true };
+  const [us, rdRes] = await Promise.all([serp(env, { q, gl: "us", hl: "en", location: "Miami, Florida, United States" }), serp(env, { q, gl: "do", hl: "es" })]);
+  if (us.err && rdRes.err) return { err: us.err };
+  const seen = {};
+  const usList = (us.items || []).filter((x) => x && x.extracted_price > 0 && US_STORES.test(String(x.source || "").trim()) && !USED.test(x.title || "") && !x.second_hand_condition)
+    .map((x) => {
+      const lb = estLb((x.title || "") + " " + q), qt = quote(x.extracted_price, 1, lb, CFG.delivery);
+      return { title: String(x.title).slice(0, 160), store: String(x.source).trim(), price: x.extracted_price, lb, total: qt.total, over: qt.over,
+        link: x.link || x.product_link || "", img: x.thumbnail || "", rating: x.rating || null, reviews: x.reviews || null };
+    })
+    .sort((a, b) => a.total - b.total)
+    .filter((x) => { const k = x.store.toLowerCase(); seen[k] = (seen[k] || 0) + 1; return seen[k] <= 2; })
+    .slice(0, 8);
+  const rdList = (rdRes.items || []).filter((x) => x && x.extracted_price > 0 && !USED.test(x.title || ""))
+    .map((x) => {
+      const usd = /US\$|USD|U\$S/i.test(String(x.price || ""));
+      return { title: String(x.title).slice(0, 160), store: String(x.source || "").trim(), total: Math.round(usd ? x.extracted_price * CFG.rate : x.extracted_price),
+        delivery: String(x.delivery || "").slice(0, 80), link: x.link || x.product_link || "", img: x.thumbnail || "" };
+    })
+    .sort((a, b) => a.total - b.total).slice(0, 4);
+  const data = { us: usList, rd: rdList, rate: CFG.rate };
+  await db.prepare("INSERT INTO enc_search_cache (q, data, at) VALUES (?, ?, ?) ON CONFLICT(q) DO UPDATE SET data = excluded.data, at = excluded.at")
+    .bind(key, JSON.stringify(data), Math.floor(Date.now() / 1000)).run();
+  return data;
 }
 
 // Session d'administration : la même que /admin/ (cookie __Host-ks_admin posé par /compte/api/admin/login).
@@ -350,6 +408,42 @@ export async function onRequest(ctx) {
 
   try {
     await ensure(db);
+
+    // ---------- Comparateur ----------
+    if (path === "buscar" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      const q = normQ(b.q), lang = LANGS.includes(b.lang) ? b.lang : "es";
+      if (q.length < 2) return fail("short");
+      if (await limited(db, "enc-busca:" + ip, 30, 3600)) return fail("too_many", 429);
+      let res = { us: [], rd: [] };
+      if (env.SERPAPI_KEY) res = await compare(env, db, q).catch((e) => ({ err: String(e && e.message || e) }));
+      const found = (res.us || []).length;
+      await db.prepare("INSERT INTO enc_searches (at, q, lang, found) VALUES (?, ?, ?, ?)").bind(now(), q, lang, found).run();
+      if (res.err) await event(db, "-", "search_fail", q + " · " + res.err);
+      return json({ ok: true, q, mode: found ? "live" : "manual", us: res.us || [], rd: res.rd || [] });
+    }
+    if (path === "solicitud" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      const q = normQ(b.q), lang = LANGS.includes(b.lang) ? b.lang : "es", name = str(b.name, 100), whatsapp = str(b.whatsapp, 40);
+      const errs = [];
+      if (q.length < 2) errs.push("q");
+      if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
+      if (digits(whatsapp).length < 7) errs.push("whatsapp");
+      if (errs.length) return json({ ok: false, error: "fields", fields: errs }, 400);
+      if (await limited(db, "enc-sol:" + ip, 8, 3600)) return fail("too_many", 429);
+      const r = await db.prepare("INSERT INTO enc_requests (at, lang, q, name, whatsapp) VALUES (?, ?, ?, ?, ?) RETURNING id").bind(now(), lang, q, name, whatsapp).first();
+      const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
+      const lines = ["Nouvelle cotización express n° " + r.id, "", "Produit : " + q, "Client : " + name + " · WhatsApp " + whatsapp + " · langue " + lang, "",
+        "Répondre : https://wa.me/" + digits(whatsapp)];
+      const send = sendMail(env, to, "Encárgalo · cotización express : " + q.slice(0, 60), lines.join("\n"), '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + lines.map(esc).join("<br>") + "</div>").catch(() => null);
+      if (c.waitUntil) c.waitUntil(send); else await send;
+      return json({ ok: true, id: r.id });
+    }
+    if (path === "admin/requests" && method === "GET" && (await isAdmin(db, req))) {
+      const rows = (await db.prepare("SELECT * FROM enc_requests ORDER BY id DESC LIMIT 300").all()).results;
+      const top = (await db.prepare("SELECT lower(q) AS q, COUNT(*) AS n, SUM(found = 0) AS miss FROM enc_searches WHERE at > ? GROUP BY lower(q) ORDER BY n DESC LIMIT 30").bind(new Date(Date.now() - 30 * 864e5).toISOString()).all()).results;
+      return json({ ok: true, requests: rows, top, live: !!env.SERPAPI_KEY });
+    }
 
     // ---------- Nouvelle commande ----------
     if (path === "order" && method === "POST") {

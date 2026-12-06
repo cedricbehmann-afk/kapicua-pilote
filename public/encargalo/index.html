@@ -170,7 +170,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .xp h3{font-size:34px;line-height:1.1;margin:10px 0 6px}
 .xp .xt{color:var(--soft);font-size:14px;margin-bottom:18px}
 .xp ul{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--line)}
-.xp li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.xp li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.xp li a{flex:1}
+.xp .xi{width:56px;height:56px;object-fit:cover;background:var(--ivory);flex:none}
 .xp li a{border-bottom:1px solid var(--line)}
 .xp li a:hover{border-bottom-color:var(--ink)}
 .xp li span:last-child{white-space:nowrap;color:var(--soft)}
@@ -180,6 +182,30 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .xnote{margin-top:34px;color:var(--soft);font-size:13px;max-width:760px}
 @media(max-width:1000px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xhead{flex-direction:column;align-items:flex-start;gap:18px}}
 @media(max-width:700px){.xmas{padding:84px 0}.xgrid{grid-template-columns:minmax(0,1fr)}.xp{padding:28px 22px 24px}}
+.busca{padding:120px 0 40px}
+.bhead{max-width:820px}
+.bhead h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05;margin:18px 0 16px}
+.bhead p{color:var(--soft)}
+.bform{display:flex;gap:12px;margin-top:34px;max-width:820px}
+.bform input{flex:1;min-height:58px;border:1px solid var(--ink);padding:0 18px;font:300 16px Inter,sans-serif;background:#fff;color:var(--ink);border-radius:0}
+.bform .btn{width:auto;margin:0;padding:0 34px;min-height:58px}
+.bres{margin-top:40px;max-width:980px}
+.bres .bst{color:var(--soft)}
+.brow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.brow img{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.brow .bt{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brow .bm{font-size:12.5px;color:var(--mute);margin-top:3px}
+.brow .bp{text-align:right}
+.brow .bp strong{display:block;font:500 26px/1.1 "Cormorant Garamond",serif}
+.brow .bp button,.brow .bp a.bl{margin-top:8px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:400 10.5px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;cursor:pointer;display:inline-block}
+.brow .bp a.bl{background:#fff;color:var(--ink)}
+.brow.best{background:var(--ivory);padding-left:12px;padding-right:12px}
+.bbadge{display:inline-block;margin-bottom:6px;padding:3px 8px;background:var(--ink);color:#fff;font:400 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.bsec{margin:34px 0 4px}
+.btip{margin-top:20px;padding:16px 18px;border-left:2px solid var(--ink);background:var(--ivory);font-size:14px}
+.bman{margin-top:10px;max-width:620px}
+.bman .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.busca{padding:84px 0 20px}.bform{flex-direction:column}.bform .btn{width:100%}.brow{grid-template-columns:56px minmax(0,1fr);gap:12px}.brow img{width:56px;height:56px}.brow .bp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;text-align:left}.bman .row{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 </head>
 <body data-site="encargalo">
@@ -189,6 +215,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <div class="ov-top"><span class="mark" style="font-size:22px">Encárgalo</span><button class="ov-close" type="button" data-menu-close><b></b><span lang="fr">Fermer</span><span lang="en">Close</span><span lang="es">Cerrar</span></button></div>
     <nav class="ov-nav" aria-label="Menu">
       <a href="#top" style="--i:0"><span lang="fr">Accueil</span><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="#busca" style="--i:1"><span lang="fr">Comparer un prix</span><span lang="en">Compare a price</span><span lang="es">Comparar precios</span></a>
       <a href="#cotiza" style="--i:1"><span lang="fr">Devis</span><span lang="en">Quote</span><span lang="es">Cotizar</span></a>
       <a href="#navidad" style="--i:2"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
@@ -236,7 +263,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   <div class="hcopy"><div class="w">
     <p class="caps" data-rv style="--d:.9s"><span lang="fr">États-Unis · Saint-Domingue</span><span lang="en">United States · Santo Domingo</span><span lang="es">Estados Unidos · Santo Domingo</span></p>
     <h1 data-mask style="--d:1s"><span lang="fr">Ce que vous désirez, <i>à votre porte.</i></span><span lang="en">What you desire, <i>at your door.</i></span><span lang="es">Lo que deseas, <i>a tu puerta.</i></span></h1>
-    <a class="link" data-rv style="--d:1.3s" href="#cotiza"><span lang="fr">Demander un devis</span><span lang="en">Request a quote</span><span lang="es">Solicitar una cotización</span></a>
+    <a class="link" data-rv style="--d:1.3s" href="#busca"><span lang="fr">Comparer un prix</span><span lang="en">Compare a price</span><span lang="es">Comparar precios</span></a>
   </div></div>
 </section>
 
@@ -262,6 +289,22 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 </section>
 
 <section aria-label="Tiendas"><p class="caps mq-label" data-rv><span lang="fr">Nous achetons dans vos boutiques préférées</span><span lang="en">We shop at your favourite stores</span><span lang="es">Compramos en tus tiendas favoritas</span></p><div class="marquee"><div class="track"><span>Amazon</span><span>SHEIN</span><span>Temu</span><span>Walmart</span><span>Nike</span><span>Sephora</span><span>Zara</span><span>eBay</span><span>Macy's</span><span>Target</span><span>Amazon</span><span>SHEIN</span><span>Temu</span><span>Walmart</span><span>Nike</span><span>Sephora</span><span>Zara</span><span>eBay</span><span>Macy's</span><span>Target</span></div></div></section>
+
+<section class="busca" id="busca">
+  <div class="w">
+    <div class="bhead">
+      <p class="caps" data-rv><span lang="fr">Comparateur</span><span lang="en">Price comparison</span><span lang="es">Comparador</span></p>
+      <h2 data-mask><span lang="fr">Dites-nous ce que vous cherchez. <i>Nous trouvons le meilleur prix.</i></span><span lang="en">Tell us what you want. <i>We find the best price.</i></span><span lang="es">Dinos qué buscas. <i>Te encontramos el mejor precio.</i></span></h2>
+      <p data-rv><span lang="fr">Nous comparons des boutiques vérifiées aux États-Unis et des magasins en RD qui livrent, et nous affichons le total livré à Saint-Domingue.</span><span lang="en">We compare verified stores in the United States and stores in the DR that deliver, and show the total delivered in Santo Domingo.</span><span lang="es">Comparamos tiendas verificadas de Estados Unidos y tiendas en RD con delivery, y te mostramos el total puesto en Santo Domingo.</span></p>
+    </div>
+    <form class="bform" id="bform" role="search">
+      <label for="bq" class="caps" style="position:absolute;left:-9999px">Producto</label>
+      <input id="bq" type="search" maxlength="120" autocomplete="off" enterkeyhint="search">
+      <button class="btn" type="submit"><span lang="fr">Comparer</span><span lang="en">Compare</span><span lang="es">Comparar</span></button>
+    </form>
+    <div class="bres" id="bres" aria-live="polite"></div>
+  </div>
+</section>
 
 <section class="cotiza" id="cotiza">
   <div class="w cgrid">
@@ -476,22 +519,22 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   const PACKS = [
     { id: "tech", lb: 1.5, n: { es: "Tech", fr: "Tech", en: "Tech" },
       t: { es: "Música y sonido para quien siempre anda con el celular.", fr: "Du son pour ceux qui ne lâchent jamais leur téléphone.", en: "Sound for the one who never puts the phone down." },
-      it: [["Apple AirPods 4", 129, "Apple AirPods 4"], ["JBL Go 4", 50, "JBL Go 4"]] },
+      it: [["Apple AirPods 4", 129, "Apple AirPods 4", "1606841837239-c5a1a4a07af7"], ["JBL Go 4", 50, "JBL Go 4", "1608043152269-423dbba4e7e1"]] },
     { id: "belleza", lb: 4, n: { es: "Belleza", fr: "Beauté", en: "Beauty" },
       t: { es: "Cabello, piel y labios: un ritual completo.", fr: "Cheveux, peau et lèvres : un rituel complet.", en: "Hair, skin and lips: a full ritual." },
-      it: [["Revlon One-Step Volumizer", 45, "Revlon One-Step Volumizer"], [{ es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" }, 35, "CeraVe gift set cleanser moisturizing cream"], ["Laneige Lip Sleeping Mask", 24, "Laneige Lip Sleeping Mask"]] },
+      it: [["Revlon One-Step Volumizer", 45, "Revlon One-Step Volumizer", "1580618672591-eb180b1a973f"], [{ es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" }, 35, "CeraVe gift set cleanser moisturizing cream", "1619451427882-6aaaded0cc61"], ["Laneige Lip Sleeping Mask", 24, "Laneige Lip Sleeping Mask", "1768235146463-328c98e7234d"]] },
     { id: "hogar", lb: 5.5, n: { es: "Hogar", fr: "Maison", en: "Home" },
       t: { es: "Para la casa nueva, la mamá o el amigo secreto.", fr: "Pour la maison, maman ou l'ami secret.", en: "For the home, mom or the secret Santa." },
-      it: [["Stanley Quencher 40 oz", 45, "Stanley Quencher H2.0 40 oz"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 25, "Bedsure fleece throw blanket"], [{ es: "Mini wafflera Dash", fr: "Mini gaufrier Dash", en: "Dash Mini Waffle Maker" }, 13, "Dash Mini Waffle Maker"]] },
+      it: [["Stanley Quencher 40 oz", 45, "Stanley Quencher H2.0 40 oz", "1729192293999-ffbdc97cbac9"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 25, "Bedsure fleece throw blanket", "1757969704802-4d0050f038d7"], [{ es: "Mini wafflera Dash", fr: "Mini gaufrier Dash", en: "Dash Mini Waffle Maker" }, 13, "Dash Mini Waffle Maker", "1616709555072-418df2a5b062"]] },
     { id: "ninos", lb: 5.5, n: { es: "Niños", fr: "Enfants", en: "Kids" },
       t: { es: "Construir, dibujar y jugar, de 4 a 10 años.", fr: "Construire, dessiner et jouer, de 4 à 10 ans.", en: "Build, draw and play, ages 4 to 10." },
-      it: [[{ es: "LEGO Classic caja mediana 10696", fr: "LEGO Classic boîte moyenne 10696", en: "LEGO Classic medium box 10696" }, 35, "LEGO Classic 10696"], [{ es: "Maletín de arte Crayola", fr: "Mallette d'art Crayola", en: "Crayola art case" }, 25, "Crayola Inspiration Art Case"], [{ es: "Hot Wheels, set de 20 carritos", fr: "Hot Wheels, coffret de 20 voitures", en: "Hot Wheels 20-car pack" }, 25, "Hot Wheels 20 car gift pack"]] },
+      it: [[{ es: "LEGO Classic caja mediana 10696", fr: "LEGO Classic boîte moyenne 10696", en: "LEGO Classic medium box 10696" }, 35, "LEGO Classic 10696", "1587654780291-39c9404d746b"], [{ es: "Maletín de arte Crayola", fr: "Mallette d'art Crayola", en: "Crayola art case" }, 25, "Crayola Inspiration Art Case", "1762746023466-8a3e52165c7b"], [{ es: "Hot Wheels, set de 20 carritos", fr: "Hot Wheels, coffret de 20 voitures", en: "Hot Wheels 20-car pack" }, 25, "Hot Wheels 20 car gift pack", "1778587615149-b5bd97a61b31"]] },
     { id: "el", lb: 2, n: { es: "Para él", fr: "Pour lui", en: "For him" },
       t: { es: "Clásicos que se usan todos los días.", fr: "Des classiques qu'on porte tous les jours.", en: "Classics he will use every day." },
-      it: [["Casio G-Shock DW5600", 60, "Casio G-Shock DW5600"], ["Philips OneBlade", 45, "Philips Norelco OneBlade"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID"]] },
+      it: [["Casio G-Shock DW5600", 60, "Casio G-Shock DW5600", "1761284976242-d55d1e339805"], ["Philips OneBlade", 45, "Philips Norelco OneBlade", "1762542646947-9ec79964f738"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID", "1579014134953-1580d7f123f3"]] },
     { id: "detalles", lb: 1.5, n: { es: "Detalles", fr: "Petites attentions", en: "Small gifts" },
       t: { es: "Para profesores, compañeros y el intercambio.", fr: "Pour les profs, les collègues et l'échange de cadeaux.", en: "For teachers, coworkers and the gift exchange." },
-      it: [[{ es: "Squishmallow de peluche", fr: "Peluche Squishmallow", en: "Squishmallow plush" }, 10, "Squishmallows 8 inch"], [{ es: "Set de regalo Burt's Bees", fr: "Coffret Burt's Bees", en: "Burt's Bees gift set" }, 12, "Burt's Bees gift set"], ["Laneige Lip Glowy Balm", 18, "Laneige Lip Glowy Balm"]] }
+      it: [[{ es: "Squishmallow de peluche", fr: "Peluche Squishmallow", en: "Squishmallow plush" }, 10, "Squishmallows 8 inch", "1567169866456-a0759b6bb0c8"], [{ es: "Set de regalo Burt's Bees", fr: "Coffret Burt's Bees", en: "Burt's Bees gift set" }, 12, "Burt's Bees gift set", "1608145264900-e9905d0d6de8"], ["Laneige Lip Glowy Balm", 18, "Laneige Lip Glowy Balm", "1758605456769-7f3d0939f623"]] }
   ];
   const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", store: "En tienda US$", one: "Pedir solo este" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", store: "En boutique US$", one: "Commander seulement celui-ci" }, en: { go: "Order this pack", tot: "Delivered to you", store: "In store US$", one: "Order just this one" } };
   const nm = v => typeof v === "string" ? v : v[L];
@@ -511,9 +554,10 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const ul = document.createElement("ul");
       p.it.forEach(it => {
         const li = document.createElement("li");
+        const im = document.createElement("img"); im.className = "xi"; im.src = "https://images.unsplash.com/photo-" + it[3] + "?auto=format&fit=crop&w=160&h=160&q=70"; im.alt = nm(it[0]); im.width = 56; im.height = 56; im.loading = "lazy"; im.onerror = () => { im.style.visibility = "hidden"; };
         const a = document.createElement("a"); a.href = AZ(it[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = nm(it[0]);
         const pr = document.createElement("span"); pr.textContent = "US$" + it[1];
-        li.append(a, pr); ul.append(li);
+        li.append(im, a, pr); ul.append(li);
       });
       const tot = document.createElement("div"); tot.className = "xtot";
       const tl = document.createElement("span"); tl.className = "caps"; tl.textContent = x.tot;
@@ -524,6 +568,82 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       card.append(c, h, t, ul, tot, b); g.append(card);
     });
   }
+  /* ---------- Comparateur ---------- */
+  const BT = {
+    es: { ph: "Ej.: AirPods 4, Stanley 40 oz, Crocs talla 9…", load: "Buscando en las tiendas…", short: "Escribe el nombre del producto.", best: "Mejor precio", del: "entregado", inStore: "en tienda", go: "Encárgalo", us: "Tiendas de Estados Unidos, entregado en Santo Domingo", rd: "En tiendas de RD", rdNote: "precio de la tienda, el envío depende de ella", see: "Ver tienda", tipRd: "Honestamente, te conviene comprarlo en RD: {s} lo tiene a {p}.", note: "Precios de tienda de hoy. El peso es estimado: te confirmamos el total exacto antes de cualquier pago.", over: "más de US$200: Aduanas cobra impuestos, te los indicamos antes de pagar", manT: "Te lo buscamos nosotros", manP: "Déjanos tu nombre y tu WhatsApp. Buscamos el mejor precio puesto en Santo Domingo y te escribimos, normalmente el mismo día.", name: "Nombre", send: "Buscarme el mejor precio", done: "Listo. Te escribimos por WhatsApp con el mejor precio para «{q}».", err: "No se pudo enviar. Escríbenos por WhatsApp.", many: "Demasiadas búsquedas seguidas. Prueba en un rato.", need: "Escribe tu nombre y tu WhatsApp." },
+    fr: { ph: "Ex. : AirPods 4, Stanley 40 oz, Crocs taille 42…", load: "Recherche dans les boutiques…", short: "Écrivez le nom du produit.", best: "Meilleur prix", del: "livré", inStore: "en boutique", go: "Encárgalo", us: "Boutiques des États-Unis, livré à Saint-Domingue", rd: "Dans les magasins en RD", rdNote: "prix du magasin, la livraison dépend de lui", see: "Voir le magasin", tipRd: "Honnêtement, vous avez intérêt à l'acheter en RD : {s} le propose à {p}.", note: "Prix boutique du jour. Le poids est estimé : nous vous confirmons le total exact avant tout paiement.", over: "plus de 200 US$ : la douane applique des taxes, indiquées avant paiement", manT: "Nous le cherchons pour vous", manP: "Laissez votre nom et votre WhatsApp. Nous cherchons le meilleur prix livré à Saint-Domingue et vous écrivons, en général le jour même.", name: "Nom", send: "Trouver le meilleur prix", done: "C'est noté. Nous vous écrivons sur WhatsApp avec le meilleur prix pour « {q} ».", err: "Envoi impossible. Écrivez-nous sur WhatsApp.", many: "Trop de recherches d'affilée. Réessayez dans un moment.", need: "Indiquez votre nom et votre WhatsApp." },
+    en: { ph: "E.g. AirPods 4, Stanley 40 oz, Crocs size 9…", load: "Searching the stores…", short: "Type the product name.", best: "Best price", del: "delivered", inStore: "in store", go: "Encárgalo", us: "United States stores, delivered in Santo Domingo", rd: "In stores in the DR", rdNote: "store price, delivery depends on the store", see: "See store", tipRd: "Honestly, you are better off buying it in the DR: {s} has it at {p}.", note: "Today's store prices. Weight is estimated: we confirm the exact total before any payment.", over: "over US$200: customs charges duties, shown before payment", manT: "We'll find it for you", manP: "Leave your name and WhatsApp. We find the best price delivered in Santo Domingo and message you, usually the same day.", name: "Name", send: "Find me the best price", done: "Done. We will message you on WhatsApp with the best price for “{q}”.", err: "Could not send. Message us on WhatsApp.", many: "Too many searches in a row. Try again shortly.", need: "Enter your name and WhatsApp." }
+  };
+  let lastSearch = null;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function showResults(d) {
+    const b = BT[L], box = $("bres"); box.textContent = "";
+    if (d.mode !== "live") return showManual(d.q);
+    box.append(el("p", "caps bsec", b.us));
+    d.us.forEach((x, i) => {
+      const row = el("div", "brow" + (i === 0 ? " best" : ""));
+      const im = el("img"); if (x.img) im.src = x.img; else im.style.visibility = "hidden"; im.onerror = () => { im.style.visibility = "hidden"; }; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+      const mid = el("div"); if (i === 0) mid.append(el("span", "bbadge", b.best));
+      mid.append(el("p", "bt", x.title), el("p", "bm", x.store + " · US$" + x.price.toFixed(2) + " " + b.inStore + " · ~" + x.lb + " lb" + (x.over ? " · " + b.over : "")));
+      const pr = el("div", "bp"); const st = el("strong", null, fmt(x.total)); const sm = el("span", "bm", b.del);
+      const go = el("button", null, b.go); go.type = "button";
+      go.addEventListener("click", () => fillCalc(x.link || ("https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title)), x.title + " (" + x.store + ")", x.price, x.lb));
+      const wrap = el("div"); wrap.append(st, sm); pr.append(wrap, go);
+      row.append(im, mid, pr); box.append(row);
+    });
+    if (d.rd && d.rd.length) {
+      box.append(el("p", "caps bsec", b.rd));
+      d.rd.forEach(x => {
+        const row = el("div", "brow");
+        const im = el("img"); if (x.img) im.src = x.img; else im.style.visibility = "hidden"; im.onerror = () => { im.style.visibility = "hidden"; }; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+        const mid = el("div"); mid.append(el("p", "bt", x.title), el("p", "bm", x.store + " · " + (x.delivery || b.rdNote)));
+        const pr = el("div", "bp"); const wrap = el("div"); wrap.append(el("strong", null, fmt(x.total)));
+        pr.append(wrap);
+        if (/^https?:\/\//.test(x.link)) { const a = el("a", "bl", b.see); a.href = x.link; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; pr.append(a); }
+        row.append(im, mid, pr); box.append(row);
+      });
+      const r0 = d.rd[0], u0 = d.us[0];
+      if (r0 && u0 && r0.total < u0.total) box.append(el("p", "btip", b.tipRd.replace("{s}", r0.store).replace("{p}", fmt(r0.total))));
+    }
+    box.append(el("p", "small", b.note)); box.lastChild.style.marginTop = "18px";
+  }
+  function showManual(q) {
+    const b = BT[L], box = $("bres"); box.textContent = "";
+    const w = el("div", "bman");
+    w.append(el("h3", null, b.manT), el("p", "bst", b.manP));
+    w.firstChild.style.fontSize = "30px";
+    const row = el("div", "row");
+    const f1 = el("div", "f"), l1 = el("label", null, b.name), i1 = el("input"); i1.id = "bName"; i1.autocomplete = "name"; i1.maxLength = 100; l1.htmlFor = "bName"; f1.append(l1, i1);
+    const f2 = el("div", "f"), l2 = el("label", null, "WhatsApp"), i2 = el("input"); i2.id = "bWa"; i2.type = "tel"; i2.inputMode = "tel"; i2.autocomplete = "tel"; i2.maxLength = 40; i2.placeholder = "809 000 0000"; l2.htmlFor = "bWa"; f2.append(l2, i2);
+    row.append(f1, f2);
+    const er = el("div", "err"); const go = el("button", "btn", b.send); go.type = "button";
+    go.addEventListener("click", async () => {
+      er.textContent = "";
+      if (i1.value.trim().length < 2 || i2.value.replace(/\D/g, "").length < 7) { er.textContent = b.need; return; }
+      go.disabled = true; go.style.opacity = ".5";
+      try {
+        const r = await fetch("/encargalo/api/solicitud", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ q, name: i1.value.trim(), whatsapp: i2.value.trim(), lang: L }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) { lastSearch = null; box.textContent = ""; box.append(el("p", "btip", b.done.replace("{q}", q))); return; }
+        er.textContent = r.status === 429 ? b.many : b.err;
+      } catch (e) { er.textContent = b.err; }
+      go.disabled = false; go.style.opacity = "";
+    });
+    w.append(row, er, go); box.append(w);
+  }
+  $("bform").addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = BT[L], q = $("bq").value.trim(), box = $("bres");
+    if (q.length < 2) { box.textContent = ""; box.append(el("p", "bst", b.short)); $("bq").focus(); return; }
+    box.textContent = ""; box.append(el("p", "bst", b.load));
+    try {
+      const r = await fetch("/encargalo/api/buscar", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ q, lang: L }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 429) { box.textContent = ""; box.append(el("p", "bst", b.many)); return; }
+      lastSearch = r.ok && d.ok ? d : { mode: "manual", q };
+    } catch (err) { lastSearch = { mode: "manual", q }; }
+    showResults(lastSearch);
+  });
   let cur = null;
   function openQV(it) {
     cur = it; const t = T[L], q = quote(it.p, 1, it.lb, 250);
@@ -551,6 +671,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
     renderItems(); renderPacks(); render();
+    $("bq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch);
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }
   $("cat").addEventListener("change", () => { const v = parseFloat($("cat").value); if (v > 0) $("lb").value = v; else $("lb").focus(); render(); });
