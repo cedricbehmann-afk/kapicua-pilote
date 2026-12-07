@@ -243,6 +243,15 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .ctot{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 6px;border-bottom:1px solid var(--ink)}
 .ctot strong{font:500 30px "Cormorant Garamond",Georgia,serif}
 @media(max-width:700px){.cartd-p{padding:0 20px 40px}}
+
+/* Menu : quatre entrées principales, « Mi espacio » regroupé en petit */
+.ov-nav>a{font-size:clamp(36px,4.4vw,64px)!important;line-height:1.16!important}
+.ov-mine{margin-top:clamp(28px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);max-width:520px}
+.ov-mine p{margin:0 0 10px;color:var(--mute)}
+.ov-row{display:flex;flex-wrap:wrap;gap:10px 28px}
+.ov-nav .ov-row a{font:400 12px/1.6 Inter,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+.ov-nav .ov-row a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.ov-foot a{border-bottom:1px solid transparent}.ov-foot a:hover{border-bottom-color:currentColor}
 </style>
 </head>
 <body data-site="encargalo">
@@ -251,18 +260,20 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   <div class="ov-l">
     <div class="ov-top"><span class="mark" style="font-size:22px">Encárgalo</span><button class="ov-close" type="button" data-menu-close><b></b><span lang="fr">Fermer</span><span lang="en">Close</span><span lang="es">Cerrar</span></button></div>
     <nav class="ov-nav" aria-label="Menu">
-      <a href="#top" style="--i:0"><span lang="fr">Accueil</span><span lang="en">Home</span><span lang="es">Inicio</span></a>
-      <a href="#busca" style="--i:1"><span lang="fr">Comparer un prix</span><span lang="en">Compare a price</span><span lang="es">Comparar precios</span></a>
-      <a href="#cotiza" style="--i:1"><span lang="fr">Devis</span><span lang="en">Quote</span><span lang="es">Cotizar</span></a>
-      <a href="#navidad" style="--i:2"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
+      <a href="#busca" style="--i:0"><span lang="fr">Chercher et devis</span><span lang="en">Search and quote</span><span lang="es">Buscar y cotizar</span></a>
+      <a href="#navidad" style="--i:1"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
-      <a href="#info" style="--i:4"><span lang="fr">Questions</span><span lang="en">Questions</span><span lang="es">Preguntas</span></a>
-      <a href="/encargalo/pedido/" style="--i:5"><span lang="fr">Suivre ma commande</span><span lang="en">Track my order</span><span lang="es">Seguir mi pedido</span></a>
-      <a href="#carrito" data-cart-open style="--i:5"><span lang="fr">Mon panier</span><span lang="en">My cart</span><span lang="es">Mi carrito</span></a>
-      <a href="#cuenta" data-ks-open style="--i:5"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></a>
+      <div class="ov-mine">
+        <p class="caps"><span lang="fr">Mon espace</span><span lang="en">My space</span><span lang="es">Mi espacio</span></p>
+        <div class="ov-row">
+          <a href="#carrito" data-cart-open style="--i:4"><span lang="fr">Panier</span><span lang="en">Cart</span><span lang="es">Carrito</span></a>
+          <a href="/encargalo/pedido/" style="--i:5"><span lang="fr">Ma commande</span><span lang="en">My order</span><span lang="es">Mi pedido</span></a>
+          <a href="#cuenta" data-ks-open style="--i:6"><span lang="fr">Mon compte</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></a>
+        </div>
+      </div>
     </nav>
-    <div class="ov-foot caps"><a class="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>Santo Domingo</span></div>
+    <div class="ov-foot caps"><a href="#info" data-menu-close><span lang="fr">Questions</span><span lang="en">Questions</span><span lang="es">Preguntas</span></a><a class="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>Santo Domingo</span></div>
   </div>
   <div class="ov-r"><img src="https://images.unsplash.com/photo-1567721913486-6585f069b332?auto=format&fit=crop&w=1100&h=1400&q=70" alt="" loading="lazy"></div>
 </div>
