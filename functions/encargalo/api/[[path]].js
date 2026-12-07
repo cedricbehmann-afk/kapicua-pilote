@@ -5,7 +5,8 @@
 //   PAYPAL_CLIENT_ID, PAYPAL_SECRET (secrets), PAYPAL_WEBHOOK_ID, PAYPAL_ENV = "live" (sinon sandbox)
 //   ENC_BANK_INFO        coordonnées de virement montrées au client une fois le prix confirmé
 //   ENC_PAYPAL_FEE_PCT   optionnel, ex. 0.054 pour répercuter les frais PayPal (défaut 0)
-//   SERPAPI_KEY          secret, active le comparateur en direct (serpapi.com). Sans clé, chaque recherche devient une « cotización express ».
+//   SERPER_KEY           secret, active le comparateur en direct (serper.dev, prioritaire). SERPAPI_KEY (serpapi.com) en secours.
+//                        Sans aucune clé, chaque recherche devient une « cotización express ».
 //   E-mails, par ordre de priorité :
 //     1. Gmail (API Gmail, compte Google Workspace) : GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN (secrets), GMAIL_FROM optionnel
 //     2. Resend : RESEND_API_KEY (+ ENC_MAIL_FROM)
@@ -104,9 +105,9 @@ async function limited(db, key, max, windowSec) {
 }
 
 // ---------- Comparateur « Busca tu producto » ----------
-// Prix via SerpApi (Google Shopping) si la clé SERPAPI_KEY est posée dans Cloudflare ; sinon la recherche devient une
+// Prix via SerpApi (Google Shopping) si SERPER_KEY ou SERPAPI_KEY est posée dans Cloudflare ; sinon la recherche devient une
 // « cotización express » (table enc_requests) traitée par l'agent ou à la main. Résultats gardés 24 h pour économiser le quota.
-const US_STORES = /^(amazon(\.com)?|walmart|best ?buy|target|the home depot|home depot|lowe'?s|macy'?s|nike|adidas|sephora|ulta( beauty)?|apple|samsung|dell|lenovo|hp|gamestop|kohl'?s|nordstrom|old navy|gap|carter'?s|lego|staples|office depot|newegg|b&h( photo.*)?|crocs|skechers|under armour|puma|new balance|bath & body works|victoria'?s secret|walgreens|cvs( pharmacy)?)$/i;
+const US_STORES = /^(amazon(\.com)?|walmart|best ?buy|target|the home depot|home depot|lowe'?s|macy'?s|nike|adidas|sephora|ulta( beauty)?|apple|samsung|dell|lenovo|hp|gamestop|kohl'?s|nordstrom|old navy|gap|carter'?s|lego|staples|office depot|newegg|b&h( photo.*)?|crocs|skechers|under armour|puma|new balance|bath & body works|victoria'?s secret|walgreens|cvs( pharmacy)?|costco|sam'?s club|bed bath & beyond|wayfair|dick'?s sporting goods|foot locker|jcpenney|marshalls|tj ?maxx|ross|five below|michaels|petsmart|petco|chewy|guitar center|zappos|levi'?s|ralph lauren|tommy hilfiger|calvin klein|coach|michael kors|kate spade|bose|sony|jbl|logitech|anker|microsoft|google store|bh photo video|adorama)$/i;
 const USED = /\b(refurbished|renewed|used|pre-?owned|open box|reacondicionad|usad)/i;
 const WEIGHTS = [
   [/\b(tv|televisor|monitor|smart tv)\b/i, 25], [/\b(laptop|notebook|macbook|port[aá]til)\b/i, 6], [/\b(ps5|playstation|xbox|nintendo switch|console|consola)\b/i, 9],
@@ -116,38 +117,51 @@ const WEIGHTS = [
 ];
 const estLb = (t) => { for (const [re, lb] of WEIGHTS) if (re.test(t)) return lb; return 2; };
 const normQ = (q) => String(q || "").normalize("NFKC").replace(/\s+/g, " ").trim().slice(0, 120);
-async function serp(env, params) {
-  const u = new URL("https://serpapi.com/search.json");
-  for (const [k, v] of Object.entries({ engine: "google_shopping", api_key: env.SERPAPI_KEY, num: "40", ...params })) u.searchParams.set(k, v);
+// Fournisseur de prix : Serper (SERPER_KEY, ~1 US$ les 1 000 recherches, 2 500 offertes) en priorité, sinon SerpApi (SERPAPI_KEY).
+// Les deux renvoient Google Shopping ; on ramène tout au même format.
+const numPrice = (v) => { if (typeof v === "number") return v; const m = String(v || "").replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
+async function shop(env, { q, gl, hl, location, num }) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
   try {
+    if (env.SERPER_KEY) {
+      const body = { q, gl, hl, num: num || 20 }; if (location) body.location = location;
+      const r = await fetch("https://google.serper.dev/shopping", { method: "POST", signal: ctl.signal, headers: { "X-API-KEY": env.SERPER_KEY, "content-type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) return { err: "serper " + r.status };
+      const d = await r.json();
+      return { items: (d.shopping || []).map((x) => ({ title: x.title, source: x.source, price: numPrice(x.price), priceRaw: String(x.price || ""), link: x.link || "", img: x.imageUrl || "", rating: x.rating || null, reviews: x.ratingCount || null, delivery: x.delivery || "" })) };
+    }
+    const u = new URL("https://serpapi.com/search.json");
+    const params = { engine: "google_shopping", api_key: env.SERPAPI_KEY, num: String(num || 40), q, gl, hl }; if (location) params.location = location;
+    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     const r = await fetch(u, { signal: ctl.signal });
     if (!r.ok) return { err: "serpapi " + r.status };
     const d = await r.json();
-    return { items: d.shopping_results || [] };
+    return { items: (d.shopping_results || []).filter((x) => !x.second_hand_condition).map((x) => ({ title: x.title, source: x.source, price: x.extracted_price || numPrice(x.price), priceRaw: String(x.price || ""), link: x.link || x.product_link || "", img: x.thumbnail || "", rating: x.rating || null, reviews: x.reviews || null, delivery: x.delivery || "" })) };
   } catch (e) { return { err: String(e && e.message || e) }; } finally { clearTimeout(t); }
 }
+// « Walmart - Vendeur X », « Amazon.com - Seller », « Target.com » → nom de base du magasin vérifié
+const storeName = (s) => String(s || "").trim().replace(/\s+-\s+.*$/, "").replace(/\.com$/i, "").replace(/\s+(store|online)$/i, "").trim();
 async function compare(env, db, q) {
   const key = q.toLowerCase();
   const hit = await db.prepare("SELECT data, at FROM enc_search_cache WHERE q = ?").bind(key).first();
   if (hit && Date.now() / 1000 - hit.at < 86400) return { ...JSON.parse(hit.data), cached: true };
-  const [us, rdRes] = await Promise.all([serp(env, { q, gl: "us", hl: "en", location: "Miami, Florida, United States" }), serp(env, { q, gl: "do", hl: "es" })]);
+  const [us, rdRes] = await Promise.all([shop(env, { q, gl: "us", hl: "en", location: "Miami, Florida, United States", num: 20 }), shop(env, { q, gl: "do", hl: "es", num: 10 })]);
   if (us.err && rdRes.err) return { err: us.err };
   const seen = {};
-  const usList = (us.items || []).filter((x) => x && x.extracted_price > 0 && US_STORES.test(String(x.source || "").trim()) && !USED.test(x.title || "") && !x.second_hand_condition)
+  const usList = (us.items || []).filter((x) => x && x.price > 0 && US_STORES.test(storeName(x.source)) && !USED.test(x.title || ""))
     .map((x) => {
-      const lb = estLb((x.title || "") + " " + q), qt = quote(x.extracted_price, 1, lb, CFG.delivery);
-      return { title: String(x.title).slice(0, 160), store: String(x.source).trim(), price: x.extracted_price, lb, total: qt.total, over: qt.over,
-        link: x.link || x.product_link || "", img: x.thumbnail || "", rating: x.rating || null, reviews: x.reviews || null };
+      const lb = estLb((x.title || "") + " " + q), qt = quote(x.price, 1, lb, CFG.delivery);
+      return { title: String(x.title).slice(0, 160), store: storeName(x.source), price: x.price, lb, total: qt.total, over: qt.over,
+        link: x.link, img: x.img, rating: x.rating, reviews: x.reviews };
     })
     .sort((a, b) => a.total - b.total)
     .filter((x) => { const k = x.store.toLowerCase(); seen[k] = (seen[k] || 0) + 1; return seen[k] <= 2; })
     .slice(0, 8);
-  const rdList = (rdRes.items || []).filter((x) => x && x.extracted_price > 0 && !USED.test(x.title || ""))
+  const rdList = (rdRes.items || []).filter((x) => x && x.price > 0 && !USED.test(x.title || ""))
     .map((x) => {
-      const usd = /US\$|USD|U\$S/i.test(String(x.price || ""));
-      return { title: String(x.title).slice(0, 160), store: String(x.source || "").trim(), total: Math.round(usd ? x.extracted_price * CFG.rate : x.extracted_price),
-        delivery: String(x.delivery || "").slice(0, 80), link: x.link || x.product_link || "", img: x.thumbnail || "" };
+      const usd = /US\$|USD|U\$S/i.test(x.priceRaw);
+      return { title: String(x.title).slice(0, 160), store: String(x.source || "").trim(), total: Math.round(usd ? x.price * CFG.rate : x.price),
+        delivery: String(x.delivery || "").slice(0, 80), link: x.link, img: x.img };
     })
     .sort((a, b) => a.total - b.total).slice(0, 4);
   const data = { us: usList, rd: rdList, rate: CFG.rate };
@@ -419,7 +433,7 @@ export async function onRequest(ctx) {
       if (q.length < 2) return fail("short");
       if (await limited(db, "enc-busca:" + ip, 30, 3600)) return fail("too_many", 429);
       let res = { us: [], rd: [] };
-      if (env.SERPAPI_KEY) res = await compare(env, db, q).catch((e) => ({ err: String(e && e.message || e) }));
+      if (env.SERPER_KEY || env.SERPAPI_KEY) res = await compare(env, db, q).catch((e) => ({ err: String(e && e.message || e) }));
       const found = (res.us || []).length;
       await db.prepare("INSERT INTO enc_searches (at, q, lang, found) VALUES (?, ?, ?, ?)").bind(now(), q, lang, found).run();
       if (res.err) await event(db, "-", "search_fail", q + " · " + res.err);
