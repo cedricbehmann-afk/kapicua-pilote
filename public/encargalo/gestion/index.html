@@ -256,7 +256,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     const s = el("summary");
     s.append(el("span", "num", o.number));
     const who = el("span"); who.append(el("b", null, o.name), document.createTextNode(" · " + (host(o.link) || "—"))); s.append(who);
-    s.append(el("span", "hm caps", dt(o.created_at) + " · " + (o.delivery === "home" ? "livraison" : "retrait")));
+    s.append(el("span", "hm caps", dt(o.created_at) + " · " + (o.delivery === "pickup" ? "retrait" : o.delivery === "province" ? "livraison hors SD" : "livraison")));
     s.append(el("span", "r", fmt(o.total)));
     const tg = el("span", "r"); tg.append(tag(o)); s.append(tg);
     d.append(s);
@@ -275,7 +275,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     add("Taille / couleur", o.notes);
     add("Prix boutique", "US$" + Number(o.price).toFixed(2) + " × " + o.qty + " = US$" + (o.price * o.qty).toFixed(2) + (o.over ? " (> 200 $ : taxes)" : ""));
     add("Poids estimé", o.lbs + " lb");
-    add("Remise", o.delivery === "home" ? "Livraison · " + o.address : "Retrait");
+    add("Remise", o.delivery === "pickup" ? "Retrait" : (o.delivery === "province" ? "Livraison hors Santo Domingo (RD$500) · " : "Livraison · ") + o.address);
     s1.append(kv);
     const ln = el("div", "lines"); ln.style.marginTop = "12px";
     [["Article + taxe boutique", o.goods_rd], ["Envoi " + o.lbs + " lb", o.courier_rd], ["Service", o.fee_rd], ["Livraison", o.delivery_rd], ["Estimation", o.estimate], ["Total " + (o.confirmed_at ? "confirmé" : "estimé"), o.total]].forEach(([a, v]) => { const r = el("div"); r.append(el("span", null, a), el("span", null, fmt(v))); ln.append(r); });

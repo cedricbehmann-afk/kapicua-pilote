@@ -15,7 +15,10 @@
 // La photo d'un reçu de virement est effacée dès qu'elle est validée ou refusée.
 
 // rate : vente BCRD ~61,65 (03/12/2026) + ~1 % de marge de change. Service : 10 % jusqu'à 300 US$ d'article, 6,5 % au-delà, minimum RD$350.
-const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200, delivery: 250 };
+const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200, delivery: 250, deliveryOut: 500 };
+// Livraison : « home » = Santo Domingo (RD$250), « province » = reste du pays (RD$500), « pickup » = retrait gratuit
+const delMode = (v) => (v === "pickup" || v === "province" ? v : "home");
+const delFee = (m) => (m === "home" ? CFG.delivery : m === "province" ? CFG.deliveryOut : 0);
 function serviceFee(goods) {
   const cut = CFG.feeHighFromUSD * (1 + CFG.usTax) * CFG.rate;
   return Math.max(CFG.feeMin, Math.min(goods, cut) * CFG.feePct + Math.max(0, goods - cut) * CFG.feeHighPct);
@@ -401,7 +404,7 @@ async function mailAdmin(env, db, o, title, origin) {
   const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
   const dash = siteOrigin(env, origin) + "/encargalo/gestion/#" + o.number;
   const lines = [title, "", "Client : " + o.name + " · WhatsApp " + o.whatsapp + (o.email ? " · " + o.email : ""), "Article : " + (o.link || "—"), "Détails : " + (o.notes || "—"),
-    "Prix boutique : US$" + o.price + " × " + o.qty + " · " + o.lbs + " lb", "Total : " + rd(o.total) + " · " + (o.delivery === "home" ? "livraison : " + o.address : "retrait"), "", "Tableau de bord : " + dash];
+    "Prix boutique : US$" + o.price + " × " + o.qty + " · " + o.lbs + " lb", "Total : " + rd(o.total) + " · " + (o.delivery === "pickup" ? "retrait" : (o.delivery === "province" ? "livraison hors Santo Domingo : " : "livraison : ") + o.address), "", "Tableau de bord : " + dash];
   const html = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + lines.map((l) => esc(l)).join("<br>") + "</div>";
   const r = await sendMail(env, to, title + " · " + o.number, lines.join("\n"), html).catch((e) => ({ ok: false, detail: String(e && e.message || e) }));
   await event(db, o.number, r.ok ? "mail" : "mail_fail", "admin · " + r.detail);
@@ -581,18 +584,18 @@ export async function onRequest(ctx) {
       const price = Math.round(Math.min(100000, Math.max(0, Number(b.price) || 0)) * 100) / 100;
       const qty = Math.min(20, Math.max(1, Math.round(Number(b.qty) || 1)));
       const lb = Math.round(Math.min(500, Math.max(0.1, Number(b.lb) || 1)) * 10) / 10;
-      const delivery = b.delivery === "pickup" ? "pickup" : "home";
-      const address = delivery === "home" ? str(b.address, 300) : "";
+      const delivery = delMode(b.delivery);
+      const address = delivery !== "pickup" ? str(b.address, 300) : "";
       const errs = [];
       if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
       if (digits(whatsapp).length < 7) errs.push("whatsapp");
       if (email && !validEmail(email)) errs.push("email");
       if (!link) errs.push("link");
       if (!(price > 0)) errs.push("price");
-      if (delivery === "home" && address.length < 5) errs.push("address");
+      if (delivery !== "pickup" && address.length < 5) errs.push("address");
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
-      const q = quote(price, qty, lb, delivery === "home" ? CFG.delivery : 0);
+      const q = quote(price, qty, lb, delFee(delivery));
       const row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
       if (!row) return fail("server_busy", 503);
       await event(db, row.number, "created", rd(row.total) + " · " + name);
@@ -651,15 +654,15 @@ export async function onRequest(ctx) {
         if (!items.length) return fail("empty");
         const lang = LANGS.includes(b.lang) ? b.lang : "es";
         const name = str(b.name, 100), whatsapp = str(b.whatsapp, 40);
-        const delivery = b.delivery === "pickup" ? "pickup" : "home";
-        const address = delivery === "home" ? str(b.address, 300) : "";
+        const delivery = delMode(b.delivery);
+        const address = delivery !== "pickup" ? str(b.address, 300) : "";
         const errs = [];
         if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
         if (digits(whatsapp).length < 7) errs.push("whatsapp");
-        if (delivery === "home" && address.length < 5) errs.push("address");
+        if (delivery !== "pickup" && address.length < 5) errs.push("address");
         if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
         if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
-        const { price, lb, q } = cartQuote(items, delivery === "home" ? CFG.delivery : 0);
+        const { price, lb, q } = cartQuote(items, delFee(delivery));
         const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
         const notes = ("Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
         const row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
