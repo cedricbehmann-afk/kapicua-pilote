@@ -291,6 +291,9 @@ export async function onRequest(ctx) {
         return json({ ok: true });
       }
       if (method === "DELETE") {
+        // Chariot Encárgalo (tables créées par /encargalo/api, peut-être absentes)
+        await db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id).run().catch(() => null);
+        await db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id).run().catch(() => null);
         await db.batch([
           db.prepare("DELETE FROM requests WHERE user_id = ?").bind(u.id),
           db.prepare("DELETE FROM files WHERE user_id = ?").bind(u.id),

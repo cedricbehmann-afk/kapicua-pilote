@@ -74,6 +74,11 @@ async function ensure(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS enc_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated_at TEXT NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS enc_search_cache (q TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS enc_searches (id INTEGER PRIMARY KEY, at TEXT NOT NULL, q TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es', found INTEGER NOT NULL DEFAULT 0)"),
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_cart (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, title TEXT NOT NULL, store TEXT NOT NULL DEFAULT '',
+      link TEXT NOT NULL DEFAULT '', img TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '', price REAL NOT NULL, qty INTEGER NOT NULL, lb REAL NOT NULL, added_at TEXT NOT NULL)`),
+    db.prepare("CREATE INDEX IF NOT EXISTS enc_cart_user ON enc_cart (user_id)"),
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_cart_state (user_id TEXT PRIMARY KEY, updated_at TEXT NOT NULL, reminded_at TEXT, reminders INTEGER NOT NULL DEFAULT 0,
+      optout INTEGER NOT NULL DEFAULT 0, token TEXT NOT NULL DEFAULT '')`),
     db.prepare(`CREATE TABLE IF NOT EXISTS enc_requests (id INTEGER PRIMARY KEY, at TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'es', q TEXT NOT NULL,
       name TEXT NOT NULL, whatsapp TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', answer TEXT NOT NULL DEFAULT '', answered_at TEXT)`),
   ]);
@@ -183,6 +188,79 @@ async function compare(env, db, q) {
   await db.prepare("INSERT INTO enc_search_cache (q, data, at) VALUES (?, ?, ?) ON CONFLICT(q) DO UPDATE SET data = excluded.data, at = excluded.at")
     .bind(key, JSON.stringify(data), Math.floor(Date.now() / 1000)).run();
   return data;
+}
+
+// Nouvelle commande EN-xxxx (formulaire « Pedir este artículo » ou chariot)
+async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q }) {
+  const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
+  const t = now();
+  const hist = JSON.stringify([{ s: "received", at: t, by: "client" }]);
+  let row = null;
+  for (let i = 0; i < 3 && !row; i++) {
+    try {
+      row = await db.prepare(`INSERT INTO enc_orders (seq, number, akey, lang, name, whatsapp, email, link, notes, price, qty, lb, lbs, delivery, address,
+        goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at)
+        SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
+        RETURNING *`).bind(akey, lang, name, whatsapp, email, link, notes, price, qty, lb, q.lbs, delivery, address,
+        q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t).first();
+    } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
+  }
+  return row;
+}
+
+// ---------- Chariot ----------
+// Le compte client est celui de « Mi cuenta » (table users, site 'encargalo', cookie __Host-ks_encargalo posé par /compte/api).
+async function customer(db, req) {
+  const c = req.headers.get("cookie") || ""; let token = "";
+  for (const part of c.split(";")) { const [k, ...v] = part.trim().split("="); if (k === "__Host-ks_encargalo") token = v.join("="); }
+  if (!/^[0-9a-f]{64}$/.test(token)) return null;
+  const s = await db.prepare("SELECT user_id, expires_at FROM sessions WHERE token_hash = ?").bind(await sha256(token)).first();
+  if (!s || s.expires_at < now()) return null;
+  return db.prepare("SELECT id, email, name, phone, lang FROM users WHERE id = ? AND site = 'encargalo'").bind(s.user_id).first();
+}
+const cartItems = async (db, uid) => (await db.prepare("SELECT id, title, store, link, img, notes, price, qty, lb FROM enc_cart WHERE user_id = ? ORDER BY id").bind(uid).all()).results || [];
+function cartQuote(items, del) {
+  const price = Math.round(items.reduce((a, x) => a + x.price * x.qty, 0) * 100) / 100;
+  const lb = Math.round(items.reduce((a, x) => a + x.lb * x.qty, 0) * 10) / 10;
+  return { price, lb, q: quote(price, 1, Math.max(0.1, lb), del) };
+}
+// Chaque modification du chariot relance le compteur : un rappel 24 h après la dernière modification, un second 3 jours plus tard.
+const touchCart = (db, uid) => db.prepare(`INSERT INTO enc_cart_state (user_id, updated_at, reminders, token) VALUES (?, ?, 0, ?)
+  ON CONFLICT(user_id) DO UPDATE SET updated_at = excluded.updated_at, reminders = 0, reminded_at = NULL`).bind(uid, now(), hex(crypto.getRandomValues(new Uint8Array(16)))).run();
+const CART_MAIL = {
+  es: { sub: "Tu carrito está listo · Encárgalo", hi: (n) => "Hola" + (n ? " " + n : "") + ",", body: (k, t) => "Tu carrito tiene " + k + (k > 1 ? " artículos" : " artículo") + ", por " + t + " entregado en Santo Domingo (total estimado, te confirmamos el precio final antes de cualquier pago).", ask: "¿Hacemos el pedido o quieres agregar algo más?", order: "Hacer mi pedido", more: "Agregar más artículos", stop: "No quiero más recordatorios", sign: "Encárgalo · Santo Domingo" },
+  fr: { sub: "Votre panier est prêt · Encárgalo", hi: (n) => "Bonjour" + (n ? " " + n : "") + ",", body: (k, t) => "Votre panier contient " + k + (k > 1 ? " articles" : " article") + ", pour " + t + " livré à Saint-Domingue (total estimé, nous confirmons le prix final avant tout paiement).", ask: "On passe la commande, ou vous ajoutez autre chose ?", order: "Passer ma commande", more: "Ajouter des articles", stop: "Ne plus recevoir de rappels", sign: "Encárgalo · Saint-Domingue" },
+  en: { sub: "Your cart is ready · Encárgalo", hi: (n) => "Hi" + (n ? " " + n : "") + ",", body: (k, t) => "Your cart has " + k + (k > 1 ? " items" : " item") + ", for " + t + " delivered in Santo Domingo (estimated total, we confirm the final price before any payment).", ask: "Shall we place the order, or would you like to add something else?", order: "Place my order", more: "Add more items", stop: "Stop these reminders", sign: "Encárgalo · Santo Domingo" },
+};
+async function remindCart(env, db, origin, st) {
+  const items = await cartItems(db, st.user_id);
+  if (!items.length || !st.email) return { ok: false, detail: "vide" };
+  const M = CART_MAIL[LANGS.includes(st.lang) ? st.lang : "es"];
+  const base = siteOrigin(env, origin), k = items.reduce((a, x) => a + x.qty, 0), t = rd(cartQuote(items, CFG.delivery).q.total);
+  const go = base + "/encargalo/?carrito=1#carrito", more = base + "/encargalo/#busca", stop = base + "/encargalo/api/cart/stop?u=" + encodeURIComponent(st.user_id) + "&t=" + st.token;
+  const first = String(st.name || "").split(/\s+/)[0] || "";
+  const list = items.slice(0, 8).map((x) => x.qty + " × " + x.title);
+  const text = [M.hi(first), "", M.body(k, t), ...list.map((l) => "· " + l), "", M.ask, "", M.order + " : " + go, M.more + " : " + more, "", M.sign, "", M.stop + " : " + stop].join("\n");
+  const btn = (u, l, dark) => '<a href="' + esc(u) + '" style="display:inline-block;margin:0 8px 10px 0;padding:14px 22px;text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:12px;' + (dark ? "background:#111;color:#fff" : "border:1px solid #111;color:#111") + '">' + esc(l) + "</a>";
+  const html = '<div style="font-family:Georgia,serif;font-size:26px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 24px">Encárgalo</div>' +
+    '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111;max-width:560px"><p>' + esc(M.hi(first)) + "</p><p>" + esc(M.body(k, t)) + "</p>" +
+    '<ul style="padding-left:18px;color:#444">' + list.map((l) => "<li>" + esc(l) + "</li>").join("") + "</ul><p><strong>" + esc(M.ask) + '</strong></p><p style="margin:24px 0">' + btn(go, M.order, true) + btn(more, M.more, false) + "</p>" +
+    '<p style="color:#8d8d8d;font-size:12px">' + esc(M.sign) + '<br><a href="' + esc(stop) + '" style="color:#8d8d8d">' + esc(M.stop) + "</a></p></div>";
+  const r = await sendMail(env, st.email, M.sub, text, html).catch((e) => ({ ok: false, detail: String(e && e.message || e) }));
+  await event(db, "-", r.ok ? "cart_reminder" : "mail_fail", "chariot " + st.email + " · " + r.detail);
+  if (r.ok) await db.prepare("UPDATE enc_cart_state SET reminders = reminders + 1, reminded_at = ? WHERE user_id = ?").bind(now(), st.user_id).run();
+  return r;
+}
+// Passe des rappels : déclenchée par les visites du site (au plus toutes les 20 minutes), sans tâche planifiée.
+async function cartSweep(env, db, origin) {
+  const last = await db.prepare("SELECT v FROM enc_settings WHERE k = 'cart_sweep'").first();
+  if (last && Date.now() - Number(last.v) < 20 * 60e3) return;
+  await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES ('cart_sweep', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(String(Date.now()), now()).run();
+  const d1 = new Date(Date.now() - 24 * 3600e3).toISOString(), d3 = new Date(Date.now() - 72 * 3600e3).toISOString();
+  const due = (await db.prepare(`SELECT s.user_id, s.token, u.email, u.name, u.lang FROM enc_cart_state s JOIN users u ON u.id = s.user_id
+    WHERE s.optout = 0 AND EXISTS (SELECT 1 FROM enc_cart c WHERE c.user_id = s.user_id)
+      AND ((s.reminders = 0 AND s.updated_at < ?) OR (s.reminders = 1 AND s.reminded_at < ?)) LIMIT 15`).bind(d1, d3).all()).results || [];
+  for (const st of due) await remindCart(env, db, origin, st);
 }
 
 // Session d'administration : la même que /admin/ (cookie __Host-ks_admin posé par /compte/api/admin/login).
@@ -513,24 +591,85 @@ export async function onRequest(ctx) {
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
       const q = quote(price, qty, lb, delivery === "home" ? CFG.delivery : 0);
-      const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
-      const t = now();
-      const hist = JSON.stringify([{ s: "received", at: t, by: "client" }]);
-      let row = null;
-      for (let i = 0; i < 3 && !row; i++) {
-        try {
-          row = await db.prepare(`INSERT INTO enc_orders (seq, number, akey, lang, name, whatsapp, email, link, notes, price, qty, lb, lbs, delivery, address,
-            goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at)
-            SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
-            RETURNING *`).bind(akey, lang, name, whatsapp, email, link, notes, price, qty, lb, q.lbs, delivery, address,
-            q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t).first();
-        } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
-      }
+      const row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
       if (!row) return fail("server_busy", 503);
       await event(db, row.number, "created", rd(row.total) + " · " + name);
       const jobs = mailClient(env, db, row, "created", url.origin).then(() => mailAdmin(env, db, row, "Nouvelle commande Encárgalo", url.origin));
       if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
       return json({ ok: true, number: row.number, key: row.akey, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
+    }
+
+    // ---------- Chariot du client connecté ----------
+    if (path === "cart/stop" && method === "GET") {
+      const u = str(url.searchParams.get("u") || "", 64), t = str(url.searchParams.get("t") || "", 64);
+      const ok = /^[0-9a-f]{32}$/.test(t) && (await db.prepare("UPDATE enc_cart_state SET optout = 1 WHERE user_id = ? AND token = ?").bind(u, t).run()).meta.changes > 0;
+      const msg = ok ? "Listo: no recibirás más recordatorios de tu carrito. · C'est noté : plus de rappels de panier. · Done: no more cart reminders." : "Enlace no válido. · Lien non valide. · Invalid link.";
+      return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encárgalo</title><body style="font:16px/1.6 Arial,sans-serif;max-width:560px;margin:60px auto;padding:0 20px"><p style="font:26px Georgia,serif;letter-spacing:.2em;text-transform:uppercase">Encárgalo</p><p>' + esc(msg) + '</p><p><a href="/encargalo/">kapicua.company/encargalo</a></p>',
+        { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'" } });
+    }
+    if (path === "cart" || path.startsWith("cart/")) {
+      if (c.waitUntil) c.waitUntil(cartSweep(env, db, url.origin).catch(() => {}));
+      const u = await customer(db, req);
+      if (path === "cart" && method === "GET") {
+        if (!u) return json({ ok: true, user: null, items: [] });
+        const items = await cartItems(db, u.id);
+        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "" }, items });
+      }
+      if (!u) return fail("login_required", 401);
+      const b = method === "POST" ? await body(req) : null; if (!b) return fail("bad_request");
+      if (path === "cart/add") {
+        if (await limited(db, "enc-cart:" + ip, 120, 3600)) return fail("too_many", 429);
+        const title = str(b.title, 200), store = str(b.store, 80), notes = str(b.notes, 200);
+        let link = str(b.link, 800); if (link && !/^https?:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(link)) link = "";
+        const img = /^https:\/\/[^\s<>"']+$/i.test(str(b.img, 800)) ? str(b.img, 800) : "";
+        const price = Math.round(Math.min(100000, Math.max(0, Number(b.price) || 0)) * 100) / 100;
+        const qty = Math.min(20, Math.max(1, Math.round(Number(b.qty) || 1)));
+        const lb = Math.round(Math.min(500, Math.max(0.1, Number(b.lb) || 1)) * 10) / 10;
+        if (title.length < 2 && !link) return fail("invalid");
+        if (!(price > 0)) return fail("price");
+        const same = await db.prepare("SELECT id, qty FROM enc_cart WHERE user_id = ? AND link = ? AND title = ? AND notes = ?").bind(u.id, link, title || link, notes).first();
+        if (same) await db.prepare("UPDATE enc_cart SET qty = ? WHERE id = ?").bind(Math.min(20, same.qty + qty), same.id).run();
+        else {
+          const n = (await db.prepare("SELECT COUNT(*) n FROM enc_cart WHERE user_id = ?").bind(u.id).first()).n;
+          if (n >= 30) return fail("cart_full");
+          await db.prepare("INSERT INTO enc_cart (user_id, title, store, link, img, notes, price, qty, lb, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(u.id, title || link, store, link, img, notes, price, qty, lb, now()).run();
+        }
+        await touchCart(db, u.id);
+        return json({ ok: true, items: await cartItems(db, u.id) });
+      }
+      if (path === "cart/update") {
+        const id = Math.round(Number(b.id) || 0), qty = Math.min(20, Math.max(0, Math.round(Number(b.qty) || 0)));
+        if (qty === 0) await db.prepare("DELETE FROM enc_cart WHERE id = ? AND user_id = ?").bind(id, u.id).run();
+        else await db.prepare("UPDATE enc_cart SET qty = ? WHERE id = ? AND user_id = ?").bind(qty, id, u.id).run();
+        await touchCart(db, u.id);
+        return json({ ok: true, items: await cartItems(db, u.id) });
+      }
+      if (path === "cart/checkout") {
+        const items = await cartItems(db, u.id);
+        if (!items.length) return fail("empty");
+        const lang = LANGS.includes(b.lang) ? b.lang : "es";
+        const name = str(b.name, 100), whatsapp = str(b.whatsapp, 40);
+        const delivery = b.delivery === "pickup" ? "pickup" : "home";
+        const address = delivery === "home" ? str(b.address, 300) : "";
+        const errs = [];
+        if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
+        if (digits(whatsapp).length < 7) errs.push("whatsapp");
+        if (delivery === "home" && address.length < 5) errs.push("address");
+        if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
+        if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
+        const { price, lb, q } = cartQuote(items, delivery === "home" ? CFG.delivery : 0);
+        const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
+        const notes = ("Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
+        const row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
+        if (!row) return fail("server_busy", 503);
+        await db.batch([db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id), db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id)]);
+        if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
+        await event(db, row.number, "created", rd(row.total) + " · " + name + " · chariot");
+        const jobs = mailClient(env, db, row, "created", url.origin).then(() => mailAdmin(env, db, row, "Nouvelle commande Encárgalo (chariot)", url.origin));
+        if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
+        return json({ ok: true, number: row.number, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
+      }
+      return fail("not_found", 404);
     }
 
     // ---------- Retrouver sa commande (numéro + e-mail ou WhatsApp) ----------
@@ -651,6 +790,21 @@ export async function onRequest(ctx) {
           else await db.prepare("DELETE FROM enc_settings WHERE k = 'serper'").run();
         }
         return json({ ok: true });
+      }
+      if (path === "admin/carts" && method === "GET") {
+        if (c.waitUntil) c.waitUntil(cartSweep(env, db, url.origin).catch(() => {}));
+        const rows = (await db.prepare(`SELECT s.user_id, s.updated_at, s.reminded_at, s.reminders, s.optout, u.email, u.name, u.phone, u.lang,
+          (SELECT COUNT(*) FROM enc_cart c WHERE c.user_id = s.user_id) AS n FROM enc_cart_state s JOIN users u ON u.id = s.user_id ORDER BY s.updated_at DESC LIMIT 100`).all()).results || [];
+        const out = [];
+        for (const r of rows.filter((x) => x.n > 0)) { const items = await cartItems(db, r.user_id); out.push({ ...r, items, total: cartQuote(items, CFG.delivery).q.total }); }
+        return json({ ok: true, carts: out });
+      }
+      if (path === "admin/cart-remind" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        const st = await db.prepare("SELECT s.user_id, s.token, u.email, u.name, u.lang FROM enc_cart_state s JOIN users u ON u.id = s.user_id WHERE s.user_id = ?").bind(str(b.user_id, 64)).first();
+        if (!st) return fail("not_found", 404);
+        const r = await remindCart(env, db, url.origin, st);
+        return r.ok ? json({ ok: true }) : fail("mail_failed", 502);
       }
       if (path === "admin/orders" && method === "GET") {
         const bank = await bankInfo(db, env);
