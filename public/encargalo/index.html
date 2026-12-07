@@ -503,10 +503,12 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   const num = (el, d) => { const v = parseNum(el.value); return isFinite(v) && v >= 0 ? v : d; };
   const waNum = /^\d{8,15}$/.test(CFG.whatsapp) ? CFG.whatsapp : "590690391800";
   const wa = t => "https://wa.me/" + waNum + "?text=" + encodeURIComponent(t);
+  /* Total déjà « propre » (entier finissant par 0 ou 5 : 2500, 2005) gardé tel quel ; sinon (2448, 2487,36) centaine inférieure */
+  const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
   function quote(price, qty, lb, del) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
     const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
-    const fee0 = serviceFee(goodsRD), total = Math.floor((goodsRD + courierRD + fee0 + del) / 100) * 100;
+    const fee0 = serviceFee(goodsRD), total = roundTotal(goodsRD + courierRD + fee0 + del);
     /* Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes affichées tombent juste sur le total */
     const fee = total - Math.round(goodsRD) - Math.round(courierRD) - del;
     return { sub, lbs, goodsRD: Math.round(goodsRD), courierRD: Math.round(courierRD), fee, del, total, over: sub > CFG.deMinimis };
