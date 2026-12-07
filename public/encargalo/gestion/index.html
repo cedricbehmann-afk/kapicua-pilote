@@ -170,6 +170,22 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
       });
       box.append(ta, sv); al.append(box);
     }
+    // Clé Serper du comparateur de prix : à coller ici une fois (serper.dev → API Key)
+    {
+      const box = el(s.search ? "details" : "div", "alert" + (s.search ? " set" : ""));
+      if (s.search) box.append(el("summary", null, "Comparateur de prix actif" + (s.searchEnd ? " (clé …" + s.searchEnd + ")" : "") + " · changer la clé"));
+      else box.append(el("p", null, "Comparateur de prix inactif : créez un compte gratuit sur serper.dev, copiez la clé « API Key » et collez-la ici. Sans clé, chaque recherche devient une cotización express."));
+      const inp = el("input"); inp.type = "password"; inp.autocomplete = "off"; inp.placeholder = "Clé API Serper"; inp.style.cssText = "margin-top:8px;width:100%";
+      const sv = el("button", "p", "Enregistrer la clé"); sv.type = "button"; sv.style.marginTop = "8px";
+      sv.addEventListener("click", async () => {
+        sv.disabled = true;
+        const r = await api("/encargalo/api/admin/settings", { method: "POST", body: JSON.stringify({ serper: inp.value }) });
+        sv.disabled = false;
+        if (r.ok) { toast(inp.value.trim() ? "Clé enregistrée : le comparateur est actif" : "Clé retirée"); inp.value = ""; load(); }
+        else toast(r.error === "bad_key" ? "Cette clé ne ressemble pas à une clé Serper" : "Erreur (" + (r.error || r.status) + ")");
+      });
+      box.append(inp, sv); al.append(box);
+    }
     if (!s.mail) al.append(el("div", "alert bad", "Aucun service d'e-mail branché : les clients ne reçoivent pas les e-mails d'étape."));
     (D.problems || []).slice(0, 4).forEach((p) => al.append(el("div", "alert bad", dt(p.at) + " · " + p.number + " · " + p.kind + " · " + p.detail)));
     // Aujourd'hui
