@@ -82,6 +82,12 @@ async function ensure(db) {
   if (!cols.some((x) => x.name === "token")) await db.prepare("ALTER TABLE enc_requests ADD COLUMN token TEXT NOT NULL DEFAULT ''").run().catch(() => null);
   ready = true;
 }
+// Clé du comparateur : variable Cloudflare SERPER_KEY, sinon celle collée dans la page de gestion (table enc_settings)
+async function serperKey(db, env) {
+  if (env.SERPER_KEY) return String(env.SERPER_KEY);
+  const r = await db.prepare("SELECT v FROM enc_settings WHERE k = 'serper'").first().catch(() => null);
+  return (r && r.v) || "";
+}
 // Coordonnées de virement : saisies dans la page de gestion (table enc_settings), sinon variable ENC_BANK_INFO
 async function bankInfo(db, env) {
   const r = await db.prepare("SELECT v FROM enc_settings WHERE k = 'bank'").first();
@@ -433,7 +439,8 @@ export async function onRequest(ctx) {
       if (q.length < 2) return fail("short");
       if (await limited(db, "enc-busca:" + ip, 30, 3600)) return fail("too_many", 429);
       let res = { us: [], rd: [] };
-      if (env.SERPER_KEY || env.SERPAPI_KEY) res = await compare(env, db, q).catch((e) => ({ err: String(e && e.message || e) }));
+      const sk = await serperKey(db, env), senv = sk ? { ...env, SERPER_KEY: sk } : env;
+      if (sk || env.SERPAPI_KEY) res = await compare(senv, db, q).catch((e) => ({ err: String(e && e.message || e) }));
       const found = (res.us || []).length;
       await db.prepare("INSERT INTO enc_searches (at, q, lang, found) VALUES (?, ?, ?, ?)").bind(now(), q, lang, found).run();
       if (res.err) await event(db, "-", "search_fail", q + " · " + res.err);
@@ -621,10 +628,19 @@ export async function onRequest(ctx) {
       if (!(await isAdmin(db, req))) return fail("login_required", 401);
 
       if (path === "admin/settings" && method === "POST") {
-        const b = await body(req); if (!b || typeof b.bank !== "string") return fail("bad_request");
-        const v = b.bank.replace(/\r/g, "").trim().slice(0, 800);
-        if (v) await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES ('bank', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(v, now()).run();
-        else await db.prepare("DELETE FROM enc_settings WHERE k = 'bank'").run();
+        const b = await body(req); if (!b || (typeof b.bank !== "string" && typeof b.serper !== "string")) return fail("bad_request");
+        if (typeof b.bank === "string") {
+          const v = b.bank.replace(/\r/g, "").trim().slice(0, 800);
+          if (v) await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES ('bank', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(v, now()).run();
+          else await db.prepare("DELETE FROM enc_settings WHERE k = 'bank'").run();
+        }
+        // Clé Serper collée depuis la page de gestion (jamais renvoyée en clair, seulement ses 4 derniers caractères)
+        if (typeof b.serper === "string") {
+          const k = b.serper.trim();
+          if (k && !/^[A-Za-z0-9_-]{20,100}$/.test(k)) return fail("bad_key");
+          if (k) await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES ('serper', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(k, now()).run();
+          else await db.prepare("DELETE FROM enc_settings WHERE k = 'serper'").run();
+        }
         return json({ ok: true });
       }
       if (path === "admin/orders" && method === "GET") {
@@ -634,7 +650,7 @@ export async function onRequest(ctx) {
         return json({
           ok: true, orders: rows.map((o) => ({ ...o, history: JSON.parse(o.history || "[]") })), steps: STEPS, miami: MIAMI, cfg: CFG,
           today: await summary(db, sdDayStart(0)), problems: mails,
-          setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!bank, bankText: bank || "",
+          setup: { paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), webhook: !!env.PAYPAL_WEBHOOK_ID, paypalEnv: env.PAYPAL_ENV === "live" ? "live" : "sandbox", bank: !!bank, bankText: bank || "", search: !!(await serperKey(db, env)) || !!env.SERPAPI_KEY, searchEnd: (await serperKey(db, env)).slice(-4),
             mail: env.GMAIL_REFRESH_TOKEN ? "gmail" : env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
         });
       }
