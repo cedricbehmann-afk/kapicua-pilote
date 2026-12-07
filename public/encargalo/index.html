@@ -209,6 +209,37 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .bman{margin-top:10px;max-width:620px}
 .bman .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:700px){.busca{padding:84px 0 20px}.bform{flex-direction:column}.bform .btn{width:100%}.brow{grid-template-columns:56px minmax(0,1fr);gap:12px}.brow img{width:56px;height:56px}.brow .bp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;text-align:left}.bman .row{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.cart-btn:hover{border-bottom-color:currentColor}
+.cart-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3}
+.cart-btn .cn{position:absolute;top:-6px;left:10px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink);color:#fff;font:500 10px/17px Inter,sans-serif;letter-spacing:0;text-align:center}
+@media(max-width:700px){.cart-btn .cl{display:none}}
+.accb{margin-top:22px;padding:18px 22px;background:var(--ivory);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px}
+.accb p{margin:0;color:var(--ink);max-width:40em}
+.accb .bt2{display:flex;gap:10px;flex-wrap:wrap}
+.accb .btn{width:auto;min-height:44px;margin:0;padding:0 22px}
+.bacts{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.bcart{background:none;border:1px solid var(--ink);color:var(--ink);font:400 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.bcart:hover{background:var(--ink);color:#fff}
+.cartd{position:fixed;inset:0;z-index:80}
+.cartd[hidden]{display:none}
+.cartd-bg{position:absolute;inset:0;background:rgba(17,17,17,.35)}
+.cartd-p{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;overflow-y:auto;padding:0 30px 40px;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.cartd-top{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--line);z-index:1}
+.cartd-top h3{margin:0;font:500 28px "Cormorant Garamond",Georgia,serif}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img{width:64px;height:64px;object-fit:contain;background:var(--ivory)}
+.ci .t{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.ci .m{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.qty{display:flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:32px;height:32px;background:none;border:0;font-size:16px;cursor:pointer;color:var(--ink)}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.ci .rm{background:none;border:0;padding:0;margin-top:6px;font-size:11.5px;color:var(--mute);text-decoration:underline;cursor:pointer}
+.cempty{padding:40px 0;color:var(--soft)}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 6px;border-bottom:1px solid var(--ink)}
+.ctot strong{font:500 30px "Cormorant Garamond",Georgia,serif}
+@media(max-width:700px){.cartd-p{padding:0 20px 40px}}
 </style>
 </head>
 <body data-site="encargalo">
@@ -225,6 +256,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
       <a href="#info" style="--i:4"><span lang="fr">Questions</span><span lang="en">Questions</span><span lang="es">Preguntas</span></a>
       <a href="/encargalo/pedido/" style="--i:5"><span lang="fr">Suivre ma commande</span><span lang="en">Track my order</span><span lang="es">Seguir mi pedido</span></a>
+      <a href="#carrito" data-cart-open style="--i:5"><span lang="fr">Mon panier</span><span lang="en">My cart</span><span lang="es">Mi carrito</span></a>
       <a href="#cuenta" data-ks-open style="--i:5"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></a>
     </nav>
     <div class="ov-foot caps"><a class="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>Santo Domingo</span></div>
@@ -248,6 +280,13 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     </div>
   </div>
 </div>
+<div class="cartd" id="carrito" role="dialog" aria-modal="true" aria-labelledby="cartT" hidden>
+  <div class="cartd-bg" data-cart-close></div>
+  <aside class="cartd-p">
+    <div class="cartd-top"><h3 id="cartT"><span lang="fr">Votre panier</span><span lang="en">Your cart</span><span lang="es">Tu carrito</span></h3><button class="ov-close" type="button" data-cart-close><b></b><span lang="fr">Fermer</span><span lang="en">Close</span><span lang="es">Cerrar</span></button></div>
+    <div id="cartBody"></div>
+  </aside>
+</div>
 <div class="strip"><div class="w">
   <p class="msg caps"><a href="#navidad"><span lang="fr">Commandes de Noël jusqu'au 11 décembre</span><span lang="en">Christmas orders until December 11</span><span lang="es">Pedidos de Navidad hasta el 11 de diciembre</span></a></p>
   <div class="langs" role="group" aria-label="Idioma"><button type="button" data-l="es">ES</button><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
@@ -256,7 +295,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   <div class="w bar">
     <div class="lft"><button class="menu-btn" type="button" data-menu-open aria-expanded="false"><b></b><span class="mt">Menu</span></button></div>
     <a class="mark" href="#top" aria-label="Encárgalo">Encárgalo</a>
-    <div class="act caps"><a href="/encargalo/pedido/"><span lang="fr">Ma commande</span><span lang="en">My order</span><span lang="es">Mi pedido</span></a><a class="hide" href="#info"><span lang="fr">Informations</span><span lang="en">Information</span><span lang="es">Información</span></a><a class="hide wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="ks-acc" data-ks-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="ks-al"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></span></button></div>
+    <div class="act caps"><a href="/encargalo/pedido/"><span lang="fr">Ma commande</span><span lang="en">My order</span><span lang="es">Mi pedido</span></a><a class="hide" href="#info"><span lang="fr">Informations</span><span lang="en">Information</span><span lang="es">Información</span></a><a class="hide wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="ks-acc" data-ks-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="ks-al"><span lang="fr">Mon espace</span><span lang="en">My account</span><span lang="es">Mi cuenta</span></span></button><button type="button" class="cart-btn" data-cart-open aria-label="Carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cn" id="cartN" hidden>0</span><span class="cl"><span lang="fr">Panier</span><span lang="en">Cart</span><span lang="es">Carrito</span></span></button></div>
   </div>
 </header>
 
@@ -306,6 +345,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <input id="bq" type="search" maxlength="120" autocomplete="off" enterkeyhint="search">
       <button class="btn" type="submit"><span lang="fr">Comparer</span><span lang="en">Compare</span><span lang="es">Comparar</span></button>
     </form>
+    <div class="accb" id="accb"></div>
     <div class="bres" id="bres" aria-live="polite"></div>
   </div>
 </section>
@@ -350,6 +390,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
         <p class="small"><span lang="fr">Prix estimé. Nous vous confirmons le total avant tout paiement.</span><span lang="en">Estimated price. We confirm the total before any payment.</span><span lang="es">Precio estimado. Te confirmamos el total antes de cualquier pago.</span></p>
         <p class="warn" id="warn"><span lang="fr">Votre achat dépasse 200 US$ par envoi : la douane applique des taxes au-delà. Nous vous envoyons le total exact avant paiement.</span><span lang="en">Your purchase exceeds US$200 per shipment: customs charges duties above that amount. We send you the exact total before payment.</span><span lang="es">Tu compra supera US$200 por envío: Aduanas aplica impuestos a partir de ese monto. Te enviamos el total exacto antes de pagar.</span></p>
         <button class="btn" id="save" type="button"><span lang="fr">Commander cet article</span><span lang="en">Order this item</span><span lang="es">Pedir este artículo</span></button>
+        <button class="btn o" id="toCart" type="button"><span lang="fr">Ajouter au panier</span><span lang="en">Add to cart</span><span lang="es">Añadir al carrito</span></button>
         <div class="obox" id="obox" hidden>
           <p class="caps ohd"><span lang="fr">Vos coordonnées</span><span lang="en">Your details</span><span lang="es">Tus datos</span></p>
           <div class="f"><label for="oName"><span lang="fr">Nom et prénom</span><span lang="en">Full name</span><span lang="es">Nombre y apellido</span></label><input id="oName" type="text" autocomplete="name" maxlength="100"></div>
@@ -573,7 +614,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       tot.append(tl, tv);
       const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.go;
       b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Regalo de Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
-      card.append(c, h, t, ul, tot, b); g.append(card);
+      const b2 = document.createElement("button"); b2.type = "button"; b2.className = "btn o"; b2.textContent = CT[L].add;
+      b2.addEventListener("click", () => addToCart(p.it.map(it => ({ title: nm(it[0]), store: "Amazon", link: AZ(it[2]), img: photo(it[3], 300, 300), price: it[1], lb: Math.round(p.lb / p.it.length * 10) / 10 }))));
+      card.append(c, h, t, ul, tot, b, b2); g.append(card);
     });
   }
   /* ---------- Comparateur ---------- */
@@ -596,7 +639,10 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const pr = el("div", "bp"); const st = el("strong", null, fmt(x.total)); const sm = el("span", "bm", b.del);
       const go = el("button", null, b.go); go.type = "button";
       go.addEventListener("click", () => fillCalc(x.link || ("https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title)), x.title + " (" + x.store + ")", x.price, x.lb));
-      const wrap = el("div"); wrap.append(st, sm); pr.append(wrap, go);
+      const ad = el("button", "bcart", "+ " + CT[L].short); ad.type = "button";
+      ad.addEventListener("click", () => addToCart({ title: x.title, store: x.store, link: x.link, img: x.img, price: x.price, lb: x.lb }));
+      const acts = el("div", "bacts"); acts.append(go, ad);
+      const wrap = el("div"); wrap.append(st, sm); pr.append(wrap, acts);
       row.append(im, mid, pr); box.append(row);
     });
     if (d.rd && d.rd.length) {
@@ -694,6 +740,133 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     } catch (err) { lastSearch = { mode: "manual", q }; }
     showResults(lastSearch);
   });
+
+  /* ---------- Compte client + chariot (compte « Mi cuenta », rappels par e-mail) ---------- */
+  const CT = {
+    es: { add: "Añadir al carrito", short: "Carrito", empty: "Tu carrito está vacío. Busca un producto o elige un pack y añádelo aquí.", shop: "Seguir comprando", items: n => n + (n > 1 ? " artículos" : " artículo"), tot: "Total entregado (estimado)", sub: (u, lb) => "Productos US$" + u + " · peso ~" + lb + " lb", order: "Hacer el pedido", del: "Entrega", home: "A domicilio, RD$250", pick: "Retiro en Bella Vista, sin costo", name: "Nombre y apellido", addr: "Dirección de entrega (sector, calle, referencia)", note: "Nada que pagar ahora: revisamos los artículos y te confirmamos el precio final; luego pagas con tarjeta, PayPal o transferencia bancaria.", done: "Pedido recibido", doneP: "Guarda este número. Te confirmamos el precio final antes de cualquier pago.", track: "Seguir mi pedido", rm: "Quitar", out: "Crea tu cuenta gratis: guarda tus productos en tu carrito, pide todo junto y te avisamos cuando esté listo.", create: "Crear mi cuenta", login: "Ya tengo cuenta", hi: n => "Hola" + (n ? " " + n : ""), inC: (k, t) => "tu carrito: " + k + " · " + t, inE: "tu carrito está vacío por ahora.", see: "Ver mi carrito", need: { name: "Escribe tu nombre y apellido.", whatsapp: "Escribe tu número de WhatsApp.", address: "Indica tu dirección de entrega (o elige retiro)." }, err: "No se pudo. Intenta de nuevo o escríbenos por WhatsApp.", full: "Tu carrito está lleno (30 artículos máximo).", many: "Demasiados intentos. Prueba en un rato.", over: "Más de US$200: Aduanas cobra impuestos, te los indicamos antes de pagar." },
+    fr: { add: "Ajouter au panier", short: "Panier", empty: "Votre panier est vide. Cherchez un produit ou choisissez un pack et ajoutez-le ici.", shop: "Continuer mes achats", items: n => n + (n > 1 ? " articles" : " article"), tot: "Total livré (estimé)", sub: (u, lb) => "Produits " + u + " US$ · poids ~" + lb + " lb", order: "Passer la commande", del: "Livraison", home: "À domicile, RD$250", pick: "Retrait à Bella Vista, gratuit", name: "Nom et prénom", addr: "Adresse de livraison (secteur, rue, repère)", note: "Rien à payer maintenant : nous vérifions les articles et vous confirmons le prix final, puis vous payez par carte, PayPal ou virement bancaire.", done: "Commande enregistrée", doneP: "Gardez ce numéro. Nous vous confirmons le prix final avant tout paiement.", track: "Suivre ma commande", rm: "Retirer", out: "Créez votre compte gratuit : gardez vos produits dans un panier, commandez tout ensemble et on vous prévient quand il est prêt.", create: "Créer mon compte", login: "J'ai déjà un compte", hi: n => "Bonjour" + (n ? " " + n : ""), inC: (k, t) => "votre panier : " + k + " · " + t, inE: "votre panier est vide pour l'instant.", see: "Voir mon panier", need: { name: "Indiquez votre nom et prénom.", whatsapp: "Indiquez votre numéro WhatsApp.", address: "Indiquez votre adresse de livraison (ou choisissez le retrait)." }, err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", full: "Votre panier est plein (30 articles maximum).", many: "Trop d'essais. Réessayez dans un moment.", over: "Plus de 200 US$ : la douane applique des taxes, indiquées avant paiement." },
+    en: { add: "Add to cart", short: "Cart", empty: "Your cart is empty. Search for a product or pick a pack and add it here.", shop: "Keep shopping", items: n => n + (n > 1 ? " items" : " item"), tot: "Delivered total (estimate)", sub: (u, lb) => "Products US$" + u + " · weight ~" + lb + " lb", order: "Place the order", del: "Delivery", home: "To your door, RD$250", pick: "Pickup in Bella Vista, free", name: "Full name", addr: "Delivery address (sector, street, landmark)", note: "Nothing to pay now: we check the items and confirm the final price, then you pay by card, PayPal or bank transfer.", done: "Order received", doneP: "Keep this number. We confirm the final price before any payment.", track: "Track my order", rm: "Remove", out: "Create your free account: keep products in your cart, order everything together and we let you know when it is ready.", create: "Create my account", login: "I have an account", hi: n => "Hi" + (n ? " " + n : ""), inC: (k, t) => "your cart: " + k + " · " + t, inE: "your cart is empty for now.", see: "See my cart", need: { name: "Enter your full name.", whatsapp: "Enter your WhatsApp number.", address: "Enter your delivery address (or choose pickup)." }, err: "That did not work. Try again or message us on WhatsApp.", full: "Your cart is full (30 items max).", many: "Too many tries. Try again shortly.", over: "Over US$200: customs charges duties, shown before payment." }
+  };
+  let CU = null, CI = [], cartDel = 250, cartDone = null;
+  const cartCount = () => CI.reduce((a, x) => a + x.qty, 0);
+  const cartQ = del => { const pr = CI.reduce((a, x) => a + x.price * x.qty, 0), lb = CI.reduce((a, x) => a + x.lb * x.qty, 0); return { pr: Math.round(pr * 100) / 100, lb: Math.round(lb * 10) / 10, q: quote(pr, 1, Math.max(0.1, lb), del) }; };
+  async function cartApi(path, data) {
+    const r = await fetch("/encargalo/api/" + path, data ? { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify(data) } : { credentials: "same-origin", cache: "no-store" });
+    const d = await r.json().catch(() => ({})); d.status = r.status; return d;
+  }
+  async function loadCart() {
+    try { const d = await cartApi("cart"); if (d.ok) { CU = d.user; CI = d.items || []; } } catch (e) {}
+    renderCartUI();
+  }
+  function pendingGet() { try { return JSON.parse(sessionStorage.getItem("enc-pend") || "null"); } catch (e) { return null; } }
+  function pendingSet(v) { try { if (v) sessionStorage.setItem("enc-pend", JSON.stringify(v)); else sessionStorage.removeItem("enc-pend"); } catch (e) {} }
+  async function addToCart(items) {
+    items = Array.isArray(items) ? items : [items];
+    /* data-ks-after="stay" : le panneau « Mi cuenta » se ferme tout seul après l'inscription, et le chariot s'ouvre avec l'article */
+    if (!CU) { pendingSet(items); document.body.setAttribute("data-ks-after", "stay"); if (window.KS) window.KS.open("register"); return; }
+    let d = null;
+    for (const it of items) { d = await cartApi("cart/add", it); if (!d.ok) break; }
+    if (d && d.ok) { CI = d.items; cartDone = null; renderCartUI(); openCart(); }
+    else { openCart(); const e = $("cartErr"); if (e) e.textContent = d && d.status === 401 ? CT[L].err : d && d.error === "cart_full" ? CT[L].full : d && d.status === 429 ? CT[L].many : CT[L].err; }
+  }
+  function renderCartUI() {
+    const n = cartCount(), cn = $("cartN"); if (cn) { cn.textContent = n; cn.hidden = !n; }
+    const b = $("accb"); if (b) {
+      const c = CT[L]; b.textContent = "";
+      const p = el("p"), acts = el("div", "bt2");
+      if (!CU) {
+        p.textContent = c.out;
+        const a1 = el("button", "btn", c.create); a1.type = "button"; a1.addEventListener("click", () => window.KS && window.KS.open("register"));
+        const a2 = el("button", "btn o", c.login); a2.type = "button"; a2.addEventListener("click", () => window.KS && window.KS.open("login"));
+        acts.append(a1, a2);
+      } else {
+        const first = String(CU.name || "").split(/\s+/)[0];
+        p.textContent = c.hi(first) + " · " + (n ? c.inC(c.items(n), fmt(cartQ(250).q.total)) : c.inE);
+        const a1 = el("button", "btn" + (n ? "" : " o"), c.see); a1.type = "button"; a1.addEventListener("click", openCart); acts.append(a1);
+      }
+      b.append(p, acts);
+    }
+    if (!$("carrito").hidden) renderDrawer();
+  }
+  function openCart() {
+    if (!CU) { if (window.KS) window.KS.open("login"); return; }
+    const d = $("carrito"); d.hidden = false; document.documentElement.style.overflow = "hidden"; renderDrawer();
+    setTimeout(() => { const f = d.querySelector(".ov-close"); if (f) f.focus(); }, 50);
+  }
+  function closeCart() { $("carrito").hidden = true; document.documentElement.style.overflow = ""; }
+  function renderDrawer() {
+    const c = CT[L], box = $("cartBody"); box.textContent = "";
+    if (cartDone) {
+      const w = el("div"); w.style.paddingTop = "30px";
+      w.append(el("p", "caps", c.done)); const h = el("h3", null, cartDone.number); h.style.cssText = "font:500 40px 'Cormorant Garamond',Georgia,serif;margin:10px 0"; w.append(h, el("p", null, c.doneP));
+      const a = el("a", "btn", c.track); a.href = cartDone.url; w.append(a); box.append(w); return;
+    }
+    if (!CI.length) { box.append(el("p", "cempty", c.empty)); const s = el("button", "btn", c.shop); s.type = "button"; s.addEventListener("click", () => { closeCart(); $("busca").scrollIntoView({ behavior: "smooth" }); }); box.append(s); return; }
+    CI.forEach(x => {
+      const row = el("div", "ci");
+      const im = el("img"); im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; if (/^https:/.test(x.img)) im.src = x.img; else im.style.visibility = "hidden"; im.onerror = () => { im.style.visibility = "hidden"; };
+      const mid = el("div"); mid.append(el("p", "t", x.title), el("p", "m", (x.store ? x.store + " · " : "") + "US$" + Number(x.price).toFixed(2) + (x.notes ? " · " + x.notes : "")));
+      const rm = el("button", "rm", c.rm); rm.type = "button"; rm.addEventListener("click", () => setQty(x, 0)); mid.append(rm);
+      const q = el("div", "qty"); const mi = el("button", null, "−"), pl = el("button", null, "+"); mi.type = pl.type = "button"; mi.setAttribute("aria-label", "-1"); pl.setAttribute("aria-label", "+1");
+      mi.addEventListener("click", () => setQty(x, x.qty - 1)); pl.addEventListener("click", () => setQty(x, Math.min(20, x.qty + 1)));
+      q.append(mi, el("span", null, String(x.qty)), pl);
+      row.append(im, mid, q); box.append(row);
+    });
+    const cq = cartQ(cartDel);
+    const tot = el("div", "ctot"); tot.append(el("span", "caps", c.tot), el("strong", null, fmt(cq.q.total))); box.append(tot);
+    box.append(el("p", "small", c.sub(cq.pr.toFixed(2), cq.lb)));
+    if (cq.q.over) { const w = el("p", "small", c.over); w.style.color = "var(--ink)"; box.append(w); }
+    const f = el("div"); f.style.marginTop = "22px";
+    const dl = el("div", "f"); dl.append(el("span", "lbl", c.del)); const op = el("div", "opts");
+    [[250, c.home], [0, c.pick]].forEach(([v, t]) => { const lab = el("label"); const r = el("input"); r.type = "radio"; r.name = "cdel"; r.value = v; r.checked = cartDel === v; r.addEventListener("change", () => { cartDel = v; keep(); renderDrawer(); }); lab.append(r, document.createTextNode(" " + t)); op.append(lab); });
+    dl.append(op); f.append(dl);
+    const fld = (id, label, type, val, ac) => { const w = el("div", "f"), l = el("label", null, label), i = el("input"); i.id = id; i.type = type; i.value = val || ""; i.autocomplete = ac; i.maxLength = id === "cAddr" ? 300 : 100; l.htmlFor = id; w.append(l, i); return w; };
+    const sv = cartKeep;
+    f.append(fld("cName", c.name, "text", sv.name || (CU && CU.name), "name"), fld("cWa", "WhatsApp", "tel", sv.wa || (CU && CU.phone), "tel"));
+    if (cartDel) f.append(fld("cAddr", c.addr, "text", sv.addr, "street-address"));
+    const er = el("div", "err"); er.id = "cartErr"; er.setAttribute("aria-live", "polite"); f.append(er);
+    const go = el("button", "btn", c.order + " · " + fmt(cq.q.total)); go.type = "button"; go.addEventListener("click", () => checkout(go)); f.append(go);
+    const s = el("button", "btn o", c.shop); s.type = "button"; s.addEventListener("click", () => { keep(); closeCart(); $("busca").scrollIntoView({ behavior: "smooth" }); }); f.append(s);
+    const nt = el("p", "small", c.note); nt.style.marginTop = "14px"; f.append(nt);
+    box.append(f);
+  }
+  const cartKeep = {};
+  function keep() { const g = id => { const e = $(id); return e ? e.value : undefined; }; const n = g("cName"), w = g("cWa"), a = g("cAddr"); if (n !== undefined) cartKeep.name = n; if (w !== undefined) cartKeep.wa = w; if (a !== undefined) cartKeep.addr = a; }
+  async function setQty(x, q) {
+    keep(); const d = await cartApi("cart/update", { id: x.id, qty: Math.max(0, q) });
+    if (d.ok) { CI = d.items; renderCartUI(); }
+  }
+  async function checkout(btn) {
+    keep(); const c = CT[L], er = $("cartErr"); er.textContent = "";
+    const data = { lang: L, name: (cartKeep.name || "").trim(), whatsapp: (cartKeep.wa || "").trim(), delivery: cartDel ? "home" : "pickup", address: cartDel ? (cartKeep.addr || "").trim() : "" };
+    const miss = [];
+    if (data.name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) miss.push("name");
+    if (data.whatsapp.replace(/\D/g, "").length < 7) miss.push("whatsapp");
+    if (cartDel && data.address.length < 5) miss.push("address");
+    if (miss.length) { er.textContent = c.need[miss[0]]; const fe = $({ name: "cName", whatsapp: "cWa", address: "cAddr" }[miss[0]]); if (fe) fe.focus(); return; }
+    btn.disabled = true; btn.style.opacity = ".5";
+    const d = await cartApi("cart/checkout", data).catch(() => ({}));
+    btn.disabled = false; btn.style.opacity = "";
+    if (d.ok) { cartDone = { number: d.number, url: d.url }; CI = []; renderCartUI(); renderDrawer(); return; }
+    const f = (d.fields || [])[0]; er.textContent = d.status === 429 ? c.many : (f && c.need[f]) || c.err;
+  }
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-cart-open]")) { e.preventDefault(); const ov = e.target.closest(".overlay"); if (ov) { const cl = document.querySelector("[data-menu-close]"); if (cl) cl.click(); } openCart(); }
+    if (e.target.closest("[data-cart-close]")) { keep(); closeCart(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("carrito").hidden) closeCart(); });
+  /* Le widget « Mi cuenta » annonce la connexion : on charge le chariot et on ajoute l'article mis de côté avant l'inscription */
+  document.addEventListener("ks:user", async e => {
+    const had = !!CU; await loadCart();
+    if (CU && !had) { const p = pendingGet(); if (p) { pendingSet(null); await addToCart(p); } document.body.removeAttribute("data-ks-after"); }
+  });
+  $("toCart").addEventListener("click", () => {
+    render();
+    if (!last || !last.link || !(num($("price"), 0) > 0)) { saveQuote(); return; }
+    let host = ""; try { host = new URL(last.link).hostname.replace(/^www\./, ""); } catch (e) {}
+    addToCart({ title: last.notes || host || last.link, store: host, link: last.link, notes: last.notes || "", price: num($("price"), 0), qty: last.qty || 1, lb: num($("lb"), 1) });
+  });
+  loadCart().then(() => { try { if (new URLSearchParams(location.search).get("carrito")) openCart(); } catch (e) {} });
   let cur = null;
   function openQV(it) {
     cur = it; const t = T[L], q = quote(it.p, 1, it.lb, 250);
@@ -720,7 +893,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
-    renderItems(); renderPacks(); render();
+    renderItems(); renderPacks(); render(); renderCartUI();
     $("bq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch); else if (curCot) showCot(curCot);
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }

@@ -95,6 +95,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
       <div class="card"><p class="caps">Adresse Miami · Extremepaq</p><div class="addr" id="miami"></div>
         <div class="row" style="margin-top:0"><button type="button" class="p" id="cpMiami">Copier l'adresse</button><a class="b" id="portal" href="#" target="_blank" rel="noopener noreferrer">Portail de pré-alerte</a></div></div>
     </div>
+    <div class="card" id="carts" style="margin-top:18px" hidden></div>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </section>
@@ -135,7 +136,34 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     if (r.status === 401) { $("app").hidden = true; $("tools").hidden = true; $("login").hidden = false; $("pw").focus(); return; }
     if (!r.ok) { toast("Erreur de chargement (" + (r.error || r.status) + ")"); return; }
     D = r; $("login").hidden = true; $("app").hidden = false; $("tools").hidden = false;
-    render();
+    render(); loadCarts();
+  }
+  // Chariots des clients connectés : rappel e-mail automatique à 24 h puis 3 jours ; ici, relance à la main (e-mail ou WhatsApp)
+  async function loadCarts() {
+    const r = await api("/encargalo/api/admin/carts"); const box = $("carts");
+    if (!r.ok) { box.hidden = true; return; }
+    box.textContent = ""; box.hidden = false;
+    box.append(el("p", "caps", "Chariots en cours (" + r.carts.length + ") · rappel e-mail automatique 24 h puis 3 jours après la dernière modification"));
+    if (!r.carts.length) { box.append(el("p", null, "Aucun chariot pour l'instant.")); return; }
+    r.carts.forEach((cr) => {
+      const w = el("div"); w.style.cssText = "border-top:1px solid #ddd;padding:12px 0";
+      const first = String(cr.name || "").split(" ")[0];
+      w.append(el("p", null, (cr.name || "(sans nom)") + " · " + cr.email + (cr.phone ? " · " + cr.phone : "") + " · " + cr.n + " article(s) · RD$" + Number(cr.total).toLocaleString("en-US") + " livré (estimé)"));
+      w.append(el("p", "small", "Modifié " + dt(cr.updated_at) + " · rappels envoyés : " + cr.reminders + (cr.reminded_at ? " (dernier " + dt(cr.reminded_at) + ")" : "") + (cr.optout ? " · a refusé les rappels" : "")));
+      const ul = el("ul"); ul.style.cssText = "margin:6px 0;padding-left:18px";
+      cr.items.forEach((x) => { const li = el("li"); const a = el("a", null, x.qty + " × " + x.title + " · US$" + x.price); if (/^https?:/.test(x.link)) { a.href = x.link; a.target = "_blank"; a.rel = "noopener noreferrer"; } li.append(a); ul.append(li); });
+      w.append(ul);
+      const row = el("div", "row");
+      const b1 = el("button", "p", "Relancer par e-mail"); b1.type = "button";
+      b1.addEventListener("click", async () => { b1.disabled = true; const x = await api("/encargalo/api/admin/cart-remind", { method: "POST", body: JSON.stringify({ user_id: cr.user_id }) }); b1.disabled = false; toast(x.ok ? "Rappel envoyé à " + cr.email : "Échec de l'envoi (" + (x.error || x.status) + ")"); if (x.ok) loadCarts(); });
+      row.append(b1);
+      if (String(cr.phone || "").replace(/\D/g, "").length >= 7) {
+        const msg = ({ fr: "Bonjour " + first + ", c'est Encárgalo : votre panier est prêt. On passe la commande, ou vous ajoutez autre chose ? ", en: "Hi " + first + ", this is Encárgalo: your cart is ready. Shall we place the order, or add something else? " }[cr.lang] || "Hola " + first + ", te escribe Encárgalo: tu carrito está listo. ¿Hacemos el pedido o quieres agregar algo más? ") + location.origin + "/encargalo/?carrito=1#carrito";
+        const a = el("a", "b", "Relancer sur WhatsApp"); a.href = "https://wa.me/" + String(cr.phone).replace(/\D/g, "").replace(/^(8[024]9\d{7})$/, "1$1") + "?text=" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener noreferrer";
+        row.append(a);
+      }
+      w.append(row); box.append(w);
+    });
   }
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   const dt = (iso) => iso ? new Date(iso).toLocaleString("fr-FR", { timeZone: "America/Santo_Domingo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
