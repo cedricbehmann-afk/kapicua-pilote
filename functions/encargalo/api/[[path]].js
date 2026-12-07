@@ -148,7 +148,7 @@ async function shop(env, { q, gl, hl, location, num }) {
 // « Walmart - Vendeur X », « Amazon.com - Seller », « Target.com » → nom de base du magasin vérifié
 const storeName = (s) => String(s || "").trim().replace(/\s+-\s+.*$/, "").replace(/\.com$/i, "").replace(/\s+(store|online)$/i, "").trim();
 async function compare(env, db, q) {
-  const key = q.toLowerCase();
+  const key = "v2:" + q.toLowerCase();
   const hit = await db.prepare("SELECT data, at FROM enc_search_cache WHERE q = ?").bind(key).first();
   if (hit && Date.now() / 1000 - hit.at < 86400) return { ...JSON.parse(hit.data), cached: true };
   const [us, rdRes] = await Promise.all([shop(env, { q, gl: "us", hl: "en", location: "Miami, Florida, United States", num: 20 }), shop(env, { q, gl: "do", hl: "es", num: 10 })]);
@@ -163,12 +163,21 @@ async function compare(env, db, q) {
     .sort((a, b) => a.total - b.total)
     .filter((x) => { const k = x.store.toLowerCase(); seen[k] = (seen[k] || 0) + 1; return seen[k] <= 2; })
     .slice(0, 8);
-  const rdList = (rdRes.items || []).filter((x) => x && x.price > 0 && !USED.test(x.title || ""))
+  // Magasins RD : pas de places de marché étrangères, le titre doit contenir les mots du produit cherché,
+  // et un prix sous la moitié du meilleur prix US en boutique est écarté (boîte vide, copie, accessoire).
+  const words = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 2 || /\d/.test(w));
+  const STOPW = /^(de|la|el|los|las|del|para|con|en|un|una|the|for|with|and|le|les|des|du|pour|avec)$/;
+  const need = words.filter((w) => !STOPW.test(w));
+  const hasAll = (t) => { const n = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return need.every((w) => new RegExp("(^|[^a-z0-9])" + w + "([^a-z0-9]|$)").test(n)); };
+  const FOREIGN = /\b(ebay|aliexpress|alibaba|temu|wish|shein|amazon|walmart|etsy|dhgate|banggood)\b/i;
+  const floor = usList.length ? Math.min(...usList.map((x) => x.price)) * CFG.rate * 0.5 : 0;
+  const rdList = (rdRes.items || []).filter((x) => x && x.price > 0 && !USED.test(x.title || "") && !FOREIGN.test(String(x.source || "")) && hasAll(x.title))
     .map((x) => {
       const usd = /US\$|USD|U\$S/i.test(x.priceRaw);
       return { title: String(x.title).slice(0, 160), store: String(x.source || "").trim(), total: Math.round(usd ? x.price * CFG.rate : x.price),
         delivery: String(x.delivery || "").slice(0, 80), link: x.link, img: x.img };
     })
+    .filter((x) => x.total >= floor)
     .sort((a, b) => a.total - b.total).slice(0, 4);
   const data = { us: usList, rd: rdList, rate: CFG.rate };
   await db.prepare("INSERT INTO enc_search_cache (q, data, at) VALUES (?, ?, ?) ON CONFLICT(q) DO UPDATE SET data = excluded.data, at = excluded.at")
