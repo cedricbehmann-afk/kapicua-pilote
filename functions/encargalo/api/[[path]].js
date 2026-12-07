@@ -43,10 +43,12 @@ const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&":
 const validEmail = (e) => /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-zA-Z]{2,}$/.test(e) && e.length <= 254;
 const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
 
-function quote(price, qty, lb, del) {
+/* Total déjà « propre » (entier finissant par 0 ou 5 : 2500, 2005) gardé tel quel ; sinon (2448, 2487,36) centaine inférieure */
+  const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
+  function quote(price, qty, lb, del) {
   const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
   const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
-  const fee0 = serviceFee(goods), total = Math.floor((goods + courier + fee0 + del) / 100) * 100;
+  const fee0 = serviceFee(goods), total = roundTotal(goods + courier + fee0 + del);
   // Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes tombent juste sur le total
   return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: total - Math.round(goods) - Math.round(courier) - del, del, total, over: sub > CFG.deMinimis };
 }
