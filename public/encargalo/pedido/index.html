@@ -206,7 +206,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const fl = $("flash"); fl.textContent = "";
     const fm = { ok: ["ok", x.ok], pendiente: ["", x.pend], cancelado: ["", x.cxl], error: ["bad", x.ppErr] }[flash];
     if (fm && !(flash === "pendiente" && o.status !== "received")) { const d = el("div", "flash " + fm[0], o.status !== "received" && flash !== "ok" ? x.ok : fm[1]); fl.append(d); }
-    // Message de Cédric
+    // Message de Kapicua
     const mg = $("msg"); mg.textContent = "";
     if (o.client_msg) { const d = el("div", "note"); d.append(el("p", "caps", x.msgT)); d.append(el("p", null, o.client_msg)); d.lastChild.style.margin = "6px 0 0"; d.lastChild.style.color = "#111"; mg.append(d); }
     if (o.status === "received" && !o.confirmed) mg.append(el("p", "note", x.wait));

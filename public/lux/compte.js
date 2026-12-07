@@ -378,7 +378,7 @@
   function render(focus) {
     if (pf && panel && panel.querySelector('[data-f="pilote"]')) pfSave();
     var x = t(), v = state.view, h = "";
-    panel.querySelector(".ks-brand").innerHTML = SITE === "kapicua" ? '<svg class="dom" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><rect x=".8" y=".8" width="38.4" height="18.4" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 4v12" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><circle cx="7.5" cy="6.3" r="1.75"/><circle cx="13" cy="6.3" r="1.75"/><circle cx="7.5" cy="13.7" r="1.75"/><circle cx="13" cy="13.7" r="1.75"/><circle cx="30" cy="10" r="2.1"/></g></svg>Kapicua' : "Encárgalo";
+    panel.querySelector(".ks-brand").innerHTML = SITE === "kapicua" ? '<svg class="dom" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><rect x=".8" y=".8" width="38.4" height="18.4" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 4v12" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><circle cx="10" cy="10" r="2.1"/><circle cx="27" cy="6.3" r="1.75"/><circle cx="32.5" cy="6.3" r="1.75"/><circle cx="27" cy="13.7" r="1.75"/><circle cx="32.5" cy="13.7" r="1.75"/></g></svg>Kapicua' : "Encárgalo";
     panel.querySelector(".ks-x").setAttribute("aria-label", x.close);
     if (v === "login" || v === "register") {
       var reg = v === "register";
