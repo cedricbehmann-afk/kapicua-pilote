@@ -1,0 +1,31 @@
+# Vérification des sites pilotes en ligne (lancée à la main) : pages, fichiers communs, polices, redirection.
+name: Vérif sites pilotes
+on:
+  workflow_dispatch:
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier les pages servies sur kapicua.company
+        run: |
+          set -u; ko=0
+          code() { curl -s -o /dev/null -w '%{http_code}' "$1"; }
+          verif() { c=$(code "$1"); if [ "$c" = "$2" ]; then echo "OK   $c $1"; else echo "KO   $c (attendu $2) $1"; ko=1; fi; }
+          B=https://kapicua.company
+          for s in change-caraibes les-bananiers ti-salon ti-corail we-play brin-d-ile laplace-services; do
+            verif "$B/$s/" 200; verif "$B/$s/config.js" 200; verif "$B/$s/gestion/" 200
+          done
+          for f in kp-app/store.js kp-app/gestion.js kp-app/gestion.css kp-app/site.js \
+                   fonts-lux/cormorant-garamond-latin-500-normal.woff2 fonts-lux/cormorant-garamond-latin-500-italic.woff2 \
+                   fonts-lux/inter-latin-300-normal.woff2 fonts-lux/inter-latin-400-normal.woff2 fonts-lux/inter-latin-500-normal.woff2; do
+            verif "$B/$f" 200
+          done
+          verif "$B/offre/" 200; verif "$B/encargalo/" 200
+          p=$(curl -s "$B/change-caraibes/")
+          for m in 'data-l="pt"' 'data-l="es"' 'Devises, transferts' 'Divisas, envíos' 'Moedas, transferências' 'id="resa"' 'kp-app/store.js'; do
+            if printf '%s' "$p" | grep -q "$m"; then echo "OK   contient: $m"; else echo "KO   manque: $m"; ko=1; fi
+          done
+          r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://kapicua-pilote.pages.dev/change-caraibes/)
+          echo "Redirection pages.dev : $r"
+          case "$r" in "301 https://kapicua.company/change-caraibes/") echo "OK   redirection";; *) echo "KO   redirection"; ko=1;; esac
+          exit $ko
