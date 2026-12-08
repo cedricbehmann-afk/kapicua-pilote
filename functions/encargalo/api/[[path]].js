@@ -18,6 +18,10 @@ import { CATALOG } from "../../../lib/encargalo-catalog.js";
 // rate : vente BCRD ~61,65 (03/12/2026) + ~1 % de marge de change. Service : 10 % jusqu'à 300 US$ d'article, 6,5 % au-delà, minimum RD$350.
 const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200, delivery: 250, deliveryOut: 500 };
 // Livraison : « home » = Santo Domingo (RD$250), « province » = reste du pays (RD$500), « pickup » = retrait gratuit
+// Codes promo : remise en % sur la ligne de frais (envoi + service + livraison), jamais sur l'article. Même liste dans public/encargalo/index.html.
+const PROMOS = { ANITA05: 0.05 };
+const promoCode = (v) => { const k = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); return PROMOS[k] ? k : ""; };
+const promoNote = (k) => (k ? "Código " + k + " · −" + Math.round(PROMOS[k] * 100) + " % en los gastos" : "");
 const delMode = (v) => (v === "pickup" || v === "province" ? v : "home");
 const delFee = (m) => (m === "home" ? CFG.delivery : m === "province" ? CFG.deliveryOut : 0);
 function serviceFee(goods) {
@@ -49,10 +53,13 @@ const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
 
 /* Total déjà « propre » (entier finissant par 0 ou 5 : 2500, 2005) gardé tel quel ; sinon (2448, 2487,36) centaine inférieure */
   const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
-  function quote(price, qty, lb, del) {
+  function quote(price, qty, lb, del, off = 0) {
   const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
   const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
-  const fee0 = serviceFee(goods), total = roundTotal(goods + courier + fee0 + del);
+  // off : code promo, −x % sur la ligne de frais affichée (envoi + service + livraison), puis même règle d'arrondi :
+  // la remise reste visible même quand l'arrondi aurait absorbé une remise appliquée avant (au profit du client)
+  const fee0 = serviceFee(goods), base = roundTotal(goods + courier + fee0 + del);
+  const total = off ? roundTotal(base - (base - Math.round(goods)) * off) : base;
   // Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes tombent juste sur le total
   return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: total - Math.round(goods) - Math.round(courier) - del, del, total, over: sub > CFG.deMinimis };
 }
@@ -234,10 +241,10 @@ async function customer(db, req) {
   return db.prepare("SELECT id, email, name, phone, lang FROM users WHERE id = ? AND site = 'encargalo'").bind(s.user_id).first();
 }
 const cartItems = async (db, uid) => (await db.prepare("SELECT id, title, store, link, img, notes, price, qty, lb FROM enc_cart WHERE user_id = ? ORDER BY id").bind(uid).all()).results || [];
-function cartQuote(items, del) {
+function cartQuote(items, del, off = 0) {
   const price = Math.round(items.reduce((a, x) => a + x.price * x.qty, 0) * 100) / 100;
   const lb = Math.round(items.reduce((a, x) => a + x.lb * x.qty, 0) * 10) / 10;
-  return { price, lb, q: quote(price, 1, Math.max(0.1, lb), del) };
+  return { price, lb, q: quote(price, 1, Math.max(0.1, lb), del, off) };
 }
 // Chaque modification du chariot relance le compteur : un rappel 24 h après la dernière modification, un second 3 jours plus tard.
 const touchCart = (db, uid) => db.prepare(`INSERT INTO enc_cart_state (user_id, updated_at, reminders, token) VALUES (?, ?, 0, ?)
@@ -590,7 +597,8 @@ export async function onRequest(ctx) {
       const name = str(b.name, 100), whatsapp = str(b.whatsapp, 40), email = str(b.email, 254).toLowerCase();
       let link = str(b.link, 800);
       if (link && !/^https?:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(link)) return fail("bad_link");
-      const notes = str(b.notes, 400);
+      const promo = promoCode(b.promo);
+      const notes = [str(b.notes, 400), promoNote(promo)].filter(Boolean).join(" · ");
       const price = Math.round(Math.min(100000, Math.max(0, Number(b.price) || 0)) * 100) / 100;
       const qty = Math.min(20, Math.max(1, Math.round(Number(b.qty) || 1)));
       const lb = Math.round(Math.min(500, Math.max(0.1, Number(b.lb) || 1)) * 10) / 10;
@@ -605,10 +613,10 @@ export async function onRequest(ctx) {
       if (delivery !== "pickup" && address.length < 5) errs.push("address");
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
-      const q = quote(price, qty, lb, delFee(delivery));
+      const q = quote(price, qty, lb, delFee(delivery), promo ? PROMOS[promo] : 0);
       let row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
       if (!row) return fail("server_busy", 503);
-      await event(db, row.number, "created", rd(row.total) + " · " + name);
+      await event(db, row.number, "created", rd(row.total) + " · " + name + (promo ? " · code " + promo : ""));
       const auto = knownPrice([{ link, price, lb }]);
       if (auto) row = await autoConfirm(db, row);
       const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo", url.origin));
@@ -674,14 +682,15 @@ export async function onRequest(ctx) {
         if (delivery !== "pickup" && address.length < 5) errs.push("address");
         if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
         if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
-        const { price, lb, q } = cartQuote(items, delFee(delivery));
+        const promo = promoCode(b.promo);
+        const { price, lb, q } = cartQuote(items, delFee(delivery), promo ? PROMOS[promo] : 0);
         const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
-        const notes = ("Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
+        const notes = ((promo ? promoNote(promo) + "\n" : "") + "Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
         let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
         if (!row) return fail("server_busy", 503);
         await db.batch([db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id), db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id)]);
         if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
-        await event(db, row.number, "created", rd(row.total) + " · " + name + " · chariot");
+        await event(db, row.number, "created", rd(row.total) + " · " + name + " · chariot" + (promo ? " · code " + promo : ""));
         const auto = knownPrice(items);
         if (auto) row = await autoConfirm(db, row);
         const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo (chariot) — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo (chariot)", url.origin));

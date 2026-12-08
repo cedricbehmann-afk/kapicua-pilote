@@ -412,6 +412,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <div class="f"><span class="lbl"><span lang="fr">Livraison</span><span lang="en">Delivery</span><span lang="es">Entrega</span></span>
         <div class="opts"><label><input type="radio" name="del" value="250" checked> <span lang="fr">Saint-Domingue, RD$250</span><span lang="en">Santo Domingo, RD$250</span><span lang="es">Santo Domingo, RD$250</span></label><label><input type="radio" name="del" value="500"> <span lang="fr">Reste du pays, RD$500</span><span lang="en">Rest of the country, RD$500</span><span lang="es">Resto del país, RD$500</span></label><label><input type="radio" name="del" value="0"> <span lang="fr">Retrait, sans frais</span><span lang="en">Pickup, free</span><span lang="es">Retiro, sin costo</span></label></div>
       </div>
+      <div class="f"><label for="promo"><span lang="fr">Code promo (facultatif)</span><span lang="en">Promo code (optional)</span><span lang="es">Código promocional (opcional)</span></label><input id="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><div class="small" id="promoMsg" aria-live="polite"></div></div>
       <div aria-live="polite">
         <div class="lines" id="lines"></div>
         <div class="tot"><span class="caps">Total</span><strong id="total">RD$0</strong></div>
@@ -529,11 +530,26 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   const waNum = /^\d{8,15}$/.test(CFG.whatsapp) ? CFG.whatsapp : "590690391800";
   const wa = t => "https://wa.me/" + waNum + "?text=" + encodeURIComponent(t);
   /* Total déjà « propre » (entier finissant par 0 ou 5 : 2500, 2005) gardé tel quel ; sinon (2448, 2487,36) centaine inférieure */
+  /* Codes promo : remise sur toute la ligne de frais (envoi + service + livraison), même liste que le serveur */
+  const PROMOS = { ANITA05: 0.05 };
+  const PT = { es: { ok: (k, p) => "Código " + k + " aplicado: −" + p + " % en los gastos de envío, servicio y entrega.", bad: "Este código no es válido." }, fr: { ok: (k, p) => "Code " + k + " appliqué : −" + p + " % sur les frais d'envoi, de service et de livraison.", bad: "Ce code n'est pas valide." }, en: { ok: (k, p) => "Code " + k + " applied: −" + p + "% on shipping, service and delivery fees.", bad: "This code is not valid." } };
+  const promoKey = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+  let PROMO = "";
+  try { const u = promoKey(new URLSearchParams(location.search).get("promo")), m = promoKey(localStorage.getItem("enc_promo")); PROMO = PROMOS[u] ? u : PROMOS[m] ? m : ""; } catch (e) {}
+  const off = () => (PROMO ? PROMOS[PROMO] : 0);
+  const promoText = () => (PROMO ? PT[L].ok(PROMO, Math.round(PROMOS[PROMO] * 100)) : "");
+  function setPromo(v) {
+    const k = promoKey(v); PROMO = PROMOS[k] ? k : "";
+    try { if (PROMO) localStorage.setItem("enc_promo", PROMO); else localStorage.removeItem("enc_promo"); } catch (e) {}
+    return !k || !!PROMO;
+  }
   const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
-  function quote(price, qty, lb, del) {
+  function quote(price, qty, lb, del, pct = 0) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
     const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
-    const fee0 = serviceFee(goodsRD), total = roundTotal(goodsRD + courierRD + fee0 + del);
+    /* pct : code promo, −x % sur la ligne de frais affichée, puis même règle d'arrondi (comme le serveur) */
+    const fee0 = serviceFee(goodsRD), base = roundTotal(goodsRD + courierRD + fee0 + del);
+    const total = pct ? roundTotal(base - (base - Math.round(goodsRD)) * pct) : base;
     /* Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes affichées tombent juste sur le total */
     const fee = total - Math.round(goodsRD) - Math.round(courierRD) - del;
     return { sub, lbs, goodsRD: Math.round(goodsRD), courierRD: Math.round(courierRD), fee, del, total, over: sub > CFG.deMinimis };
@@ -557,9 +573,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const t = T[L];
     const price = num($("price"), 0), qty = Math.min(20, Math.max(1, Math.round(num($("qty"), 1)))), lb = num($("lb"), 1);
     const del = parseInt(document.querySelector("input[name=del]:checked").value, 10);
-    const q = quote(price, qty, lb, del);
+    const q = quote(price, qty, lb, del, off());
     /* Envoi, service et livraison regroupés en une seule ligne de frais */
-    const rows = [[t.r1, q.goodsRD], [q.del ? t.rf : t.rfp, q.courierRD + q.fee + q.del, q.del ? t.rfs : t.rfps]];
+    const rows = [[t.r1, q.goodsRD], [q.del ? t.rf : t.rfp, q.courierRD + q.fee + q.del, (q.del ? t.rfs : t.rfps) + (PROMO ? " " + promoText() : "")]];
     const box = $("lines"); box.textContent = "";
     rows.forEach(r => { const d = document.createElement("div"); const a = (() => { const s = document.createElement("span"); s.append(String(r[0])); if (r[2]) { const m = document.createElement("small"); m.textContent = r[2]; s.append(m); } return s; })(); const b = document.createElement("span"); b.textContent = r[1] ? fmt(r[1]) : t.free; d.append(a, b); box.append(d); });
     const tot = price > 0 ? fmt(q.total) : "RD$0";
@@ -567,9 +583,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     $("warn").classList.toggle("on", q.over);
     const link = cleanLink(), m = t.m;
     const notes = $("notes").value.trim();
-    const msg = [m[0], m[1] + (link || m[2]), m[3] + price.toFixed(2) + " x " + qty, m[4] + q.lbs + " lb", m[5] + (del ? m[6] : m[7]), m[8] + tot, m[9] + notes].join("\n");
+    const msg = [m[0], m[1] + (link || m[2]), m[3] + price.toFixed(2) + " x " + qty, m[4] + q.lbs + " lb", m[5] + (del ? m[6] : m[7]), m[8] + tot, m[9] + notes].concat(PROMO ? ["Código: " + PROMO] : []).join("\n");
     $("order").href = wa(msg);
-    last = { link, price, qty, lb: q.lbs, delivery: del, total: price > 0 ? q.total : 0, notes };
+    last = { link, price, qty, lb: q.lbs, delivery: del, total: price > 0 ? q.total : 0, notes, promo: PROMO };
   }
   function renderItems() {
     const t = T[L], g = $("egrid"); g.textContent = "";
@@ -795,7 +811,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   };
   let CU = null, CI = [], cartDel = 250, cartDone = null;
   const cartCount = () => CI.reduce((a, x) => a + x.qty, 0);
-  const cartQ = del => { const pr = CI.reduce((a, x) => a + x.price * x.qty, 0), lb = CI.reduce((a, x) => a + x.lb * x.qty, 0); return { pr: Math.round(pr * 100) / 100, lb: Math.round(lb * 10) / 10, q: quote(pr, 1, Math.max(0.1, lb), del) }; };
+  const cartQ = del => { const pr = CI.reduce((a, x) => a + x.price * x.qty, 0), lb = CI.reduce((a, x) => a + x.lb * x.qty, 0); return { pr: Math.round(pr * 100) / 100, lb: Math.round(lb * 10) / 10, q: quote(pr, 1, Math.max(0.1, lb), del, off()) }; };
   async function cartApi(path, data) {
     const r = await fetch("/encargalo/api/" + path, data ? { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify(data) } : { credentials: "same-origin", cache: "no-store" });
     const d = await r.json().catch(() => ({})); d.status = r.status; return d;
@@ -861,6 +877,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const cq = cartQ(cartDel);
     const tot = el("div", "ctot"); tot.append(el("span", "caps", c.tot), el("strong", null, fmt(cq.q.total))); box.append(tot);
     box.append(el("p", "small", c.sub(cq.pr.toFixed(2), cq.lb)));
+    if (PROMO) { const pm = el("p", "small", promoText()); pm.style.color = "var(--ink)"; box.append(pm); }
     if (cq.q.over) { const w = el("p", "small", c.over); w.style.color = "var(--ink)"; box.append(w); }
     const f = el("div"); f.style.marginTop = "22px";
     const dl = el("div", "f"); dl.append(el("span", "lbl", c.del)); const op = el("div", "opts");
@@ -870,6 +887,10 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const sv = cartKeep;
     f.append(fld("cName", c.name, "text", sv.name || (CU && CU.name), "name"), fld("cWa", "WhatsApp", "tel", sv.wa || (CU && CU.phone), "tel"));
     if (cartDel) f.append(fld("cAddr", c.addr, "text", sv.addr, "street-address"));
+    const pf = fld("cPromo", { es: "Código promocional (opcional)", fr: "Code promo (facultatif)", en: "Promo code (optional)" }[L], "text", PROMO, "off");
+    const pi = pf.querySelector("input"); pi.maxLength = 20; pi.spellcheck = false; pi.autocapitalize = "characters";
+    pi.addEventListener("change", () => { keep(); const ok = setPromo(pi.value); syncPromo(); renderDrawer(); if (!ok) { const e = $("cartErr"); if (e) e.textContent = PT[L].bad; } });
+    f.append(pf);
     const er = el("div", "err"); er.id = "cartErr"; er.setAttribute("aria-live", "polite"); f.append(er);
     const go = el("button", "btn", c.order + " · " + fmt(cq.q.total)); go.type = "button"; go.addEventListener("click", () => checkout(go)); f.append(go);
     const s = el("button", "btn o", c.shop); s.type = "button"; s.addEventListener("click", () => { keep(); closeCart(); $("busca").scrollIntoView({ behavior: "smooth" }); }); f.append(s);
@@ -884,7 +905,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   }
   async function checkout(btn) {
     keep(); const c = CT[L], er = $("cartErr"); er.textContent = "";
-    const data = { lang: L, name: (cartKeep.name || "").trim(), whatsapp: (cartKeep.wa || "").trim(), delivery: cartDel === 500 ? "province" : cartDel ? "home" : "pickup", address: cartDel ? (cartKeep.addr || "").trim() : "" };
+    const data = { lang: L, name: (cartKeep.name || "").trim(), whatsapp: (cartKeep.wa || "").trim(), delivery: cartDel === 500 ? "province" : cartDel ? "home" : "pickup", address: cartDel ? (cartKeep.addr || "").trim() : "", promo: PROMO };
     const miss = [];
     if (data.name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) miss.push("name");
     if (data.whatsapp.replace(/\D/g, "").length < 7) miss.push("whatsapp");
@@ -939,12 +960,16 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
-    renderItems(); renderPacks(); render(); renderCartUI();
+    renderItems(); renderPacks(); render(); renderCartUI(); if ($("promoMsg")) $("promoMsg").textContent = promoText();
     $("bq").placeholder = BT[L].ph; if ($("hq")) $("hq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch); else if (curCot) showCot(curCot);
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }
   $("cat").addEventListener("change", () => { const v = parseFloat($("cat").value); if (v > 0) $("lb").value = v; else $("lb").focus(); render(); });
   ["link", "price", "qty", "lb", "notes"].forEach(id => $(id).addEventListener("input", render));
+  /* Code promo : champ du devis, recopié dans le panier */
+  function syncPromo() { const i = $("promo"), m = $("promoMsg"); if (i && document.activeElement !== i) i.value = PROMO; if (m) m.textContent = promoText(); render(); }
+  $("promo").value = PROMO;
+  $("promo").addEventListener("input", () => { const v = $("promo").value, ok = setPromo(v); $("promoMsg").textContent = PROMO ? promoText() : (promoKey(v).length >= 7 && !ok ? PT[L].bad : ""); render(); if (!$("carrito").hidden) renderDrawer(); });
   $("link").addEventListener("blur", () => { const v = findLink($("link").value); if (v && v !== $("link").value.trim()) { $("link").value = v; render(); } });
   $("link").addEventListener("paste", () => setTimeout(() => { const v = findLink($("link").value); if (v !== $("link").value.trim()) { $("link").value = v; render(); } }, 0));
   document.querySelectorAll("input[name=del]").forEach(r => r.addEventListener("change", () => { render(); syncAddr(); }));
@@ -986,7 +1011,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     if (!last || !last.link) { $("linkErr").textContent = T[L].need; $("link").focus(); return; }
     const del = last.delivery === 500 ? "province" : last.delivery ? "home" : "pickup";
     const data = { lang: L, name: $("oName").value.trim(), whatsapp: $("oWa").value.trim(), email: $("oMail").value.trim(), link: last.link, notes: last.notes,
-      price: num($("price"), 0), qty: last.qty, lb: num($("lb"), 1), delivery: del, address: del !== "pickup" ? $("oAddr").value.trim() : "" };
+      price: num($("price"), 0), qty: last.qty, lb: num($("lb"), 1), delivery: del, address: del !== "pickup" ? $("oAddr").value.trim() : "", promo: PROMO };
     const miss = [];
     if (data.name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) miss.push("name");
     if (data.whatsapp.replace(/\D/g, "").length < 7) miss.push("whatsapp");
