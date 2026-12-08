@@ -215,6 +215,24 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
       });
       box.append(inp, sv); al.append(box);
     }
+    // Mot de passe d'administration (le même pour /admin/ et cette page)
+    {
+      const box = el("details", "alert set");
+      box.append(el("summary", null, "Mot de passe d'administration · changer"));
+      const mk = (ph, ac) => { const i = el("input"); i.type = "password"; i.placeholder = ph; i.autocomplete = ac; i.style.cssText = "margin-top:8px;width:100%"; return i; };
+      const cur = mk("Mot de passe actuel", "current-password"), n1 = mk("Nouveau mot de passe (10 caractères minimum)", "new-password"), n2 = mk("Répéter le nouveau mot de passe", "new-password");
+      const sv = el("button", "p", "Changer le mot de passe"); sv.type = "button"; sv.style.marginTop = "8px";
+      sv.addEventListener("click", async () => {
+        if (n1.value.length < 10) return toast("10 caractères minimum");
+        if (n1.value !== n2.value) return toast("Les deux nouveaux mots de passe ne sont pas identiques");
+        sv.disabled = true;
+        const r = await api("/compte/api/admin/password", { method: "POST", body: JSON.stringify({ current: cur.value, next: n1.value }) });
+        sv.disabled = false;
+        if (r.ok) { cur.value = n1.value = n2.value = ""; box.open = false; toast("Mot de passe changé (aussi pour /admin/)"); }
+        else toast(r.error === "bad_credentials" ? "Mot de passe actuel incorrect" : r.error === "too_many" ? "Trop d'essais, réessayez dans 15 minutes" : "Erreur (" + (r.error || r.status) + ")");
+      });
+      box.append(cur, n1, n2, sv); al.append(box);
+    }
     if (!s.mail) al.append(el("div", "alert bad", "Aucun service d'e-mail branché : les clients ne reçoivent pas les e-mails d'étape."));
     (D.problems || []).slice(0, 4).forEach((p) => al.append(el("div", "alert bad", dt(p.at) + " · " + p.number + " · " + p.kind + " · " + p.detail)));
     // Aujourd'hui

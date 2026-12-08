@@ -63,6 +63,12 @@ async function limited(db, key, max, windowSec) {
   return false;
 }
 
+/* Mot de passe d'administration : celui enregistré dans D1 (table admin_auth) s'il a été changé, sinon celui d'origine */
+async function adminPasswordOk(db, pw) {
+  let row = null;
+  try { row = await db.prepare("SELECT salt, hash FROM admin_auth WHERE id = 1").first(); } catch (e) {}
+  return row ? same(await pbkdf2(pw, row.salt), row.hash) : same(await pbkdf2(pw, ADMIN_SALT), ADMIN_HASH);
+}
 async function newSession(db, userId, scope) {
   const token = hex(crypto.getRandomValues(new Uint8Array(32)));
   const exp = new Date(Date.now() + SESSION_DAYS * 864e5).toISOString();
@@ -402,13 +408,27 @@ export async function onRequest(ctx) {
     if (path === "admin/login" && method === "POST") {
       const b = await body(req); if (!b) return fail("bad_request");
       if (await limited(db, "admin:" + ip, 6, 900)) return fail("too_many", 429);
-      const ok = same(await pbkdf2(typeof b.password === "string" ? b.password : "", ADMIN_SALT), ADMIN_HASH);
+      const ok = await adminPasswordOk(db, typeof b.password === "string" ? b.password : "");
       if (!ok) return fail("bad_credentials", 401);
       return json({ ok: true }, 200, { "set-cookie": await newSession(db, "admin", "admin") });
     }
     if (path.startsWith("admin/")) {
       const uid = await sessionUser(db, req, "admin");
       if (uid !== "admin") return fail("login_required", 401);
+      if (path === "admin/password" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        if (await limited(db, "adminpw:" + ip, 6, 900)) return fail("too_many", 429);
+        const cur = typeof b.current === "string" ? b.current : "", nxt = typeof b.next === "string" ? b.next : "";
+        if (!(await adminPasswordOk(db, cur))) return fail("bad_credentials", 401);
+        if (nxt.length < 10 || nxt.length > 200) return fail("weak_password");
+        const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+        await db.prepare("CREATE TABLE IF NOT EXISTS admin_auth (id INTEGER PRIMARY KEY, salt TEXT, hash TEXT, updated_at TEXT)").run();
+        await db.prepare("INSERT INTO admin_auth (id, salt, hash, updated_at) VALUES (1, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET salt = excluded.salt, hash = excluded.hash, updated_at = excluded.updated_at").bind(salt, await pbkdf2(nxt, salt), now()).run();
+        /* Ferme les autres sessions d'administration ouvertes avec l'ancien mot de passe */
+        const tok = readCookie(req, cookieName("admin"));
+        await db.prepare("DELETE FROM sessions WHERE user_id = 'admin' AND token_hash != ?").bind(await sha256(tok)).run();
+        return json({ ok: true });
+      }
       if (path === "admin/data" && method === "GET") {
         const reqs = await db.prepare("SELECT r.*, u.email, u.name, u.company, u.phone, u.lang FROM requests r JOIN users u ON u.id = r.user_id ORDER BY r.created_at DESC LIMIT 500").all();
         const users = await db.prepare("SELECT site, email, name, company, phone, lang, newsletter, created_at FROM users ORDER BY created_at DESC LIMIT 1000").all();
