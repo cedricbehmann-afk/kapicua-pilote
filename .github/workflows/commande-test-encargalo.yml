@@ -1,0 +1,15 @@
+# Commande test Encárgalo (lancée à la main) : vérifie que le site prend la commande et que les e-mails partent.
+# Le client test est l'adresse de test de Resend (delivered@resend.dev) ; l'alerte admin part à l'adresse habituelle.
+# Les résultats d'envoi se lisent ensuite dans la table enc_events (D1).
+name: Commande test Encárgalo
+on:
+  workflow_dispatch:
+jobs:
+  commande:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Passer une commande test (mascara, retrait)
+        run: |
+          curl -sS -X POST https://kapicua.company/encargalo/api/order \
+            -H 'content-type: application/json' -H 'origin: https://kapicua.company' \
+            -d '{"lang":"es","name":"Prueba Robot","whatsapp":"8090000000","email":"delivered@resend.dev","link":"https://www.amazon.com/s?k=Maybelline+Sky+High+mascara+Pink+Air","price":11,"qty":1,"lb":1,"delivery":"pickup","notes":"COMMANDE TEST - ne pas acheter"}'
