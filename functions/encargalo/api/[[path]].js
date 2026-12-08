@@ -13,6 +13,7 @@
 //     3. Cloudflare Email Service (CF_EMAIL_TOKEN + CF_ACCOUNT_ID) — sur le forfait gratuit, seulement vers ta propre adresse
 // Aucune donnée de carte n'arrive ici : PayPal encaisse chez lui, on ne garde que la référence PayPal.
 // La photo d'un reçu de virement est effacée dès qu'elle est validée ou refusée.
+import { CATALOG } from "../../../lib/encargalo-catalog.js";
 
 // rate : vente BCRD ~61,65 (03/12/2026) + ~1 % de marge de change. Service : 10 % jusqu'à 300 US$ d'article, 6,5 % au-delà, minimum RD$350.
 const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHighPct: 0.065, feeHighFromUSD: 300, feeMin: 350, deMinimis: 200, delivery: 250, deliveryOut: 500 };
@@ -196,6 +197,15 @@ async function compare(env, db, q) {
 }
 
 // Nouvelle commande EN-xxxx (formulaire « Pedir este artículo » ou chariot)
+// Articles à prix connu (packs de Noël, « Notre sélection ») : même lien, même prix, poids au moins celui du catalogue.
+// Une commande faite uniquement de ces articles est confirmée tout de suite : le client peut payer sans attendre.
+const knownPrice = (items) => items.length > 0 && items.every((x) => { const k = CATALOG[x.link]; return !!k && Number(x.price) === k.price && Number(x.lb) + 0.001 >= k.lb; });
+async function autoConfirm(db, row) {
+  const at = now();
+  await db.prepare("UPDATE enc_orders SET confirmed_at = ?, updated_at = ? WHERE number = ? AND confirmed_at IS NULL").bind(at, at, row.number).run();
+  await event(db, row.number, "confirmed", rd(row.total) + " · auto (prix catalogue)");
+  return { ...row, confirmed_at: at };
+}
 async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q }) {
   const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
   const t = now();
@@ -596,10 +606,12 @@ export async function onRequest(ctx) {
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
       const q = quote(price, qty, lb, delFee(delivery));
-      const row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
+      let row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
       if (!row) return fail("server_busy", 503);
       await event(db, row.number, "created", rd(row.total) + " · " + name);
-      const jobs = mailClient(env, db, row, "created", url.origin).then(() => mailAdmin(env, db, row, "Nouvelle commande Encárgalo", url.origin));
+      const auto = knownPrice([{ link, price, lb }]);
+      if (auto) row = await autoConfirm(db, row);
+      const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo", url.origin));
       if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
       return json({ ok: true, number: row.number, key: row.akey, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
     }
@@ -665,12 +677,14 @@ export async function onRequest(ctx) {
         const { price, lb, q } = cartQuote(items, delFee(delivery));
         const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
         const notes = ("Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
-        const row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
+        let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
         if (!row) return fail("server_busy", 503);
         await db.batch([db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id), db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id)]);
         if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
         await event(db, row.number, "created", rd(row.total) + " · " + name + " · chariot");
-        const jobs = mailClient(env, db, row, "created", url.origin).then(() => mailAdmin(env, db, row, "Nouvelle commande Encárgalo (chariot)", url.origin));
+        const auto = knownPrice(items);
+        if (auto) row = await autoConfirm(db, row);
+        const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo (chariot) — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo (chariot)", url.origin));
         if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
         return json({ ok: true, number: row.number, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
       }
