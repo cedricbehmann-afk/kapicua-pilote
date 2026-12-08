@@ -843,7 +843,7 @@ export async function onRequest(ctx) {
       await db.prepare("DELETE FROM enc_admin_reset WHERE expires_at < ?").bind(now()).run();
       await db.prepare("INSERT INTO enc_admin_reset (token_hash, expires_at) VALUES (?, ?)").bind(await sha256(token), new Date(Date.now() + 30 * 60e3).toISOString()).run();
       const link = url.origin + "/encargalo/gestion/?reset=" + token;
-      const r = await sendMail(env, to, "Encárgalo · nuevo mot de passe de la gestion",
+      const r = await sendMail(env, to, "Encárgalo · nouveau mot de passe de la gestion",
         "Pour choisir un nouveau mot de passe de la gestion Encárgalo, ouvrez ce lien (valable 30 minutes) :\n\n" + link + "\n\nSi vous n'avez rien demandé, ignorez cet e-mail.",
         "<p style=\"font-family:Arial,sans-serif;line-height:1.6\">Pour choisir un nouveau mot de passe de la gestion Encárgalo, ouvrez ce lien (valable 30 minutes) :</p><p><a href=\"" + link + "\">Choisir un nouveau mot de passe</a></p><p style=\"font-family:Arial,sans-serif;color:#777\">Si vous n'avez rien demandé, ignorez cet e-mail.</p>");
       await event(db, "-", r.ok ? "mail" : "mail_fail", "reset gestion · " + r.detail);
