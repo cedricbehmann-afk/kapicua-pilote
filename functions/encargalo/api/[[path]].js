@@ -20,6 +20,13 @@ const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHig
 // Livraison : « home » = Santo Domingo (RD$250), « province » = reste du pays (RD$500), « pickup » = retrait gratuit
 // Codes promo : remise en % sur la ligne de frais (envoi + service + livraison), jamais sur l'article. Même liste dans public/encargalo/index.html.
 const PROMOS = { ANITA05: 0.05 };
+// Puntos Encárgalo (façon Amex) : on gagne des points sur la ligne de frais réellement payée (envoi + service + livraison, jamais l'article),
+// 0,1 point par peso pour un compte, 0,2 pour un membre du Club. 1 point = RD$1 à l'échange :
+//  - commande dont tous les articles sont au catalogue (packs, « Nuestra selección ») : les points peuvent payer tout le total ;
+//  - autre commande : les points ne paient que la ligne de frais.
+// Les points expirent après 12 mois sans activité (ni gain ni échange). Le Club : abonnement PayPal mensuel (carte ou compte PayPal).
+const PTS = { earn: 0.1, earnClub: 0.2, idleDays: 365 };
+const CLUB = { usd: "8.00", rd: 500, name: "Encárgalo Club" };
 const promoCode = (v) => { const k = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); return PROMOS[k] ? k : ""; };
 const promoNote = (k) => (k ? "Código " + k + " · −" + Math.round(PROMOS[k] * 100) + " % en los gastos" : "");
 const delMode = (v) => (v === "pickup" || v === "province" ? v : "home");
@@ -98,6 +105,17 @@ async function ensure(db) {
   // Jeton secret d'une cotización express : le client lit sa réponse sur le site (lien « Mi cotización »), sans attendre WhatsApp
   const cols = (await db.prepare("PRAGMA table_info(enc_requests)").all()).results || [];
   if (!cols.some((x) => x.name === "token")) await db.prepare("ALTER TABLE enc_requests ADD COLUMN token TEXT NOT NULL DEFAULT ''").run().catch(() => null);
+  // Puntos : commande rattachée à un compte client, points utilisés / gagnés, commande 100 % catalogue (payable en points)
+  const oc = ((await db.prepare("PRAGMA table_info(enc_orders)").all()).results || []).map((x) => x.name);
+  for (const [k, def] of [["user_id", "TEXT NOT NULL DEFAULT ''"], ["points_used", "INTEGER NOT NULL DEFAULT 0"], ["points_earned", "INTEGER NOT NULL DEFAULT 0"], ["catalog", "INTEGER NOT NULL DEFAULT 0"]])
+    if (!oc.includes(k)) await db.prepare("ALTER TABLE enc_orders ADD COLUMN " + k + " " + def).run().catch(() => null);
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_points (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, at TEXT NOT NULL, delta INTEGER NOT NULL,
+      kind TEXT NOT NULL, number TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '')`),
+    db.prepare("CREATE INDEX IF NOT EXISTS enc_points_user ON enc_points (user_id, at)"),
+    db.prepare(`CREATE TABLE IF NOT EXISTS enc_members (user_id TEXT PRIMARY KEY, sub_id TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT '',
+      since TEXT, paid_until TEXT, checked_at TEXT, updated_at TEXT NOT NULL)`),
+  ]);
   ready = true;
 }
 // Clé du comparateur : variable Cloudflare SERPER_KEY, sinon celle collée dans la page de gestion (table enc_settings)
@@ -213,7 +231,7 @@ async function autoConfirm(db, row) {
   await event(db, row.number, "confirmed", rd(row.total) + " · auto (prix catalogue)");
   return { ...row, confirmed_at: at };
 }
-async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q }) {
+async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q, userId = "", catalog = false }) {
   const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
   const t = now();
   const hist = JSON.stringify([{ s: "received", at: t, by: "client" }]);
@@ -221,10 +239,10 @@ async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price
   for (let i = 0; i < 3 && !row; i++) {
     try {
       row = await db.prepare(`INSERT INTO enc_orders (seq, number, akey, lang, name, whatsapp, email, link, notes, price, qty, lb, lbs, delivery, address,
-        goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at)
-        SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
+        goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at, user_id, catalog)
+        SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
         RETURNING *`).bind(akey, lang, name, whatsapp, email, link, notes, price, qty, lb, q.lbs, delivery, address,
-        q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t).first();
+        q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t, userId || "", catalog ? 1 : 0).first();
     } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
   }
   return row;
@@ -285,6 +303,111 @@ async function cartSweep(env, db, origin) {
   for (const st of due) await remindCart(env, db, origin, st);
 }
 
+// ---------- Puntos Encárgalo + Club ----------
+// Journal enc_points : +gain, −échange, +remboursement (commande annulée ou points retirés), −annulation d'un gain, −expiration, ± ajustement.
+async function pointsOf(db, uid) {
+  if (!uid) return 0;
+  const r = await db.prepare("SELECT COALESCE(SUM(delta), 0) AS b, MAX(at) AS last FROM enc_points WHERE user_id = ?").bind(uid).first();
+  const b = Number(r && r.b) || 0;
+  // 12 mois sans aucune activité : le solde retombe à zéro (une ligne « expire » le garde visible dans l'historique)
+  if (b > 0 && r.last && Date.now() - Date.parse(r.last) > PTS.idleDays * 864e5) {
+    await addPoints(db, uid, -b, "expire", "", "12 meses sin actividad");
+    return 0;
+  }
+  return b;
+}
+const addPoints = (db, uid, delta, kind, number = "", detail = "") =>
+  db.prepare("INSERT INTO enc_points (user_id, at, delta, kind, number, detail) VALUES (?, ?, ?, ?, ?, ?)").bind(uid, now(), Math.round(delta), kind, number, String(detail).slice(0, 200)).run();
+// Club actif : abonnement PayPal actif, ou résilié mais encore payé jusqu'à la prochaine échéance
+const clubActive = (m) => !!m && (m.status === "ACTIVE" || (m.status === "CANCELLED" && !!m.paid_until && m.paid_until > now()));
+const isoOrNull = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? new Date(t).toISOString() : null; };
+async function syncSub(db, sub) {
+  const uid = String((sub && sub.custom_id) || "");
+  if (!uid || !sub.id) return null;
+  const user = await db.prepare("SELECT id FROM users WHERE id = ? AND site = 'encargalo'").bind(uid).first();
+  if (!user) return null;
+  const bi = sub.billing_info || {};
+  const paidUntil = isoOrNull(bi.next_billing_time) || isoOrNull(bi.last_payment && bi.last_payment.time && new Date(Date.parse(bi.last_payment.time) + 31 * 864e5).toISOString());
+  const t = now();
+  await db.prepare(`INSERT INTO enc_members (user_id, sub_id, status, since, paid_until, checked_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(user_id) DO UPDATE SET sub_id = excluded.sub_id, status = excluded.status, since = COALESCE(excluded.since, enc_members.since),
+      paid_until = COALESCE(excluded.paid_until, enc_members.paid_until), checked_at = excluded.checked_at, updated_at = excluded.updated_at`)
+    .bind(uid, String(sub.id), String(sub.status || ""), isoOrNull(sub.start_time), paidUntil, t, t).run();
+  return db.prepare("SELECT * FROM enc_members WHERE user_id = ?").bind(uid).first();
+}
+// Lecture du statut, relu chez PayPal au plus toutes les 12 h (le webhook le met aussi à jour quand il est abonné aux événements BILLING.*)
+async function clubOf(env, db, uid, fresh = false) {
+  if (!uid) return null;
+  const m = await db.prepare("SELECT * FROM enc_members WHERE user_id = ?").bind(uid).first();
+  const stale = m && (fresh || !m.checked_at || Date.now() - Date.parse(m.checked_at) > 12 * 3600e3);
+  if (m && m.sub_id && stale && env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET && !(m.status === "EXPIRED" || (m.status === "CANCELLED" && !clubActive(m)))) {
+    try {
+      const r = await pp(env, await ppToken(env), "/v1/billing/subscriptions/" + encodeURIComponent(m.sub_id));
+      if (r.ok && r.data) return (await syncSub(db, r.data)) || m;
+    } catch (e) {}
+  }
+  return m;
+}
+// Plan PayPal du Club, créé une seule fois (produit + plan mensuel en US$, PayPal n'encaisse pas en pesos)
+async function clubPlan(env, db, token) {
+  const key = "club_plan_" + CLUB.usd;
+  const r = await db.prepare("SELECT v FROM enc_settings WHERE k = ?").bind(key).first();
+  if (r && r.v) return r.v;
+  const prod = await pp(env, token, "/v1/catalogs/products", "POST", { name: CLUB.name, description: "Membresía mensual Encárgalo: puntos dobles en cada pedido", type: "SERVICE" }, { "PayPal-Request-Id": "enc-club-product" });
+  if (!prod.ok || !prod.data || !prod.data.id) throw new Error("paypal_product " + prod.status);
+  const plan = await pp(env, token, "/v1/billing/plans", "POST", {
+    product_id: prod.data.id, name: CLUB.name + " · mensual", description: "Puntos dobles en Encárgalo (RD$" + CLUB.rd + " al mes)", status: "ACTIVE",
+    billing_cycles: [{ frequency: { interval_unit: "MONTH", interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0, pricing_scheme: { fixed_price: { value: CLUB.usd, currency_code: "USD" } } }],
+    payment_preferences: { auto_bill_outstanding: true, payment_failure_threshold: 2 },
+  }, { "PayPal-Request-Id": "enc-club-plan-" + CLUB.usd });
+  if (!plan.ok || !plan.data || !plan.data.id) throw new Error("paypal_plan " + plan.status);
+  await db.prepare("INSERT INTO enc_settings (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(key, plan.data.id, now()).run();
+  return plan.data.id;
+}
+// Ligne de frais payée en argent (les points servent d'abord à la ligne de frais, puis à l'article pour une commande catalogue)
+const feePaid = (o) => Math.max(0, Number(o.total) - Number(o.goods_rd));
+const pointsCap = (o) => (o.catalog ? Number(o.total) : feePaid(o));
+async function earnPoints(env, db, o) {
+  if (!o.user_id || Number(o.points_earned) > 0) return 0;
+  const club = clubActive(await clubOf(env, db, o.user_id));
+  const pts = Math.floor(feePaid(o) * (club ? PTS.earnClub : PTS.earn));
+  if (pts <= 0) return 0;
+  const r = await db.prepare("UPDATE enc_orders SET points_earned = ? WHERE number = ? AND points_earned = 0").bind(pts, o.number).run();
+  if (!r.meta || r.meta.changes !== 1) return 0;
+  await addPoints(db, o.user_id, pts, "earn", o.number, club ? "Club ×2" : "");
+  await event(db, o.number, "points", "+" + pts + " points" + (club ? " (Club)" : ""));
+  return pts;
+}
+// Commande annulée : on retire les points gagnés et on rend les points utilisés
+async function unwindPoints(db, o) {
+  if (!o.user_id) return;
+  const earned = Number(o.points_earned) || 0, used = Number(o.points_used) || 0;
+  if (!earned && !used) return;
+  const r = await db.prepare("UPDATE enc_orders SET points_earned = 0, points_used = 0, total = total + ? WHERE number = ? AND points_earned = ? AND points_used = ?").bind(used, o.number, earned, used).run();
+  if (!r.meta || r.meta.changes !== 1) return;
+  if (earned) await addPoints(db, o.user_id, -earned, "reverse", o.number, "pedido cancelado");
+  if (used) await addPoints(db, o.user_id, used, "refund", o.number, "pedido cancelado");
+  await event(db, o.number, "points", "annulation : −" + earned + " gagnés, +" + used + " rendus");
+}
+// Le client connecté est-il le titulaire de la commande ? Une commande passée sans être connecté est rattachée si l'e-mail est le même.
+async function ownOrder(db, o, u) {
+  if (!u) return false;
+  if (o.user_id) return o.user_id === u.id;
+  if (o.email && u.email && o.email.toLowerCase() === String(u.email).toLowerCase()) {
+    const r = await db.prepare("UPDATE enc_orders SET user_id = ? WHERE number = ? AND user_id = ''").bind(u.id, o.number).run();
+    if (r.meta && r.meta.changes === 1) { o.user_id = u.id; return true; }
+  }
+  return false;
+}
+async function pointsView(env, db, o, u) {
+  if (!u) return { login: true };
+  if (!(await ownOrder(db, o, u))) return null;
+  const balance = await pointsOf(db, u.id);
+  const club = clubActive(await clubOf(env, db, u.id));
+  return { balance, used: Number(o.points_used) || 0, cap: pointsCap(o), catalog: !!o.catalog, earned: Number(o.points_earned) || 0,
+    earn: Math.floor(feePaid(o) * (club ? PTS.earnClub : PTS.earn)), club };
+}
+
 // Session d'administration Encárgalo : séparée de l'administration Kapicua (/admin/).
 // Cookie __Host-ks_encadmin, session « encadmin » dans la table sessions ; mot de passe haché (PBKDF2) dans enc_admin.
 const ENC_ADMIN_COOKIE = "__Host-ks_encadmin";
@@ -333,7 +456,7 @@ const MAIL = {
     hi: (n) => "Hola " + n + ",", follow: "Sigue tu pedido aquí:", msg: "Mensaje de Encárgalo:", sign: "Encárgalo · WhatsApp +1 809 877 8484",
     created: (o) => ["Pedido " + o.number + " recibido", "Recibimos tu pedido " + o.number + ". Total estimado: " + rd(o.total) + ".", "Revisamos el artículo y te confirmamos el precio final antes de cualquier pago."],
     confirmed: (o) => ["Precio confirmado: " + rd(o.total) + " · " + o.number, "Tu precio está confirmado: " + rd(o.total) + ", todo incluido.", "Puedes pagar por transferencia en RD o con PayPal desde tu página de pedido."],
-    paid: (o) => ["Pago recibido · " + o.number, "Recibimos tu pago de " + rd(o.total) + ". Ahora compramos tu artículo."],
+    paid: (o) => ["Pago recibido · " + o.number, "Recibimos tu pago de " + rd(o.total) + ". Ahora compramos tu artículo.", o.points_earned ? "Ganaste " + o.points_earned + " puntos Encárgalo con este pedido." : ""],
     purchased: (o) => ["Compramos tu artículo · " + o.number, "Tu artículo ya fue comprado en la tienda. Te avisamos cuando llegue a Miami."],
     miami: (o) => ["Tu pedido llegó a Miami · " + o.number, "Tu pedido llegó a nuestro casillero en Miami y sale hacia República Dominicana."],
     santo_domingo: (o) => ["Tu pedido está en República Dominicana · " + o.number, "Tu pedido llegó a República Dominicana. Te avisamos en cuanto esté listo."],
@@ -346,7 +469,7 @@ const MAIL = {
     hi: (n) => "Bonjour " + n + ",", follow: "Suivez votre commande ici :", msg: "Message d'Encárgalo :", sign: "Encárgalo · WhatsApp +1 809 877 8484",
     created: (o) => ["Commande " + o.number + " reçue", "Nous avons bien reçu votre commande " + o.number + ". Total estimé : " + rd(o.total) + ".", "Nous vérifions l'article et vous confirmons le prix final avant tout paiement."],
     confirmed: (o) => ["Prix confirmé : " + rd(o.total) + " · " + o.number, "Votre prix est confirmé : " + rd(o.total) + ", tout compris.", "Vous pouvez payer par virement en République dominicaine ou par PayPal depuis la page de votre commande."],
-    paid: (o) => ["Paiement reçu · " + o.number, "Nous avons reçu votre paiement de " + rd(o.total) + ". Nous achetons maintenant votre article."],
+    paid: (o) => ["Paiement reçu · " + o.number, "Nous avons reçu votre paiement de " + rd(o.total) + ". Nous achetons maintenant votre article.", o.points_earned ? "Vous gagnez " + o.points_earned + " points Encárgalo avec cette commande." : ""],
     purchased: (o) => ["Article acheté · " + o.number, "Votre article est acheté. Nous vous prévenons dès son arrivée à Miami."],
     miami: (o) => ["Votre commande est à Miami · " + o.number, "Votre commande est arrivée à notre casier de Miami et part vers la République dominicaine."],
     santo_domingo: (o) => ["Votre commande est en République dominicaine · " + o.number, "Votre commande est arrivée en République dominicaine. Nous vous prévenons dès qu'elle est prête."],
@@ -359,7 +482,7 @@ const MAIL = {
     hi: (n) => "Hello " + n + ",", follow: "Track your order here:", msg: "Message from Encárgalo:", sign: "Encárgalo · WhatsApp +1 809 877 8484",
     created: (o) => ["Order " + o.number + " received", "We received your order " + o.number + ". Estimated total: " + rd(o.total) + ".", "We check the item and confirm the final price before any payment."],
     confirmed: (o) => ["Price confirmed: " + rd(o.total) + " · " + o.number, "Your price is confirmed: " + rd(o.total) + ", all included.", "You can pay by bank transfer in the Dominican Republic or with PayPal from your order page."],
-    paid: (o) => ["Payment received · " + o.number, "We received your payment of " + rd(o.total) + ". We are now buying your item."],
+    paid: (o) => ["Payment received · " + o.number, "We received your payment of " + rd(o.total) + ". We are now buying your item.", o.points_earned ? "You earned " + o.points_earned + " Encárgalo points with this order." : ""],
     purchased: (o) => ["Item purchased · " + o.number, "Your item has been purchased. We will let you know when it reaches Miami."],
     miami: (o) => ["Your order is in Miami · " + o.number, "Your order reached our Miami locker and is leaving for the Dominican Republic."],
     santo_domingo: (o) => ["Your order is in the Dominican Republic · " + o.number, "Your order arrived in the Dominican Republic. We will tell you as soon as it is ready."],
@@ -431,7 +554,8 @@ async function sendMail(env, to, subject, text, html) {
 async function mailClient(env, db, o, kind, origin) {
   if (!o.email) return;
   const M = MAIL[LANGS.includes(o.lang) ? o.lang : "es"];
-  const [subject, ...body] = M[kind](o);
+  const [subject, ...body0] = M[kind](o);
+  const body = body0.filter(Boolean);
   const url = orderUrl(siteOrigin(env, origin), o);
   const first = String(o.name || "").split(/\s+/)[0] || "";
   const extra = o.client_msg && kind !== "created" ? [M.msg + " " + o.client_msg] : [];
@@ -463,7 +587,10 @@ async function setStatus(ctx, o, to, extra = {}, by = "admin") {
   const keys = Object.keys(fields);
   await db.prepare("UPDATE enc_orders SET " + keys.map((k) => k + " = ?").join(", ") + " WHERE number = ?").bind(...keys.map((k) => fields[k]), o.number).run();
   await event(db, o.number, "status", to + (extra.pay_method ? " · " + extra.pay_method : "") + " · " + by);
-  const fresh = { ...o, ...fields };
+  let fresh = { ...o, ...fields };
+  // Puntos : gagnés au paiement, retirés (et points utilisés rendus) à l'annulation
+  if (to === "paid") { const pts = await earnPoints(env, db, fresh).catch(() => 0); if (pts) fresh = { ...fresh, points_earned: pts }; }
+  if (to === "cancelled") await unwindPoints(db, fresh).catch(() => {});
   const jobs = mailClient(env, db, fresh, to, ctx.origin).then(() => (to === "paid" && by !== "admin" ? mailAdmin(env, db, fresh, "Paiement reçu (" + (extra.pay_method || "") + ") — à acheter", ctx.origin) : null));
   if (ctx.waitUntil) ctx.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
   return fresh;
@@ -478,7 +605,7 @@ function publicView(o, env, bank = null) {
     number: o.number, status: o.status, steps: STEPS, history: hist, created_at: o.created_at, lang: o.lang,
     name: String(o.name).split(/\s+/)[0], link: o.link, notes: o.notes, price: o.price, qty: o.qty, lbs: o.lbs, delivery: o.delivery,
     address: o.address, lines: { goods: o.goods_rd, courier: o.courier_rd, fee: o.fee_rd, delivery: o.delivery_rd }, estimate: o.estimate, total: o.total, over: !!o.over,
-    adjusted: confirmed && o.total !== o.estimate, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
+    adjusted: confirmed && o.total + (Number(o.points_used) || 0) !== o.estimate, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
     pay: payable ? {
       paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), usd: (Math.ceil((o.total / CFG.rate) * (1 + fee) * 100) / 100).toFixed(2),
       bank, receipt: o.receipt_at ? "pending" : null,
@@ -641,10 +768,11 @@ export async function onRequest(ctx) {
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
       const q = quote(price, qty, lb, delFee(delivery), promo ? PROMOS[promo] : 0);
-      let row = await insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q });
+      const auto = knownPrice([{ link, price, lb }]);
+      const me = await customer(db, req).catch(() => null);
+      let row = await insertOrder(db, { lang, name, whatsapp, email: email || (me ? String(me.email).toLowerCase() : ""), link, notes, price, qty, lb, delivery, address, q, userId: me ? me.id : "", catalog: auto });
       if (!row) return fail("server_busy", 503);
       await event(db, row.number, "created", rd(row.total) + " · " + name + (promo ? " · code " + promo : ""));
-      const auto = knownPrice([{ link, price, lb }]);
       if (auto) row = await autoConfirm(db, row);
       const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo", url.origin));
       if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
@@ -665,7 +793,8 @@ export async function onRequest(ctx) {
       if (path === "cart" && method === "GET") {
         if (!u) return json({ ok: true, user: null, items: [] });
         const items = await cartItems(db, u.id);
-        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "" }, items });
+        const club = clubActive(await clubOf(env, db, u.id).catch(() => null));
+        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "", points: await pointsOf(db, u.id), club }, items });
       }
       if (!u) return fail("login_required", 401);
       const b = method === "POST" ? await body(req) : null; if (!b) return fail("bad_request");
@@ -713,16 +842,71 @@ export async function onRequest(ctx) {
         const { price, lb, q } = cartQuote(items, delFee(delivery), promo ? PROMOS[promo] : 0);
         const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
         const notes = ((promo ? promoNote(promo) + "\n" : "") + "Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
-        let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q });
+        const auto = knownPrice(items);
+        let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q, userId: u.id, catalog: auto });
         if (!row) return fail("server_busy", 503);
         await db.batch([db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id), db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id)]);
         if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
         await event(db, row.number, "created", rd(row.total) + " · " + name + " · chariot" + (promo ? " · code " + promo : ""));
-        const auto = knownPrice(items);
         if (auto) row = await autoConfirm(db, row);
         const jobs = mailClient(env, db, row, auto ? "confirmed" : "created", url.origin).then(() => mailAdmin(env, db, row, auto ? "Nouvelle commande Encárgalo (chariot) — prix catalogue, paiement ouvert" : "Nouvelle commande Encárgalo (chariot)", url.origin));
         if (c.waitUntil) c.waitUntil(jobs.catch(() => {})); else await jobs.catch(() => {});
         return json({ ok: true, number: row.number, total: row.total, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey }, 201);
+      }
+      return fail("not_found", 404);
+    }
+
+    // ---------- Puntos + Encárgalo Club (compte client connecté) ----------
+    if (path === "club/return" && method === "GET") {
+      // Retour de PayPal après l'abonnement : le cookie du compte n'est pas renvoyé depuis paypal.com, on lit l'abonnement chez PayPal
+      const sid = str(url.searchParams.get("subscription_id") || "", 64);
+      let ok = false;
+      if (/^I-[A-Z0-9]{6,40}$/.test(sid) && env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET) {
+        const r = await pp(env, await ppToken(env), "/v1/billing/subscriptions/" + encodeURIComponent(sid)).catch(() => null);
+        const m = r && r.ok && r.data ? await syncSub(db, r.data) : null;
+        ok = !!m && (m.status === "ACTIVE" || m.status === "APPROVED");
+        await event(db, "-", "club", "retour " + sid + " · " + (m ? m.status : "inconnu"));
+      }
+      return Response.redirect(url.origin + "/encargalo/?club=" + (ok ? "ok" : "pendiente") + "#club", 302);
+    }
+    if (path === "club" || path.startsWith("club/")) {
+      const u = await customer(db, req);
+      if (!u) return path === "club" && method === "GET" ? json({ ok: true, user: null, price: CLUB, rates: PTS }) : fail("login_required", 401);
+      if (path === "club" && method === "GET") {
+        const m = await clubOf(env, db, u.id, url.searchParams.get("fresh") === "1");
+        const points = await pointsOf(db, u.id); // avant l'historique : une expiration y apparaît tout de suite
+        const hist =(await db.prepare("SELECT at, delta, kind, number, detail FROM enc_points WHERE user_id = ? ORDER BY id DESC LIMIT 30").bind(u.id).all()).results || [];
+        return json({ ok: true, user: { name: u.name || "", email: u.email }, points, history: hist, price: CLUB, rates: PTS,
+          club: { active: clubActive(m), status: m ? m.status : "", paid_until: m ? m.paid_until : null, since: m ? m.since : null }, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET) });
+      }
+      if (path === "club/subscribe" && method === "POST") {
+        if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET) return fail("paypal_off", 503);
+        if (await limited(db, "enc-club:" + u.id, 10, 86400)) return fail("too_many", 429);
+        if (clubActive(await clubOf(env, db, u.id, true))) return fail("already_member", 409);
+        const b = await body(req) || {};
+        const lang = LANGS.includes(b.lang) ? b.lang : (LANGS.includes(u.lang) ? u.lang : "es");
+        const token = await ppToken(env);
+        const plan = await clubPlan(env, db, token);
+        const r = await pp(env, token, "/v1/billing/subscriptions", "POST", {
+          plan_id: plan, custom_id: u.id, subscriber: { email_address: u.email },
+          application_context: { brand_name: "Encárgalo", locale: { es: "es-DO", fr: "fr-FR", en: "en-US" }[lang], shipping_preference: "NO_SHIPPING", user_action: "SUBSCRIBE_NOW",
+            return_url: url.origin + "/encargalo/api/club/return", cancel_url: url.origin + "/encargalo/?club=cancelado#club" },
+        });
+        if (!r.ok || !r.data || !r.data.id) { await event(db, "-", "paypal_error", "club " + r.status + " " + JSON.stringify(r.data || {}).slice(0, 200)); return fail("paypal_error", 502); }
+        const link = ((r.data.links || []).find((l) => l.rel === "approve") || {}).href;
+        if (!link || (!/^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(link) && !env.PAYPAL_API)) return fail("paypal_error", 502);
+        await syncSub(db, r.data);
+        await event(db, "-", "club", "abonnement lancé " + r.data.id + " · " + u.email);
+        return json({ ok: true, approve: link });
+      }
+      if (path === "club/cancel" && method === "POST") {
+        const m = await db.prepare("SELECT * FROM enc_members WHERE user_id = ?").bind(u.id).first();
+        if (!m || !m.sub_id || m.status !== "ACTIVE") return fail("not_member", 409);
+        const r = await pp(env, await ppToken(env), "/v1/billing/subscriptions/" + encodeURIComponent(m.sub_id) + "/cancel", "POST", { reason: "Cancelado por el cliente desde Encárgalo" });
+        if (!r.ok && r.status !== 422) return fail("paypal_error", 502);
+        await clubOf(env, db, u.id, true);
+        await event(db, "-", "club", "résiliation " + m.sub_id + " · " + u.email);
+        return json({ ok: true });
       }
       return fail("not_found", 404);
     }
@@ -740,14 +924,50 @@ export async function onRequest(ctx) {
     }
 
     // ---------- Page « Mi pedido » ----------
-    const pub = /^order\/(EN-\d{4,7})(?:\/(receipt|paypal))?$/.exec(path);
+    const pub = /^order\/(EN-\d{4,7})(?:\/(receipt|paypal|points))?$/.exec(path);
     if (pub) {
       const o = await getOrder(db, pub[1]);
       let key = url.searchParams.get("k") || "";
       let b = null;
       if (method === "POST") { b = await body(req); key = b && b.k; }
       if (!o || typeof key !== "string" || key.length !== o.akey.length || key !== o.akey) return fail("not_found", 404);
-      if (!pub[2] && method === "GET") return json({ ok: true, order: publicView(o, env, await bankInfo(db, env)) });
+      if (!pub[2] && method === "GET") {
+        const view = publicView(o, env, await bankInfo(db, env));
+        view.points = await pointsView(env, db, o, await customer(db, req).catch(() => null)).catch(() => null);
+        return json({ ok: true, order: view });
+      }
+
+      // Puntos Encárgalo : le titulaire connecté applique ses points (ou les retire) avant de payer
+      if (pub[2] === "points" && method === "POST") {
+        if (!o.confirmed_at || o.status !== "received") return fail("not_payable", 409);
+        if (o.receipt_at) return fail("receipt_pending", 409);
+        const u = await customer(db, req);
+        if (!u) return fail("login_required", 401);
+        if (!(await ownOrder(db, o, u))) return fail("not_owner", 403);
+        if (await limited(db, "enc-pts:" + o.number, 30, 86400)) return fail("too_many", 429);
+        const used = Number(o.points_used) || 0;
+        if (b.use && !used) {
+          const take = Math.min(await pointsOf(db, u.id), pointsCap(o));
+          if (take <= 0) return fail("no_points", 409);
+          const r = await db.prepare("UPDATE enc_orders SET points_used = ?, total = total - ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = 0 AND status = 'received'").bind(take, take, now(), o.number).run();
+          if (r.meta && r.meta.changes === 1) {
+            await addPoints(db, u.id, -take, "redeem", o.number);
+            await event(db, o.number, "points", "−" + take + " points utilisés (" + rd(take) + ")");
+            // Tout payé en points (commande catalogue) : la commande passe en « payée »
+            if (o.total - take <= 0) await setStatus(c, { ...(await getOrder(db, o.number)) }, "paid", { paid_at: now(), pay_method: "puntos" }, "client");
+          }
+        } else if (!b.use && used) {
+          const r = await db.prepare("UPDATE enc_orders SET points_used = 0, total = total + ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = ? AND status = 'received'").bind(used, now(), o.number, used).run();
+          if (r.meta && r.meta.changes === 1) {
+            await addPoints(db, u.id, used, "refund", o.number, "retirados del pedido");
+            await event(db, o.number, "points", "+" + used + " points rendus (retirés de la commande)");
+          }
+        }
+        const fresh = await getOrder(db, o.number);
+        const view = publicView(fresh, env, await bankInfo(db, env));
+        view.points = await pointsView(env, db, fresh, u);
+        return json({ ok: true, order: view });
+      }
 
       if (pub[2] === "receipt" && method === "POST") {
         if (!o.confirmed_at || o.status !== "received") return fail("not_payable", 409);
@@ -822,6 +1042,13 @@ export async function onRequest(ctx) {
       if (ppOrderId) {
         const r = await ppSettle(c, ppOrderId).catch((e) => ({ ok: false, why: String(e && e.message || e) }));
         if (!r.ok && r.o) await event(db, r.o.number, "paypal_webhook_fail", r.why);
+      }
+      // Encárgalo Club : activation, résiliation, suspension, renouvellement payé → on relit l'abonnement chez PayPal
+      const subId = /^BILLING\.SUBSCRIPTION\./.test(evt.event_type || "") ? res.id : evt.event_type === "PAYMENT.SALE.COMPLETED" ? res.billing_agreement_id : null;
+      if (subId && /^I-[A-Z0-9]{6,40}$/.test(String(subId))) {
+        const r = await pp(env, token, "/v1/billing/subscriptions/" + encodeURIComponent(subId)).catch(() => null);
+        const m = r && r.ok && r.data ? await syncSub(db, r.data) : null;
+        await event(db, "-", "club", (evt.event_type || "") + " · " + subId + " · " + (m ? m.status : "inconnu"));
       }
       return json({ ok: true });
     }
@@ -939,6 +1166,25 @@ export async function onRequest(ctx) {
             mail: env.GMAIL_REFRESH_TOKEN ? "gmail" : env.RESEND_API_KEY ? "resend" : (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID ? "cloudflare" : "") },
         });
       }
+      if (path === "admin/club" && method === "GET") {
+        const rows = (await db.prepare(`SELECT u.id, u.email, u.name, u.phone, m.status, m.since, m.paid_until, m.sub_id,
+          (SELECT COALESCE(SUM(delta), 0) FROM enc_points p WHERE p.user_id = u.id) AS points,
+          (SELECT COALESCE(SUM(delta), 0) FROM enc_points p WHERE p.user_id = u.id AND p.kind = 'earn') AS earned
+          FROM users u LEFT JOIN enc_members m ON m.user_id = u.id
+          WHERE u.site = 'encargalo' AND (m.user_id IS NOT NULL OR EXISTS (SELECT 1 FROM enc_points p WHERE p.user_id = u.id))
+          ORDER BY points DESC LIMIT 300`).all()).results || [];
+        const out = rows.map((r) => ({ ...r, active: clubActive(r) }));
+        return json({ ok: true, members: out, price: CLUB, rates: PTS, liability: out.reduce((a, r) => a + Math.max(0, r.points), 0) });
+      }
+      if (path === "admin/points" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        const uid = str(b.user_id, 64), delta = Math.round(Number(b.delta) || 0);
+        if (!uid || !delta || Math.abs(delta) > 100000) return fail("bad_request");
+        const user = await db.prepare("SELECT id FROM users WHERE id = ? AND site = 'encargalo'").bind(uid).first();
+        if (!user) return fail("not_found", 404);
+        await addPoints(db, uid, delta, "adjust", "", str(b.detail, 200) || "ajuste manual");
+        return json({ ok: true, points: await pointsOf(db, uid) });
+      }
       if (path === "admin/summary" && method === "GET") return json({ ok: true, ...(await summary(db, url.searchParams.get("since") || sdDayStart(1))) });
 
       if (path === "admin/receipt" && method === "GET") {
@@ -964,7 +1210,9 @@ export async function onRequest(ctx) {
           const total = b.total == null || b.total === "" ? o.total : Math.round(Number(b.total));
           if (!(total > 0) || total > 10000000) return fail("bad_total");
           const msg = b.client_msg !== undefined ? str(b.client_msg, 600) : o.client_msg;
-          await db.prepare("UPDATE enc_orders SET total = ?, client_msg = ?, confirmed_at = ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ?").bind(total, msg, now(), now(), o.number).run();
+          // Points déjà appliqués : rendus au client (il les réapplique sur le nouveau prix)
+          if (Number(o.points_used) > 0 && o.user_id) { await addPoints(db, o.user_id, Number(o.points_used), "refund", o.number, "nuevo precio confirmado"); await event(db, o.number, "points", "+" + o.points_used + " points rendus (prix reconfirmé)"); }
+          await db.prepare("UPDATE enc_orders SET total = ?, client_msg = ?, confirmed_at = ?, pay_ref = '', pay_usd = '', points_used = 0, updated_at = ? WHERE number = ?").bind(total, msg, now(), now(), o.number).run();
           await event(db, o.number, "confirmed", rd(total));
           const fresh = { ...o, total, client_msg: msg, confirmed_at: now() };
           const job = mailClient(env, db, fresh, "confirmed", url.origin);

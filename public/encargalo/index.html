@@ -265,6 +265,37 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .ov-nav .ov-row a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .ov-foot a{border-bottom:1px solid transparent}.ov-foot a:hover{border-bottom-color:currentColor}
 </style>
+<style id="enc-pts">
+.pts{background:#111;color:#fff;padding:110px 0}
+.pts .caps{color:var(--gold,#c5a36a)}
+.pgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:start}
+.pts h2{font-size:clamp(38px,4.4vw,62px);line-height:1.05;margin:20px 0 26px;color:#fff}
+.pts h2 i{color:var(--gold,#c5a36a)}
+.pts .lead{color:#cfcfcf;max-width:34em}
+.pts .lead b{color:#fff;font-weight:500}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333;border:1px solid #333}
+.tier{background:#111;padding:28px 24px}
+.tier.gold{background:#1a1712}
+.tier strong{display:block;font:400 46px/1 'DM Serif Display',Georgia,serif;color:#fff;margin:14px 0 8px}
+.tier.gold strong{color:var(--gold,#c5a36a)}
+.tier p{margin:0;color:#bdbdbd;font-size:14px;line-height:1.6}
+.pbox{margin-top:26px;border:1px solid #333;padding:26px 24px}
+.pbox .pbal{font:400 54px/1 'DM Serif Display',Georgia,serif;color:var(--gold,#c5a36a)}
+.pbox .btn{margin-top:18px;background:var(--gold,#c5a36a);color:#111;border-color:var(--gold,#c5a36a)}
+.pbox .btn:hover{background:#fff;color:#111;border-color:#fff}
+.pbox .btn.o{background:transparent;color:#fff;border-color:#555}
+.pbox .btn.o:hover{background:#fff;color:#111}
+.pbox .pst{color:#fff;margin:10px 0 0}
+.pbox .pflash{border-left:2px solid var(--gold,#c5a36a);padding-left:12px;color:#fff;margin:0 0 16px}
+.pbox ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid #333}
+.pbox li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #262626;font-size:13.5px;color:#bdbdbd}
+.pbox li b{font-weight:500;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pbox .plnk{background:none;border:0;padding:0;margin-top:14px;color:#8d8d8d;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.pts .small{color:#8d8d8d;margin-top:18px}
+.cpts{margin:10px 0 0;color:var(--gold-dk,#86693a)!important;font-size:13px}
+@media(max-width:900px){.pts{padding:80px 0}.pgrid{grid-template-columns:1fr;gap:40px}}
+@media(max-width:520px){.tiers{grid-template-columns:1fr}.pbox .pbal{font-size:44px}}
+</style>
 <style id="enc-or">:root{--gold:#c5a36a;--gold-dk:#86693a}.strip{background:#111}.strip .msg{color:var(--gold)}.caps{color:var(--gold-dk)}.hero .caps,.strip .caps,.hcopy .caps{color:var(--gold)}.btn{background:var(--ink);color:var(--gold);border-color:var(--ink)}.btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}.btn.o{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:var(--gold)}.hsearch .btn{background:var(--gold);color:#111}.hsearch .btn:hover{background:#fff;color:#111}.hcopy h1 i{color:var(--gold)}.link:hover{color:var(--gold-dk)}</style>
 </head>
 <body data-site="encargalo">
@@ -277,6 +308,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <a href="#navidad" style="--i:1"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
+      <a href="#club" style="--i:3"><span lang="fr">Points et Club</span><span lang="en">Points and Club</span><span lang="es">Puntos y Club</span></a>
       <div class="ov-mine">
         <p class="caps"><span lang="fr">Mon espace</span><span lang="en">My space</span><span lang="es">Mi espacio</span></p>
         <div class="ov-row">
@@ -462,6 +494,24 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <div data-rv data-line><p class="caps">I</p><h3><span lang="fr">Un prix unique</span><span lang="en">One single price</span><span lang="es">Un solo precio</span></h3><p><span lang="fr">Achat, envoi, service et livraison, en pesos. Ce que nous confirmons est ce que vous payez.</span><span lang="en">Purchase, shipping, service and delivery, in pesos. What we confirm is what you pay.</span><span lang="es">Compra, envío, servicio y entrega, en pesos. Lo que confirmamos es lo que pagas.</span></p></div>
     <div data-rv data-line style="--d:.15s"><p class="caps">II</p><h3><span lang="fr">Sans carte internationale</span><span lang="en">No international card</span><span lang="es">Sin tarjeta internacional</span></h3><p><span lang="fr">Vous payez en République dominicaine. Nous achetons aux États-Unis.</span><span lang="en">You pay in the Dominican Republic. We buy in the United States.</span><span lang="es">Pagas en República Dominicana. Nosotros compramos en Estados Unidos.</span></p></div>
     <div data-rv data-line style="--d:.3s"><p class="caps">III</p><h3><span lang="fr">Suivi</span><span lang="en">Tracking</span><span lang="es">Seguimiento</span></h3><p><span lang="fr">Facture de la boutique, numéro de suivi et avis à l'arrivée de votre commande.</span><span lang="en">Store invoice, tracking number and a message when your order arrives.</span><span lang="es">Factura de la tienda, número de rastreo y aviso a la llegada de tu pedido.</span></p></div>
+  </div>
+</section>
+
+<section class="pts" id="club">
+  <div class="w pgrid">
+    <div>
+      <p class="caps" data-rv><span lang="fr">Points Encárgalo</span><span lang="en">Encárgalo points</span><span lang="es">Puntos Encárgalo</span></p>
+      <h2 data-mask><span lang="fr">Chaque commande vous rapproche <i>de votre prochain cadeau.</i></span><span lang="en">Every order brings you closer <i>to your next gift.</i></span><span lang="es">Cada pedido te acerca <i>a tu próximo regalo.</i></span></h2>
+      <p class="lead" data-rv><span lang="fr">Vous gagnez des points sur l'envoi et le service de chaque commande. <b>1 point = RD$1</b> : utilisez-les pour payer l'envoi de votre prochaine commande, ou pour vous offrir un pack entier de notre sélection, sans rien payer.</span><span lang="en">You earn points on the shipping and service of every order. <b>1 point = RD$1</b>: use them to pay the shipping of your next order, or treat yourself to a whole pack from our selection, without paying a peso.</span><span lang="es">Ganas puntos en el envío y el servicio de cada pedido. <b>1 punto = RD$1</b>: úsalos para pagar el envío de tu próximo pedido, o para regalarte un pack completo de nuestra selección, sin pagar un peso.</span></p>
+    </div>
+    <div data-rv>
+      <div class="tiers">
+        <div class="tier"><p class="caps"><span lang="fr">Compte gratuit</span><span lang="en">Free account</span><span lang="es">Cuenta gratis</span></p><strong>1</strong><p><span lang="fr">point par tranche de RD$10 d'envoi et de service</span><span lang="en">point for every RD$10 of shipping and service</span><span lang="es">punto por cada RD$10 de envío y servicio</span></p></div>
+        <div class="tier gold"><p class="caps">Encárgalo Club</p><strong>2</strong><p><span lang="fr">points par tranche de RD$10 : le double, à chaque commande. RD$500 par mois (8 US$), par carte ou PayPal, résiliable à tout moment.</span><span lang="en">points for every RD$10: double, on every order. RD$500 a month (US$8), by card or PayPal, cancel anytime.</span><span lang="es">puntos por cada RD$10: el doble, en cada pedido. RD$500 al mes (US$8), con tarjeta o PayPal, cancelas cuando quieras.</span></p></div>
+      </div>
+      <div class="pbox" id="clubBox" aria-live="polite"></div>
+      <p class="small"><span lang="fr">Les points expirent après 12 mois sans activité et ne s'échangent pas contre de l'argent.</span><span lang="en">Points expire after 12 months without activity and cannot be exchanged for cash.</span><span lang="es">Los puntos vencen tras 12 meses sin actividad y no se cambian por dinero.</span></p>
+    </div>
   </div>
 </section>
 
@@ -844,7 +894,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
         acts.append(a1, a2);
       } else {
         const first = String(CU.name || "").split(/\s+/)[0];
-        p.textContent = c.hi(first) + " · " + (n ? c.inC(c.items(n), fmt(cartQ(250).q.total)) : c.inE);
+        p.textContent = c.hi(first) + " · " + (n ? c.inC(c.items(n), fmt(cartQ(250).q.total)) : c.inE) + (CU.points > 0 ? " · " + KT[L].pts(CU.points) : "");
         const a1 = el("button", "btn" + (n ? "" : " o"), c.see); a1.type = "button"; a1.addEventListener("click", openCart); acts.append(a1);
       }
       b.append(p, acts);
@@ -878,6 +928,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const cq = cartQ(cartDel);
     const tot = el("div", "ctot"); tot.append(el("span", "caps", c.tot), el("strong", null, fmt(cq.q.total))); box.append(tot);
     box.append(el("p", "small", c.sub(cq.pr.toFixed(2), cq.lb)));
+    { const pe = Math.floor(Math.max(0, cq.q.total - cq.q.goodsRD) * (CU && CU.club ? 0.2 : 0.1)); if (pe > 0) box.append(el("p", "small cpts", KT[L].win(pe, CU && CU.club))); }
     if (PROMO) { const pm = el("p", "small", promoText()); pm.style.color = "var(--ink)"; box.append(pm); }
     if (cq.q.over) { const w = el("p", "small", c.over); w.style.color = "var(--ink)"; box.append(w); }
     const f = el("div"); f.style.marginTop = "22px";
@@ -925,7 +976,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("carrito").hidden) closeCart(); });
   /* Le widget « Mi cuenta » annonce la connexion : on charge le chariot et on ajoute l'article mis de côté avant l'inscription */
   document.addEventListener("ks:user", async e => {
-    const had = !!CU; await loadCart();
+    const had = !!CU; await loadCart(); loadClub();
     if (CU && !had) { const p = pendingGet(); if (p) { pendingSet(null); await addToCart(p); } document.body.removeAttribute("data-ks-after"); }
   });
   $("toCart").addEventListener("click", () => {
@@ -935,6 +986,67 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     addToCart({ title: last.notes || host || last.link, store: host, link: last.link, notes: last.notes || "", price: num($("price"), 0), qty: last.qty || 1, lb: num($("lb"), 1) });
   });
   loadCart().then(() => { try { if (new URLSearchParams(location.search).get("carrito")) openCart(); } catch (e) {} });
+
+  /* ---------- Puntos Encárgalo + Encárgalo Club (abonnement PayPal mensuel) ---------- */
+  const KT = {
+    es: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " punto" : " puntos"), win: (n, cl) => "Con este pedido ganas ~" + n + " puntos Encárgalo" + (cl ? " (Club, puntos dobles)" : "") + ".", out: "Crea tu cuenta gratis y empieza a ganar puntos desde tu primer pedido.", create: "Crear mi cuenta", login: "Ya tengo cuenta", your: "Tus puntos", worth: n => "Valen " + fmt(n) + " en tu próximo pedido.", member: "Miembro de Encárgalo Club · puntos dobles", until: d => "Club cancelado: sigues con puntos dobles hasta el " + d + ".", free: "Cuenta gratis · 1 punto por cada RD$10", join: "Unirme al Club · RD$500/mes", cancel: "Cancelar mi membresía", sure: "¿Seguro? Toca de nuevo para cancelar", hist: "Movimientos", k: { earn: "Pedido", redeem: "Usados en", refund: "Devueltos", reverse: "Anulados", expire: "Vencidos", adjust: "Regalo Encárgalo" }, ok: "¡Bienvenido al Club! Desde ahora ganas puntos dobles en cada pedido.", pend: "PayPal está confirmando tu suscripción. Esta sección se actualiza en unos segundos.", cxl: "Suscripción cancelada antes de pagar. Puedes unirte cuando quieras.", err: "No se pudo. Intenta de nuevo o escríbenos por WhatsApp.", off: "La suscripción estará disponible muy pronto.", how: "Usa tus puntos desde la página de tu pedido, al momento de pagar." },
+    fr: { pts: n => n.toLocaleString("fr-FR") + (n === 1 ? " point" : " points"), win: (n, cl) => "Avec cette commande, vous gagnez ~" + n + " points Encárgalo" + (cl ? " (Club, points doublés)" : "") + ".", out: "Créez votre compte gratuit et gagnez des points dès votre première commande.", create: "Créer mon compte", login: "J'ai déjà un compte", your: "Vos points", worth: n => "Ils valent " + fmt(n) + " sur votre prochaine commande.", member: "Membre d'Encárgalo Club · points doublés", until: d => "Club résilié : vos points restent doublés jusqu'au " + d + ".", free: "Compte gratuit · 1 point par tranche de RD$10", join: "Rejoindre le Club · RD$500/mois", cancel: "Résilier mon abonnement", sure: "Vous êtes sûr ? Touchez encore pour résilier", hist: "Mouvements", k: { earn: "Commande", redeem: "Utilisés sur", refund: "Rendus", reverse: "Annulés", expire: "Expirés", adjust: "Cadeau Encárgalo" }, ok: "Bienvenue au Club ! Vous gagnez désormais des points doublés à chaque commande.", pend: "PayPal confirme votre abonnement. Cette section se met à jour dans quelques secondes.", cxl: "Abonnement annulé avant paiement. Vous pouvez rejoindre le Club quand vous voulez.", err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", off: "L'abonnement sera disponible très bientôt.", how: "Utilisez vos points depuis la page de votre commande, au moment de payer." },
+    en: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " point" : " points"), win: (n, cl) => "This order earns you ~" + n + " Encárgalo points" + (cl ? " (Club, double points)" : "") + ".", out: "Create your free account and earn points from your very first order.", create: "Create my account", login: "I have an account", your: "Your points", worth: n => "Worth " + fmt(n) + " on your next order.", member: "Encárgalo Club member · double points", until: d => "Club cancelled: you keep double points until " + d + ".", free: "Free account · 1 point for every RD$10", join: "Join the Club · RD$500/month", cancel: "Cancel my membership", sure: "Sure? Tap again to cancel", hist: "Activity", k: { earn: "Order", redeem: "Used on", refund: "Returned", reverse: "Reversed", expire: "Expired", adjust: "Encárgalo gift" }, ok: "Welcome to the Club! From now on you earn double points on every order.", pend: "PayPal is confirming your subscription. This section updates in a few seconds.", cxl: "Subscription cancelled before payment. You can join whenever you like.", err: "That did not work. Try again or message us on WhatsApp.", off: "Subscriptions open very soon.", how: "Use your points from your order page, when you pay." }
+  };
+  let CLUBD = null, clubFlash = "", clubSure = false, clubTries = 0;
+  try { clubFlash = new URLSearchParams(location.search).get("club") || ""; } catch (e) {}
+  async function loadClub() {
+    try { const d = await cartApi("club" + (clubFlash === "pendiente" || clubFlash === "ok" ? "?fresh=1" : "")); if (d.ok) CLUBD = d; } catch (e) {}
+    renderClub();
+    if (clubFlash === "pendiente" && CLUBD && CLUBD.club && !CLUBD.club.active && clubTries++ < 6) setTimeout(loadClub, 5000);
+    if (clubFlash === "pendiente" && CLUBD && CLUBD.club && CLUBD.club.active) { clubFlash = "ok"; renderClub(); }
+  }
+  function renderClub() {
+    const box = $("clubBox"); if (!box) return;
+    const k = KT[L], d = CLUBD; box.textContent = "";
+    const fm = { ok: k.ok, pendiente: k.pend, cancelado: k.cxl }[clubFlash];
+    if (fm) box.append(el("p", "pflash", fm));
+    if (!d || !d.user) {
+      box.append(el("p", "pst", k.out));
+      const a1 = el("button", "btn", k.create); a1.type = "button"; a1.addEventListener("click", () => window.KS && window.KS.open("register"));
+      const a2 = el("button", "btn o", k.login); a2.type = "button"; a2.addEventListener("click", () => window.KS && window.KS.open("login"));
+      box.append(a1, a2); return;
+    }
+    box.append(el("p", "caps", k.your), el("p", "pbal", k.pts(d.points || 0)));
+    if (d.points > 0) box.append(el("p", "pst", k.worth(d.points) + " " + k.how));
+    const c = d.club || {};
+    const dd = c.paid_until ? new Date(c.paid_until).toLocaleDateString(L === "en" ? "en-US" : L === "fr" ? "fr-FR" : "es-DO", { day: "numeric", month: "long" }) : "";
+    box.append(el("p", "pst", c.active ? (c.status === "CANCELLED" ? k.until(dd) : k.member) : k.free));
+    if (!c.active) {
+      const j = el("button", "btn", k.join); j.type = "button";
+      j.addEventListener("click", async () => {
+        if (!d.paypal) { j.textContent = k.off; return; }
+        j.disabled = true; j.style.opacity = ".5";
+        const r = await cartApi("club/subscribe", { lang: L }).catch(() => ({}));
+        if (r.ok && r.approve) { location.href = r.approve; return; }
+        j.disabled = false; j.style.opacity = ""; j.textContent = r.error === "already_member" ? k.member : k.err;
+      });
+      box.append(j);
+    } else if (c.status === "ACTIVE") {
+      const x = el("button", "plnk", clubSure ? k.sure : k.cancel); x.type = "button";
+      x.addEventListener("click", async () => {
+        if (!clubSure) { clubSure = true; renderClub(); return; }
+        x.disabled = true; clubSure = false;
+        const r = await cartApi("club/cancel", {}).catch(() => ({}));
+        if (!r.ok) { x.disabled = false; x.textContent = k.err; return; }
+        clubFlash = ""; loadClub();
+      });
+      box.append(x);
+    }
+    const hs = (d.history || []).slice(0, 6);
+    if (hs.length) {
+      box.append(el("p", "caps", k.hist)); box.lastChild.style.marginTop = "24px";
+      const ul = el("ul");
+      hs.forEach(h => { const li = el("li"); li.append(el("span", null, (k.k[h.kind] || h.kind) + (h.number ? " " + h.number : "")), el("b", null, (h.delta > 0 ? "+" : "−") + Math.abs(h.delta).toLocaleString("en-US"))); ul.append(li); });
+      box.append(ul);
+    }
+  }
+  loadClub();
   let cur = null;
   function openQV(it) {
     cur = it; const t = T[L], q = quote(it.p, 1, it.lb, 250);
@@ -961,7 +1073,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
-    renderItems(); renderPacks(); render(); renderCartUI(); if ($("promoMsg")) $("promoMsg").textContent = promoText();
+    renderItems(); renderPacks(); render(); renderCartUI(); renderClub(); if ($("promoMsg")) $("promoMsg").textContent = promoText();
     $("bq").placeholder = BT[L].ph; if ($("hq")) $("hq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch); else if (curCot) showCot(curCot);
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }

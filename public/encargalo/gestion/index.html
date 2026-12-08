@@ -99,6 +99,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
         <div class="row" style="margin-top:0"><button type="button" class="p" id="cpMiami">Copier l'adresse</button><a class="b" id="portal" href="#" target="_blank" rel="noopener noreferrer">Portail de pré-alerte</a></div></div>
     </div>
     <div class="card" id="carts" style="margin-top:18px" hidden></div>
+    <div class="card" id="club" style="margin-top:18px" hidden></div>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </section>
@@ -139,7 +140,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     if (r.status === 401) { $("app").hidden = true; $("tools").hidden = true; $("login").hidden = false; $("pw").focus(); return; }
     if (!r.ok) { toast("Erreur de chargement (" + (r.error || r.status) + ")"); return; }
     D = r; $("login").hidden = true; $("app").hidden = false; $("tools").hidden = false;
-    render(); loadCarts();
+    render(); loadCarts(); loadClub();
   }
   // Chariots des clients connectés : rappel e-mail automatique à 24 h puis 3 jours ; ici, relance à la main (e-mail ou WhatsApp)
   async function loadCarts() {
@@ -166,6 +167,30 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
         row.append(a);
       }
       w.append(row); box.append(w);
+    });
+  }
+  // Puntos Encárgalo + Club : membres, soldes, ajustement manuel (geste commercial, correction)
+  async function loadClub() {
+    const r = await api("/encargalo/api/admin/club"); const box = $("club");
+    if (!r.ok) { box.hidden = true; return; }
+    box.textContent = ""; box.hidden = false;
+    const act = r.members.filter((m) => m.active).length;
+    box.append(el("p", "caps", "Puntos Encárgalo et Club · " + act + " membre(s) actif(s) × RD$" + r.price.rd + "/mois (US$" + r.price.usd + ") · " + Number(r.liability).toLocaleString("en-US") + " points en circulation (= RD$ dus en remises)"));
+    box.append(el("p", "small", "Gain : " + r.rates.earn + " point par peso de frais payés (compte), " + r.rates.earnClub + " (Club). 1 point = RD$1. Expiration après 12 mois sans activité."));
+    if (!r.members.length) { box.append(el("p", null, "Aucun client avec des points pour l'instant.")); return; }
+    r.members.slice(0, 60).forEach((m) => {
+      const w = el("div"); w.style.cssText = "border-top:1px solid #ddd;padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between";
+      const club = m.active ? "Club" + (m.status === "CANCELLED" ? " (résilié, jusqu'au " + dt(m.paid_until) + ")" : "") : m.status ? "ancien Club (" + m.status + ")" : "compte";
+      w.append(el("span", null, (m.name || "(sans nom)") + " · " + m.email + " · " + club + " · " + Number(m.points).toLocaleString("en-US") + " pts"));
+      const row = el("span"); row.style.cssText = "display:flex;gap:6px";
+      const inp = el("input"); inp.type = "number"; inp.step = "50"; inp.placeholder = "± points"; inp.style.width = "110px";
+      const b = el("button", "g", "Ajuster"); b.type = "button";
+      b.addEventListener("click", async () => {
+        const v = Math.round(Number(inp.value) || 0); if (!v) return;
+        b.disabled = true; const x = await api("/encargalo/api/admin/points", { method: "POST", body: JSON.stringify({ user_id: m.id, delta: v, detail: "ajuste manual" }) }); b.disabled = false;
+        toast(x.ok ? "Nouveau solde : " + x.points + " points" : "Échec (" + (x.error || x.status) + ")"); if (x.ok) loadClub();
+      });
+      row.append(inp, b); w.append(row); box.append(w);
     });
   }
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
@@ -302,7 +327,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     add("Remise", o.delivery === "pickup" ? "Retrait" : (o.delivery === "province" ? "Livraison hors Santo Domingo (RD$500) · " : "Livraison · ") + o.address);
     s1.append(kv);
     const ln = el("div", "lines"); ln.style.marginTop = "12px";
-    [["Article + taxe boutique", o.goods_rd], ["Envoi " + o.lbs + " lb", o.courier_rd], ["Service", o.fee_rd], ["Livraison", o.delivery_rd], ["Estimation", o.estimate], ["Total " + (o.confirmed_at ? "confirmé" : "estimé"), o.total]].forEach(([a, v]) => { const r = el("div"); r.append(el("span", null, a), el("span", null, fmt(v))); ln.append(r); });
+    [["Article + taxe boutique", o.goods_rd], ["Envoi " + o.lbs + " lb", o.courier_rd], ["Service", o.fee_rd], ["Livraison", o.delivery_rd], ["Estimation", o.estimate]].concat(o.points_used ? [["Points utilisés par le client", -o.points_used]] : []).concat([["Total " + (o.confirmed_at ? "confirmé" : "estimé") + (o.points_used ? " (à encaisser)" : ""), o.total]]).concat(o.points_earned ? [["Points gagnés", o.points_earned]] : []).forEach(([a, v]) => { const r = el("div"); r.append(el("span", null, a), el("span", null, fmt(v))); ln.append(r); });
     s1.append(ln);
     s1.append(el("div", "row"));
     s1.lastChild.append(btn("Copier le lien « Mi pedido »", "g", () => copy(pageUrl(o))));
