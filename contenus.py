@@ -850,6 +850,119 @@ h2{letter-spacing:.02em;font-size:clamp(40px,6vw,64px)}
     cta_call=("Appeler", "Call"),
 ))
 
+# ───────────────────────── 11. CHANGE CARAÏBES ─────────────────────────
+# Infos confirmées par M. Majorel par e-mail le 08/12/2026 (horaires, réseaux, métaux précieux, agence unique, plus de fax).
+I_COIN = ico('<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/>')
+I_SWAP = ico('<path d="M4 8h14l-4-4M20 16H6l4 4"/>')
+I_GLOBE = ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>')
+I_CAL = ico('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')
+
+change_svg = """
+<svg viewBox="0 0 520 420" role="img" aria-label="Billets et pièces d'or">
+ <defs>
+  <linearGradient id="ccor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D77A"/><stop offset=".55" stop-color="#D4A62A"/><stop offset="1" stop-color="#A97C12"/></linearGradient>
+  <linearGradient id="ccb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6F5E"/><stop offset="1" stop-color="#1D4D41"/></linearGradient>
+  <linearGradient id="ccb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EEDC"/><stop offset="1" stop-color="#DCD2B5"/></linearGradient>
+ </defs>
+ <circle cx="270" cy="210" r="190" fill="#16324F"/>
+ <circle cx="270" cy="210" r="190" fill="none" stroke="#D4A62A" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
+ <g transform="rotate(-12 250 200)">
+  <rect x="110" y="120" width="290" height="150" rx="14" fill="url(#ccb1)"/>
+  <rect x="124" y="134" width="262" height="122" rx="8" fill="none" stroke="#9FD1BF" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="255" cy="195" r="38" fill="none" stroke="#9FD1BF" stroke-opacity=".7" stroke-width="3"/>
+  <text x="255" y="210" font-family="Georgia,serif" font-size="44" text-anchor="middle" fill="#CFEADF">$</text>
+ </g>
+ <g transform="rotate(8 270 230)">
+  <rect x="150" y="170" width="290" height="150" rx="14" fill="url(#ccb2)" stroke="#16324F" stroke-opacity=".15"/>
+  <rect x="164" y="184" width="262" height="122" rx="8" fill="none" stroke="#16324F" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="295" cy="245" r="38" fill="none" stroke="#16324F" stroke-opacity=".35" stroke-width="3"/>
+  <text x="295" y="260" font-family="Georgia,serif" font-size="44" text-anchor="middle" fill="#16324F">£</text>
+ </g>
+ <g>
+  <ellipse cx="140" cy="330" rx="62" ry="20" fill="#7A5A0C"/>
+  <rect x="78" y="300" width="124" height="30" fill="#A97C12"/>
+  <ellipse cx="140" cy="300" rx="62" ry="20" fill="url(#ccor)"/>
+  <ellipse cx="140" cy="300" rx="44" ry="13" fill="none" stroke="#8C6610" stroke-width="2"/>
+  <ellipse cx="178" cy="270" rx="56" ry="18" fill="#7A5A0C"/>
+  <rect x="122" y="246" width="112" height="24" fill="#A97C12"/>
+  <ellipse cx="178" cy="246" rx="56" ry="18" fill="url(#ccor)"/>
+  <text x="178" y="253" font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#7A5A0C">€</text>
+ </g>
+ <g transform="translate(398 92)">
+  <circle r="40" fill="#D4A62A"/>
+  <path d="M-18 -6h30l-9-9M18 6h-30l9 9" fill="none" stroke="#16324F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</svg>"""
+
+SITES.append(dict(
+    slug="change-caraibes", name="Change Caraïbes", logo="Change <span style='color:var(--accent2)'>Caraïbes</span>",
+    title="Change Caraïbes — Bureau de change, Western Union et or à Gustavia, Saint-Barth",
+    meta_desc="Change Caraïbes, 10 rue de la République à Gustavia : change de devises, transferts d'argent Western Union, MoneyGram et Global Transfert, achat et vente de métaux précieux.",
+    theme_color="#16324F", favicon=fav("C", "#16324F", "#E2BC4A"),
+    fonts=[("Playfair Display", "playfair-display-latin-400-normal.woff2", 400), ("Playfair Display", "playfair-display-latin-700-normal.woff2", 700),
+           ("DM Sans", "dm-sans-latin-400-normal.woff2", 400), ("DM Sans", "dm-sans-latin-500-normal.woff2", 500), ("DM Sans", "dm-sans-latin-700-normal.woff2", 700)],
+    vars="--display:'Playfair Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--bg:#F7F4EC;--ink:#14263D;--accent:#16324F;--onaccent:#F7F4EC;--accent2:#B8891A;--card:#fff;--line:rgba(20,38,61,.13);--navbg:rgba(247,244,236,.93);--radius:10px;--dw:700",
+    css="""
+.logo{font-weight:700}
+.hero{background:#16324F;color:#F7F4EC}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding-top:60px;padding-bottom:60px}
+.hero h1{font-size:clamp(46px,7vw,84px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#E2BC4A}
+.hero p{font-size:19px;margin:18px 0 28px;max-width:480px;opacity:.92}
+.hero .kicker{color:#E2BC4A}
+.hero .btn.main{background:#E2BC4A;color:#16324F}
+.hero .btn.ghost{color:#F7F4EC}
+.reseaux{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.reseaux span{border:1px solid rgba(226,188,74,.55);color:#F3DFA2;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;letter-spacing:.03em}
+.cards{grid-template-columns:repeat(2,1fr)}
+.card{border-top:4px solid var(--accent2)}
+.menu{background:#EFEADC}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:400px;margin:0 auto}}
+""",
+    hero=f"""<section class="hero"><div class="wrap">
+ <div>
+  <p class="kicker">Gustavia · Saint-Barthélemy</p>
+  <h1><span lang="fr">Devises, transferts <em>&amp; or</em></span><span lang="en">Currency, transfers <em>&amp; gold</em></span></h1>
+  <p><span lang="fr">Votre bureau de change au cœur de Gustavia : achat et vente de devises, envoi et réception d'argent, achat et vente de métaux précieux.</span><span lang="en">Your currency exchange in the heart of Gustavia: buy and sell currency, send and receive money, buy and sell precious metals.</span></p>
+  <div class="actions">
+   <a class="btn main" href="#commander"><span lang="fr">Réserver mes devises</span><span lang="en">Reserve my currency</span></a>
+   <a class="btn ghost" href="tel:+590590275757"><span lang="fr">05 90 27 57 57</span><span lang="en">+590 590 27 57 57</span></a>
+  </div>
+  <div class="reseaux"><span>Western Union</span><span>MoneyGram</span><span>Global Transfert</span></div>
+ </div>
+ {change_svg}
+</div></section>""",
+    nav_menu=("Services", "Services"),
+    about_kicker=("Le bureau", "The office"),
+    about_title=("Une agence locale et indépendante", "A local, independent office"),
+    about=("Change Caraïbes est une agence autonome installée au 10 rue de la République, à Gustavia. "
+           "Résidents comme visiteurs y trouvent au même guichet le change de devises, les transferts d'argent avec Western Union, MoneyGram et Global Transfert, "
+           "et l'achat-vente de métaux précieux.",
+           "Change Caraïbes is an independent office at 10 rue de la République in Gustavia. "
+           "Residents and visitors alike will find currency exchange, money transfers with Western Union, MoneyGram and Global Transfert, "
+           "and the buying and selling of precious metals, all at the same counter."),
+    menu_kicker=("Nos services", "Our services"),
+    menu_title=("Tout au même guichet", "Everything at one counter"),
+    cards=[
+        dict(fr="Change de devises", en="Currency exchange", dfr="Achat et vente de devises : dollars, livres sterling…", den="Buying and selling currency: US dollars, pounds sterling…", ico=I_SWAP),
+        dict(fr="Réservation de devises", en="Currency reservation", dfr="Réservez vos devises à l'avance et retirez-les au guichet.", den="Reserve your currency ahead and collect it at the counter.", ico=I_CAL),
+        dict(fr="Transferts d'argent", en="Money transfers", dfr="Envoi et réception d'argent avec Western Union, MoneyGram et Global Transfert.", den="Send and receive money with Western Union, MoneyGram and Global Transfert.", ico=I_GLOBE),
+        dict(fr="Métaux précieux", en="Precious metals", dfr="Achat et vente d'or et de métaux précieux.", den="Buying and selling gold and precious metals.", ico=I_COIN),
+    ],
+    hours=[("Lundi, mardi, jeudi, vendredi", "Mon, Tue, Thu, Fri", "8h – 13h · 15h – 17h", "8 am – 1 pm · 3 – 5 pm"),
+           ("Mercredi", "Wednesday", "8h – 13h", "8 am – 1 pm"),
+           ("Samedi", "Saturday", "8h – 12h", "8 am – 12 pm"),
+           ("Dimanche", "Sunday", "Fermé", "Closed")],
+    address=("10, rue de la République<br>Gustavia, 97133 Saint-Barthélemy", "10 rue de la République<br>Gustavia, 97133 St. Barthélemy"),
+    tel_e164="+590590275757", tel_display="05 90 27 57 57", email="pmm@wanadoo.fr",
+    maps="https://www.google.com/maps/search/?api=1&query=" + quote("Change Caraïbes, 10 rue de la République, Gustavia, Saint-Barthélemy"),
+    cta_call=("Appeler", "Call"),
+    textes_cc=dict(nav=("Réserver des devises", "Reserve currency"), kicker=("Réservation de devises", "Currency reservation"),
+                   titre=("Réservez vos devises, retirez-les au guichet", "Reserve your currency, collect it at the counter"),
+                   lead=("Choisissez les devises, indiquez le montant souhaité dans les précisions et l'heure de retrait : nous vous confirmons le taux, et vous réglez au guichet.",
+                         "Choose the currencies, add the amount you need in the notes and pick a collection time: we'll confirm the rate, and you pay at the counter.")),
+))
+
 # ───────── Paramètres de l'espace de gestion (type, créneaux, exemples) ─────────
 GESTION = {
     "les-bananiers": dict(type="restaurant", gestion_couleur="#2F6B45",
@@ -876,9 +989,13 @@ GESTION = {
         creneaux=dict(ouv="07:00", fer="16:00", pas=60, fermes=[0, 6]),
         exemples=dict(produits=[["Matériel de chantier", "À la journée ou à la semaine, selon disponibilité."], ["Transport de matériaux", "Livraison sur votre chantier."]],
                       stock=[["Ciment (exemple)", 40, "sac(s)", 30], ["Parpaings (exemple)", 300, "pièce(s)", 200], ["Gravier (exemple)", 6, "m³", 4]])),
+    "change-caraibes": dict(type="boutique", gestion_couleur="#16324F", galerie_titre=("Au guichet", "At the counter"),
+        creneaux=dict(ouv="08:00", fer="16:30", pas=30, fermes=[0], pause=["13:00", "15:00"], jours={"3": ["08:00", "12:30"], "6": ["08:00", "11:30"]}),
+        exemples=dict(produits=[["Dollars US (USD)", "Indiquez le montant souhaité dans les précisions."], ["Livres sterling (GBP)", "Indiquez le montant souhaité dans les précisions."], ["Autres devises", "Précisez la devise et le montant : nous vous confirmons la disponibilité."]],
+                      stock=[["Dollars US (exemple)", 5000, "USD", 2000], ["Livres sterling (exemple)", 1500, "GBP", 500]])),
 }
 for _s in SITES:
     if _s["slug"] in GESTION:
         _s.update(GESTION[_s["slug"]])
 
-LOT = ["les-bananiers", "ti-salon", "ti-corail", "we-play", "brin-d-ile", "laplace-services"]
+LOT = ["les-bananiers", "ti-salon", "ti-corail", "we-play", "brin-d-ile", "laplace-services", "change-caraibes"]
