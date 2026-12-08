@@ -36,9 +36,12 @@
   function creneaux(date, cr) {
     var out = [], j = new Date(date + "T12:00").getDay();
     if ((cr.fermes || []).indexOf(j) >= 0) return out;
-    var h = cr.ouv.split(":").map(Number), f = cr.fer.split(":").map(Number), m = h[0] * 60 + h[1], fin = f[0] * 60 + f[1];
+    var mn = function (x) { var p = x.split(":").map(Number); return p[0] * 60 + p[1]; };
+    // Facultatif : horaires propres à certains jours (jours: {"3": ["08:00", "12:30"]}) et pause du midi (pause: ["13:00", "15:00"]).
+    var plage = (cr.jours && cr.jours[j]) || [cr.ouv, cr.fer], m = mn(plage[0]), fin = mn(plage[1]);
+    var p0 = cr.pause ? mn(cr.pause[0]) : -1, p1 = cr.pause ? mn(cr.pause[1]) : -1;
     var maint = new Date(), aujourd = S.dloc() === date, min = maint.getHours() * 60 + maint.getMinutes() + 30;
-    for (; m <= fin; m += cr.pas) { if (aujourd && m < min) continue; out.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); }
+    for (; m <= fin; m += cr.pas) { if (aujourd && m < min) continue; if (m >= p0 && m < p1) continue; out.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); }
     return out;
   }
   function remplirHeures(sel, date, cr) {
@@ -59,7 +62,7 @@
     var zone = $("#kp-plus"), liens = [];
     if (RESA && s.resa) { zone.insertAdjacentHTML("beforeend", resaHTML(s)); liens.push(["#reserver", C.type === "salon" ? L("Rendez-vous", "Book") : BTP ? L("Devis", "Quote") : L("Réserver", "Book")]); brancherResa(s); }
     var prods = (p.produits || []).filter(function (x) { return x.dispo; });
-    if (s.cc && prods.length) { zone.insertAdjacentHTML("beforeend", ccHTML(prods)); liens.push(["#commander", BTP ? L("Location", "Rental") : L("Click & collect", "Click & collect")]); brancherCC(s, prods); }
+    if (s.cc && prods.length) { zone.insertAdjacentHTML("beforeend", ccHTML(prods)); liens.push(["#commander", C.textes_cc && C.textes_cc.nav ? L(C.textes_cc.nav[0], C.textes_cc.nav[1]) : BTP ? L("Location", "Rental") : L("Click & collect", "Click & collect")]); brancherCC(s, prods); }
     var nav = $(".navlinks"), lang = $("#lang");
     liens.forEach(function (l) { lang.insertAdjacentHTML("beforebegin", '<a href="' + l[0] + '">' + l[1] + "</a>"); });
     var pied = $("footer .wrap");
@@ -111,8 +114,9 @@
 
   var panier = {};
   function ccHTML(prods) {
-    return '<section id="commander"><div class="wrap"><p class="kicker">' + (BTP ? L("Location de matériel", "Equipment rental") : "Click & collect") + "</p><h2>" + (BTP ? L("Réservez votre matériel", "Reserve your equipment") : L("Commandez, passez récupérer", "Order online, pick up in store")) + "</h2>" +
-      '<p class="lead">' + (BTP ? L("Choisissez le matériel et le jour : nous vous confirmons la disponibilité et le tarif.", "Choose the equipment and the day: we'll confirm availability and price.") : L("Choisissez, indiquez l'heure de retrait, et réglez sur place.", "Choose, pick a collection time, and pay when you collect.")) + "</p>" +
+    var T = C.textes_cc; // facultatif : textes propres au commerce ({kicker, titre, lead} en [fr, en])
+    return '<section id="commander"><div class="wrap"><p class="kicker">' + (T ? L(T.kicker[0], T.kicker[1]) : BTP ? L("Location de matériel", "Equipment rental") : "Click & collect") + "</p><h2>" + (T ? L(T.titre[0], T.titre[1]) : BTP ? L("Réservez votre matériel", "Reserve your equipment") : L("Commandez, passez récupérer", "Order online, pick up in store")) + "</h2>" +
+      '<p class="lead">' + (T ? L(T.lead[0], T.lead[1]) : BTP ? L("Choisissez le matériel et le jour : nous vous confirmons la disponibilité et le tarif.", "Choose the equipment and the day: we'll confirm availability and price.") : L("Choisissez, indiquez l'heure de retrait, et réglez sur place.", "Choose, pick a collection time, and pay when you collect.")) + "</p>" +
       '<div class="kp-prod">' + prods.map(function (p) {
         return '<div class="kp-p">' + (p.photo ? '<img src="' + p.photo + '" alt="' + esc(p.nom) + '" loading="lazy">' : "") + '<div class="c">' + "<h3>" + esc(p.nom) + "</h3><p>" + esc(p.desc) + '</p><div class="pr"><span>' + (p.prix == null ? L("Prix sur demande", "Price on request") : eur(p.prix)) + '</span><span class="kp-q"><button type="button" data-m="' + p.id + '">−</button><b id="q-' + p.id + '">0</b><button type="button" data-p="' + p.id + '">+</button></span></div></div></div>';
       }).join("") + '</div><div class="kp-panier" id="kp-panier" hidden></div></div></section>';

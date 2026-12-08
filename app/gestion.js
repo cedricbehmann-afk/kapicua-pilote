@@ -358,7 +358,7 @@
       s.annonce = $("#f_annonce").value.trim(); s.annonce_en = $("#f_annonce_en").value.trim();
       s.ferme = $("#f_ferme").checked; s.ferme_msg = $("#f_ferme_msg").value.trim();
       if (RESA) s.resa = $("#f_resa").checked; s.cc = $("#f_cc").checked;
-      s.creneaux = { ouv: $("#f_ouv").value, fer: $("#f_fer").value, pas: Number($("#f_pas").value), fermes: $("#f_jours").value.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x !== "" && !isNaN(x); }).map(Number) };
+      s.creneaux = Object.assign({}, s.creneaux, { ouv: $("#f_ouv").value, fer: $("#f_fer").value, pas: Number($("#f_pas").value), fermes: $("#f_jours").value.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x !== "" && !isNaN(x); }).map(Number) });
       s.horaires = $$(".hrow", z).map(function (r) { var i = $$("input", r).map(function (x) { return x.value.trim(); }); return [i[0], i[2], i[1], i[3]]; });
       s.cartes = $$(".crow", z).map(function (r) { var i = $$("input,textarea", r).map(function (x) { return x.value.trim(); }); return { fr: i[0], en: i[1], dfr: i[2], den: i[3], ico: "" }; });
     }

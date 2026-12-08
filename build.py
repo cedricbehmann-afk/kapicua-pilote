@@ -209,6 +209,7 @@ def config(s):
         resa=s["type"] != "boutique", cc=True, creneaux=s["creneaux"])
     kp = dict(slug=s["slug"], nom=s["name"], type=s["type"], mode=s.get("mode", "demo"),
               tel=s["tel_display"], email=s["email"], site=site, exemples=s["exemples"])
+    if s.get("textes_cc"): kp["textes_cc"] = s["textes_cc"]
     return "window.KP = " + json.dumps(kp, ensure_ascii=False) + ";\n"
 
 
