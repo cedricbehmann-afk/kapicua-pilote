@@ -379,14 +379,14 @@ async function sendMail(env, to, subject, text, html) {
   if (env.RESEND_API_KEY) {
     const r = await fetch((env.RESEND_API || "https://api.resend.com") + "/emails", {
       method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify({ from: "Encárgalo <" + from + ">", to: [to], subject, text, html }),
+      body: JSON.stringify({ from: from.includes("<") ? from : "Encargalo <" + from + ">", to: [to], subject, text, html }),
     });
     return r.ok ? { ok: true, detail: "resend → " + to } : { ok: false, detail: "resend " + r.status + " " + (await r.text()).slice(0, 200) };
   }
   if (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID) {
     const r = await fetch((env.CF_API || "https://api.cloudflare.com") + "/client/v4/accounts/" + env.CF_ACCOUNT_ID + "/email/sending/send", {
       method: "POST", headers: { authorization: "Bearer " + env.CF_EMAIL_TOKEN, "content-type": "application/json" },
-      body: JSON.stringify({ to, from: { address: from, name: "Encárgalo" }, subject, text, html }),
+      body: JSON.stringify({ to, from: { address: (/<([^>]+)>/.exec(from) || [0, from])[1], name: "Encárgalo" }, subject, text, html }),
     });
     const t = await r.text();
     return r.ok ? { ok: true, detail: "cloudflare → " + to } : { ok: false, detail: "cloudflare " + r.status + " " + t.slice(0, 200) };
