@@ -187,6 +187,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .xp li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
 .xp li a{flex:1}
 .xp .xi{width:56px;height:56px;object-fit:contain;background:#fff;flex:none}
+.xp .xi.x0{display:grid;place-items:center;background:var(--line);color:var(--soft);font:500 26px/1 "Cormorant Garamond",serif}
 .xp li a{border-bottom:1px solid var(--line)}
 .xp li a:hover{border-bottom-color:var(--ink)}
 .xp li span:last-child{white-space:nowrap;color:var(--soft)}
@@ -593,12 +594,18 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   const AZ = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
   const PX = "pexels:";
   const PACKS = [
-    { id: "mama", lb: 7, n: { es: "Para mamá", fr: "Pour maman", en: "For mom" },
+    { id: "mama", lb: 7, n: { es: "Para mamá o la tía", fr: "Pour maman ou tata", en: "For mom or auntie" },
       t: { es: "Para la que lo hace todo: café caliente, manta y sandwiches en minutos.", fr: "Pour celle qui fait tout : café chaud, plaid et sandwichs en quelques minutes.", en: "For the one who does it all: hot coffee, a cozy throw and sandwiches in minutes." },
       it: [["Stanley Quencher 40 oz", 43, "Stanley Quencher H2.0 40 oz", "/encargalo/packs/stanley.jpg?v=2"], [{ es: "Manta de franela Bedsure", fr: "Plaid polaire Bedsure", en: "Bedsure fleece throw" }, 20, "Bedsure fleece throw blanket", "/encargalo/packs/manta.jpg?v=2"], [{ es: "Sandwichera de desayuno Hamilton Beach", fr: "Appareil à sandwichs petit-déjeuner Hamilton Beach", en: "Hamilton Beach breakfast sandwich maker" }, 20, "Hamilton Beach breakfast sandwich maker 25478", "/encargalo/packs/sandwich.jpg?v=1"]] },
-    { id: "papa", lb: 2, n: { es: "Para papá", fr: "Pour papa", en: "For dad" },
+    { id: "papa", lb: 2, n: { es: "Para papá o el tío", fr: "Pour papa ou tonton", en: "For dad or uncle" },
       t: { es: "Clásicos que va a usar todos los días.", fr: "Des classiques qu'il utilisera tous les jours.", en: "Classics he will use every day." },
       it: [["Casio G-Shock DW5600", 65, "Casio G-Shock DW5600", "/encargalo/packs/gshock.jpg?v=1"], ["Philips OneBlade", 35, "Philips Norelco OneBlade face + body QP2834", "/encargalo/packs/oneblade.jpg?v=2"], [{ es: "Billetera de cuero RFID", fr: "Portefeuille cuir RFID", en: "RFID leather wallet" }, 20, "men leather wallet RFID", "1579014134953-1580d7f123f3"]] },
+    { id: "abuela", lb: 5.5, n: { es: "Para abuela", fr: "Pour mamie", en: "For grandma" },
+      t: { es: "Las fotos de los nietos le llegan solas a su marco, estén donde estén. Y pantuflas y crema para consentirla.", fr: "Les photos des petits-enfants arrivent toutes seules dans son cadre, où qu'ils soient. Et chaussons et crème pour la chouchouter.", en: "The grandkids' photos land in her frame from wherever they are. Plus slippers and hand cream to spoil her." },
+      it: [[{ es: "Marco de fotos digital WiFi 10\" Frameo", fr: "Cadre photo numérique WiFi 10\" Frameo", en: "Frameo 10\" WiFi digital photo frame" }, 50, "Frameo 10.1 inch WiFi digital picture frame", ""], [{ es: "Pantuflas Dearfoams", fr: "Chaussons Dearfoams", en: "Dearfoams slippers" }, 25, "Dearfoams women's slippers", ""], [{ es: "Trío de cremas de manos L'Occitane", fr: "Trio de crèmes mains L'Occitane", en: "L'Occitane hand cream trio" }, 37, "L'Occitane Shea Butter Hand Cream Trio", ""]] },
+    { id: "abuelo", lb: 4, n: { es: "Para abuelo", fr: "Pour papi", en: "For grandpa" },
+      t: { es: "Su partida de dominó, la pelota por la radio y la presión bajo control.", fr: "Sa partie de dominos, le baseball à la radio et sa tension sous contrôle.", en: "His domino game, baseball on the radio and his blood pressure in check." },
+      it: [[{ es: "Dominó profesional doble seis con estuche", fr: "Dominos professionnels double six avec étui", en: "Professional double-six dominoes with case" }, 15, "Puremco double six professional dominoes", ""], [{ es: "Radio portátil Sony AM/FM", fr: "Radio portable Sony AM/FM", en: "Sony portable AM/FM radio" }, 25, "Sony ICF-P26 portable AM/FM radio", ""], [{ es: "Tensiómetro de brazo Omron Bronze", fr: "Tensiomètre bras Omron Bronze", en: "Omron Bronze upper arm blood pressure monitor" }, 40, "Omron Bronze upper arm blood pressure monitor", ""]] },
     { id: "ella", lb: 4, n: { es: "Para ella", fr: "Pour elle", en: "For her" },
       t: { es: "Para la novia, la esposa o la hermana: cabello, piel y labios.", fr: "Pour la copine, l'épouse ou la sœur : cheveux, peau et lèvres.", en: "For your girlfriend, wife or sister: hair, skin and lips." },
       it: [["Revlon One-Step Volumizer", 31, "Revlon One-Step Volumizer", "/encargalo/packs/revlon.jpg?v=2"], [{ es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" }, 35, "CeraVe gift set cleanser moisturizing cream", "/encargalo/packs/cerave.jpg?v=2"], ["Laneige Lip Sleeping Mask", 20, "Laneige Lip Sleeping Mask", "/encargalo/packs/laneige-mask.jpg?v=2"]] },
@@ -611,8 +618,8 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     { id: "ninas", lb: 3, n: { es: "Para las niñas", fr: "Pour les petites filles", en: "For the girls" },
       t: { es: "Muñeca, peluche y pulseras para crear: para niñas de 4 a 12 años (pulseras desde 8).", fr: "Poupée, peluche et bracelets à créer : pour les filles de 4 à 12 ans (bracelets dès 8 ans).", en: "A doll, a plush and bracelets to make: for girls ages 4 to 12 (bracelets 8+)." },
       it: [[{ es: "Muñeca Barbie con vestido rosa", fr: "Poupée Barbie robe rose", en: "Barbie doll in pink dress" }, 4, "Barbie fashion doll removable pink dress", "/encargalo/packs/barbie.jpg?v=1"], [{ es: "Peluche Squishmallows 30 cm", fr: "Peluche Squishmallows 30 cm", en: "Squishmallows 12-inch plush" }, 20, "Squishmallows 12 inch Wanda watermelon", "/encargalo/packs/squishmallow.jpg?v=1"], [{ es: "Kit Juicy Couture, 10 pulseras", fr: "Kit Juicy Couture, 10 bracelets", en: "Juicy Couture kit, 10 bracelets" }, 30, "Make It Real Juicy Couture Pink and Precious bracelets 464 pieces", "/encargalo/packs/bracelets.jpg?v=1"]] },
-    { id: "amigo", lb: 1.5, n: { es: "Amigo secreto", fr: "Échange de cadeaux", en: "Secret Santa" },
-      t: { es: "Para el intercambio, los profes y los compañeros de trabajo.", fr: "Pour l'échange de cadeaux, les profs et les collègues.", en: "For the gift exchange, teachers and coworkers." },
+    { id: "angelito", lb: 1.5, n: { es: "Angelito", fr: "Échange de cadeaux", en: "Secret Santa" },
+      t: { es: "Ideas para el angelito de la oficina, de la escuela o de la familia.", fr: "Pour l'échange de cadeaux, les profs et les collègues.", en: "For the gift exchange, teachers and coworkers." },
       it: [[{ es: "Peluche de bubble tea", fr: "Peluche bubble tea", en: "Bubble tea plush" }, 10, "boba tea plush pillow", "/encargalo/packs/peluche-boba.jpg?v=2"], [{ es: "Set de regalo Burt's Bees", fr: "Coffret Burt's Bees", en: "Burt's Bees gift set" }, 9, "Burt's Bees gift set", "/encargalo/packs/burts-bees.jpg?v=2"], ["Laneige Lip Glowy Balm", 18, "Laneige Lip Glowy Balm", "/encargalo/packs/laneige-glowy.jpg?v=2"]] }
   ];
   /* Photos produit hébergées sur le site (/encargalo/packs/…), sinon Pexels ou Unsplash */
@@ -637,7 +644,8 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const ul = document.createElement("ul");
       p.it.forEach(it => {
         const li = document.createElement("li");
-        const im = document.createElement("img"); im.className = "xi"; im.src = photo(it[3], 160, 160); im.alt = nm(it[0]); im.width = 56; im.height = 56; im.loading = "lazy"; im.onerror = () => { im.style.visibility = "hidden"; };
+        const im = it[3] ? document.createElement("img") : document.createElement("span"); im.className = "xi";
+        if (it[3]) { im.src = photo(it[3], 160, 160); im.alt = nm(it[0]); im.width = 56; im.height = 56; im.loading = "lazy"; im.onerror = () => { im.style.visibility = "hidden"; }; } else { im.classList.add("x0"); im.textContent = nm(it[0]).charAt(0); im.setAttribute("aria-hidden", "true"); }
         const a = document.createElement("a"); a.href = AZ(it[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = nm(it[0]);
         const pr = document.createElement("span"); pr.textContent = "US$" + it[1];
         li.append(im, a, pr); ul.append(li);
@@ -649,7 +657,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.go;
       b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Regalo de Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
       const b2 = document.createElement("button"); b2.type = "button"; b2.className = "btn o"; b2.textContent = CT[L].add;
-      b2.addEventListener("click", () => addToCart(p.it.map(it => ({ title: nm(it[0]), store: "Amazon", link: AZ(it[2]), img: new URL(photo(it[3], 300, 300), location.origin).href, price: it[1], lb: Math.round(p.lb / p.it.length * 10) / 10 }))));
+      b2.addEventListener("click", () => addToCart(p.it.map(it => ({ title: nm(it[0]), store: "Amazon", link: AZ(it[2]), img: it[3] ? new URL(photo(it[3], 300, 300), location.origin).href : "", price: it[1], lb: Math.round(p.lb / p.it.length * 10) / 10 }))));
       card.append(c, h, t, ul, tot, b, b2); g.append(card);
     });
   }
