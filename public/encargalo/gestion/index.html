@@ -106,9 +106,9 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const fmt = (v) => "RD$" + Math.round(v || 0).toLocaleString("fr-FR").replace(/ | /g, " ");
-  const LBL = { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "À Saint-Domingue", ready: "Prête", delivered: "Livrée", cancelled: "Annulée" };
+  const LBL = { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "En RD", ready: "Prête", delivered: "Livrée", cancelled: "Annulée" };
   const NEXT = { received: "paid", paid: "purchased", purchased: "miami", miami: "santo_domingo", santo_domingo: "ready", ready: "delivered" };
-  const NEXTLBL = { paid: "Marquer payée (paiement hors site)", purchased: "J'ai acheté l'article", miami: "Arrivé à Miami", santo_domingo: "Arrivé à Saint-Domingue", ready: "Prêt (retrait / part en livraison)", delivered: "Remis au client" };
+  const NEXTLBL = { paid: "Marquer payée (paiement hors site)", purchased: "J'ai acheté l'article", miami: "Arrivé à Miami", santo_domingo: "Arrivé en RD", ready: "Prêt (retrait / part en livraison)", delivered: "Remis au client" };
   const FILTERS = [
     ["todo", "À traiter", (o) => (o.status === "received" && (!o.confirmed_at || o.has_receipt)) || o.status === "paid"],
     ["confirm", "Prix à confirmer", (o) => o.status === "received" && !o.confirmed_at],
