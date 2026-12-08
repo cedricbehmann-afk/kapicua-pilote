@@ -29,6 +29,26 @@ const PROMOS = { ANITA05: 0.05 };
 // (l'envoi à la livre reste payé), et livraison à Santo Domingo offerte quand la commande est payée avec des points.
 const PTS = { earn: 0.1, earnClub: 0.1, idleDays: 365 };
 const CLUB = { usd: "8.00", rd: 500, name: "Encárgalo Club", freeOrders: 4 };
+// Catalogue de récompenses : des objectifs que les clients dominicains aiment par-dessus tout, échangeables 100 % en points.
+// Le prix en points = le prix réel tout compris (article + taxe boutique + envoi + service + livraison) : un échange ne coûte jamais rien.
+const AZ = (q) => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+const REWARDS = [
+  { id: "domino", url: AZ("double six color dot dominoes tin 28"), price: 13, lb: 2.3, img: "/encargalo/packs/domino.jpg?v=1", cat: "clasico", n: { es: "Dominó doble seis en lata", fr: "Dominos double six, boîte métal", en: "Double-six dominoes in a tin" } },
+  { id: "laneige", url: AZ("Laneige Lip Sleeping Mask"), price: 20, lb: 0.5, img: "/encargalo/packs/laneige-mask.jpg?v=2", cat: "belleza", n: { es: "Laneige Lip Sleeping Mask", fr: "Laneige Lip Sleeping Mask", en: "Laneige Lip Sleeping Mask" } },
+  { id: "jbl", url: AZ("JBL Go 4"), price: 32, lb: 1, img: "/encargalo/packs/jbl.jpg?v=1", cat: "tech", n: { es: "Bocina JBL Go 4", fr: "Enceinte JBL Go 4", en: "JBL Go 4 speaker" } },
+  { id: "cerave", url: AZ("CeraVe gift set cleanser moisturizing cream"), price: 35, lb: 2, img: "/encargalo/packs/cerave.jpg?v=2", cat: "belleza", n: { es: "Set CeraVe limpiador + crema", fr: "Coffret CeraVe nettoyant + crème", en: "CeraVe cleanser + cream set" } },
+  { id: "oneblade", url: AZ("Philips Norelco OneBlade face + body QP2834"), price: 35, lb: 1, img: "/encargalo/packs/oneblade.jpg?v=2", cat: "el", n: { es: "Philips OneBlade cara y cuerpo", fr: "Philips OneBlade visage et corps", en: "Philips OneBlade face + body" } },
+  { id: "stanley", url: AZ("Stanley Quencher H2.0 40 oz"), price: 43, lb: 2.3, img: "/encargalo/packs/stanley.jpg?v=2", cat: "hogar", n: { es: "Vaso Stanley Quencher 40 oz", fr: "Gobelet Stanley Quencher 40 oz", en: "Stanley Quencher 40 oz" } },
+  { id: "levis", url: "https://www.amazon.com/s?k=Levi%27s+501+Original+women%27s+jeans+ecru", price: 60, lb: 1.5, img: "/encargalo/packs/sel-levis.jpg?v=1", cat: "moda", n: { es: "Jeans Levi's 501 Original", fr: "Jean Levi's 501 Original", en: "Levi's 501 Original jeans" } },
+  { id: "gshock", url: AZ("Casio G-Shock DW5600"), price: 65, lb: 0.7, img: "/encargalo/packs/gshock.jpg?v=1", cat: "el", n: { es: "Reloj Casio G-Shock", fr: "Montre Casio G-Shock", en: "Casio G-Shock watch" } },
+  { id: "airpods", url: AZ("Apple AirPods 4"), price: 99, lb: 1, img: "/encargalo/packs/airpods.jpg?v=1", cat: "tech", n: { es: "Apple AirPods 4", fr: "Apple AirPods 4", en: "Apple AirPods 4" } },
+  { id: "af1", url: "https://www.nike.com/t/air-force-1-07-mens-shoes-jBrhbr/CW2288-111", price: 115, lb: 3, img: "/encargalo/packs/sel-af1.jpg?v=1", cat: "moda", n: { es: "Nike Air Force 1 '07", fr: "Nike Air Force 1 '07", en: "Nike Air Force 1 '07" } },
+];
+// Poids : au moins celui du catalogue quand l'article y figure (même règle que les commandes à prix connu)
+const rewardLb = (r) => Math.max(r.lb, (CATALOG[r.url] && CATALOG[r.url].lb) || 0);
+const rewardCost = (r, delivery) => quote(r.price, 1, rewardLb(r), delFee(delivery)).total;
+const rewardsView = () => REWARDS.map((r) => ({ id: r.id, n: r.n, img: r.img, cat: r.cat, price: r.price, cost: rewardCost(r, "home"), costPickup: rewardCost(r, "pickup"), costProvince: rewardCost(r, "province") }))
+  .sort((a, b) => a.cost - b.cost);
 const promoCode = (v) => { const k = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); return PROMOS[k] ? k : ""; };
 const promoNote = (k) => (k ? "Código " + k + " · −" + Math.round(PROMOS[k] * 100) + " % en los gastos" : "");
 const delMode = (v) => (v === "pickup" || v === "province" ? v : "home");
@@ -887,12 +907,12 @@ export async function onRequest(ctx) {
     }
     if (path === "club" || path.startsWith("club/")) {
       const u = await customer(db, req);
-      if (!u) return path === "club" && method === "GET" ? json({ ok: true, user: null, price: CLUB, rates: PTS }) : fail("login_required", 401);
+      if (!u) return path === "club" && method === "GET" ? json({ ok: true, user: null, price: CLUB, rates: PTS, rewards: rewardsView() }) : fail("login_required", 401);
       if (path === "club" && method === "GET") {
         const m = await clubOf(env, db, u.id, url.searchParams.get("fresh") === "1");
         const points = await pointsOf(db, u.id); // avant l'historique : une expiration y apparaît tout de suite
         const hist =(await db.prepare("SELECT at, delta, kind, number, detail FROM enc_points WHERE user_id = ? ORDER BY id DESC LIMIT 30").bind(u.id).all()).results || [];
-        return json({ ok: true, user: { name: u.name || "", email: u.email }, points, history: hist, price: CLUB, rates: PTS,
+        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "" }, points, history: hist, price: CLUB, rates: PTS, rewards: rewardsView(),
           club: { active: clubActive(m), status: m ? m.status : "", paid_until: m ? m.paid_until : null, since: m ? m.since : null, free_left: clubActive(m) ? await clubFreeLeft(env, db, u.id) : 0 }, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET) });
       }
       if (path === "club/subscribe" && method === "POST") {
@@ -914,6 +934,37 @@ export async function onRequest(ctx) {
         await syncSub(db, r.data);
         await event(db, "-", "club", "abonnement lancé " + r.data.id + " · " + u.email);
         return json({ ok: true, approve: link });
+      }
+      // Échange d'une récompense : commande catalogue créée, payée entièrement en points (livraison offerte au Club à Santo Domingo)
+      if (path === "club/redeem" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        const r = REWARDS.find((x) => x.id === b.id); if (!r) return fail("not_found", 404);
+        if (await limited(db, "enc-redeem:" + u.id, 10, 86400)) return fail("too_many", 429);
+        const lang = LANGS.includes(b.lang) ? b.lang : "es";
+        const name = str(b.name, 100) || u.name || "", whatsapp = str(b.whatsapp, 40) || u.phone || "";
+        const delivery = delMode(b.delivery), address = delivery !== "pickup" ? str(b.address, 300) : "";
+        const errs = [];
+        if (name.replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) errs.push("name");
+        if (digits(whatsapp).length < 7) errs.push("whatsapp");
+        if (delivery !== "pickup" && address.length < 5) errs.push("address");
+        if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
+        const club = clubActive(await clubOf(env, db, u.id));
+        const lb = rewardLb(r), q = quote(r.price, 1, lb, delFee(delivery));
+        const waive = club && delivery === "home" ? q.del : 0;
+        const cost = q.total - waive;
+        const bal = await pointsOf(db, u.id);
+        if (bal < cost) return json({ ok: false, error: "not_enough", need: cost - bal }, 409);
+        let row = await insertOrder(db, { lang, name, whatsapp, email: String(u.email).toLowerCase(), link: r.url, notes: "Canje de puntos · " + r.n.es, price: r.price, qty: 1, lb, delivery, address, q, userId: u.id, catalog: true });
+        if (!row) return fail("server_busy", 503);
+        await event(db, row.number, "created", rd(row.total) + " · " + name + " · canje de puntos (" + r.id + ")");
+        row = await autoConfirm(db, row);
+        const upd = await db.prepare("UPDATE enc_orders SET points_used = ?, del_waived = ?, total = 0, updated_at = ? WHERE number = ? AND points_used = 0").bind(cost, waive, now(), row.number).run();
+        if (!upd.meta || upd.meta.changes !== 1) return fail("server_busy", 503);
+        await addPoints(db, u.id, -cost, "redeem", row.number, r.n.es);
+        await event(db, row.number, "points", "−" + cost + " points · récompense " + r.id + (waive ? " · livraison offerte Club" : ""));
+        if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
+        await setStatus(c, await getOrder(db, row.number), "paid", { paid_at: now(), pay_method: "puntos" }, "client");
+        return json({ ok: true, number: row.number, url: "/encargalo/pedido/?n=" + row.number + "&k=" + row.akey, points: await pointsOf(db, u.id) }, 201);
       }
       if (path === "club/cancel" && method === "POST") {
         const m = await db.prepare("SELECT * FROM enc_members WHERE user_id = ?").bind(u.id).first();

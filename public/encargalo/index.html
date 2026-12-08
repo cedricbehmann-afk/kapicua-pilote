@@ -293,6 +293,52 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .pbox .plnk{background:none;border:0;padding:0;margin-top:14px;color:#8d8d8d;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .pts .small{color:#8d8d8d;margin-top:18px}
 .cpts{margin:10px 0 0;color:var(--gold-dk,#86693a)!important;font-size:13px}
+.pts{background:radial-gradient(1200px 500px at 85% 0%,#1d1912 0%,#111 60%)}
+.tier.gold{background:linear-gradient(160deg,#211b12 0%,#15120d 100%)}
+.mcard{position:relative;overflow:hidden;border-radius:14px;padding:22px 22px 20px;margin:4px 0 18px;background:linear-gradient(135deg,#2a2216 0%,#151209 55%,#2b2316 100%);border:1px solid #6b5631;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mcard:after{content:"";position:absolute;inset:-60% -20% auto auto;width:70%;height:160%;background:linear-gradient(115deg,transparent 40%,rgba(197,163,106,.18) 50%,transparent 60%);transform:rotate(8deg)}
+.mcard .mk{font:400 13px/1 'DM Serif Display',Georgia,serif;letter-spacing:.35em;color:var(--gold,#c5a36a)}
+.mcard .mn{font:400 24px/1.1 'DM Serif Display',Georgia,serif;color:#fff;margin:26px 0 6px}
+.mcard .ms{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#bfa77a}
+.goal{margin-top:20px}
+.goal .gl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#cfcfcf;margin-bottom:8px}
+.pbar{height:4px;background:#2a2a2a;border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#8d7244,#e3c48a);border-radius:2px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.rwh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:110px 0 34px;border-top:1px solid #2b2b2b;padding-top:60px}
+.rwh h3{font:400 clamp(30px,3.4vw,46px)/1.08 'DM Serif Display',Georgia,serif;color:#fff;margin:14px 0 0}
+.rwh h3 i{color:var(--gold,#c5a36a)}
+.rwh p{color:#a9a9a9;max-width:30em;margin:0}
+.rwgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.rw{background:#171717;border:1px solid #262626;display:flex;flex-direction:column;transition:border-color .4s,transform .4s}
+.rw:hover{border-color:#6b5631;transform:translateY(-3px)}
+.rw .ph{aspect-ratio:4/5;overflow:hidden;background:#1d1d1d}
+.rw .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.95);transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.rw:hover .ph img{transform:scale(1.05)}
+.rw .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rw .nm{font:400 17px/1.25 'DM Serif Display',Georgia,serif;color:#fff;margin:0}
+.rw .cost{font:500 14px Poppins,sans-serif;color:var(--gold,#c5a36a);letter-spacing:.02em;margin:0}
+.rw .sub{font-size:12px;color:#8d8d8d;margin:0}
+.rw .rbtn{margin-top:auto;padding:11px 10px;background:transparent;border:1px solid #444;color:#fff;font:400 10px Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.rw .rbtn.go{background:var(--gold,#c5a36a);border-color:var(--gold,#c5a36a);color:#111}
+.rw .rbtn:hover{border-color:var(--gold,#c5a36a)}
+.rw.ok{border-color:#6b5631}
+.rwd{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72)}
+.rwd[hidden]{display:none}
+.rwd .in{background:#111;color:#fff;border:1px solid #6b5631;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:30px 28px}
+.rwd h3{font:400 28px/1.1 'DM Serif Display',Georgia,serif;margin:10px 0 6px}
+.rwd .caps{color:var(--gold,#c5a36a)}
+.rwd p{color:#bdbdbd}
+.rwd input{color:#fff;border-bottom-color:#555}
+.rwd label{color:#bdbdbd}
+.rwd .opts label{color:#fff}
+.rwd .opts input{border-color:#bfa77a}
+.rwd .opts input:checked{background:var(--gold,#c5a36a);box-shadow:inset 0 0 0 3px #111}
+.rwd .f{margin-top:18px}
+.rwd .btn{background:var(--gold,#c5a36a);color:#111;border-color:var(--gold,#c5a36a);margin-top:22px}
+.rwd .btn.o{background:transparent;color:#fff;border-color:#555;margin-top:10px}
+.rwd .err{color:#e8a0a0;min-height:18px;font-size:13px}
+@media(max-width:1180px){.rwgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.rwgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rwh{display:block;margin-top:80px;padding-top:44px}.rwh p{margin-top:14px}.rw .bd{padding:12px}.rw .nm{font-size:15px}}
 @media(max-width:900px){.pts{padding:80px 0}.pgrid{grid-template-columns:1fr;gap:40px}}
 @media(max-width:520px){.tiers{grid-template-columns:1fr}.pbox .pbal{font-size:44px}}
 </style>
@@ -513,7 +559,16 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       <p class="small"><span lang="fr">Les points expirent après 12 mois sans activité et ne s'échangent pas contre de l'argent.</span><span lang="en">Points expire after 12 months without activity and cannot be exchanged for cash.</span><span lang="es">Los puntos vencen tras 12 meses sin actividad y no se cambian por dinero.</span></p>
     </div>
   </div>
+  <div class="w" id="recompensas">
+    <div class="rwh">
+      <div><p class="caps"><span lang="fr">Catalogue de récompenses</span><span lang="en">Rewards catalogue</span><span lang="es">Catálogo de recompensas</span></p>
+        <h3><span lang="fr">Choisissez votre <i>prochain objectif.</i></span><span lang="en">Choose your <i>next goal.</i></span><span lang="es">Elige tu <i>próximo objetivo.</i></span></h3></div>
+      <p><span lang="fr">Les envies que l'on garde en tête toute l'année. Chaque article s'obtient entièrement avec vos points, livré chez vous, sans payer un peso.</span><span lang="en">The things you keep wishing for all year. Each one is yours entirely with points, delivered home, without paying a peso.</span><span lang="es">Esos antojos que tienes en mente todo el año. Cada artículo se canjea completo con tus puntos, entregado en tu casa, sin pagar un peso.</span></p>
+    </div>
+    <div class="rwgrid" id="rwGrid"></div>
+  </div>
 </section>
+<div class="rwd" id="rwDlg" role="dialog" aria-modal="true" aria-labelledby="rwT" hidden><div class="in" id="rwIn"></div></div>
 
 <section class="info" id="info">
   <div class="w igrid">
@@ -996,6 +1051,77 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     fr: { pts: n => n.toLocaleString("fr-FR") + (n === 1 ? " point" : " points"), win: (n) => "Avec cette commande, vous gagnez ~" + n + " points Encárgalo.", nofee: (k) => "Encárgalo Club : cette commande est sans frais de service (il vous en reste " + k + " ce mois-ci).", out: "Créez votre compte gratuit et gagnez des points dès votre première commande.", create: "Créer mon compte", login: "J'ai déjà un compte", your: "Vos points", worth: n => "Ils valent " + fmt(n) + " sur votre prochaine commande.", member: "Membre d'Encárgalo Club", left: k => k + (k === 1 ? " commande" : " commandes") + " sans frais de service ce mois-ci · livraison offerte à Saint-Domingue quand vous payez avec vos points.", until: d => "Club résilié : vos avantages restent actifs jusqu'au " + d + ".", free: "Compte gratuit · 1 point par tranche de RD$10", join: "Rejoindre le Club · RD$500/mois", cancel: "Résilier mon abonnement", sure: "Vous êtes sûr ? Touchez encore pour résilier", hist: "Mouvements", k: { earn: "Commande", redeem: "Utilisés sur", refund: "Rendus", reverse: "Annulés", expire: "Expirés", adjust: "Cadeau Encárgalo" }, ok: "Bienvenue au Club ! Vos 4 prochaines commandes du mois sont sans frais de service.", pend: "PayPal confirme votre abonnement. Cette section se met à jour dans quelques secondes.", cxl: "Abonnement annulé avant paiement. Vous pouvez rejoindre le Club quand vous voulez.", err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", off: "L'abonnement sera disponible très bientôt.", how: "Utilisez vos points depuis la page de votre commande, au moment de payer." },
     en: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " point" : " points"), win: (n) => "This order earns you ~" + n + " Encárgalo points.", nofee: (k) => "Encárgalo Club: this order has no service fee (" + k + " left this month).", out: "Create your free account and earn points from your very first order.", create: "Create my account", login: "I have an account", your: "Your points", worth: n => "Worth " + fmt(n) + " on your next order.", member: "Encárgalo Club member", left: k => k + (k === 1 ? " order" : " orders") + " with no service fee left this month · free delivery in Santo Domingo when you pay with points.", until: d => "Club cancelled: you keep your benefits until " + d + ".", free: "Free account · 1 point for every RD$10", join: "Join the Club · RD$500/month", cancel: "Cancel my membership", sure: "Sure? Tap again to cancel", hist: "Activity", k: { earn: "Order", redeem: "Used on", refund: "Returned", reverse: "Reversed", expire: "Expired", adjust: "Encárgalo gift" }, ok: "Welcome to the Club! Your next 4 orders this month have no service fee.", pend: "PayPal is confirming your subscription. This section updates in a few seconds.", cxl: "Subscription cancelled before payment. You can join whenever you like.", err: "That did not work. Try again or message us on WhatsApp.", off: "Subscriptions open very soon.", how: "Use your points from your order page, when you pay." }
   };
+  const RT = {
+    es: { cat: { clasico: "Un clásico", belleza: "Belleza", tech: "Tecnología", el: "Para él", hogar: "Día a día", moda: "Moda" }, pts: n => n.toLocaleString("en-US") + " puntos", sub: "Entregado en Santo Domingo", subC: "Club: entrega incluida", miss: n => "Te faltan " + n.toLocaleString("en-US") + " puntos", go: "Canjear ahora", see: "Ganar puntos", next: "Tu próximo objetivo", reached: "¡Ya puedes canjearlo!", dlgT: "Canjear con tus puntos", dlgP: c => "Se descuentan " + c.toLocaleString("en-US") + " puntos de tu saldo. Lo compramos y te lo entregamos, sin pagar nada más.", del: "Entrega", home: "A domicilio en Santo Domingo", prov: "Resto del país", pick: "Retiro en Bella Vista", name: "Nombre y apellido", wa: "WhatsApp", addr: "Dirección de entrega (ciudad, sector, calle, referencia)", ok: "Confirmar el canje", back: "Volver", done: "¡Canje confirmado!", doneP: n => "Tu pedido " + n + " está pagado con tus puntos. Te avisamos en cada etapa.", track: "Seguir mi pedido", short: "Te faltan puntos para este canje.", err: "No se pudo. Intenta de nuevo o escríbenos por WhatsApp.", need: { name: "Escribe tu nombre y apellido.", whatsapp: "Escribe tu número de WhatsApp.", address: "Indica tu dirección de entrega (o elige retiro)." }, member: "Miembro" , since: "Encárgalo Club" },
+    fr: { cat: { clasico: "Un classique", belleza: "Beauté", tech: "Tech", el: "Pour lui", hogar: "Au quotidien", moda: "Mode" }, pts: n => n.toLocaleString("fr-FR") + " points", sub: "Livré à Saint-Domingue", subC: "Club : livraison incluse", miss: n => "Il vous manque " + n.toLocaleString("fr-FR") + " points", go: "L'obtenir maintenant", see: "Gagner des points", next: "Votre prochain objectif", reached: "Vous pouvez l'obtenir !", dlgT: "Échanger avec vos points", dlgP: c => c.toLocaleString("fr-FR") + " points seront déduits de votre solde. Nous l'achetons et vous le livrons, sans rien payer de plus.", del: "Livraison", home: "À domicile à Saint-Domingue", prov: "Reste du pays", pick: "Retrait à Bella Vista", name: "Nom et prénom", wa: "WhatsApp", addr: "Adresse de livraison (ville, secteur, rue, repère)", ok: "Confirmer l'échange", back: "Retour", done: "Échange confirmé !", doneP: n => "Votre commande " + n + " est payée avec vos points. Nous vous prévenons à chaque étape.", track: "Suivre ma commande", short: "Il vous manque des points pour cet échange.", err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", need: { name: "Indiquez votre nom et prénom.", whatsapp: "Indiquez votre numéro WhatsApp.", address: "Indiquez votre adresse de livraison (ou choisissez le retrait)." }, member: "Membre", since: "Encárgalo Club" },
+    en: { cat: { clasico: "A classic", belleza: "Beauty", tech: "Tech", el: "For him", hogar: "Everyday", moda: "Fashion" }, pts: n => n.toLocaleString("en-US") + " points", sub: "Delivered in Santo Domingo", subC: "Club: delivery included", miss: n => n.toLocaleString("en-US") + " points to go", go: "Redeem now", see: "Earn points", next: "Your next goal", reached: "You can redeem it!", dlgT: "Redeem with your points", dlgP: c => c.toLocaleString("en-US") + " points come off your balance. We buy it and deliver it, with nothing more to pay.", del: "Delivery", home: "To your door in Santo Domingo", prov: "Rest of the country", pick: "Pickup in Bella Vista", name: "Full name", wa: "WhatsApp", addr: "Delivery address (city, sector, street, landmark)", ok: "Confirm redemption", back: "Back", done: "Redemption confirmed!", doneP: n => "Your order " + n + " is paid with your points. We keep you posted at every step.", track: "Track my order", short: "You need more points for this reward.", err: "That did not work. Try again or message us on WhatsApp.", need: { name: "Enter your full name.", whatsapp: "Enter your WhatsApp number.", address: "Enter your delivery address (or choose pickup)." }, member: "Member", since: "Encárgalo Club" }
+  };
+  /* Prix en points d'une récompense : livraison à Santo Domingo incluse pour les membres du Club */
+  const rwCost = (r, d) => { const club = d && d.club && d.club.active; return club ? r.cost - 250 : r.cost; };
+  function renderRewards() {
+    const g = $("rwGrid"); if (!g) return;
+    const k = RT[L], d = CLUBD; g.textContent = "";
+    const list = (d && d.rewards) || []; const bal = d && d.user ? d.points || 0 : null;
+    list.forEach(r => {
+      const cost = rwCost(r, d), ok = bal !== null && bal >= cost;
+      const c = el("article", "rw" + (ok ? " ok" : ""));
+      const ph = el("div", "ph"), im = el("img"); im.src = r.img; im.alt = r.n[L]; im.loading = "lazy"; ph.append(im);
+      const bd = el("div", "bd");
+      bd.append(el("p", "caps", k.cat[r.cat] || ""), el("h4", "nm", r.n[L]), el("p", "cost", k.pts(cost)), el("p", "sub", d && d.club && d.club.active ? k.subC : k.sub));
+      if (bal !== null) {
+        const bar = el("div", "pbar"), i = el("i"); i.style.width = Math.min(100, Math.round(bal / cost * 100)) + "%"; bar.append(i); bd.append(bar);
+        if (!ok) bd.append(el("p", "sub", k.miss(cost - bal)));
+      }
+      const b = el("button", "rbtn" + (ok ? " go" : ""), ok ? k.go : bal === null ? KT[L].create : k.see); b.type = "button";
+      b.addEventListener("click", () => {
+        if (bal === null) { if (window.KS) window.KS.open("register"); return; }
+        if (!ok) { $("busca").scrollIntoView({ behavior: "smooth" }); return; }
+        openRedeem(r);
+      });
+      bd.append(b); c.append(ph, bd); g.append(c);
+    });
+  }
+  let rwDel = "home", rwDone = null;
+  function openRedeem(r) { rwDone = null; rwDel = "home"; drawRedeem(r); $("rwDlg").hidden = false; document.documentElement.style.overflow = "hidden"; }
+  function closeRedeem() { $("rwDlg").hidden = true; document.documentElement.style.overflow = ""; }
+  function drawRedeem(r) {
+    const k = RT[L], d = CLUBD, box = $("rwIn"); box.textContent = "";
+    if (rwDone) {
+      box.append(el("p", "caps", k.done)); const h = el("h3", null, rwDone.number); box.append(h, el("p", null, k.doneP(rwDone.number)));
+      const a = el("a", "btn", k.track); a.href = rwDone.url; box.append(a);
+      const x = el("button", "btn o", k.back); x.type = "button"; x.addEventListener("click", closeRedeem); box.append(x); return;
+    }
+    const club = d && d.club && d.club.active;
+    const costOf = m => m === "pickup" ? r.costPickup : m === "province" ? r.costProvince : (club ? r.cost - 250 : r.cost);
+    box.append(el("p", "caps", k.dlgT), el("h3", null, r.n[L]), el("p", null, k.dlgP(costOf(rwDel))));
+    const f = el("div"), dl = el("div", "f"); dl.append(el("span", "lbl", k.del)); const op = el("div", "opts");
+    [["home", k.home], ["province", k.prov], ["pickup", k.pick]].forEach(([v, t]) => { const lab = el("label"), i = el("input"); i.type = "radio"; i.name = "rwdel"; i.value = v; i.checked = rwDel === v; i.addEventListener("change", () => { keepR(); rwDel = v; drawRedeem(r); }); lab.append(i, document.createTextNode(" " + t + " · " + costOf(v).toLocaleString("en-US") + " pts")); op.append(lab); });
+    dl.append(op); f.append(dl);
+    const fld = (id, label, type, val, ac) => { const w = el("div", "f"), l = el("label", null, label), i = el("input"); i.id = id; i.type = type; i.value = val || ""; i.autocomplete = ac; i.maxLength = 300; l.htmlFor = id; w.append(l, i); return w; };
+    f.append(fld("rwN", k.name, "text", rk.n || (d.user && d.user.name), "name"), fld("rwW", k.wa, "tel", rk.w || (d.user && d.user.phone), "tel"));
+    if (rwDel !== "pickup") f.append(fld("rwA", k.addr, "text", rk.a, "street-address"));
+    const er = el("p", "err"); er.id = "rwE"; er.setAttribute("aria-live", "polite"); f.append(er);
+    const go = el("button", "btn", k.ok + " · " + costOf(rwDel).toLocaleString("en-US") + " pts"); go.type = "button";
+    go.addEventListener("click", async () => {
+      keepR(); er.textContent = "";
+      const miss = [];
+      if ((rk.n || "").replace(/[^A-Za-zÀ-ÿ]/g, "").length < 2) miss.push("name");
+      if ((rk.w || "").replace(/\D/g, "").length < 7) miss.push("whatsapp");
+      if (rwDel !== "pickup" && (rk.a || "").trim().length < 5) miss.push("address");
+      if (miss.length) { er.textContent = k.need[miss[0]]; return; }
+      go.disabled = true; go.style.opacity = ".5";
+      const res = await cartApi("club/redeem", { id: r.id, lang: L, name: rk.n, whatsapp: rk.w, delivery: rwDel, address: rk.a || "" }).catch(() => ({}));
+      go.disabled = false; go.style.opacity = "";
+      if (res.ok) { rwDone = res; drawRedeem(r); loadClub(); return; }
+      er.textContent = res.error === "not_enough" ? k.short : (res.fields && k.need[res.fields[0]]) || k.err;
+    });
+    const x = el("button", "btn o", k.back); x.type = "button"; x.addEventListener("click", closeRedeem);
+    f.append(go, x); box.append(f);
+  }
+  const rk = {};
+  function keepR() { const g = id => { const e = $(id); return e ? e.value : undefined; }; const n = g("rwN"), w = g("rwW"), a = g("rwA"); if (n !== undefined) rk.n = n; if (w !== undefined) rk.w = w; if (a !== undefined) rk.a = a; }
+  $("rwDlg").addEventListener("click", e => { if (e.target === $("rwDlg")) closeRedeem(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("rwDlg").hidden) closeRedeem(); });
   let CLUBD = null, clubFlash = "", clubSure = false, clubTries = 0;
   try { clubFlash = new URLSearchParams(location.search).get("club") || ""; } catch (e) {}
   async function loadClub() {
@@ -1006,7 +1132,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   }
   function renderClub() {
     const box = $("clubBox"); if (!box) return;
-    const k = KT[L], d = CLUBD; box.textContent = "";
+    const k = KT[L], d = CLUBD; box.textContent = ""; renderRewards();
     const fm = { ok: k.ok, pendiente: k.pend, cancelado: k.cxl }[clubFlash];
     if (fm) box.append(el("p", "pflash", fm));
     if (!d || !d.user) {
@@ -1015,7 +1141,19 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const a2 = el("button", "btn o", k.login); a2.type = "button"; a2.addEventListener("click", () => window.KS && window.KS.open("login"));
       box.append(a1, a2); return;
     }
+    const c0 = d.club || {};
+    if (c0.active) {
+      const mc = el("div", "mcard"); mc.append(el("p", "mk", "ENCÁRGALO CLUB"), el("p", "mn", d.user.name || d.user.email), el("p", "ms", RT[L].member + (c0.since ? " · " + new Date(c0.since).getFullYear() : "")));
+      box.append(mc);
+    }
     box.append(el("p", "caps", k.your), el("p", "pbal", k.pts(d.points || 0)));
+    { const rs = (d.rewards || []).map(r => ({ r, c: rwCost(r, d) })), nx = rs.find(x => x.c > (d.points || 0)) || rs[rs.length - 1];
+      if (nx) {
+        const gl = el("div", "goal"), top = el("div", "gl"), reached = (d.points || 0) >= nx.c;
+        top.append(el("span", null, RT[L].next + " · " + nx.r.n[L]), el("span", null, reached ? RT[L].reached : RT[L].miss(nx.c - (d.points || 0))));
+        const bar = el("div", "pbar"), i = el("i"); i.style.width = "0%"; bar.append(i); gl.append(top, bar); box.append(gl);
+        requestAnimationFrame(() => setTimeout(() => { i.style.width = Math.min(100, Math.round((d.points || 0) / nx.c * 100)) + "%"; }, 60));
+      } }
     if (d.points > 0) box.append(el("p", "pst", k.worth(d.points) + " " + k.how));
     const c = d.club || {};
     const dd = c.paid_until ? new Date(c.paid_until).toLocaleDateString(L === "en" ? "en-US" : L === "fr" ? "fr-FR" : "es-DO", { day: "numeric", month: "long" }) : "";
