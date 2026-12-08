@@ -1183,6 +1183,17 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     setTimeout(function () { goTo(id, true); }, wasOpen ? 60 : 0);
   });
   if (location.hash.length > 1) { var hid = location.hash.slice(1); setTimeout(function () { goTo(hid, false); }, 300); }
+  /* Arrivée depuis un lien extérieur (e-mail, WhatsApp…) : ouvrir directement sur la carte des tarifs */
+  else if (!/kapicua\.company|pages\.dev/.test(document.referrer || "")) {
+    var toPrix = function () {
+      var c = document.querySelector("#tarifs .prices > *"); if (!c) return;
+      var hh = $("#hd").getBoundingClientRect().height, top = 0, el = c;
+      while (el) { top += el.offsetTop; el = el.offsetParent; }
+      window.scrollTo({ top: Math.max(0, top - hh - 20), behavior: "auto" });
+    };
+    setTimeout(toPrix, 300);
+    window.addEventListener("load", function () { setTimeout(toPrix, 50); });
+  }
   var lsel = $("#lsel"), lb = $("#lcurB");
   function lpop(o) { lsel.classList.toggle("open", o); lb.setAttribute("aria-expanded", o); }
   lb.onclick = function (e) { e.stopPropagation(); lpop(!lsel.classList.contains("open")); };
