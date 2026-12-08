@@ -963,13 +963,13 @@ SITES.append(dict(
                          "Choose the currencies, add the amount you need in the notes and pick a collection time: we'll confirm the rate, and you pay at the counter.")),
 ))
 
-# ───────── Gabarit « maison » (08/12/2026) : pilotes haut de gamme, 4 langues, même esprit que Change Caraïbes ─────────
+# ───────── Gabarit « atelier » (08/12/2026, DA Encárgalo / Kapicua ; « maison » reste disponible) : pilotes haut de gamme, 4 langues, même esprit que Change Caraïbes ─────────
 # Seules les infos publiées (annuaire de l'île, fiches Assistant Rabe) ou confirmées par le commerce sont affirmées ;
 # le reste (tarifs, horaires précis) passe par « sur réservation » / « sur devis ». Questions envoyées le 07-08/12.
 
 def _maison(slug, name, title, meta, fav_, maison, services, tel_e164, tel_display, tel_intl, email, tels=None):
     return dict(
-        slug=slug, gabarit="maison", name=name, title=title, meta_desc=meta, favicon=fav_, maison=maison,
+        slug=slug, gabarit="atelier", name=name, title=title, meta_desc=meta, favicon=fav_, maison=maison,
         tel_e164=tel_e164, tel_display=tel_display, tel_intl=tel_intl, email=email, tels=tels or [(tel_e164, tel_display)],
         theme_color=maison["palette"]["nuit"],
         hours=[("Disponibilités", "Availability", "Sur réservation", "By reservation")],
@@ -1006,7 +1006,7 @@ SITES.append(_maison(
     fav("C", "#141210", "#C9A24E"),
     dict(
         palette=dict(nuit="#141210", nuit2="#2B2419", fonce="#0B0A08", ivoire="#F7F3EC", sable="#EEE7DA", **{"or": "#C9A24E"}, or2="#E6CB8A", encre="#1A1612"),
-        marque="Chef Carte d'Or", marque_long="Chef Carte d'Or Villa St Barth", sous="Chef privé · Saint-Barthélemy", mono="CO",
+        accent="#8A6A35", marque="Chef Carte d'Or", marque_long="Chef Carte d'Or Villa St Barth", sous="Chef privé · Saint-Barthélemy", mono="CO",
         adr_courte="Saint-Jean · Saint-Barthélemy", adresse="Saint-Jean<br>B.P. 457 · 97133 Gustavia, Saint-Barthélemy",
         statut=("Sur réservation", "By reservation", "Con reserva", "Mediante reserva"),
         sur_demande=("Le chef intervient sur réservation, selon vos dates de séjour. Appelez, écrivez sur WhatsApp ou envoyez votre demande ci-dessus.",
@@ -1020,8 +1020,8 @@ SITES.append(_maison(
                "Patrice, chef privado instalado en Saint-Jean, cocina y sirve sus comidas en su villa, para una cena o toda su estancia.",
                "Patrice, chef privado instalado em Saint-Jean, cozinha e serve as suas refeições na sua villa, para um jantar ou toda a estadia."),
         cta=("Réserver le chef", "Book the chef", "Reservar al chef", "Reservar o chef"),
-        bande=[("Villa", ("Cuisiné & servi chez vous", "Cooked & served at your villa", "Cocinado y servido en su villa", "Cozinhado e servido na sua villa")),
-               ("Sur mesure", ("Un menu composé avec vous", "A menu made with you", "Un menú hecho con usted", "Um menu feito consigo")),
+        bande=[(("Villa", "Villa", "Villa", "Villa"), ("Cuisiné & servi chez vous", "Cooked & served at your villa", "Cocinado y servido en su villa", "Cozinhado e servido na sua villa")),
+               (("Sur mesure", "Made to measure", "A medida", "À medida"), ("Un menu composé avec vous", "A menu made with you", "Un menú hecho con usted", "Um menu feito consigo")),
                ("Saint-Jean", ("Basé à Saint-Barth", "Based in St Barts", "Con base en San Bartolomé", "Baseado em São Bartolomeu"))],
         maison_eyebrow=("Le chef", "The chef", "El chef", "O chef"),
         maison_h2=("Un chef <em>privé</em> à Saint-Barth", "A <em>private</em> chef in St Barts", "Un chef <em>privado</em> en San Bartolomé", "Um chef <em>privado</em> em São Bartolomeu"),
@@ -1080,7 +1080,7 @@ SITES.append(_maison(
     fav("V", "#0E2A2E", "#C9A57A"),
     dict(
         palette={"nuit": "#0E2A2E", "nuit2": "#17434A", "fonce": "#081B1E", "ivoire": "#F5F1EA", "sable": "#ECE5D9", "or": "#C9A57A", "or2": "#E2CBA8", "encre": "#122326"},
-        marque="Villa Management", marque_long="Villa Management Services", sous="Gestion de villas · Saint-Barthélemy", mono="VM",
+        accent="#2F5D5A", marque="Villa Management", marque_long="Villa Management Services", sous="Gestion de villas · Saint-Barth", mono="VM",
         adr_courte="Gustavia · Saint-Barthélemy", adresse="B.P. 89<br>97133 Gustavia, Saint-Barthélemy",
         statut=("Sur rendez-vous", "By appointment", "Con cita previa", "Por marcação"),
         sur_demande=("Pour parler de votre villa, appelez le 06 90 31 81 81, écrivez sur WhatsApp ou envoyez votre demande ci-dessus.",
@@ -1095,7 +1095,7 @@ SITES.append(_maison(
                "A Villa Management Services gere a sua villa em São Bartolomeu, esteja na ilha ou do outro lado do mundo."),
         cta=("Parler de ma villa", "Talk about my villa", "Hablar de mi villa", "Falar da minha villa"),
         bande=[("Gustavia", ("Basé à Saint-Barth", "Based in St Barts", "Con base en San Bartolomé", "Baseado em São Bartolomeu")),
-               ("Propriétaires", ("Un contact sur place", "A contact on site", "Un contacto en el lugar", "Um contacto no local")),
+               (("Propriétaires", "Owners", "Propietarios", "Proprietários"), ("Un contact sur place", "A contact on site", "Un contacto en el lugar", "Um contacto no local")),
                ("06 90 31 81 81", ("Téléphone & WhatsApp", "Phone & WhatsApp", "Teléfono y WhatsApp", "Telefone e WhatsApp"))],
         maison_eyebrow=("La maison", "The company", "La empresa", "A empresa"),
         maison_h2=("Quelqu'un sur <em>l'île</em>, pour votre villa", "Someone on <em>the island</em> for your villa", "Alguien en <em>la isla</em> para su villa", "Alguém na <em>ilha</em> para a sua villa"),
@@ -1154,7 +1154,7 @@ SITES.append(_maison(
     fav("B", "#1F3B57", "#E8A87C"),
     dict(
         palette={"nuit": "#1F3B57", "nuit2": "#2E5A80", "fonce": "#152A40", "ivoire": "#FBF7F2", "sable": "#F3EAE0", "or": "#E8A87C", "or2": "#F5CBA7", "encre": "#1B2A3A"},
-        marque="Saint-Barth Baby-Sitting", marque_long="Saint-Barth Baby-Sitting", sous="Garde d'enfants · Saint-Barthélemy", mono="SB",
+        accent="#B4683F", marque="Baby-Sitting", marque_long="Saint-Barth Baby-Sitting", sous="Saint-Barth · Garde d'enfants", mono="SB",
         adr_courte="Lorient · Saint-Barthélemy", adresse="Lorient<br>97133 Saint-Barthélemy",
         statut=("Sur réservation", "By reservation", "Con reserva", "Mediante reserva"),
         sur_demande=("Sur réservation, selon vos dates. Appelez, écrivez sur WhatsApp ou envoyez votre demande ci-dessus.",
@@ -1169,7 +1169,7 @@ SITES.append(_maison(
                "A Anne, instalada em Lorient, cuida dos seus filhos em São Bartolomeu, para que aproveite a ilha com toda a tranquilidade."),
         cta=("Réserver une garde", "Book a sitter", "Reservar canguro", "Reservar babysitter"),
         bande=[("Lorient", ("Basée à Saint-Barth", "Based in St Barts", "Con base en San Bartolomé", "Baseada em São Bartolomeu")),
-               ("Villa ou hôtel", ("Là où vous séjournez", "Wherever you stay", "Donde se aloje", "Onde estiver alojado")),
+               (("Villa ou hôtel", "Villa or hotel", "Villa u hotel", "Villa ou hotel"), ("Là où vous séjournez", "Wherever you stay", "Donde se aloje", "Onde estiver alojado")),
                ("06 90 41 41 31", ("Téléphone & WhatsApp", "Phone & WhatsApp", "Teléfono y WhatsApp", "Telefone e WhatsApp"))],
         maison_eyebrow=("Anne", "Anne", "Anne", "Anne"),
         maison_h2=("Vos enfants, <em>en de bonnes mains</em>", "Your children, <em>in good hands</em>", "Sus hijos, <em>en buenas manos</em>", "Os seus filhos, <em>em boas mãos</em>"),
