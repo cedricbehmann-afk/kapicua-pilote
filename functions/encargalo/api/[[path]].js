@@ -233,9 +233,9 @@ function cartQuote(items, del) {
 const touchCart = (db, uid) => db.prepare(`INSERT INTO enc_cart_state (user_id, updated_at, reminders, token) VALUES (?, ?, 0, ?)
   ON CONFLICT(user_id) DO UPDATE SET updated_at = excluded.updated_at, reminders = 0, reminded_at = NULL`).bind(uid, now(), hex(crypto.getRandomValues(new Uint8Array(16)))).run();
 const CART_MAIL = {
-  es: { sub: "Tu carrito está listo · Encárgalo", hi: (n) => "Hola" + (n ? " " + n : "") + ",", body: (k, t) => "Tu carrito tiene " + k + (k > 1 ? " artículos" : " artículo") + ", por " + t + " entregado en Santo Domingo (total estimado, te confirmamos el precio final antes de cualquier pago).", ask: "¿Hacemos el pedido o quieres agregar algo más?", order: "Hacer mi pedido", more: "Agregar más artículos", stop: "No quiero más recordatorios", sign: "Encárgalo · Santo Domingo" },
-  fr: { sub: "Votre panier est prêt · Encárgalo", hi: (n) => "Bonjour" + (n ? " " + n : "") + ",", body: (k, t) => "Votre panier contient " + k + (k > 1 ? " articles" : " article") + ", pour " + t + " livré à Saint-Domingue (total estimé, nous confirmons le prix final avant tout paiement).", ask: "On passe la commande, ou vous ajoutez autre chose ?", order: "Passer ma commande", more: "Ajouter des articles", stop: "Ne plus recevoir de rappels", sign: "Encárgalo · Saint-Domingue" },
-  en: { sub: "Your cart is ready · Encárgalo", hi: (n) => "Hi" + (n ? " " + n : "") + ",", body: (k, t) => "Your cart has " + k + (k > 1 ? " items" : " item") + ", for " + t + " delivered in Santo Domingo (estimated total, we confirm the final price before any payment).", ask: "Shall we place the order, or would you like to add something else?", order: "Place my order", more: "Add more items", stop: "Stop these reminders", sign: "Encárgalo · Santo Domingo" },
+  es: { sub: "Tu carrito está listo · Encárgalo", hi: (n) => "Hola" + (n ? " " + n : "") + ",", body: (k, t) => "Tu carrito tiene " + k + (k > 1 ? " artículos" : " artículo") + ", por " + t + " entregado en toda la República Dominicana (total estimado, te confirmamos el precio final antes de cualquier pago).", ask: "¿Hacemos el pedido o quieres agregar algo más?", order: "Hacer mi pedido", more: "Agregar más artículos", stop: "No quiero más recordatorios", sign: "Encárgalo · República Dominicana" },
+  fr: { sub: "Votre panier est prêt · Encárgalo", hi: (n) => "Bonjour" + (n ? " " + n : "") + ",", body: (k, t) => "Votre panier contient " + k + (k > 1 ? " articles" : " article") + ", pour " + t + " livré partout en République dominicaine (total estimé, nous confirmons le prix final avant tout paiement).", ask: "On passe la commande, ou vous ajoutez autre chose ?", order: "Passer ma commande", more: "Ajouter des articles", stop: "Ne plus recevoir de rappels", sign: "Encárgalo · Saint-Domingue" },
+  en: { sub: "Your cart is ready · Encárgalo", hi: (n) => "Hi" + (n ? " " + n : "") + ",", body: (k, t) => "Your cart has " + k + (k > 1 ? " items" : " item") + ", for " + t + " delivered anywhere in the Dominican Republic (estimated total, we confirm the final price before any payment).", ask: "Shall we place the order, or would you like to add something else?", order: "Place my order", more: "Add more items", stop: "Stop these reminders", sign: "Encárgalo · República Dominicana" },
 };
 async function remindCart(env, db, origin, st) {
   const items = await cartItems(db, st.user_id);
@@ -280,9 +280,9 @@ async function isAdmin(db, req) {
 
 // ---------- Textes clients (e-mails) ----------
 const ST = {
-  es: { received: "Recibido", paid: "Pagado", purchased: "Comprado", miami: "En Miami", santo_domingo: "En Santo Domingo", ready: "Listo", delivered: "Entregado", cancelled: "Cancelado" },
-  fr: { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "À Saint-Domingue", ready: "Prête", delivered: "Livrée", cancelled: "Annulée" },
-  en: { received: "Received", paid: "Paid", purchased: "Purchased", miami: "In Miami", santo_domingo: "In Santo Domingo", ready: "Ready", delivered: "Delivered", cancelled: "Cancelled" },
+  es: { received: "Recibido", paid: "Pagado", purchased: "Comprado", miami: "En Miami", santo_domingo: "En RD", ready: "Listo", delivered: "Entregado", cancelled: "Cancelado" },
+  fr: { received: "Reçue", paid: "Payée", purchased: "Achetée", miami: "À Miami", santo_domingo: "En RD", ready: "Prête", delivered: "Livrée", cancelled: "Annulée" },
+  en: { received: "Received", paid: "Paid", purchased: "Purchased", miami: "In Miami", santo_domingo: "In the DR", ready: "Ready", delivered: "Delivered", cancelled: "Cancelled" },
 };
 const MAIL = {
   es: {
@@ -291,8 +291,8 @@ const MAIL = {
     confirmed: (o) => ["Precio confirmado: " + rd(o.total) + " · " + o.number, "Tu precio está confirmado: " + rd(o.total) + ", todo incluido.", "Puedes pagar por transferencia en RD o con PayPal desde tu página de pedido."],
     paid: (o) => ["Pago recibido · " + o.number, "Recibimos tu pago de " + rd(o.total) + ". Ahora compramos tu artículo."],
     purchased: (o) => ["Compramos tu artículo · " + o.number, "Tu artículo ya fue comprado en la tienda. Te avisamos cuando llegue a Miami."],
-    miami: (o) => ["Tu pedido llegó a Miami · " + o.number, "Tu pedido llegó a nuestro casillero en Miami y sale hacia Santo Domingo."],
-    santo_domingo: (o) => ["Tu pedido está en Santo Domingo · " + o.number, "Tu pedido llegó a Santo Domingo. Te avisamos en cuanto esté listo."],
+    miami: (o) => ["Tu pedido llegó a Miami · " + o.number, "Tu pedido llegó a nuestro casillero en Miami y sale hacia República Dominicana."],
+    santo_domingo: (o) => ["Tu pedido está en República Dominicana · " + o.number, "Tu pedido llegó a República Dominicana. Te avisamos en cuanto esté listo."],
     ready: (o) => o.delivery === "pickup" ? ["Tu pedido está listo para retirar · " + o.number, "Tu pedido está listo para retirar. Te escribimos por WhatsApp para coordinar el retiro."] : ["Tu pedido sale a entrega · " + o.number, "Tu pedido está listo y sale hacia tu dirección. Te escribimos por WhatsApp para coordinar la entrega."],
     delivered: (o) => ["Pedido entregado · " + o.number, "Tu pedido fue entregado. ¡Gracias por comprar con Encárgalo!"],
     cancelled: (o) => ["Pedido cancelado · " + o.number, "Tu pedido " + o.number + " fue cancelado. Si ya pagaste, te devolvemos el importe completo."],
@@ -304,8 +304,8 @@ const MAIL = {
     confirmed: (o) => ["Prix confirmé : " + rd(o.total) + " · " + o.number, "Votre prix est confirmé : " + rd(o.total) + ", tout compris.", "Vous pouvez payer par virement en République dominicaine ou par PayPal depuis la page de votre commande."],
     paid: (o) => ["Paiement reçu · " + o.number, "Nous avons reçu votre paiement de " + rd(o.total) + ". Nous achetons maintenant votre article."],
     purchased: (o) => ["Article acheté · " + o.number, "Votre article est acheté. Nous vous prévenons dès son arrivée à Miami."],
-    miami: (o) => ["Votre commande est à Miami · " + o.number, "Votre commande est arrivée à notre casier de Miami et part vers Saint-Domingue."],
-    santo_domingo: (o) => ["Votre commande est à Saint-Domingue · " + o.number, "Votre commande est arrivée à Saint-Domingue. Nous vous prévenons dès qu'elle est prête."],
+    miami: (o) => ["Votre commande est à Miami · " + o.number, "Votre commande est arrivée à notre casier de Miami et part vers la République dominicaine."],
+    santo_domingo: (o) => ["Votre commande est en République dominicaine · " + o.number, "Votre commande est arrivée en République dominicaine. Nous vous prévenons dès qu'elle est prête."],
     ready: (o) => o.delivery === "pickup" ? ["Votre commande est prête à retirer · " + o.number, "Votre commande est prête à être retirée. Nous vous écrivons sur WhatsApp pour convenir du retrait."] : ["Votre commande part en livraison · " + o.number, "Votre commande est prête et part vers votre adresse. Nous vous écrivons sur WhatsApp pour convenir de la livraison."],
     delivered: (o) => ["Commande livrée · " + o.number, "Votre commande est livrée. Merci d'avoir commandé avec Encárgalo !"],
     cancelled: (o) => ["Commande annulée · " + o.number, "Votre commande " + o.number + " est annulée. Si vous avez déjà payé, nous vous remboursons intégralement."],
@@ -317,8 +317,8 @@ const MAIL = {
     confirmed: (o) => ["Price confirmed: " + rd(o.total) + " · " + o.number, "Your price is confirmed: " + rd(o.total) + ", all included.", "You can pay by bank transfer in the Dominican Republic or with PayPal from your order page."],
     paid: (o) => ["Payment received · " + o.number, "We received your payment of " + rd(o.total) + ". We are now buying your item."],
     purchased: (o) => ["Item purchased · " + o.number, "Your item has been purchased. We will let you know when it reaches Miami."],
-    miami: (o) => ["Your order is in Miami · " + o.number, "Your order reached our Miami locker and is leaving for Santo Domingo."],
-    santo_domingo: (o) => ["Your order is in Santo Domingo · " + o.number, "Your order arrived in Santo Domingo. We will tell you as soon as it is ready."],
+    miami: (o) => ["Your order is in Miami · " + o.number, "Your order reached our Miami locker and is leaving for the Dominican Republic."],
+    santo_domingo: (o) => ["Your order is in the Dominican Republic · " + o.number, "Your order arrived in the Dominican Republic. We will tell you as soon as it is ready."],
     ready: (o) => o.delivery === "pickup" ? ["Your order is ready for pickup · " + o.number, "Your order is ready for pickup. We will message you on WhatsApp to arrange it."] : ["Your order is out for delivery · " + o.number, "Your order is ready and heading to your address. We will message you on WhatsApp to arrange delivery."],
     delivered: (o) => ["Order delivered · " + o.number, "Your order has been delivered. Thank you for shopping with Encárgalo!"],
     cancelled: (o) => ["Order cancelled · " + o.number, "Your order " + o.number + " has been cancelled. If you already paid, we refund the full amount."],
