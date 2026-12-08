@@ -65,6 +65,9 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .link:hover{opacity:.7}
 .intro{padding:140px 0 120px;text-align:center}
 .intro h2{font-size:clamp(30px,3.6vw,48px);line-height:1.2;max-width:22em;margin:22px auto 0}
+.engage{list-style:none;padding:0;margin:56px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+.engage li{border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:15px;line-height:1.55}
+.engage b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px;font-size:16px}
 .cotiza{background:var(--ivory);padding:120px 0}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:120px;align-items:start}
 .cgrid h2{font-size:clamp(40px,4.6vw,64px);line-height:1.04;margin:20px 0 26px}
@@ -325,8 +328,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 
 <section class="intro">
   <div class="w">
-    <p class="caps" data-rv>Encárgalo</p>
-    <h2 data-mask style="--d:.15s"><span lang="fr">Nous achetons pour vous dans les boutiques des États-Unis et vous livrons partout en République dominicaine, à un prix unique en pesos.</span><span lang="en">We shop for you in United States stores and deliver anywhere in the Dominican Republic, at one single price in pesos.</span><span lang="es">Compramos por ti en las tiendas de Estados Unidos y te lo entregamos en toda la República Dominicana, a un solo precio en pesos.</span></h2>
+    <p class="caps" data-rv><span lang="fr">Notre engagement</span><span lang="en">Our commitment</span><span lang="es">Nuestro compromiso</span></p>
+    <h2 data-mask style="--d:.15s"><span lang="fr">Vous choisissez, on s'occupe de tout : on achète aux États-Unis, on l'apporte et on vous le livre partout en République dominicaine.</span><span lang="en">You choose, we handle everything: we buy in the United States, bring it in and deliver it anywhere in the Dominican Republic.</span><span lang="es">Tú eliges, nosotros nos encargamos de todo: compramos en Estados Unidos, lo traemos y te lo entregamos en cualquier parte de la República Dominicana.</span></h2>
+    <ul class="engage"><li data-rv style="--d:0.25s"><b><span lang="fr">Un seul prix en pesos.</span><span lang="en">One single price in pesos.</span><span lang="es">Un solo precio en pesos.</span></b><span lang="fr">Envoi, service et livraison compris, sans surprise à la douane.</span><span lang="en">Shipping, service and delivery included, no surprises at customs.</span><span lang="es">Envío, servicio y entrega incluidos, sin sorpresas en aduana.</span></li><li data-rv style="--d:0.37s"><b><span lang="fr">Tout confirmé avant de payer.</span><span lang="en">Everything confirmed before you pay.</span><span lang="es">Te confirmamos todo antes de pagar.</span></b><span lang="fr">Le prix final, avant tout paiement.</span><span lang="en">The final price, before any charge.</span><span lang="es">El precio final, antes de cualquier cobro.</span></li><li data-rv style="--d:0.49s"><b><span lang="fr">Suivi jusqu'à votre porte.</span><span lang="en">Tracked to your door.</span><span lang="es">Seguimos tu pedido hasta tu puerta.</span></b><span lang="fr">Chaque étape sur votre page « Ma commande ».</span><span lang="en">Every step on your “My order” page.</span><span lang="es">Cada etapa en tu página «Mi pedido».</span></li></ul>
   </div>
 </section>
 
