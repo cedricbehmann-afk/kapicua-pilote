@@ -21,12 +21,14 @@ const CFG = { rate: 62.5, usTax: 0.07, courierRDPerLb: 215, feePct: 0.10, feeHig
 // Codes promo : remise en % sur la ligne de frais (envoi + service + livraison), jamais sur l'article. Même liste dans public/encargalo/index.html.
 const PROMOS = { ANITA05: 0.05 };
 // Puntos Encárgalo (façon Amex) : on gagne des points sur la ligne de frais réellement payée (envoi + service + livraison, jamais l'article),
-// 0,1 point par peso pour un compte, 0,2 pour un membre du Club. 1 point = RD$1 à l'échange :
+// 0,1 point par peso (compte ou membre du Club). 1 point = RD$1 à l'échange :
 //  - commande dont tous les articles sont au catalogue (packs, « Nuestra selección ») : les points peuvent payer tout le total ;
 //  - autre commande : les points ne paient que la ligne de frais.
-// Les points expirent après 12 mois sans activité (ni gain ni échange). Le Club : abonnement PayPal mensuel (carte ou compte PayPal).
-const PTS = { earn: 0.1, earnClub: 0.2, idleDays: 365 };
-const CLUB = { usd: "8.00", rd: 500, name: "Encárgalo Club" };
+// Les points expirent après 12 mois sans activité (ni gain ni échange).
+// Le Club : abonnement PayPal mensuel (carte ou compte PayPal) → 4 commandes par mois sans frais de service Encárgalo
+// (l'envoi à la livre reste payé), et livraison à Santo Domingo offerte quand la commande est payée avec des points.
+const PTS = { earn: 0.1, earnClub: 0.1, idleDays: 365 };
+const CLUB = { usd: "8.00", rd: 500, name: "Encárgalo Club", freeOrders: 4 };
 const promoCode = (v) => { const k = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); return PROMOS[k] ? k : ""; };
 const promoNote = (k) => (k ? "Código " + k + " · −" + Math.round(PROMOS[k] * 100) + " % en los gastos" : "");
 const delMode = (v) => (v === "pickup" || v === "province" ? v : "home");
@@ -60,12 +62,13 @@ const rd = (v) => "RD$" + Math.round(v).toLocaleString("en-US");
 
 /* Total déjà « propre » (entier finissant par 0 ou 5 : 2500, 2005) gardé tel quel ; sinon (2448, 2487,36) centaine inférieure */
   const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
-  function quote(price, qty, lb, del, off = 0) {
+  function quote(price, qty, lb, del, off = 0, noFee = false) {
   const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
   const goods = sub * (1 + CFG.usTax) * CFG.rate, courier = lbs * CFG.courierRDPerLb;
+  // noFee : commande d'un membre du Club (4 par mois), sans frais de service Encárgalo
   // off : code promo, −x % sur la ligne de frais affichée (envoi + service + livraison), puis même règle d'arrondi :
   // la remise reste visible même quand l'arrondi aurait absorbé une remise appliquée avant (au profit du client)
-  const fee0 = serviceFee(goods), base = roundTotal(goods + courier + fee0 + del);
+  const fee0 = noFee ? 0 : serviceFee(goods), base = roundTotal(goods + courier + fee0 + del);
   const total = off ? roundTotal(base - (base - Math.round(goods)) * off) : base;
   // Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes tombent juste sur le total
   return { sub, lbs, goods: Math.round(goods), courier: Math.round(courier), fee: total - Math.round(goods) - Math.round(courier) - del, del, total, over: sub > CFG.deMinimis };
@@ -107,7 +110,8 @@ async function ensure(db) {
   if (!cols.some((x) => x.name === "token")) await db.prepare("ALTER TABLE enc_requests ADD COLUMN token TEXT NOT NULL DEFAULT ''").run().catch(() => null);
   // Puntos : commande rattachée à un compte client, points utilisés / gagnés, commande 100 % catalogue (payable en points)
   const oc = ((await db.prepare("PRAGMA table_info(enc_orders)").all()).results || []).map((x) => x.name);
-  for (const [k, def] of [["user_id", "TEXT NOT NULL DEFAULT ''"], ["points_used", "INTEGER NOT NULL DEFAULT 0"], ["points_earned", "INTEGER NOT NULL DEFAULT 0"], ["catalog", "INTEGER NOT NULL DEFAULT 0"]])
+  for (const [k, def] of [["user_id", "TEXT NOT NULL DEFAULT ''"], ["points_used", "INTEGER NOT NULL DEFAULT 0"], ["points_earned", "INTEGER NOT NULL DEFAULT 0"], ["catalog", "INTEGER NOT NULL DEFAULT 0"],
+    ["club_free", "INTEGER NOT NULL DEFAULT 0"], ["del_waived", "INTEGER NOT NULL DEFAULT 0"]])
     if (!oc.includes(k)) await db.prepare("ALTER TABLE enc_orders ADD COLUMN " + k + " " + def).run().catch(() => null);
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS enc_points (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, at TEXT NOT NULL, delta INTEGER NOT NULL,
@@ -231,7 +235,7 @@ async function autoConfirm(db, row) {
   await event(db, row.number, "confirmed", rd(row.total) + " · auto (prix catalogue)");
   return { ...row, confirmed_at: at };
 }
-async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q, userId = "", catalog = false }) {
+async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price, qty, lb, delivery, address, q, userId = "", catalog = false, clubFree = false }) {
   const akey = hex(crypto.getRandomValues(new Uint8Array(12)));
   const t = now();
   const hist = JSON.stringify([{ s: "received", at: t, by: "client" }]);
@@ -239,10 +243,10 @@ async function insertOrder(db, { lang, name, whatsapp, email, link, notes, price
   for (let i = 0; i < 3 && !row; i++) {
     try {
       row = await db.prepare(`INSERT INTO enc_orders (seq, number, akey, lang, name, whatsapp, email, link, notes, price, qty, lb, lbs, delivery, address,
-        goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at, user_id, catalog)
-        SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
+        goods_rd, courier_rd, fee_rd, delivery_rd, total, estimate, over, status, history, created_at, updated_at, user_id, catalog, club_free)
+        SELECT n, 'EN-' || n, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'received', ?, ?, ?, ?, ?, ? FROM (SELECT COALESCE(MAX(seq), 1000) + 1 AS n FROM enc_orders)
         RETURNING *`).bind(akey, lang, name, whatsapp, email, link, notes, price, qty, lb, q.lbs, delivery, address,
-        q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t, userId || "", catalog ? 1 : 0).first();
+        q.goods, q.courier, q.fee, q.del, q.total, q.total, q.over ? 1 : 0, hist, t, t, userId || "", catalog ? 1 : 0, clubFree ? 1 : 0).first();
     } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
   }
   return row;
@@ -259,10 +263,10 @@ async function customer(db, req) {
   return db.prepare("SELECT id, email, name, phone, lang FROM users WHERE id = ? AND site = 'encargalo'").bind(s.user_id).first();
 }
 const cartItems = async (db, uid) => (await db.prepare("SELECT id, title, store, link, img, notes, price, qty, lb FROM enc_cart WHERE user_id = ? ORDER BY id").bind(uid).all()).results || [];
-function cartQuote(items, del, off = 0) {
+function cartQuote(items, del, off = 0, noFee = false) {
   const price = Math.round(items.reduce((a, x) => a + x.price * x.qty, 0) * 100) / 100;
   const lb = Math.round(items.reduce((a, x) => a + x.lb * x.qty, 0) * 10) / 10;
-  return { price, lb, q: quote(price, 1, Math.max(0.1, lb), del, off) };
+  return { price, lb, q: quote(price, 1, Math.max(0.1, lb), del, off, noFee) };
 }
 // Chaque modification du chariot relance le compteur : un rappel 24 h après la dernière modification, un second 3 jours plus tard.
 const touchCart = (db, uid) => db.prepare(`INSERT INTO enc_cart_state (user_id, updated_at, reminders, token) VALUES (?, ?, 0, ?)
@@ -320,6 +324,13 @@ const addPoints = (db, uid, delta, kind, number = "", detail = "") =>
   db.prepare("INSERT INTO enc_points (user_id, at, delta, kind, number, detail) VALUES (?, ?, ?, ?, ?, ?)").bind(uid, now(), Math.round(delta), kind, number, String(detail).slice(0, 200)).run();
 // Club actif : abonnement PayPal actif, ou résilié mais encore payé jusqu'à la prochaine échéance
 const clubActive = (m) => !!m && (m.status === "ACTIVE" || (m.status === "CANCELLED" && !!m.paid_until && m.paid_until > now()));
+// Commandes sans frais de service restantes ce mois-ci (mois civil, heure de Saint-Domingue) pour un membre actif
+const sdMonthStart = () => { const t = new Date(Date.now() - 4 * 3600e3); return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1) + 4 * 3600e3).toISOString(); };
+async function clubFreeLeft(env, db, uid) {
+  if (!uid || !clubActive(await clubOf(env, db, uid))) return 0;
+  const r = await db.prepare("SELECT COUNT(*) AS n FROM enc_orders WHERE user_id = ? AND club_free = 1 AND status != 'cancelled' AND created_at >= ?").bind(uid, sdMonthStart()).first();
+  return Math.max(0, CLUB.freeOrders - (Number(r && r.n) || 0));
+}
 const isoOrNull = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? new Date(t).toISOString() : null; };
 async function syncSub(db, sub) {
   const uid = String((sub && sub.custom_id) || "");
@@ -353,10 +364,10 @@ async function clubPlan(env, db, token) {
   const key = "club_plan_" + CLUB.usd;
   const r = await db.prepare("SELECT v FROM enc_settings WHERE k = ?").bind(key).first();
   if (r && r.v) return r.v;
-  const prod = await pp(env, token, "/v1/catalogs/products", "POST", { name: CLUB.name, description: "Membresía mensual Encárgalo: puntos dobles en cada pedido", type: "SERVICE" }, { "PayPal-Request-Id": "enc-club-product" });
+  const prod = await pp(env, token, "/v1/catalogs/products", "POST", { name: CLUB.name, description: "Membresía mensual Encárgalo: 4 pedidos al mes sin cargo de servicio", type: "SERVICE" }, { "PayPal-Request-Id": "enc-club-product" });
   if (!prod.ok || !prod.data || !prod.data.id) throw new Error("paypal_product " + prod.status);
   const plan = await pp(env, token, "/v1/billing/plans", "POST", {
-    product_id: prod.data.id, name: CLUB.name + " · mensual", description: "Puntos dobles en Encárgalo (RD$" + CLUB.rd + " al mes)", status: "ACTIVE",
+    product_id: prod.data.id, name: CLUB.name + " · mensual", description: "4 pedidos al mes sin cargo de servicio (RD$" + CLUB.rd + " al mes)", status: "ACTIVE",
     billing_cycles: [{ frequency: { interval_unit: "MONTH", interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0, pricing_scheme: { fixed_price: { value: CLUB.usd, currency_code: "USD" } } }],
     payment_preferences: { auto_bill_outstanding: true, payment_failure_threshold: 2 },
   }, { "PayPal-Request-Id": "enc-club-plan-" + CLUB.usd });
@@ -366,7 +377,9 @@ async function clubPlan(env, db, token) {
 }
 // Ligne de frais payée en argent (les points servent d'abord à la ligne de frais, puis à l'article pour une commande catalogue)
 const feePaid = (o) => Math.max(0, Number(o.total) - Number(o.goods_rd));
-const pointsCap = (o) => (o.catalog ? Number(o.total) : feePaid(o));
+const pointsCap = (o, waive = 0) => Math.max(0, (o.catalog ? Number(o.total) : feePaid(o)) - waive);
+// Livraison à Santo Domingo offerte à un membre du Club quand il paie avec ses points
+const delWaiver = (o, club) => (club && o.delivery === "home" ? Number(o.delivery_rd) || 0 : 0);
 async function earnPoints(env, db, o) {
   if (!o.user_id || Number(o.points_earned) > 0) return 0;
   const club = clubActive(await clubOf(env, db, o.user_id));
@@ -383,7 +396,7 @@ async function unwindPoints(db, o) {
   if (!o.user_id) return;
   const earned = Number(o.points_earned) || 0, used = Number(o.points_used) || 0;
   if (!earned && !used) return;
-  const r = await db.prepare("UPDATE enc_orders SET points_earned = 0, points_used = 0, total = total + ? WHERE number = ? AND points_earned = ? AND points_used = ?").bind(used, o.number, earned, used).run();
+  const r = await db.prepare("UPDATE enc_orders SET points_earned = 0, points_used = 0, del_waived = 0, total = total + ? WHERE number = ? AND points_earned = ? AND points_used = ?").bind(used + (Number(o.del_waived) || 0), o.number, earned, used).run();
   if (!r.meta || r.meta.changes !== 1) return;
   if (earned) await addPoints(db, o.user_id, -earned, "reverse", o.number, "pedido cancelado");
   if (used) await addPoints(db, o.user_id, used, "refund", o.number, "pedido cancelado");
@@ -404,7 +417,8 @@ async function pointsView(env, db, o, u) {
   if (!(await ownOrder(db, o, u))) return null;
   const balance = await pointsOf(db, u.id);
   const club = clubActive(await clubOf(env, db, u.id));
-  return { balance, used: Number(o.points_used) || 0, cap: pointsCap(o), catalog: !!o.catalog, earned: Number(o.points_earned) || 0,
+  const waive = Number(o.points_used) ? 0 : delWaiver(o, club);
+  return { balance, used: Number(o.points_used) || 0, cap: pointsCap(o, waive), waive, catalog: !!o.catalog, earned: Number(o.points_earned) || 0,
     earn: Math.floor(feePaid(o) * (club ? PTS.earnClub : PTS.earn)), club };
 }
 
@@ -605,7 +619,7 @@ function publicView(o, env, bank = null) {
     number: o.number, status: o.status, steps: STEPS, history: hist, created_at: o.created_at, lang: o.lang,
     name: String(o.name).split(/\s+/)[0], link: o.link, notes: o.notes, price: o.price, qty: o.qty, lbs: o.lbs, delivery: o.delivery,
     address: o.address, lines: { goods: o.goods_rd, courier: o.courier_rd, fee: o.fee_rd, delivery: o.delivery_rd }, estimate: o.estimate, total: o.total, over: !!o.over,
-    adjusted: confirmed && o.total + (Number(o.points_used) || 0) !== o.estimate, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
+    adjusted: confirmed && o.total + (Number(o.points_used) || 0) + (Number(o.del_waived) || 0) !== o.estimate, club_free: !!o.club_free, del_waived: Number(o.del_waived) || 0, confirmed, payable, client_msg: o.client_msg, paid_method: o.pay_method, paid_at: o.paid_at,
     pay: payable ? {
       paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), usd: (Math.ceil((o.total / CFG.rate) * (1 + fee) * 100) / 100).toFixed(2),
       bank, receipt: o.receipt_at ? "pending" : null,
@@ -767,10 +781,11 @@ export async function onRequest(ctx) {
       if (delivery !== "pickup" && address.length < 5) errs.push("address");
       if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
       if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
-      const q = quote(price, qty, lb, delFee(delivery), promo ? PROMOS[promo] : 0);
       const auto = knownPrice([{ link, price, lb }]);
       const me = await customer(db, req).catch(() => null);
-      let row = await insertOrder(db, { lang, name, whatsapp, email: email || (me ? String(me.email).toLowerCase() : ""), link, notes, price, qty, lb, delivery, address, q, userId: me ? me.id : "", catalog: auto });
+      const clubFree = me ? (await clubFreeLeft(env, db, me.id)) > 0 : false;
+      const q = quote(price, qty, lb, delFee(delivery), promo ? PROMOS[promo] : 0, clubFree);
+      let row = await insertOrder(db, { lang, name, whatsapp, email: email || (me ? String(me.email).toLowerCase() : ""), link, notes: [notes, clubFree ? "Club · sin cargo de servicio" : ""].filter(Boolean).join(" · "), price, qty, lb, delivery, address, q, userId: me ? me.id : "", catalog: auto, clubFree });
       if (!row) return fail("server_busy", 503);
       await event(db, row.number, "created", rd(row.total) + " · " + name + (promo ? " · code " + promo : ""));
       if (auto) row = await autoConfirm(db, row);
@@ -794,7 +809,7 @@ export async function onRequest(ctx) {
         if (!u) return json({ ok: true, user: null, items: [] });
         const items = await cartItems(db, u.id);
         const club = clubActive(await clubOf(env, db, u.id).catch(() => null));
-        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "", points: await pointsOf(db, u.id), club }, items });
+        return json({ ok: true, user: { name: u.name || "", email: u.email, phone: u.phone || "", points: await pointsOf(db, u.id), club, clubLeft: club ? await clubFreeLeft(env, db, u.id) : 0 }, items });
       }
       if (!u) return fail("login_required", 401);
       const b = method === "POST" ? await body(req) : null; if (!b) return fail("bad_request");
@@ -839,11 +854,12 @@ export async function onRequest(ctx) {
         if (errs.length) return json({ ok: false, error: "invalid", fields: errs }, 400);
         if (await limited(db, "enc-order:" + ip, 12, 3600)) return fail("too_many", 429);
         const promo = promoCode(b.promo);
-        const { price, lb, q } = cartQuote(items, delFee(delivery), promo ? PROMOS[promo] : 0);
+        const clubFree = (await clubFreeLeft(env, db, u.id)) > 0;
+        const { price, lb, q } = cartQuote(items, delFee(delivery), promo ? PROMOS[promo] : 0, clubFree);
         const shop = (x) => x.link || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(x.title);
-        const notes = ((promo ? promoNote(promo) + "\n" : "") + "Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
+        const notes = ((promo ? promoNote(promo) + "\n" : "") + (clubFree ? "Club · sin cargo de servicio\n" : "") + "Chariot (" + items.length + " articles) :\n" + items.map((x) => x.qty + " × " + x.title + (x.store ? " (" + x.store + ")" : "") + " · US$" + x.price + (x.notes ? " · " + x.notes : "") + " · " + shop(x)).join("\n")).slice(0, 3000);
         const auto = knownPrice(items);
-        let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q, userId: u.id, catalog: auto });
+        let row = await insertOrder(db, { lang, name, whatsapp, email: u.email, link: shop(items[0]), notes, price, qty: 1, lb: Math.max(0.1, lb), delivery, address, q, userId: u.id, catalog: auto, clubFree });
         if (!row) return fail("server_busy", 503);
         await db.batch([db.prepare("DELETE FROM enc_cart WHERE user_id = ?").bind(u.id), db.prepare("DELETE FROM enc_cart_state WHERE user_id = ?").bind(u.id)]);
         if (!u.phone) await db.prepare("UPDATE users SET phone = ? WHERE id = ?").bind(whatsapp, u.id).run().catch(() => null);
@@ -877,7 +893,7 @@ export async function onRequest(ctx) {
         const points = await pointsOf(db, u.id); // avant l'historique : une expiration y apparaît tout de suite
         const hist =(await db.prepare("SELECT at, delta, kind, number, detail FROM enc_points WHERE user_id = ? ORDER BY id DESC LIMIT 30").bind(u.id).all()).results || [];
         return json({ ok: true, user: { name: u.name || "", email: u.email }, points, history: hist, price: CLUB, rates: PTS,
-          club: { active: clubActive(m), status: m ? m.status : "", paid_until: m ? m.paid_until : null, since: m ? m.since : null }, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET) });
+          club: { active: clubActive(m), status: m ? m.status : "", paid_until: m ? m.paid_until : null, since: m ? m.since : null, free_left: clubActive(m) ? await clubFreeLeft(env, db, u.id) : 0 }, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET) });
       }
       if (path === "club/subscribe" && method === "POST") {
         if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET) return fail("paypal_off", 503);
@@ -947,17 +963,19 @@ export async function onRequest(ctx) {
         if (await limited(db, "enc-pts:" + o.number, 30, 86400)) return fail("too_many", 429);
         const used = Number(o.points_used) || 0;
         if (b.use && !used) {
-          const take = Math.min(await pointsOf(db, u.id), pointsCap(o));
+          const waive = delWaiver(o, clubActive(await clubOf(env, db, u.id)));
+          const take = Math.min(await pointsOf(db, u.id), pointsCap(o, waive));
           if (take <= 0) return fail("no_points", 409);
-          const r = await db.prepare("UPDATE enc_orders SET points_used = ?, total = total - ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = 0 AND status = 'received'").bind(take, take, now(), o.number).run();
+          const r = await db.prepare("UPDATE enc_orders SET points_used = ?, del_waived = ?, total = total - ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = 0 AND status = 'received'").bind(take, waive, take + waive, now(), o.number).run();
           if (r.meta && r.meta.changes === 1) {
             await addPoints(db, u.id, -take, "redeem", o.number);
-            await event(db, o.number, "points", "−" + take + " points utilisés (" + rd(take) + ")");
+            await event(db, o.number, "points", "−" + take + " points utilisés (" + rd(take) + ")" + (waive ? " + livraison offerte Club (" + rd(waive) + ")" : ""));
             // Tout payé en points (commande catalogue) : la commande passe en « payée »
-            if (o.total - take <= 0) await setStatus(c, { ...(await getOrder(db, o.number)) }, "paid", { paid_at: now(), pay_method: "puntos" }, "client");
+            if (o.total - take - waive <= 0) await setStatus(c, { ...(await getOrder(db, o.number)) }, "paid", { paid_at: now(), pay_method: "puntos" }, "client");
           }
         } else if (!b.use && used) {
-          const r = await db.prepare("UPDATE enc_orders SET points_used = 0, total = total + ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = ? AND status = 'received'").bind(used, now(), o.number, used).run();
+          const back = used + (Number(o.del_waived) || 0);
+          const r = await db.prepare("UPDATE enc_orders SET points_used = 0, del_waived = 0, total = total + ?, pay_ref = '', pay_usd = '', updated_at = ? WHERE number = ? AND points_used = ? AND status = 'received'").bind(back, now(), o.number, used).run();
           if (r.meta && r.meta.changes === 1) {
             await addPoints(db, u.id, used, "refund", o.number, "retirados del pedido");
             await event(db, o.number, "points", "+" + used + " points rendus (retirés de la commande)");
@@ -1207,12 +1225,13 @@ export async function onRequest(ctx) {
         const a = b.action;
         if (a === "confirm") {
           if (o.status !== "received") return fail("bad_state", 409);
-          const total = b.total == null || b.total === "" ? o.total : Math.round(Number(b.total));
+          // Sans nouveau prix : on repart du prix avant points et livraison offerte (les points sont rendus juste après)
+          const total = b.total == null || b.total === "" ? o.total + (Number(o.points_used) || 0) + (Number(o.del_waived) || 0) : Math.round(Number(b.total));
           if (!(total > 0) || total > 10000000) return fail("bad_total");
           const msg = b.client_msg !== undefined ? str(b.client_msg, 600) : o.client_msg;
           // Points déjà appliqués : rendus au client (il les réapplique sur le nouveau prix)
           if (Number(o.points_used) > 0 && o.user_id) { await addPoints(db, o.user_id, Number(o.points_used), "refund", o.number, "nuevo precio confirmado"); await event(db, o.number, "points", "+" + o.points_used + " points rendus (prix reconfirmé)"); }
-          await db.prepare("UPDATE enc_orders SET total = ?, client_msg = ?, confirmed_at = ?, pay_ref = '', pay_usd = '', points_used = 0, updated_at = ? WHERE number = ?").bind(total, msg, now(), now(), o.number).run();
+          await db.prepare("UPDATE enc_orders SET total = ?, client_msg = ?, confirmed_at = ?, pay_ref = '', pay_usd = '', points_used = 0, del_waived = 0, updated_at = ? WHERE number = ?").bind(total, msg, now(), now(), o.number).run();
           await event(db, o.number, "confirmed", rd(total));
           const fresh = { ...o, total, client_msg: msg, confirmed_at: now() };
           const job = mailClient(env, db, fresh, "confirmed", url.origin);

@@ -176,7 +176,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     box.textContent = ""; box.hidden = false;
     const act = r.members.filter((m) => m.active).length;
     box.append(el("p", "caps", "Puntos Encárgalo et Club · " + act + " membre(s) actif(s) × RD$" + r.price.rd + "/mois (US$" + r.price.usd + ") · " + Number(r.liability).toLocaleString("en-US") + " points en circulation (= RD$ dus en remises)"));
-    box.append(el("p", "small", "Gain : " + r.rates.earn + " point par peso de frais payés (compte), " + r.rates.earnClub + " (Club). 1 point = RD$1. Expiration après 12 mois sans activité."));
+    box.append(el("p", "small", "Gain : " + r.rates.earn + " point par peso de frais payés (comptes et Club). 1 point = RD$1. Expiration après 12 mois sans activité. Club : " + r.price.freeOrders + " commandes par mois sans frais de service (l'envoi à la livre reste payé) et livraison à Santo Domingo offerte quand il paie avec ses points."));
     if (!r.members.length) { box.append(el("p", null, "Aucun client avec des points pour l'instant.")); return; }
     r.members.slice(0, 60).forEach((m) => {
       const w = el("div"); w.style.cssText = "border-top:1px solid #ddd;padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between";
@@ -327,7 +327,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     add("Remise", o.delivery === "pickup" ? "Retrait" : (o.delivery === "province" ? "Livraison hors Santo Domingo (RD$500) · " : "Livraison · ") + o.address);
     s1.append(kv);
     const ln = el("div", "lines"); ln.style.marginTop = "12px";
-    [["Article + taxe boutique", o.goods_rd], ["Envoi " + o.lbs + " lb", o.courier_rd], ["Service", o.fee_rd], ["Livraison", o.delivery_rd], ["Estimation", o.estimate]].concat(o.points_used ? [["Points utilisés par le client", -o.points_used]] : []).concat([["Total " + (o.confirmed_at ? "confirmé" : "estimé") + (o.points_used ? " (à encaisser)" : ""), o.total]]).concat(o.points_earned ? [["Points gagnés", o.points_earned]] : []).forEach(([a, v]) => { const r = el("div"); r.append(el("span", null, a), el("span", null, fmt(v))); ln.append(r); });
+    [["Article + taxe boutique", o.goods_rd], ["Envoi " + o.lbs + " lb", o.courier_rd], [o.club_free ? "Service (Club : offert)" : "Service", o.fee_rd], ["Livraison", o.delivery_rd], ["Estimation", o.estimate]].concat(o.points_used ? [["Points utilisés par le client", -o.points_used]] : []).concat(o.del_waived ? [["Livraison offerte (Club, payé en points)", -o.del_waived]] : []).concat([["Total " + (o.confirmed_at ? "confirmé" : "estimé") + (o.points_used ? " (à encaisser)" : ""), o.total]]).concat(o.points_earned ? [["Points gagnés", o.points_earned]] : []).forEach(([a, v]) => { const r = el("div"); r.append(el("span", null, a), el("span", null, fmt(v))); ln.append(r); });
     s1.append(ln);
     s1.append(el("div", "row"));
     s1.lastChild.append(btn("Copier le lien « Mi pedido »", "g", () => copy(pageUrl(o))));
@@ -344,7 +344,7 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
     const sa = el("div", "sec"); sa.append(el("h3", null, "Actions"));
     if (o.status === "received" && !o.confirmed_at) {
       sa.append(el("p", null, "Vérifiez l'article (lien, prix, poids, taxes si > 200 $), puis confirmez : le client reçoit un e-mail et peut payer (PayPal ou virement)."));
-      const tot = el("input"); tot.type = "number"; tot.min = "1"; tot.step = "50"; tot.value = o.total;
+      const tot = el("input"); tot.type = "number"; tot.min = "1"; tot.step = "50"; tot.value = o.total + (o.points_used || 0) + (o.del_waived || 0);
       const cm = el("textarea"); cm.value = o.client_msg || ""; cm.placeholder = "Optionnel : message visible par le client (ex. taxes de douane incluses)";
       sa.append(field("Total confirmé (RD$)", tot), field("Message au client", cm));
       sa.append(el("div", "row")); sa.lastChild.append(btn("Confirmer le prix et envoyer le lien de paiement", "p", () => act(o, { action: "confirm", total: tot.value, client_msg: cm.value }, "Prix confirmé, client prévenu")));

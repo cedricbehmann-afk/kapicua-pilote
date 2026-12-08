@@ -507,7 +507,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <div data-rv>
       <div class="tiers">
         <div class="tier"><p class="caps"><span lang="fr">Compte gratuit</span><span lang="en">Free account</span><span lang="es">Cuenta gratis</span></p><strong>1</strong><p><span lang="fr">point par tranche de RD$10 d'envoi et de service</span><span lang="en">point for every RD$10 of shipping and service</span><span lang="es">punto por cada RD$10 de envío y servicio</span></p></div>
-        <div class="tier gold"><p class="caps">Encárgalo Club</p><strong>2</strong><p><span lang="fr">points par tranche de RD$10 : le double, à chaque commande. RD$500 par mois (8 US$), par carte ou PayPal, résiliable à tout moment.</span><span lang="en">points for every RD$10: double, on every order. RD$500 a month (US$8), by card or PayPal, cancel anytime.</span><span lang="es">puntos por cada RD$10: el doble, en cada pedido. RD$500 al mes (US$8), con tarjeta o PayPal, cancelas cuando quieras.</span></p></div>
+        <div class="tier gold"><p class="caps">Encárgalo Club</p><strong>4</strong><p><span lang="fr">commandes par mois sans frais de service (l'envoi à la livre reste payé), livraison offerte à Saint-Domingue quand vous payez avec vos points, et vous gagnez toujours des points. RD$500 par mois (8 US$), par carte ou PayPal, résiliable à tout moment.</span><span lang="en">orders a month with no service fee (shipping by the pound still applies), free delivery in Santo Domingo when you pay with points, and you keep earning points. RD$500 a month (US$8), by card or PayPal, cancel anytime.</span><span lang="es">pedidos al mes sin cargo de servicio (el envío por libra se mantiene), entrega gratis en Santo Domingo cuando pagas con tus puntos, y sigues ganando puntos. RD$500 al mes (US$8), con tarjeta o PayPal, cancelas cuando quieras.</span></p></div>
       </div>
       <div class="pbox" id="clubBox" aria-live="polite"></div>
       <p class="small"><span lang="fr">Les points expirent après 12 mois sans activité et ne s'échangent pas contre de l'argent.</span><span lang="en">Points expire after 12 months without activity and cannot be exchanged for cash.</span><span lang="es">Los puntos vencen tras 12 meses sin actividad y no se cambian por dinero.</span></p>
@@ -595,11 +595,13 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     return !k || !!PROMO;
   }
   const roundTotal = (x) => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) && r % 5 === 0 ? r : Math.floor(r / 100) * 100; };
-  function quote(price, qty, lb, del, pct = 0) {
+  /* Membre du Club avec des commandes « sans frais de service » restantes ce mois-ci */
+  const clubNoFee = () => { try { return !!(CU && CU.club && CU.clubLeft > 0); } catch (e) { return false; } };
+  function quote(price, qty, lb, del, pct = 0, noFee = false) {
     const sub = price * qty, lbs = Math.max(1, Math.ceil(lb * qty));
     const goodsRD = sub * (1 + CFG.usTax) * CFG.rate, courierRD = lbs * CFG.courierRDPerLb;
     /* pct : code promo, −x % sur la ligne de frais affichée, puis même règle d'arrondi (comme le serveur) */
-    const fee0 = serviceFee(goodsRD), base = roundTotal(goodsRD + courierRD + fee0 + del);
+    const fee0 = noFee ? 0 : serviceFee(goodsRD), base = roundTotal(goodsRD + courierRD + fee0 + del);
     const total = pct ? roundTotal(base - (base - Math.round(goodsRD)) * pct) : base;
     /* Total arrondi à la centaine inférieure (au profit du client) ; l'écart est pris sur le service : les lignes affichées tombent juste sur le total */
     const fee = total - Math.round(goodsRD) - Math.round(courierRD) - del;
@@ -624,7 +626,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const t = T[L];
     const price = num($("price"), 0), qty = Math.min(20, Math.max(1, Math.round(num($("qty"), 1)))), lb = num($("lb"), 1);
     const del = parseInt(document.querySelector("input[name=del]:checked").value, 10);
-    const q = quote(price, qty, lb, del, off());
+    const q = quote(price, qty, lb, del, off(), clubNoFee());
     /* Envoi, service et livraison regroupés en une seule ligne de frais */
     const rows = [[t.r1, q.goodsRD], [q.del ? t.rf : t.rfp, q.courierRD + q.fee + q.del, (q.del ? t.rfs : t.rfps) + (PROMO ? " " + promoText() : "")]];
     const box = $("lines"); box.textContent = "";
@@ -862,14 +864,14 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   };
   let CU = null, CI = [], cartDel = 250, cartDone = null;
   const cartCount = () => CI.reduce((a, x) => a + x.qty, 0);
-  const cartQ = del => { const pr = CI.reduce((a, x) => a + x.price * x.qty, 0), lb = CI.reduce((a, x) => a + x.lb * x.qty, 0); return { pr: Math.round(pr * 100) / 100, lb: Math.round(lb * 10) / 10, q: quote(pr, 1, Math.max(0.1, lb), del, off()) }; };
+  const cartQ = del => { const pr = CI.reduce((a, x) => a + x.price * x.qty, 0), lb = CI.reduce((a, x) => a + x.lb * x.qty, 0); return { pr: Math.round(pr * 100) / 100, lb: Math.round(lb * 10) / 10, q: quote(pr, 1, Math.max(0.1, lb), del, off(), clubNoFee()) }; };
   async function cartApi(path, data) {
     const r = await fetch("/encargalo/api/" + path, data ? { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify(data) } : { credentials: "same-origin", cache: "no-store" });
     const d = await r.json().catch(() => ({})); d.status = r.status; return d;
   }
   async function loadCart() {
     try { const d = await cartApi("cart"); if (d.ok) { CU = d.user; CI = d.items || []; } } catch (e) {}
-    renderCartUI();
+    renderCartUI(); try { render(); } catch (e) {}
   }
   function pendingGet() { try { return JSON.parse(sessionStorage.getItem("enc-pend") || "null"); } catch (e) { return null; } }
   function pendingSet(v) { try { if (v) sessionStorage.setItem("enc-pend", JSON.stringify(v)); else sessionStorage.removeItem("enc-pend"); } catch (e) {} }
@@ -928,7 +930,8 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const cq = cartQ(cartDel);
     const tot = el("div", "ctot"); tot.append(el("span", "caps", c.tot), el("strong", null, fmt(cq.q.total))); box.append(tot);
     box.append(el("p", "small", c.sub(cq.pr.toFixed(2), cq.lb)));
-    { const pe = Math.floor(Math.max(0, cq.q.total - cq.q.goodsRD) * (CU && CU.club ? 0.2 : 0.1)); if (pe > 0) box.append(el("p", "small cpts", KT[L].win(pe, CU && CU.club))); }
+    if (clubNoFee()) box.append(el("p", "small cpts", KT[L].nofee(CU.clubLeft)));
+    { const pe = Math.floor(Math.max(0, cq.q.total - cq.q.goodsRD) * 0.1); if (pe > 0) box.append(el("p", "small cpts", KT[L].win(pe))); }
     if (PROMO) { const pm = el("p", "small", promoText()); pm.style.color = "var(--ink)"; box.append(pm); }
     if (cq.q.over) { const w = el("p", "small", c.over); w.style.color = "var(--ink)"; box.append(w); }
     const f = el("div"); f.style.marginTop = "22px";
@@ -989,9 +992,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 
   /* ---------- Puntos Encárgalo + Encárgalo Club (abonnement PayPal mensuel) ---------- */
   const KT = {
-    es: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " punto" : " puntos"), win: (n, cl) => "Con este pedido ganas ~" + n + " puntos Encárgalo" + (cl ? " (Club, puntos dobles)" : "") + ".", out: "Crea tu cuenta gratis y empieza a ganar puntos desde tu primer pedido.", create: "Crear mi cuenta", login: "Ya tengo cuenta", your: "Tus puntos", worth: n => "Valen " + fmt(n) + " en tu próximo pedido.", member: "Miembro de Encárgalo Club · puntos dobles", until: d => "Club cancelado: sigues con puntos dobles hasta el " + d + ".", free: "Cuenta gratis · 1 punto por cada RD$10", join: "Unirme al Club · RD$500/mes", cancel: "Cancelar mi membresía", sure: "¿Seguro? Toca de nuevo para cancelar", hist: "Movimientos", k: { earn: "Pedido", redeem: "Usados en", refund: "Devueltos", reverse: "Anulados", expire: "Vencidos", adjust: "Regalo Encárgalo" }, ok: "¡Bienvenido al Club! Desde ahora ganas puntos dobles en cada pedido.", pend: "PayPal está confirmando tu suscripción. Esta sección se actualiza en unos segundos.", cxl: "Suscripción cancelada antes de pagar. Puedes unirte cuando quieras.", err: "No se pudo. Intenta de nuevo o escríbenos por WhatsApp.", off: "La suscripción estará disponible muy pronto.", how: "Usa tus puntos desde la página de tu pedido, al momento de pagar." },
-    fr: { pts: n => n.toLocaleString("fr-FR") + (n === 1 ? " point" : " points"), win: (n, cl) => "Avec cette commande, vous gagnez ~" + n + " points Encárgalo" + (cl ? " (Club, points doublés)" : "") + ".", out: "Créez votre compte gratuit et gagnez des points dès votre première commande.", create: "Créer mon compte", login: "J'ai déjà un compte", your: "Vos points", worth: n => "Ils valent " + fmt(n) + " sur votre prochaine commande.", member: "Membre d'Encárgalo Club · points doublés", until: d => "Club résilié : vos points restent doublés jusqu'au " + d + ".", free: "Compte gratuit · 1 point par tranche de RD$10", join: "Rejoindre le Club · RD$500/mois", cancel: "Résilier mon abonnement", sure: "Vous êtes sûr ? Touchez encore pour résilier", hist: "Mouvements", k: { earn: "Commande", redeem: "Utilisés sur", refund: "Rendus", reverse: "Annulés", expire: "Expirés", adjust: "Cadeau Encárgalo" }, ok: "Bienvenue au Club ! Vous gagnez désormais des points doublés à chaque commande.", pend: "PayPal confirme votre abonnement. Cette section se met à jour dans quelques secondes.", cxl: "Abonnement annulé avant paiement. Vous pouvez rejoindre le Club quand vous voulez.", err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", off: "L'abonnement sera disponible très bientôt.", how: "Utilisez vos points depuis la page de votre commande, au moment de payer." },
-    en: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " point" : " points"), win: (n, cl) => "This order earns you ~" + n + " Encárgalo points" + (cl ? " (Club, double points)" : "") + ".", out: "Create your free account and earn points from your very first order.", create: "Create my account", login: "I have an account", your: "Your points", worth: n => "Worth " + fmt(n) + " on your next order.", member: "Encárgalo Club member · double points", until: d => "Club cancelled: you keep double points until " + d + ".", free: "Free account · 1 point for every RD$10", join: "Join the Club · RD$500/month", cancel: "Cancel my membership", sure: "Sure? Tap again to cancel", hist: "Activity", k: { earn: "Order", redeem: "Used on", refund: "Returned", reverse: "Reversed", expire: "Expired", adjust: "Encárgalo gift" }, ok: "Welcome to the Club! From now on you earn double points on every order.", pend: "PayPal is confirming your subscription. This section updates in a few seconds.", cxl: "Subscription cancelled before payment. You can join whenever you like.", err: "That did not work. Try again or message us on WhatsApp.", off: "Subscriptions open very soon.", how: "Use your points from your order page, when you pay." }
+    es: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " punto" : " puntos"), win: (n) => "Con este pedido ganas ~" + n + " puntos Encárgalo.", nofee: (k) => "Encárgalo Club: este pedido va sin cargo de servicio (te quedan " + k + " este mes).", out: "Crea tu cuenta gratis y empieza a ganar puntos desde tu primer pedido.", create: "Crear mi cuenta", login: "Ya tengo cuenta", your: "Tus puntos", worth: n => "Valen " + fmt(n) + " en tu próximo pedido.", member: "Miembro de Encárgalo Club", left: k => k + (k === 1 ? " pedido" : " pedidos") + " sin cargo de servicio este mes · entrega gratis en Santo Domingo cuando pagas con puntos.", until: d => "Club cancelado: sigues con tus ventajas hasta el " + d + ".", free: "Cuenta gratis · 1 punto por cada RD$10", join: "Unirme al Club · RD$500/mes", cancel: "Cancelar mi membresía", sure: "¿Seguro? Toca de nuevo para cancelar", hist: "Movimientos", k: { earn: "Pedido", redeem: "Usados en", refund: "Devueltos", reverse: "Anulados", expire: "Vencidos", adjust: "Regalo Encárgalo" }, ok: "¡Bienvenido al Club! Tus próximos 4 pedidos del mes van sin cargo de servicio.", pend: "PayPal está confirmando tu suscripción. Esta sección se actualiza en unos segundos.", cxl: "Suscripción cancelada antes de pagar. Puedes unirte cuando quieras.", err: "No se pudo. Intenta de nuevo o escríbenos por WhatsApp.", off: "La suscripción estará disponible muy pronto.", how: "Usa tus puntos desde la página de tu pedido, al momento de pagar." },
+    fr: { pts: n => n.toLocaleString("fr-FR") + (n === 1 ? " point" : " points"), win: (n) => "Avec cette commande, vous gagnez ~" + n + " points Encárgalo.", nofee: (k) => "Encárgalo Club : cette commande est sans frais de service (il vous en reste " + k + " ce mois-ci).", out: "Créez votre compte gratuit et gagnez des points dès votre première commande.", create: "Créer mon compte", login: "J'ai déjà un compte", your: "Vos points", worth: n => "Ils valent " + fmt(n) + " sur votre prochaine commande.", member: "Membre d'Encárgalo Club", left: k => k + (k === 1 ? " commande" : " commandes") + " sans frais de service ce mois-ci · livraison offerte à Saint-Domingue quand vous payez avec vos points.", until: d => "Club résilié : vos avantages restent actifs jusqu'au " + d + ".", free: "Compte gratuit · 1 point par tranche de RD$10", join: "Rejoindre le Club · RD$500/mois", cancel: "Résilier mon abonnement", sure: "Vous êtes sûr ? Touchez encore pour résilier", hist: "Mouvements", k: { earn: "Commande", redeem: "Utilisés sur", refund: "Rendus", reverse: "Annulés", expire: "Expirés", adjust: "Cadeau Encárgalo" }, ok: "Bienvenue au Club ! Vos 4 prochaines commandes du mois sont sans frais de service.", pend: "PayPal confirme votre abonnement. Cette section se met à jour dans quelques secondes.", cxl: "Abonnement annulé avant paiement. Vous pouvez rejoindre le Club quand vous voulez.", err: "Échec. Réessayez ou écrivez-nous sur WhatsApp.", off: "L'abonnement sera disponible très bientôt.", how: "Utilisez vos points depuis la page de votre commande, au moment de payer." },
+    en: { pts: n => n.toLocaleString("en-US") + (n === 1 ? " point" : " points"), win: (n) => "This order earns you ~" + n + " Encárgalo points.", nofee: (k) => "Encárgalo Club: this order has no service fee (" + k + " left this month).", out: "Create your free account and earn points from your very first order.", create: "Create my account", login: "I have an account", your: "Your points", worth: n => "Worth " + fmt(n) + " on your next order.", member: "Encárgalo Club member", left: k => k + (k === 1 ? " order" : " orders") + " with no service fee left this month · free delivery in Santo Domingo when you pay with points.", until: d => "Club cancelled: you keep your benefits until " + d + ".", free: "Free account · 1 point for every RD$10", join: "Join the Club · RD$500/month", cancel: "Cancel my membership", sure: "Sure? Tap again to cancel", hist: "Activity", k: { earn: "Order", redeem: "Used on", refund: "Returned", reverse: "Reversed", expire: "Expired", adjust: "Encárgalo gift" }, ok: "Welcome to the Club! Your next 4 orders this month have no service fee.", pend: "PayPal is confirming your subscription. This section updates in a few seconds.", cxl: "Subscription cancelled before payment. You can join whenever you like.", err: "That did not work. Try again or message us on WhatsApp.", off: "Subscriptions open very soon.", how: "Use your points from your order page, when you pay." }
   };
   let CLUBD = null, clubFlash = "", clubSure = false, clubTries = 0;
   try { clubFlash = new URLSearchParams(location.search).get("club") || ""; } catch (e) {}
@@ -1017,6 +1020,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     const c = d.club || {};
     const dd = c.paid_until ? new Date(c.paid_until).toLocaleDateString(L === "en" ? "en-US" : L === "fr" ? "fr-FR" : "es-DO", { day: "numeric", month: "long" }) : "";
     box.append(el("p", "pst", c.active ? (c.status === "CANCELLED" ? k.until(dd) : k.member) : k.free));
+    if (c.active) box.append(el("p", "pst", k.left(c.free_left || 0)));
     if (!c.active) {
       const j = el("button", "btn", k.join); j.type = "button";
       j.addEventListener("click", async () => {
