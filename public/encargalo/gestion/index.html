@@ -86,8 +86,10 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
 <main><div class="w">
   <section class="login" id="login" hidden>
     <p class="caps">Encárgalo</p><h1>Tableau de bord</h1>
-    <form id="lf"><input type="password" id="pw" autocomplete="current-password" placeholder="Mot de passe administrateur" aria-label="Mot de passe administrateur"><button class="p" type="submit" style="width:100%;justify-content:center">Entrer</button><p class="err" id="lerr"></p></form>
-    <p style="color:var(--mute);font-size:13px">Le même mot de passe que l'administration Kapicua (/admin/).</p>
+    <form id="lf"><input type="password" id="pw" autocomplete="current-password" placeholder="Mot de passe de la gestion" aria-label="Mot de passe de la gestion"><button class="p" type="submit" style="width:100%;justify-content:center">Entrer</button><p class="err" id="lerr"></p></form>
+    <form id="rf" hidden><p style="color:var(--soft);font-size:14px">Choisissez le mot de passe de la gestion Encárgalo (10 caractères minimum).</p><input type="password" id="np1" autocomplete="new-password" placeholder="Nouveau mot de passe" aria-label="Nouveau mot de passe"><input type="password" id="np2" autocomplete="new-password" placeholder="Répéter le mot de passe" aria-label="Répéter le mot de passe"><button class="p" type="submit" style="width:100%;justify-content:center">Enregistrer et entrer</button><p class="err" id="rerr"></p></form>
+    <p style="font-size:13px"><button type="button" class="g" id="forgot" style="border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;color:var(--soft)">Mot de passe oublié ou première connexion</button></p>
+    <p style="color:var(--mute);font-size:13px" id="fmsg">Accès propre à Encárgalo, indépendant de l'administration Kapicua.</p>
   </section>
   <section id="app" hidden>
     <div class="alerts" id="alerts"></div>
@@ -215,23 +217,26 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
       });
       box.append(inp, sv); al.append(box);
     }
-    // Mot de passe d'administration (le même pour /admin/ et cette page)
+    // Accès à la gestion Encárgalo : mot de passe et adresse de récupération (indépendants de Kapicua)
     {
       const box = el("details", "alert set");
-      box.append(el("summary", null, "Mot de passe d'administration · changer"));
-      const mk = (ph, ac) => { const i = el("input"); i.type = "password"; i.placeholder = ph; i.autocomplete = ac; i.style.cssText = "margin-top:8px;width:100%"; return i; };
-      const cur = mk("Mot de passe actuel", "current-password"), n1 = mk("Nouveau mot de passe (10 caractères minimum)", "new-password"), n2 = mk("Répéter le nouveau mot de passe", "new-password");
-      const sv = el("button", "p", "Changer le mot de passe"); sv.type = "button"; sv.style.marginTop = "8px";
+      box.append(el("summary", null, "Accès à la gestion · mot de passe et e-mail de récupération"));
+      const mk = (ph, ty, ac) => { const i = el("input"); i.type = ty; i.placeholder = ph; i.autocomplete = ac; i.style.cssText = "margin-top:8px;width:100%"; return i; };
+      const mail = mk("E-mail de récupération (reçoit le lien « mot de passe oublié »)", "email", "email");
+      const n1 = mk("Nouveau mot de passe (laisser vide pour ne pas le changer)", "password", "new-password"), n2 = mk("Répéter le nouveau mot de passe", "password", "new-password");
+      const cur = mk("Mot de passe actuel (obligatoire pour valider)", "password", "current-password");
+      box.addEventListener("toggle", async () => { if (box.open && !mail.value) { const a = await api("/encargalo/api/admin/account"); if (a.ok) mail.value = a.email; } });
+      const sv = el("button", "p", "Enregistrer"); sv.type = "button"; sv.style.marginTop = "8px";
       sv.addEventListener("click", async () => {
-        if (n1.value.length < 10) return toast("10 caractères minimum");
+        if (n1.value && n1.value.length < 10) return toast("10 caractères minimum");
         if (n1.value !== n2.value) return toast("Les deux nouveaux mots de passe ne sont pas identiques");
         sv.disabled = true;
-        const r = await api("/compte/api/admin/password", { method: "POST", body: JSON.stringify({ current: cur.value, next: n1.value }) });
+        const r = await api("/encargalo/api/admin/account", { method: "POST", body: JSON.stringify({ current: cur.value, email: mail.value, next: n1.value }) });
         sv.disabled = false;
-        if (r.ok) { cur.value = n1.value = n2.value = ""; box.open = false; toast("Mot de passe changé (aussi pour /admin/)"); }
-        else toast(r.error === "bad_credentials" ? "Mot de passe actuel incorrect" : r.error === "too_many" ? "Trop d'essais, réessayez dans 15 minutes" : "Erreur (" + (r.error || r.status) + ")");
+        if (r.ok) { cur.value = n1.value = n2.value = ""; box.open = false; toast("Enregistré"); }
+        else toast(r.error === "bad_credentials" ? "Mot de passe actuel incorrect" : r.error === "bad_email" ? "Adresse e-mail invalide" : r.error === "too_many" ? "Trop d'essais, réessayez dans 15 minutes" : "Erreur (" + (r.error || r.status) + ")");
       });
-      box.append(cur, n1, n2, sv); al.append(box);
+      box.append(mail, n1, n2, cur, sv); al.append(box);
     }
     if (!s.mail) al.append(el("div", "alert bad", "Aucun service d'e-mail branché : les clients ne reçoivent pas les e-mails d'étape."));
     (D.problems || []).slice(0, 4).forEach((p) => al.append(el("div", "alert bad", dt(p.at) + " · " + p.number + " · " + p.kind + " · " + p.detail)));
@@ -369,12 +374,29 @@ pre{white-space:pre-wrap;background:var(--ivory);padding:12px;font:400 13px/1.5 
 
   $("lf").addEventListener("submit", async (e) => {
     e.preventDefault(); $("lerr").textContent = "";
-    const r = await api("/compte/api/admin/login", { method: "POST", body: JSON.stringify({ password: $("pw").value }) });
-    if (r.ok) { $("pw").value = ""; load(); } else $("lerr").textContent = r.status === 429 ? "Trop d'essais, patientez 15 minutes." : "Mot de passe incorrect.";
+    const r = await api("/encargalo/api/admin/login", { method: "POST", body: JSON.stringify({ password: $("pw").value }) });
+    if (r.ok) { $("pw").value = ""; load(); } else $("lerr").textContent = r.status === 429 ? "Trop d'essais, patientez 15 minutes." : r.error === "not_set" ? "Aucun mot de passe encore choisi : cliquez sur « Mot de passe oublié ou première connexion »." : "Mot de passe incorrect.";
   });
   $("refresh").addEventListener("click", load);
   $("cpMiami").addEventListener("click", () => copy(D.miami.lines.join("\n")));
-  $("logout").addEventListener("click", async () => { await api("/compte/api/logout", { method: "POST", body: JSON.stringify({ site: "admin" }) }); location.reload(); });
+  /* Mot de passe oublié : lien envoyé par e-mail à l'adresse de récupération (valable 30 min) */
+  $("forgot").addEventListener("click", async () => {
+    $("forgot").disabled = true;
+    const r = await api("/encargalo/api/admin/forgot", { method: "POST", body: "{}" });
+    $("forgot").disabled = false;
+    $("fmsg").textContent = r.ok ? "Lien envoyé à " + r.to + ". Ouvrez-le dans les 30 minutes pour choisir le mot de passe." : r.status === 429 ? "Trop de demandes, patientez 15 minutes." : "L'e-mail n'a pas pu partir (" + (r.error || r.status) + ").";
+  });
+  const resetTok = new URLSearchParams(location.search).get("reset");
+  if (resetTok) { $("lf").hidden = true; $("rf").hidden = false; $("forgot").hidden = true; }
+  $("rf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("np1").value.length < 10) return ($("rerr").textContent = "10 caractères minimum.");
+    if ($("np1").value !== $("np2").value) return ($("rerr").textContent = "Les deux mots de passe ne sont pas identiques.");
+    const r = await api("/encargalo/api/admin/reset", { method: "POST", body: JSON.stringify({ token: resetTok, next: $("np1").value }) });
+    if (r.ok) { history.replaceState(null, "", location.pathname); $("np1").value = $("np2").value = ""; $("rf").hidden = true; $("lf").hidden = false; $("forgot").hidden = false; load(); toast("Mot de passe enregistré"); }
+    else $("rerr").textContent = r.error === "bad_token" ? "Ce lien a expiré ou a déjà servi : redemandez-en un." : r.status === 429 ? "Trop d'essais, patientez 15 minutes." : "Erreur (" + (r.error || r.status) + ").";
+  });
+  $("logout").addEventListener("click", async () => { await api("/encargalo/api/admin/logout", { method: "POST", body: "{}" }); location.reload(); });
   load();
   // Rafraîchit toutes les 60 s si rien n'est en cours de saisie.
   setInterval(() => { const a = document.activeElement; if (D && document.visibilityState === "visible" && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) load(); }, 60000);

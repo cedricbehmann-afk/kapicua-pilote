@@ -58,6 +58,16 @@ td a{color:#111}
     <input id="pw" type="password" autocomplete="current-password" required>
     <p style="margin:16px 0 0"><button type="submit">Se connecter</button></p>
     <p class="err" id="lerr" role="alert"></p>
+    <p style="margin:14px 0 0;font-size:14px"><a href="#" id="forgot">Mot de passe oublié</a></p>
+  </form>
+  <form class="card login" id="resetForm" hidden>
+    <h2>Nouveau mot de passe</h2>
+    <label for="np1">Nouveau mot de passe (10 caractères minimum)</label>
+    <input id="np1" type="password" autocomplete="new-password" required>
+    <label for="np2">Répéter le mot de passe</label>
+    <input id="np2" type="password" autocomplete="new-password" required>
+    <p style="margin:16px 0 0"><button type="submit">Enregistrer et entrer</button></p>
+    <p class="err" id="rerr" role="alert"></p>
   </form>
 </div>
 <script>
@@ -153,6 +163,23 @@ td a{color:#111}
       b.disabled = false;
       if (r.ok) load();
       else $("lerr").textContent = r.error === "too_many" ? "Trop de tentatives, réessayez dans 15 minutes." : r.error === "bad_credentials" ? "Mot de passe incorrect." : "Service indisponible.";
+    });
+  });
+  $("forgot").addEventListener("click", function (e) {
+    e.preventDefault();
+    api("admin/forgot", "POST", {}).then(function (r) {
+      $("lerr").textContent = r.ok ? "Lien envoyé à " + r.to + " (valable 30 minutes)." : r.error === "too_many" ? "Trop de demandes, réessayez dans 15 minutes." : "L'e-mail n'a pas pu partir.";
+    });
+  });
+  var resetTok = new URLSearchParams(location.search).get("reset");
+  if (resetTok) { $("loginForm").hidden = true; $("resetForm").hidden = false; }
+  $("resetForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("np1").value.length < 10) { $("rerr").textContent = "10 caractères minimum."; return; }
+    if ($("np1").value !== $("np2").value) { $("rerr").textContent = "Les deux mots de passe ne sont pas identiques."; return; }
+    api("admin/reset", "POST", { token: resetTok, next: $("np1").value }).then(function (r) {
+      if (r.ok) { history.replaceState(null, "", location.pathname); location.reload(); }
+      else $("rerr").textContent = r.error === "bad_token" ? "Ce lien a expiré ou a déjà servi : redemandez-en un." : r.error === "too_many" ? "Trop d'essais, réessayez dans 15 minutes." : "Erreur.";
     });
   });
   api("admin/data").then(function (r) { if (r.ok) { D = r; $("out").hidden = false; view(); } });

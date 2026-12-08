@@ -285,14 +285,41 @@ async function cartSweep(env, db, origin) {
   for (const st of due) await remindCart(env, db, origin, st);
 }
 
-// Session d'administration : la même que /admin/ (cookie __Host-ks_admin posé par /compte/api/admin/login).
+// Session d'administration Encárgalo : séparée de l'administration Kapicua (/admin/).
+// Cookie __Host-ks_encadmin, session « encadmin » dans la table sessions ; mot de passe haché (PBKDF2) dans enc_admin.
+const ENC_ADMIN_COOKIE = "__Host-ks_encadmin";
+const ENC_SESSION_DAYS = 30;
+const DEFAULT_RECOVERY = "cedric.behmann@assistant-rabe.com";
+function readCookie(req, name) {
+  for (const part of (req.headers.get("cookie") || "").split(";")) { const [k, ...v] = part.trim().split("="); if (k === name) return v.join("="); }
+  return "";
+}
+async function pbkdf2(pw, saltHex) {
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, key, 256));
+}
+function sameHex(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+async function encAdminRow(db) {
+  await db.prepare("CREATE TABLE IF NOT EXISTS enc_admin (id INTEGER PRIMARY KEY, salt TEXT, hash TEXT, email TEXT, updated_at TEXT)").run();
+  await db.prepare("CREATE TABLE IF NOT EXISTS enc_admin_reset (token_hash TEXT PRIMARY KEY, expires_at TEXT)").run();
+  return await db.prepare("SELECT salt, hash, email FROM enc_admin WHERE id = 1").first();
+}
+async function setEncPassword(db, pw) {
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  await db.prepare("INSERT INTO enc_admin (id, salt, hash, email, updated_at) VALUES (1, ?, ?, NULL, ?) ON CONFLICT(id) DO UPDATE SET salt = excluded.salt, hash = excluded.hash, updated_at = excluded.updated_at").bind(salt, await pbkdf2(pw, salt), now()).run();
+  await db.prepare("DELETE FROM sessions WHERE user_id = 'encadmin'").run();
+}
+async function newEncSession(db) {
+  const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+  await db.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, 'encadmin', ?, ?)").bind(await sha256(token), now(), new Date(Date.now() + ENC_SESSION_DAYS * 864e5).toISOString()).run();
+  return ENC_ADMIN_COOKIE + "=" + token + "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" + ENC_SESSION_DAYS * 86400;
+}
 async function isAdmin(db, req) {
-  const c = req.headers.get("cookie") || "";
-  let token = "";
-  for (const part of c.split(";")) { const [k, ...v] = part.trim().split("="); if (k === "__Host-ks_admin") token = v.join("="); }
+  const token = readCookie(req, ENC_ADMIN_COOKIE);
   if (!/^[0-9a-f]{64}$/.test(token)) return false;
   const row = await db.prepare("SELECT user_id, expires_at FROM sessions WHERE token_hash = ?").bind(await sha256(token)).first();
-  return !!row && row.user_id === "admin" && row.expires_at > now();
+  return !!row && row.user_id === "encadmin" && row.expires_at > now();
 }
 
 // ---------- Textes clients (e-mails) ----------
@@ -799,9 +826,76 @@ export async function onRequest(ctx) {
       return json({ ok: true });
     }
 
+    // ---------- Connexion à la gestion Encárgalo (indépendante de Kapicua) ----------
+    if (path === "admin/login" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      if (await limited(db, "encadm:" + ip, 6, 900)) return fail("too_many", 429);
+      const row = await encAdminRow(db);
+      if (!row) return fail("not_set", 401);
+      if (!sameHex(await pbkdf2(typeof b.password === "string" ? b.password : "", row.salt), row.hash)) return fail("bad_credentials", 401);
+      return json({ ok: true }, 200, { "set-cookie": await newEncSession(db) });
+    }
+    if (path === "admin/forgot" && method === "POST") {
+      if (await limited(db, "encforgot:" + ip, 3, 900)) return fail("too_many", 429);
+      const row = await encAdminRow(db);
+      const to = (row && row.email) || env.ENC_ADMIN_EMAIL || DEFAULT_RECOVERY;
+      const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+      await db.prepare("DELETE FROM enc_admin_reset WHERE expires_at < ?").bind(now()).run();
+      await db.prepare("INSERT INTO enc_admin_reset (token_hash, expires_at) VALUES (?, ?)").bind(await sha256(token), new Date(Date.now() + 30 * 60e3).toISOString()).run();
+      const link = url.origin + "/encargalo/gestion/?reset=" + token;
+      const r = await sendMail(env, to, "Encárgalo · nuevo mot de passe de la gestion",
+        "Pour choisir un nouveau mot de passe de la gestion Encárgalo, ouvrez ce lien (valable 30 minutes) :\n\n" + link + "\n\nSi vous n'avez rien demandé, ignorez cet e-mail.",
+        "<p style=\"font-family:Arial,sans-serif;line-height:1.6\">Pour choisir un nouveau mot de passe de la gestion Encárgalo, ouvrez ce lien (valable 30 minutes) :</p><p><a href=\"" + link + "\">Choisir un nouveau mot de passe</a></p><p style=\"font-family:Arial,sans-serif;color:#777\">Si vous n'avez rien demandé, ignorez cet e-mail.</p>");
+      await event(db, "-", r.ok ? "mail" : "mail_fail", "reset gestion · " + r.detail);
+      const masked = to.replace(/^(.).*(@.*)$/, "$1•••$2");
+      return r.ok ? json({ ok: true, to: masked }) : fail("mail_failed", 502);
+    }
+    if (path === "admin/reset" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      if (await limited(db, "encreset:" + ip, 6, 900)) return fail("too_many", 429);
+      const token = typeof b.token === "string" ? b.token : "", nxt = typeof b.next === "string" ? b.next : "";
+      if (!/^[0-9a-f]{64}$/.test(token)) return fail("bad_token");
+      if (nxt.length < 10 || nxt.length > 200) return fail("weak_password");
+      await encAdminRow(db);
+      const th = await sha256(token);
+      const t = await db.prepare("SELECT expires_at FROM enc_admin_reset WHERE token_hash = ?").bind(th).first();
+      if (!t || t.expires_at < now()) return fail("bad_token");
+      await db.prepare("DELETE FROM enc_admin_reset").run();
+      await setEncPassword(db, nxt);
+      return json({ ok: true }, 200, { "set-cookie": await newEncSession(db) });
+    }
+    if (path === "admin/logout" && method === "POST") {
+      const token = readCookie(req, ENC_ADMIN_COOKIE);
+      if (/^[0-9a-f]{64}$/.test(token)) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
+      return json({ ok: true }, 200, { "set-cookie": ENC_ADMIN_COOKIE + "=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0" });
+    }
+
     // ---------- Tableau de bord (session admin) ----------
     if (path.startsWith("admin/")) {
       if (!(await isAdmin(db, req))) return fail("login_required", 401);
+
+      if (path === "admin/account" && method === "GET") {
+        const row = await encAdminRow(db);
+        return json({ ok: true, email: (row && row.email) || env.ENC_ADMIN_EMAIL || DEFAULT_RECOVERY });
+      }
+      if (path === "admin/account" && method === "POST") {
+        const b = await body(req); if (!b) return fail("bad_request");
+        if (await limited(db, "encacct:" + ip, 6, 900)) return fail("too_many", 429);
+        const row = await encAdminRow(db);
+        if (!row || !sameHex(await pbkdf2(typeof b.current === "string" ? b.current : "", row.salt), row.hash)) return fail("bad_credentials", 401);
+        if (typeof b.email === "string" && b.email.trim()) {
+          const e = b.email.trim().toLowerCase(); if (!validEmail(e)) return fail("bad_email");
+          await db.prepare("UPDATE enc_admin SET email = ?, updated_at = ? WHERE id = 1").bind(e, now()).run();
+        }
+        if (typeof b.next === "string" && b.next) {
+          if (b.next.length < 10 || b.next.length > 200) return fail("weak_password");
+          const email = row.email;
+          await setEncPassword(db, b.next);
+          if (email) await db.prepare("UPDATE enc_admin SET email = ? WHERE id = 1").bind(email).run();
+          return json({ ok: true }, 200, { "set-cookie": await newEncSession(db) });
+        }
+        return json({ ok: true });
+      }
 
       if (path === "admin/settings" && method === "POST") {
         const b = await body(req); if (!b || (typeof b.bank !== "string" && typeof b.serper !== "string")) return fail("bad_request");
@@ -837,7 +931,7 @@ export async function onRequest(ctx) {
       if (path === "admin/orders" && method === "GET") {
         const bank = await bankInfo(db, env);
         const rows = (await db.prepare("SELECT o.*, (SELECT COUNT(*) FROM enc_receipts r WHERE r.number = o.number) AS has_receipt FROM enc_orders o ORDER BY o.seq DESC LIMIT 1000").all()).results;
-        const mails = (await db.prepare("SELECT number, kind, detail, at FROM enc_events WHERE kind IN ('mail_fail','paypal_error','paypal_mismatch','paypal_webhook_fail','paypal_return_fail') ORDER BY at DESC LIMIT 10").all()).results;
+        const mails = (await db.prepare("SELECT number, kind, detail, at FROM enc_events WHERE kind IN ('mail_fail','paypal_error','paypal_mismatch','paypal_webhook_fail','paypal_return_fail') AND at > ? ORDER BY at DESC LIMIT 10").bind(new Date(Date.now() - 48 * 3600e3).toISOString()).all()).results;
         return json({
           ok: true, orders: rows.map((o) => ({ ...o, history: JSON.parse(o.history || "[]") })), steps: STEPS, miami: MIAMI, cfg: CFG,
           today: await summary(db, sdDayStart(0)), problems: mails,

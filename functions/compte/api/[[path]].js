@@ -198,6 +198,17 @@ async function notify(env, site, kind, d, u, origin) {
   const t = await r.text();
   return r.ok ? { ok: true, detail: "e-mail envoyé à " + to } : { ok: false, detail: "refusé par Cloudflare (" + r.status + ") : " + t.slice(0, 300) };
 }
+/* E-mail à l'administrateur : Resend si la clé est là, sinon l'envoi d'e-mails Cloudflare */
+async function adminMail(env, to, subject, text, html) {
+  const from = env.NOTIF_FROM || "demandes@kapicua.company";
+  if (env.RESEND_API_KEY) {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" }, body: JSON.stringify({ from: "Kapicua <" + from + ">", to: [to], subject, text, html }) });
+    return { ok: r.ok };
+  }
+  if (!env.CF_EMAIL_TOKEN || !env.CF_ACCOUNT_ID) return { ok: false };
+  const r = await fetch("https://api.cloudflare.com/client/v4/accounts/" + env.CF_ACCOUNT_ID + "/email/sending/send", { method: "POST", headers: { authorization: "Bearer " + env.CF_EMAIL_TOKEN, "content-type": "application/json" }, body: JSON.stringify({ to, from: { address: from, name: "Kapicua" }, subject, text, html }) });
+  return { ok: r.ok };
+}
 function escHtml(v) { return String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 
 export async function onRequest(ctx) {
@@ -410,6 +421,36 @@ export async function onRequest(ctx) {
       if (await limited(db, "admin:" + ip, 6, 900)) return fail("too_many", 429);
       const ok = await adminPasswordOk(db, typeof b.password === "string" ? b.password : "");
       if (!ok) return fail("bad_credentials", 401);
+      return json({ ok: true }, 200, { "set-cookie": await newSession(db, "admin", "admin") });
+    }
+    // Mot de passe oublié : lien de réinitialisation (30 min) envoyé à l'adresse de l'administrateur
+    if (path === "admin/forgot" && method === "POST") {
+      if (await limited(db, "adminforgot:" + ip, 3, 900)) return fail("too_many", 429);
+      await db.prepare("CREATE TABLE IF NOT EXISTS admin_reset (token_hash TEXT PRIMARY KEY, expires_at TEXT)").run();
+      await db.prepare("DELETE FROM admin_reset WHERE expires_at < ?").bind(now()).run();
+      const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+      await db.prepare("INSERT INTO admin_reset (token_hash, expires_at) VALUES (?, ?)").bind(await sha256(token), new Date(Date.now() + 30 * 60e3).toISOString()).run();
+      const to = env.NOTIF_TO || "cedric.behmann@assistant-rabe.com";
+      const link = url.origin + "/admin/?reset=" + token;
+      const r = await adminMail(env, to, "Kapicua · nouveau mot de passe de l'administration",
+        "Pour choisir un nouveau mot de passe de l'administration Kapicua, ouvrez ce lien (valable 30 minutes) :\n\n" + link + "\n\nSi vous n'avez rien demandé, ignorez cet e-mail.",
+        "<p style=\"font-family:Arial,sans-serif;line-height:1.6\">Pour choisir un nouveau mot de passe de l'administration Kapicua, ouvrez ce lien (valable 30 minutes) :</p><p><a href=\"" + link + "\">Choisir un nouveau mot de passe</a></p><p style=\"font-family:Arial,sans-serif;color:#777\">Si vous n'avez rien demandé, ignorez cet e-mail.</p>");
+      return r.ok ? json({ ok: true, to: to.replace(/^(.).*(@.*)$/, "$1•••$2") }) : fail("mail_failed", 502);
+    }
+    if (path === "admin/reset" && method === "POST") {
+      const b = await body(req); if (!b) return fail("bad_request");
+      if (await limited(db, "adminreset:" + ip, 6, 900)) return fail("too_many", 429);
+      const token = typeof b.token === "string" ? b.token : "", nxt = typeof b.next === "string" ? b.next : "";
+      if (!/^[0-9a-f]{64}$/.test(token)) return fail("bad_token");
+      if (nxt.length < 10 || nxt.length > 200) return fail("weak_password");
+      await db.prepare("CREATE TABLE IF NOT EXISTS admin_reset (token_hash TEXT PRIMARY KEY, expires_at TEXT)").run();
+      const t = await db.prepare("SELECT expires_at FROM admin_reset WHERE token_hash = ?").bind(await sha256(token)).first();
+      if (!t || t.expires_at < now()) return fail("bad_token");
+      await db.prepare("DELETE FROM admin_reset").run();
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      await db.prepare("CREATE TABLE IF NOT EXISTS admin_auth (id INTEGER PRIMARY KEY, salt TEXT, hash TEXT, updated_at TEXT)").run();
+      await db.prepare("INSERT INTO admin_auth (id, salt, hash, updated_at) VALUES (1, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET salt = excluded.salt, hash = excluded.hash, updated_at = excluded.updated_at").bind(salt, await pbkdf2(nxt, salt), now()).run();
+      await db.prepare("DELETE FROM sessions WHERE user_id = 'admin'").run();
       return json({ ok: true }, 200, { "set-cookie": await newSession(db, "admin", "admin") });
     }
     if (path.startsWith("admin/")) {
