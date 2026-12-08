@@ -895,7 +895,7 @@ change_svg = """
 </svg>"""
 
 SITES.append(dict(
-    slug="change-caraibes", name="Change Caraïbes", logo="Change <span style='color:var(--accent2)'>Caraïbes</span>",
+    slug="change-caraibes", gabarit="change_caraibes", name="Change Caraïbes", logo="Change <span style='color:var(--accent2)'>Caraïbes</span>",
     title="Change Caraïbes — Bureau de change, Western Union et or à Gustavia, Saint-Barth",
     meta_desc="Change Caraïbes, 10 rue de la République à Gustavia : change de devises, transferts d'argent Western Union, MoneyGram et Global Transfert, achat et vente de métaux précieux.",
     theme_color="#16324F", favicon=fav("C", "#16324F", "#E2BC4A"),

@@ -263,7 +263,13 @@ if __name__ == "__main__":
         if photos(s):
             os.makedirs(os.path.join(d, "photos"), exist_ok=True)
             for f in photos(s): shutil.copy(os.path.join(ICI, "photos", s["slug"], f), os.path.join(d, "photos", f))
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(s))
+        if s.get("gabarit"):  # page sur mesure (gabarits/<nom>.py)
+            gs = importlib.util.spec_from_file_location(s["gabarit"], os.path.join(ICI, "gabarits", s["gabarit"] + ".py"))
+            gm = importlib.util.module_from_spec(gs); gs.loader.exec_module(gm)
+            html_page = gm.page(s)
+        else:
+            html_page = page(s)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html_page)
         open(os.path.join(d, "config.js"), "w", encoding="utf-8").write(config(s))
         open(os.path.join(g, "index.html"), "w", encoding="utf-8").write(gestion(s))
         open(os.path.join(g, "manifest.webmanifest"), "w", encoding="utf-8").write(manifeste(s))
