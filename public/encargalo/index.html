@@ -61,6 +61,11 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .hcopy{position:absolute;left:0;right:0;bottom:64px;z-index:2;color:#fff}
 .hcopy h1{font-size:clamp(44px,6.4vw,92px);line-height:1;margin:16px 0 26px;max-width:12em}
 .hcopy h1 i{font-style:italic}
+.hlead{max-width:34em;margin:0 0 16px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.92)}
+.hsearch{display:flex;max-width:560px;background:#fff;border-radius:2px;overflow:hidden}
+.hsearch input{flex:1;min-width:0;border:0;padding:16px 18px;font:400 16px Inter,sans-serif;color:#111;background:#fff;outline:0}
+.hsearch .btn{flex:none;width:auto;min-height:0;padding:0 24px;border-radius:0;margin:0;background:#111;color:#fff;border:0}
+.hero{height:min(calc(100svh - 118px),980px);min-height:520px}
 .link{display:inline-block;font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid currentColor}
 .link:hover{opacity:.7}
 .intro{padding:140px 0 120px;text-align:center}
@@ -144,8 +149,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#8d8d8d;border-top:1px solid #333;padding-top:22px}
 .sticky{display:none}
 @media(max-width:1000px){.mark{font-size:24px}.cgrid,.igrid{grid-template-columns:minmax(0,1fr);gap:64px}.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid>div{padding:56px 0}.sgrid>div+div{border-left:0;border-top:1px solid var(--line)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.w{padding:0 22px}.strip .w{grid-template-columns:minmax(0,1fr) auto}.strip .msg{grid-column:1;text-align:left;font-size:10px;letter-spacing:.14em}.langs{grid-column:2;gap:12px}.bar{height:64px}.act .hide{display:none}.mark{font-size:19px;letter-spacing:.22em;padding-left:.22em}.menu-btn .mt{display:none}.hero{height:86svh;min-height:520px}.hcopy{bottom:40px}.intro{padding:96px 0 84px}.cotiza,.edit,.info{padding:88px 0}.egrid{grid-template-columns:minmax(0,1fr);gap:48px}.ehead{display:block}.ehead .link{margin-top:18px}.row{gap:18px}
+@media(max-width:700px){.w{padding:0 22px}.strip .w{grid-template-columns:minmax(0,1fr) auto}.strip .msg{grid-column:1;text-align:left;font-size:10px;letter-spacing:.14em}.langs{grid-column:2;gap:12px}.bar{height:64px}.act .hide{display:none}.mark{font-size:19px;letter-spacing:.22em;padding-left:.22em}.menu-btn .mt{display:none}.hero{height:calc(100svh - 206px);min-height:470px}.hcopy{bottom:36px}.hlead{font-size:15px}.intro{padding:96px 0 84px}.cotiza,.edit,.info{padding:88px 0}.egrid{grid-template-columns:minmax(0,1fr);gap:48px}.ehead{display:block}.ehead .link{margin-top:18px}.row{gap:18px}
 .row.r-cat{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}footer{padding-bottom:110px}.side .meta div{grid-template-columns:96px minmax(0,1fr)}
+.sticky{transform:translateY(110%);transition:transform .35s ease}.sticky.on{transform:none}
 .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-top:1px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom))}
 .sticky strong{display:block;font:500 28px/1.05 "Cormorant Garamond",serif;white-space:nowrap}
 .sticky a{background:var(--ink);color:#fff;padding:15px 22px;font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}}
@@ -324,7 +330,8 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   <div class="hcopy"><div class="w">
     <p class="caps" data-rv style="--d:.9s"><span lang="fr">États-Unis · République dominicaine</span><span lang="en">United States · Dominican Republic</span><span lang="es">Estados Unidos · República Dominicana</span></p>
     <h1 data-mask style="--d:1s"><span lang="fr">Ce que vous désirez, <i>à votre porte.</i></span><span lang="en">What you desire, <i>at your door.</i></span><span lang="es">Lo que deseas, <i>a tu puerta.</i></span></h1>
-    <a class="link" data-rv style="--d:1.3s" href="#busca"><span lang="fr">Comparer un prix</span><span lang="en">Compare a price</span><span lang="es">Comparar precios</span></a>
+    <p class="hlead" data-rv style="--d:1.2s"><span lang="fr">Cherchez n'importe quel article : on vous donne le prix livré chez vous.</span><span lang="en">Search for any item: we show you the price delivered to your door.</span><span lang="es">Busca cualquier artículo: te damos el precio puesto en tu casa.</span></p>
+    <form class="hsearch" id="hform" role="search" data-rv style="--d:1.35s"><input id="hq" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" aria-label="Producto"><button class="btn" type="submit"><span lang="fr">Chercher</span><span lang="en">Search</span><span lang="es">Buscar</span></button></form>
   </div></div>
 </section>
 
@@ -356,7 +363,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 <section class="busca" id="busca">
   <div class="w">
     <div class="bhead">
-      <p class="caps" data-rv><span lang="fr">Comparateur</span><span lang="en">Price comparison</span><span lang="es">Comparador</span></p>
+      <p class="caps" data-rv><span lang="fr">Recherchez votre article</span><span lang="en">Search your item</span><span lang="es">Busca tu artículo</span></p>
       <h2 data-mask><span lang="fr">Dites-nous ce que vous cherchez. <i>Nous trouvons le meilleur prix.</i></span><span lang="en">Tell us what you want. <i>We find the best price.</i></span><span lang="es">Dinos qué buscas. <i>Te encontramos el mejor precio.</i></span></h2>
       <p data-rv><span lang="fr">Nous comparons des boutiques vérifiées aux États-Unis et des magasins en RD qui livrent, et nous affichons le total livré partout en République dominicaine.</span><span lang="en">We compare verified stores in the United States and stores in the DR that deliver, and show the total delivered anywhere in the Dominican Republic.</span><span lang="es">Comparamos tiendas verificadas de Estados Unidos y tiendas en RD con delivery, y te mostramos el total puesto en RD.</span></p>
     </div>
@@ -754,6 +761,10 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     if (!ref) { try { ref = (JSON.parse(localStorage.getItem("enc-cot") || "[]"))[0] || ""; } catch (e) {} }
     if (ref) showCot(ref).then(ok => { if (ok && /cotizacion=/.test(location.search)) setTimeout(() => $("busca").scrollIntoView({ behavior: "smooth", block: "start" }), 300); });
   }
+  /* La barre « Total estimé » n'apparaît qu'une fois l'accueil passé, pour laisser la recherche visible */
+  try { const st = document.querySelector(".sticky"), he = document.querySelector(".hero"); if (st && he && "IntersectionObserver" in window) new IntersectionObserver(es => st.classList.toggle("on", !es[0].isIntersecting), { threshold: 0.15 }).observe(he); else if (st) st.classList.add("on"); } catch (e) {}
+  /* Recherche depuis l'accueil : on remplit le comparateur, on y descend et on lance la recherche */
+  $("hform").addEventListener("submit", e => { e.preventDefault(); const v = $("hq").value.trim(); if (!v) { $("hq").focus(); return; } $("bq").value = v; $("busca").scrollIntoView({ behavior: "smooth" }); $("bform").requestSubmit(); });
   $("bform").addEventListener("submit", async e => {
     e.preventDefault(); curCot = "";
     const b = BT[L], q = $("bq").value.trim(), box = $("bres");
@@ -921,7 +932,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
     renderItems(); renderPacks(); render(); renderCartUI();
-    $("bq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch); else if (curCot) showCot(curCot);
+    $("bq").placeholder = BT[L].ph; if ($("hq")) $("hq").placeholder = BT[L].ph; if (lastSearch) showResults(lastSearch); else if (curCot) showCot(curCot);
     try { if ((JSON.parse(localStorage.getItem("ks-consent") || "{}")).prefs === true) localStorage.setItem("enc-lang", L); } catch (e) {}
   }
   $("cat").addEventListener("change", () => { const v = parseFloat($("cat").value); if (v > 0) $("lb").value = v; else $("lb").focus(); render(); });
