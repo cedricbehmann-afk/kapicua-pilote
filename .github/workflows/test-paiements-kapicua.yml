@@ -1,0 +1,33 @@
+# Test des paiements de l'offre Kapicua (lancé à la main). Crée des commandes PayPal NON payées
+# (rien n'est débité) et vérifie les redirections. Paramètre : l'adresse à tester.
+name: Test paiements Kapicua
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Adresse du site"
+        default: "https://kapicua.company"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tester
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          set -u; bad=0
+          for kind in deposit balance; do
+            r=$(curl -sS -X POST "$BASE/offre/api/pay" -H 'content-type: application/json' -H "origin: $BASE" -d "{\"kind\":\"$kind\",\"lang\":\"fr\",\"ref\":\"test-robot\"}")
+            echo "pay $kind → $r"; echo "$r" | grep -q '"approve":"https://www.paypal.com' || bad=$((bad+1))
+          done
+          r=$(curl -sS -X POST "$BASE/offre/api/care" -H 'content-type: application/json' -H "origin: $BASE" -d '{"lang":"es","ref":"test-robot"}')
+          echo "care → $r"; echo "$r" | grep -q '"approve":"https://www.paypal.com' || bad=$((bad+1))
+          r=$(curl -sS -X POST "$BASE/offre/api/pay" -H 'content-type: application/json' -H "origin: https://evil.example" -d '{"kind":"deposit"}'); echo "origine étrangère → $r"
+          echo "$r" | grep -q bad_origin || bad=$((bad+1))
+          loc=$(curl -sS -o /dev/null -w '%{redirect_url}' "$BASE/offre/api/paypal/return?token=FAUX123"); echo "retour faux jeton → $loc"
+          echo "$loc" | grep -q 'paiement=erreur' || bad=$((bad+1))
+          for p in /offre/ /encargalo/ /confidentialite/; do
+            h=$(curl -sSI "$BASE$p" | grep -i '^content-security-policy' | grep -c cloudflareinsights); echo "CSP analytics $p : $h"; [ "$h" = 1 ] || bad=$((bad+1))
+          done
+          curl -sS "$BASE/offre/" | grep -c 'offre/api/pay' 
+          [ $bad = 0 ] || { echo "$bad échec(s)"; exit 1; }
