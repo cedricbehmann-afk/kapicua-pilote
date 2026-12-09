@@ -1,20 +1,45 @@
 // Paiements de l'offre de sites Kapicua (kapicua.company/offre/) — PayPal, en euros.
-//   POST /offre/api/pay      { kind: "deposit" | "balance", lang, ref }  → { ok, approve }  (commande PayPal de 145 €)
+//   POST /offre/api/pay      { plan?, kind: "deposit" | "balance", lang, ref }  → { ok, approve }
+//        plan : "pro" (défaut, 145 + 145 €), "essentiel" (95 + 95 €), "tout" (Tout-en-un, 195 + 195 €), "reseaux" (création des comptes, 75 + 75 €)
 //   GET  /offre/api/paypal/return?token=…                                → capture, e-mails, retour sur /offre/
-//   POST /offre/api/care     { lang, ref }                               → { ok, approve }  (abonnement entretien 25 €/mois)
+//   POST /offre/api/care     { plan?, lang, ref }                        → { ok, approve }
+//        plan : "care" (défaut, entretien 25 €/mois), "tout" (Tout-en-un 199 €/mois), "reseaux" (réseaux sociaux 190 €/mois)
 //   GET  /offre/api/paypal/care-return?subscription_id=…                 → vérification, e-mails, retour sur /offre/
 // Mêmes identifiants PayPal que le reste du site (KAP_PAYPAL_CLIENT_ID / KAP_PAYPAL_SECRET s'ils existent, sinon PAYPAL_CLIENT_ID / PAYPAL_SECRET).
 // Aucune donnée de carte n'arrive ici : on ne garde que la référence PayPal, le nom et l'e-mail du payeur.
 // E-mails par Resend (RESEND_API_KEY), expéditeur NOTIF_FROM, avis à NOTIF_TO.
 
 const PRICES = { deposit: "145.00", balance: "145.00", care: "25.00" };
+// Grille du 09/12/2026 : chaque formule se règle en deux fois (acompte à la commande, solde quand c'est prêt)
+const PLANS = { pro: "145.00", essentiel: "95.00", tout: "195.00", reseaux: "75.00" };
+// Abonnements mensuels PayPal (sans engagement)
+const SUBS = {
+  care: { price: "25.00", kind: "care", product: "Kapicua · entretien du site", desc: "Hébergement, sécurité, sauvegardes, modifications et assistance", plan: "Entretien du site · mensuel", planDesc: "Entretien du site Kapicua, 25 € par mois, sans engagement" },
+  tout: { price: "199.00", kind: "tout-mois", product: "Kapicua · Tout-en-un", desc: "Site, espace de gestion, réseaux sociaux et entretien", plan: "Tout-en-un · mensuel", planDesc: "Formule Tout-en-un Kapicua, 199 € par mois, sans engagement" },
+  reseaux: { price: "190.00", kind: "reseaux-mois", product: "Kapicua · réseaux sociaux", desc: "Instagram, Facebook et TikTok : publications et vidéos chaque mois", plan: "Réseaux sociaux · mensuel", planDesc: "Gestion des réseaux sociaux Kapicua, 190 € par mois, sans engagement" },
+};
 const LANGS = ["fr", "en", "es", "pt", "it", "de"];
 const LOCALE = { fr: "fr-FR", en: "en-US", es: "es-ES", pt: "pt-PT", it: "it-IT", de: "de-DE" };
 const LABEL = {
   deposit: { fr: "Acompte site internet", en: "Website deposit", es: "Anticipo sitio web", pt: "Sinal do site", it: "Acconto sito web", de: "Anzahlung Website" },
   balance: { fr: "Solde site internet", en: "Website balance", es: "Saldo sitio web", pt: "Saldo do site", it: "Saldo sito web", de: "Restbetrag Website" },
   care: { fr: "Entretien du site (25 €/mois)", en: "Website care plan (€25/month)", es: "Mantenimiento del sitio (25 €/mes)", pt: "Manutenção do site (25 €/mês)", it: "Manutenzione del sito (25 €/mese)", de: "Website-Wartung (25 €/Monat)" },
+  "tout-mois": { fr: "Formule Tout-en-un (199 €/mois)", en: "All-in-one plan (€199/month)", es: "Fórmula Todo en uno (199 €/mes)", pt: "Fórmula Tudo em um (199 €/mês)", it: "Formula Tutto in uno (199 €/mese)", de: "Paket Alles in einem (199 €/Monat)" },
+  "reseaux-mois": { fr: "Réseaux sociaux (190 €/mois)", en: "Social media (€190/month)", es: "Redes sociales (190 €/mes)", pt: "Redes sociais (190 €/mês)", it: "Social media (190 €/mese)", de: "Social Media (190 €/Monat)" },
 };
+const PLAN_NAME = {
+  essentiel: { fr: "site Essentiel", en: "Essential website", es: "sitio Esencial", pt: "site Essencial", it: "sito Essenziale", de: "Website Essenziell" },
+  tout: { fr: "formule Tout-en-un", en: "All-in-one plan", es: "fórmula Todo en uno", pt: "fórmula Tudo em um", it: "formula Tutto in uno", de: "Paket Alles in einem" },
+  reseaux: { fr: "création des réseaux sociaux", en: "social media setup", es: "creación de redes sociales", pt: "criação das redes sociais", it: "creazione dei social", de: "Einrichtung Social Media" },
+};
+const WORD = { deposit: { fr: "Acompte", en: "Deposit", es: "Anticipo", pt: "Sinal", it: "Acconto", de: "Anzahlung" }, balance: { fr: "Solde", en: "Balance", es: "Saldo", pt: "Saldo", it: "Saldo", de: "Restbetrag" } };
+// Libellé d'un paiement : "deposit"/"balance" (formule Pro, comme avant), "essentiel-deposit", "tout-balance", "care", "tout-mois"…
+function labelOf(kind, lang) {
+  if (LABEL[kind]) return LABEL[kind][lang] || LABEL[kind].fr;
+  const [plan, step] = String(kind).split("-");
+  if (PLAN_NAME[plan] && WORD[step]) return WORD[step][lang] + " " + PLAN_NAME[plan][lang];
+  return "Kapicua";
+}
 const THANKS = {
   fr: { sub: "Paiement bien reçu · Kapicua", hi: "Bonjour", body: (l, a) => "Nous avons bien reçu votre paiement : " + l + ", " + a + ". Merci pour votre confiance.", next: "Nous revenons vers vous très vite pour la suite.", sign: "L'équipe Kapicua · contact@kapicua.company" },
   en: { sub: "Payment received · Kapicua", hi: "Hello", body: (l, a) => "We have received your payment: " + l + ", " + a + ". Thank you for your trust.", next: "We will be in touch very soon for the next steps.", sign: "The Kapicua team · contact@kapicua.company" },
@@ -79,13 +104,13 @@ async function sendMail(env, to, subject, text, html) {
   return r.ok ? { ok: true } : { ok: false, detail: "resend " + r.status };
 }
 async function notify(env, row) {
-  const label = LABEL[row.kind].fr, amount = eur(row.amount);
+  const label = labelOf(row.kind, "fr"), amount = eur(row.amount);
   const lines = ["Paiement Kapicua reçu : " + label + " · " + amount, "", "Payeur : " + (row.payer_name || "—") + " · " + (row.payer_email || "—"),
     "Site concerné : " + (row.ref || "non précisé"), "Référence PayPal : " + (row.capture_id || row.pp_id), "Date : " + now()];
   await sendMail(env, env.NOTIF_TO || "cedric.behmann@assistant-rabe.com", "💶 " + label + " · " + amount + (row.ref ? " · " + row.ref : ""), lines.join("\n"),
     '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + lines.map(esc).join("<br>") + "</div>").catch(() => {});
   if (row.payer_email) {
-    const T = THANKS[LANGS.includes(row.lang) ? row.lang : "fr"], l = LABEL[row.kind][LANGS.includes(row.lang) ? row.lang : "fr"];
+    const T = THANKS[LANGS.includes(row.lang) ? row.lang : "fr"], l = labelOf(row.kind, LANGS.includes(row.lang) ? row.lang : "fr");
     const first = String(row.payer_name || "").split(/\s+/)[0];
     const text = [T.hi + (first ? " " + first : "") + ",", "", T.body(l, amount), T.next, "", T.sign].join("\n");
     const html = '<div style="font-family:Georgia,serif;font-size:24px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 22px">Kapicua</div>' +
@@ -94,18 +119,19 @@ async function notify(env, row) {
   }
 }
 
-// Plan PayPal de l'entretien, créé une seule fois (produit + plan mensuel en euros)
-async function carePlan(env, db, token) {
-  const key = "care_plan_" + PRICES.care;
+// Plan PayPal d'un abonnement mensuel, créé une seule fois (produit + plan mensuel en euros)
+async function subPlan(env, db, token, id) {
+  const S = SUBS[id];
+  const key = id === "care" ? "care_plan_" + S.price : "sub_plan_" + id + "_" + S.price;
   const r = await db.prepare("SELECT v FROM kap_settings WHERE k = ?").bind(key).first();
   if (r && r.v) return r.v;
-  const prod = await pp(env, token, "/v1/catalogs/products", "POST", { name: "Kapicua · entretien du site", description: "Hébergement, sécurité, sauvegardes, modifications et assistance", type: "SERVICE" }, { "PayPal-Request-Id": "kap-care-product" });
+  const prod = await pp(env, token, "/v1/catalogs/products", "POST", { name: S.product, description: S.desc, type: "SERVICE" }, { "PayPal-Request-Id": id === "care" ? "kap-care-product" : "kap-" + id + "-product" });
   if (!prod.ok || !prod.data || !prod.data.id) throw new Error("paypal_product " + prod.status);
   const plan = await pp(env, token, "/v1/billing/plans", "POST", {
-    product_id: prod.data.id, name: "Entretien du site · mensuel", description: "Entretien du site Kapicua, 25 € par mois, sans engagement", status: "ACTIVE",
-    billing_cycles: [{ frequency: { interval_unit: "MONTH", interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0, pricing_scheme: { fixed_price: { value: PRICES.care, currency_code: "EUR" } } }],
+    product_id: prod.data.id, name: S.plan, description: S.planDesc, status: "ACTIVE",
+    billing_cycles: [{ frequency: { interval_unit: "MONTH", interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0, pricing_scheme: { fixed_price: { value: S.price, currency_code: "EUR" } } }],
     payment_preferences: { auto_bill_outstanding: true, payment_failure_threshold: 2 },
-  }, { "PayPal-Request-Id": "kap-care-plan-" + PRICES.care });
+  }, { "PayPal-Request-Id": id === "care" ? "kap-care-plan-" + S.price : "kap-" + id + "-plan-" + S.price });
   if (!plan.ok || !plan.data || !plan.data.id) throw new Error("paypal_plan " + plan.status);
   await db.prepare("INSERT INTO kap_settings (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at").bind(key, plan.data.id, now()).run();
   return plan.data.id;
@@ -134,19 +160,22 @@ export async function onRequest(ctx) {
     if (path === "pay" && method === "POST") {
       const kind = b.kind === "balance" ? "balance" : b.kind === "deposit" ? "deposit" : "";
       if (!kind) return fail("bad_kind");
+      const plan = b.plan == null || b.plan === "" ? "pro" : String(b.plan);
+      if (!PLANS[plan]) return fail("bad_plan");
+      const pk = plan === "pro" ? kind : plan + "-" + kind, value = PLANS[plan];
       if (!ppId(env) || !ppSecret(env)) return fail("paypal_off", 503);
       if (await limited(db, "pay:" + ip, 12, 3600)) return fail("too_many", 429);
       const token = await ppToken(env);
       const r = await pp(env, token, "/v2/checkout/orders", "POST", {
         intent: "CAPTURE",
-        purchase_units: [{ reference_id: kind, custom_id: ("KAP-" + kind + (ref ? "-" + ref : "")).slice(0, 120), description: "Kapicua · " + LABEL[kind][lang] + (ref ? " · " + ref : ""),
-          soft_descriptor: "KAPICUA", amount: { currency_code: "EUR", value: PRICES[kind] } }],
+        purchase_units: [{ reference_id: pk, custom_id: ("KAP-" + pk + (ref ? "-" + ref : "")).slice(0, 120), description: "Kapicua · " + labelOf(pk, lang) + (ref ? " · " + ref : ""),
+          soft_descriptor: "KAPICUA", amount: { currency_code: "EUR", value } }],
         application_context: { brand_name: "Kapicua", locale: LOCALE[lang], shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW",
           return_url: url.origin + "/offre/api/paypal/return", cancel_url: url.origin + "/offre/?paiement=annule#tarifs" },
       });
       const link = approveLink(r.data);
       if (!r.ok || !r.data || !r.data.id || !link) return fail("paypal_error", 502);
-      await db.prepare("INSERT INTO kap_payments (pp_id, kind, ref, lang, amount, status, created_at) VALUES (?, ?, ?, ?, ?, 'created', ?)").bind(r.data.id, kind, ref, lang, PRICES[kind], now()).run();
+      await db.prepare("INSERT INTO kap_payments (pp_id, kind, ref, lang, amount, status, created_at) VALUES (?, ?, ?, ?, ?, 'created', ?)").bind(r.data.id, pk, ref, lang, value, now()).run();
       return json({ ok: true, approve: link.href });
     }
 
@@ -176,16 +205,20 @@ export async function onRequest(ctx) {
     if (path === "care" && method === "POST") {
       if (!ppId(env) || !ppSecret(env)) return fail("paypal_off", 503);
       if (await limited(db, "care:" + ip, 8, 3600)) return fail("too_many", 429);
+      if (b.plan != null && b.plan !== "" && !SUBS[String(b.plan)]) return fail("bad_plan");
       const token = await ppToken(env);
-      const plan = await carePlan(env, db, token);
+      const sid = b.plan == null || b.plan === "" ? "care" : String(b.plan);
+      if (!SUBS[sid]) return fail("bad_plan");
+      const S = SUBS[sid];
+      const plan = await subPlan(env, db, token, sid);
       const r = await pp(env, token, "/v1/billing/subscriptions", "POST", {
-        plan_id: plan, custom_id: ("KAP-care" + (ref ? "-" + ref : "")).slice(0, 120),
+        plan_id: plan, custom_id: ("KAP-" + S.kind + (ref ? "-" + ref : "")).slice(0, 120),
         application_context: { brand_name: "Kapicua", locale: LOCALE[lang], shipping_preference: "NO_SHIPPING", user_action: "SUBSCRIBE_NOW",
           return_url: url.origin + "/offre/api/paypal/care-return", cancel_url: url.origin + "/offre/?paiement=annule#tarifs" },
       });
       const link = approveLink(r.data);
       if (!r.ok || !r.data || !r.data.id || !link) return fail("paypal_error", 502);
-      await db.prepare("INSERT INTO kap_payments (pp_id, kind, ref, lang, amount, status, created_at) VALUES (?, 'care', ?, ?, ?, 'created', ?)").bind(r.data.id, ref, lang, PRICES.care, now()).run();
+      await db.prepare("INSERT INTO kap_payments (pp_id, kind, ref, lang, amount, status, created_at) VALUES (?, ?, ?, ?, ?, 'created', ?)").bind(r.data.id, S.kind, ref, lang, S.price, now()).run();
       return json({ ok: true, approve: link.href });
     }
 
@@ -193,7 +226,7 @@ export async function onRequest(ctx) {
       const sid = String(url.searchParams.get("subscription_id") || "").slice(0, 64);
       const row = /^I-[A-Z0-9]{6,40}$/.test(sid) ? await db.prepare("SELECT * FROM kap_payments WHERE pp_id = ?").bind(sid).first() : null;
       if (!row) return back("paiement=erreur");
-      if (row.status === "paid") return back("paiement=ok&type=care");
+      if (row.status === "paid") return back("paiement=ok&type=" + row.kind);
       const r = await pp(env, await ppToken(env), "/v1/billing/subscriptions/" + encodeURIComponent(sid));
       const s = r.data || {};
       if (!r.ok || !["ACTIVE", "APPROVED"].includes(s.status)) return back("paiement=attente");
@@ -205,7 +238,7 @@ export async function onRequest(ctx) {
         const job = notify(env, fresh);
         if (ctx.waitUntil) ctx.waitUntil(job); else await job;
       }
-      return back("paiement=ok&type=care");
+      return back("paiement=ok&type=" + row.kind);
     }
 
     return fail("not_found", 404);
