@@ -1,8 +1,7 @@
 # Page sur mesure, haut de gamme, en 4 langues (FR / EN / ES / PT) — Change Caraïbes.
 # Informations confirmées par le commerce (e-mail du 08/12/2026). Rien d'inventé : pas de taux, pas de prix.
-# La page lit config.js (window.KP) et le stockage commun (kp-app/store.js) :
 # Pas de réservation de devises (demande du commerce, 08/12/2026) : les clients appellent.
-# annonce / fermeture se règlent depuis l'espace de gestion.
+# Version allégée (commande du 09/12/2026) : une seule page, sans option ni espace de gestion, liée à Instagram.
 import html
 import json
 import math
@@ -43,6 +42,10 @@ def rosace(cx, cy, R, couches=10, pas=540):
     return "".join(paths)
 
 
+IG = "https://www.instagram.com/changecaraibes.sbh/"
+IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>'
+
+
 def page(s):
     tel = s["tel_e164"]
     maps = s["maps"]
@@ -68,10 +71,10 @@ def page(s):
            "Para importes elevados, un mejor tipo de cambio. Llámenos y explíquenos su operación.",
            "Para montantes elevados, uma taxa melhor. Ligue-nos e explique-nos a sua operação.")),
         ("03", t("Transferts d'argent", "Money transfers", "Envíos de dinero", "Transferências de dinheiro"),
-         t("Envoi et réception d'argent avec Western Union, MoneyGram et Global Transfert.",
-           "Send and receive money with Western Union, MoneyGram and Global Transfert.",
-           "Envío y recepción de dinero con Western Union, MoneyGram y Global Transfert.",
-           "Envio e receção de dinheiro com Western Union, MoneyGram e Global Transfert.")),
+         t("Transfert d'argent immédiat dans le monde, vers des personnes et des comptes bancaires, avec Western Union, MoneyGram et Global Transfert.",
+           "Instant money transfers worldwide, to people and to bank accounts, with Western Union, MoneyGram and Global Transfert.",
+           "Envíos de dinero inmediatos a todo el mundo, a personas y a cuentas bancarias, con Western Union, MoneyGram y Global Transfert.",
+           "Transferências de dinheiro imediatas para todo o mundo, para pessoas e contas bancárias, com Western Union, MoneyGram e Global Transfert.")),
         ("04", t("Or & métaux précieux", "Gold & precious metals", "Oro y metales preciosos", "Ouro e metais preciosos"),
          t("Achat et vente d'or et de métaux précieux, en toute discrétion.",
            "Buying and selling gold and precious metals, with full discretion.",
@@ -79,7 +82,8 @@ def page(s):
            "Compra e venda de ouro e metais preciosos, com toda a discrição.")),
     ]
     serv_html = "".join(
-        f'<article class="serv" data-rv style="--d:{i * .08:.2f}s"><span class="num">{n}</span><h3>{h}</h3><p>{p}</p></article>'
+        f'<article class="serv" data-rv style="--d:{i * .08:.2f}s"><span class="num">{n}</span><h3>{h}</h3><p>{p}</p>'
+        + (f'<a class="lien-or" href="tel:{tel}">05 90 27 57 57 →</a>' if n == "02" else "") + '</article>'
         for i, (n, h, p) in enumerate(services))
 
     jours = [
@@ -92,7 +96,7 @@ def page(s):
         (t("Dimanche", "Sunday", "Domingo", "Domingo"), 0, None),
     ]
     ferme = t("Fermé", "Closed", "Cerrado", "Fechado")
-    heures = "".join(f'<tr data-j="{j}"><th>{nom}</th><td>{h if h else ferme}</td></tr>' for nom, j, h in jours)
+    heures = "".join(f'<tr data-j="{j}"><th>{nom}</th><td>{h.replace(" · ", chr(60) + "i class=sep> · </i><br class=m>") if h else ferme}</td></tr>' for nom, j, h in jours)
 
     # Horaires d'ouverture réels, en minutes (sert au statut « ouvert / fermé » et aux heures de retrait).
     planning = {1: [[480, 780], [900, 1020]], 2: [[480, 780], [900, 1020]], 3: [[480, 780]],
@@ -199,9 +203,6 @@ html[data-lang=en] .devise small{{display:none}}
 
 /* Sections */
 section.bloc{{padding:130px 0}}
-.maison .wrap{{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}}
-.maison p.lead{{font:400 italic clamp(24px,2.6vw,32px)/1.45 var(--serif);color:var(--encre)}}
-.maison .txt p{{color:var(--gris);margin-top:22px;max-width:560px}}
 .services{{background:var(--sable)}}
 .grille{{display:grid;grid-template-columns:repeat(2,1fr);margin-top:70px;border-top:1px solid var(--trait)}}
 .serv{{padding:46px 46px 50px 0;border-bottom:1px solid var(--trait)}}
@@ -209,22 +210,17 @@ section.bloc{{padding:130px 0}}
 .serv .num{{font:italic 500 20px var(--serif);color:var(--or)}}
 .serv h3{{font-size:clamp(30px,3vw,40px);margin:14px 0 12px}}
 .serv p{{color:var(--gris);max-width:440px}}
+.lien-or{{display:inline-block;margin-top:16px;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--encre);border-bottom:1px solid var(--or);padding-bottom:6px}}
 
-/* Gros montants */
-.resa{{background:var(--nuit);color:var(--ivoire);position:relative;overflow:hidden}}
-.resa::after{{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(198,161,91,.16);box-shadow:0 0 0 40px rgba(198,161,91,.03),0 0 0 80px rgba(198,161,91,.025)}}
-.resa .wrap{{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;position:relative;z-index:1}}
-.resa .txt p{{color:rgba(246,242,234,.72);margin-top:22px;max-width:420px}}
-.appeler{{border:1px solid rgba(198,161,91,.35);background:rgba(255,255,255,.035);padding:54px;align-self:center}}
-.appeler h3{{font-size:clamp(32px,3.4vw,44px);color:var(--or2)}}
-.appeler p{{margin-top:18px;color:rgba(246,242,234,.78);max-width:520px}}
-.appeler .actions{{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}}
 
 /* Horaires & accès */
 .acces .wrap{{display:grid;grid-template-columns:1fr 1fr;gap:80px}}
 table.h{{width:100%;border-collapse:collapse;margin-top:40px}}
 table.h th,table.h td{{padding:17px 0;border-bottom:1px solid var(--trait);font-weight:300;text-align:left}}
 table.h td{{text-align:right;font-variant-numeric:tabular-nums}}
+table.h th{{white-space:nowrap}}
+table.h .sep{{font-style:normal}}
+table.h br.m{{display:none}}
 table.h tr.auj th,table.h tr.auj td{{color:var(--encre);font-weight:500}}
 table.h tr.auj th::after{{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-left:12px;vertical-align:middle}}
 .carte{{background:var(--nuit);color:var(--ivoire);padding:54px;position:relative;overflow:hidden}}
@@ -234,14 +230,14 @@ table.h tr.auj th::after{{content:"";display:inline-block;width:6px;height:6px;b
 .carte li a{{border-bottom:1px solid rgba(198,161,91,.5);padding-bottom:2px}}
 .carte .actions{{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}}
 .carte svg.port{{position:absolute;right:-30px;bottom:-30px;width:260px;opacity:.12}}
-.annonce{{background:var(--or);color:var(--nuit);text-align:center;padding:11px 20px;font-size:14px;font-weight:500}}
-.annonce.ferme{{background:#8E2B2B;color:#fff}}
 
 footer{{background:#07131F;color:rgba(246,242,234,.6);padding:70px 0 110px;font-size:13px}}
 footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px}}
 footer .marque b{{color:var(--ivoire)}}
 footer .bas{{display:flex;gap:28px;flex-wrap:wrap}}
 footer a:hover{{color:var(--ivoire)}}
+footer a.ig{{display:inline-flex;align-items:center;gap:8px}}
+footer a.ig svg{{width:16px;height:16px}}
 .appel{{display:none}}
 
 /* Apparitions au défilement */
@@ -251,7 +247,7 @@ footer a:hover{{color:var(--ivoire)}}
 
 @media (max-width:980px){{
  nav.liens{{display:none}}
- .heros .wrap,.maison .wrap,.resa .wrap,.acces .wrap{{grid-template-columns:1fr;gap:50px}}
+ .heros .wrap,.acces .wrap{{grid-template-columns:1fr;gap:50px}}
  .medaillon{{max-width:340px;margin:0 auto;order:-1}}
  .heros .wrap{{min-height:0;padding-top:40px;padding-bottom:60px}}
 }}
@@ -269,9 +265,9 @@ footer a:hover{{color:var(--ivoire)}}
  .reseaux div+div{{border-left:0;border-top:1px solid rgba(198,161,91,.22)}}
  .reseaux div{{padding:18px 22px}}
  .grille{{grid-template-columns:1fr}}
+ table.h .sep{{display:none}}
+ table.h br.m{{display:inline}}
  .serv,.serv:nth-child(2n){{padding:36px 0;border-left:0}}
- .appeler{{padding:36px 26px}}
- .appeler .btn{{flex:1 1 100%}}
  .carte{{padding:40px 28px}}
  .heros .actions .btn{{flex:1 1 100%}}
  .appel{{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nuit);border-top:1px solid rgba(198,161,91,.3);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}}
@@ -288,8 +284,8 @@ footer a:hover{{color:var(--ivoire)}}
  <a class="marque" href="#top"><b>Change Caraïbes</b><small>Gustavia · Saint-Barthélemy</small></a>
  <nav class="liens">
   <a href="#services">{t("Services", "Services", "Servicios", "Serviços")}</a>
-  <a href="#montants">{t("Gros montants", "Large amounts", "Grandes importes", "Grandes montantes")}</a>
   <a href="#acces">{t("Horaires & accès", "Hours & directions", "Horario y acceso", "Horário e acesso")}</a>
+  <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
  </nav>
  <div class="langues" id="langues" role="group" aria-label="Langue / Language">{lang_btns}</div>
 </div></header>
@@ -320,25 +316,6 @@ footer a:hover{{color:var(--ivoire)}}
  </div></div>
 </section>
 
-<section class="bloc maison"><div class="wrap">
- <div data-rv>
-  <p class="eyebrow">{t("La maison", "The house", "La casa", "A casa")}</p>
-  <div class="rule"></div>
-  <h2>{t("Une agence <em>locale</em> et indépendante", "A <em>local</em>, independent office", "Una agencia <em>local</em> e independiente", "Uma agência <em>local</em> e independente")}</h2>
- </div>
- <div class="txt" data-rv style="--d:.12s">
-  <p class="lead">{t(
-      "Résidents comme visiteurs trouvent ici, au même guichet, le change, les transferts d'argent et l'or.",
-      "Residents and visitors alike find currency exchange, money transfers and gold here, all at the same counter.",
-      "Residentes y visitantes encuentran aquí, en la misma ventanilla, el cambio de divisas, los envíos de dinero y el oro.",
-      "Residentes e visitantes encontram aqui, no mesmo balcão, o câmbio, as transferências de dinheiro e o ouro.")}</p>
-  <p>{t(
-      "Change Caraïbes est une agence autonome installée au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.",
-      "Change Caraïbes is an independent office at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.",
-      "Change Caraïbes es una agencia independiente situada en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.",
-      "A Change Caraïbes é uma agência independente situada no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.")}</p>
- </div>
-</div></section>
 
 <section class="bloc services" id="services"><div class="wrap">
  <div data-rv>
@@ -349,28 +326,6 @@ footer a:hover{{color:var(--ivoire)}}
  <div class="grille">{serv_html}</div>
 </div></section>
 
-<section class="bloc resa" id="montants"><div class="wrap">
- <div class="txt" data-rv>
-  <p class="eyebrow">{t("Montants importants", "Large amounts", "Importes elevados", "Montantes elevados")}</p>
-  <div class="rule"></div>
-  <h2><em>Get more money</em> for large amounts</h2>
-  <p>{t("Plus le montant est important, meilleur est le cours.",
-        "The larger the amount, the better the rate.",
-        "Cuanto mayor es el importe, mejor es el tipo de cambio.",
-        "Quanto maior o montante, melhor a taxa.")}</p>
- </div>
- <div class="appeler" data-rv style="--d:.12s">
-  <h3>{t("Une opération à préparer ?", "Planning a transaction?", "¿Una operación que preparar?", "Uma operação a preparar?")}</h3>
-  <p>{t("Le cours varie en permanence : appelez-nous et expliquez-nous exactement ce que vous voulez faire. Nous vous répondons de vive voix.",
-        "Exchange rates change all the time: call us and tell us exactly what you want to do. We'll answer you in person.",
-        "El tipo de cambio varía constantemente: llámenos y explíquenos exactamente lo que desea hacer. Le respondemos de viva voz.",
-        "A taxa de câmbio varia constantemente: ligue-nos e explique-nos exatamente o que pretende fazer. Respondemos-lhe de viva voz.")}</p>
-  <div class="actions">
-   <a class="btn plein" href="tel:{tel}">05 90 27 57 57</a>
-   <a class="btn ligne" href="mailto:{s['email']}">{t("Écrire", "Email us", "Escribir", "Escrever")}</a>
-  </div>
- </div>
-</div></section>
 
 <section class="bloc acces" id="acces"><div class="wrap">
  <div data-rv>
@@ -386,6 +341,7 @@ footer a:hover{{color:var(--ivoire)}}
   <ul>
    <li><a href="tel:{tel}">05 90 27 57 57</a></li>
    <li><a href="mailto:{s['email']}">{s['email']}</a></li>
+   <li><a href="{IG}" target="_blank" rel="noopener">Instagram · @changecaraibes.sbh</a></li>
   </ul>
   <div class="actions">
    <a class="btn plein" href="tel:{tel}">{t("Appeler", "Call", "Llamar", "Ligar")}</a>
@@ -401,7 +357,7 @@ footer a:hover{{color:var(--ivoire)}}
   <p style="margin-top:22px">© 2026 Change Caraïbes · 10, rue de la République, Gustavia</p></div>
  <div class="bas">
   <span>{t("Site pilote réalisé par Kapicua", "Pilot website by Kapicua", "Sitio piloto realizado por Kapicua", "Site piloto criado pela Kapicua")}</span>
-  <a href="gestion/">{t("Espace gestion", "Staff area", "Área de gestión", "Área de gestão")}</a>
+  <a href="{IG}" target="_blank" rel="noopener" class="ig">{IG_SVG}Instagram</a>
  </div>
 </div></footer>
 <div class="appel">
@@ -410,8 +366,6 @@ footer a:hover{{color:var(--ivoire)}}
 </div>
 
 <script>document.documentElement.classList.add("js");</script>
-<script src="config.js"></script>
-<script src="../kp-app/store.js"></script>
 <script>
 (function () {{
  var H = document.documentElement, LG = ["fr", "en", "es", "pt"], TX = {json.dumps(TX, ensure_ascii=False)};
@@ -451,12 +405,6 @@ footer a:hover{{color:var(--ivoire)}}
   txt.textContent = tx("ferme_now");
  }}
 
- /* Annonce / fermeture exceptionnelle, devises proposées : réglées depuis l'espace de gestion */
- KPStore.publique().then(function (p) {{
-  var s = p.site || {{}}, hd = $(".bandeau");
-  if (s.ferme) hd.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Fermé exceptionnellement · Exceptionally closed") + "</div>");
-  else if (s.annonce) hd.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="fr">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="es">' + esc(s.annonce_en || s.annonce) + '</span><span lang="pt">' + esc(s.annonce_en || s.annonce) + "</span></div>");
- }}).catch(function () {{}});
 
  /* Apparitions au défilement */
  var cibles = document.querySelectorAll("[data-rv]");

@@ -81,9 +81,6 @@ html[data-lang=en] .devise small{display:none}
 
 /* Sections */
 section.bloc{padding:130px 0}
-.maison .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.maison p.lead{font:400 italic clamp(24px,2.6vw,32px)/1.45 var(--serif);color:var(--encre)}
-.maison .txt p{color:var(--gris);margin-top:22px;max-width:560px}
 .services{background:var(--sable)}
 .grille{display:grid;grid-template-columns:repeat(2,1fr);margin-top:70px;border-top:1px solid var(--trait)}
 .serv{padding:46px 46px 50px 0;border-bottom:1px solid var(--trait)}
@@ -91,22 +88,17 @@ section.bloc{padding:130px 0}
 .serv .num{font:italic 500 20px var(--serif);color:var(--or)}
 .serv h3{font-size:clamp(30px,3vw,40px);margin:14px 0 12px}
 .serv p{color:var(--gris);max-width:440px}
+.lien-or{display:inline-block;margin-top:16px;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--encre);border-bottom:1px solid var(--or);padding-bottom:6px}
 
-/* Gros montants */
-.resa{background:var(--nuit);color:var(--ivoire);position:relative;overflow:hidden}
-.resa::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(198,161,91,.16);box-shadow:0 0 0 40px rgba(198,161,91,.03),0 0 0 80px rgba(198,161,91,.025)}
-.resa .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;position:relative;z-index:1}
-.resa .txt p{color:rgba(246,242,234,.72);margin-top:22px;max-width:420px}
-.appeler{border:1px solid rgba(198,161,91,.35);background:rgba(255,255,255,.035);padding:54px;align-self:center}
-.appeler h3{font-size:clamp(32px,3.4vw,44px);color:var(--or2)}
-.appeler p{margin-top:18px;color:rgba(246,242,234,.78);max-width:520px}
-.appeler .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 
 /* Horaires & accès */
 .acces .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
 table.h{width:100%;border-collapse:collapse;margin-top:40px}
 table.h th,table.h td{padding:17px 0;border-bottom:1px solid var(--trait);font-weight:300;text-align:left}
 table.h td{text-align:right;font-variant-numeric:tabular-nums}
+table.h th{white-space:nowrap}
+table.h .sep{font-style:normal}
+table.h br.m{display:none}
 table.h tr.auj th,table.h tr.auj td{color:var(--encre);font-weight:500}
 table.h tr.auj th::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-left:12px;vertical-align:middle}
 .carte{background:var(--nuit);color:var(--ivoire);padding:54px;position:relative;overflow:hidden}
@@ -116,14 +108,14 @@ table.h tr.auj th::after{content:"";display:inline-block;width:6px;height:6px;bo
 .carte li a{border-bottom:1px solid rgba(198,161,91,.5);padding-bottom:2px}
 .carte .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .carte svg.port{position:absolute;right:-30px;bottom:-30px;width:260px;opacity:.12}
-.annonce{background:var(--or);color:var(--nuit);text-align:center;padding:11px 20px;font-size:14px;font-weight:500}
-.annonce.ferme{background:#8E2B2B;color:#fff}
 
 footer{background:#07131F;color:rgba(246,242,234,.6);padding:70px 0 110px;font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px}
 footer .marque b{color:var(--ivoire)}
 footer .bas{display:flex;gap:28px;flex-wrap:wrap}
 footer a:hover{color:var(--ivoire)}
+footer a.ig{display:inline-flex;align-items:center;gap:8px}
+footer a.ig svg{width:16px;height:16px}
 .appel{display:none}
 
 /* Apparitions au défilement */
@@ -133,7 +125,7 @@ footer a:hover{color:var(--ivoire)}
 
 @media (max-width:980px){
  nav.liens{display:none}
- .heros .wrap,.maison .wrap,.resa .wrap,.acces .wrap{grid-template-columns:1fr;gap:50px}
+ .heros .wrap,.acces .wrap{grid-template-columns:1fr;gap:50px}
  .medaillon{max-width:340px;margin:0 auto;order:-1}
  .heros .wrap{min-height:0;padding-top:40px;padding-bottom:60px}
 }
@@ -151,9 +143,9 @@ footer a:hover{color:var(--ivoire)}
  .reseaux div+div{border-left:0;border-top:1px solid rgba(198,161,91,.22)}
  .reseaux div{padding:18px 22px}
  .grille{grid-template-columns:1fr}
+ table.h .sep{display:none}
+ table.h br.m{display:inline}
  .serv,.serv:nth-child(2n){padding:36px 0;border-left:0}
- .appeler{padding:36px 26px}
- .appeler .btn{flex:1 1 100%}
  .carte{padding:40px 28px}
  .heros .actions .btn{flex:1 1 100%}
  .appel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nuit);border-top:1px solid rgba(198,161,91,.3);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
@@ -170,8 +162,8 @@ footer a:hover{color:var(--ivoire)}
  <a class="marque" href="#top"><b>Change Caraïbes</b><small>Gustavia · Saint-Barthélemy</small></a>
  <nav class="liens">
   <a href="#services"><span lang="fr">Services</span><span lang="en">Services</span><span lang="es">Servicios</span><span lang="pt">Serviços</span></a>
-  <a href="#montants"><span lang="fr">Gros montants</span><span lang="en">Large amounts</span><span lang="es">Grandes importes</span><span lang="pt">Grandes montantes</span></a>
   <a href="#acces"><span lang="fr">Horaires & accès</span><span lang="en">Hours & directions</span><span lang="es">Horario y acceso</span><span lang="pt">Horário e acesso</span></a>
+  <a href="https://www.instagram.com/changecaraibes.sbh/" target="_blank" rel="noopener">Instagram</a>
  </nav>
  <div class="langues" id="langues" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-label="Français">FR</button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button><button type="button" data-l="pt" aria-label="Português">PT</button></div>
 </div></header>
@@ -206,17 +198,6 @@ footer a:hover{color:var(--ivoire)}
  </div></div>
 </section>
 
-<section class="bloc maison"><div class="wrap">
- <div data-rv>
-  <p class="eyebrow"><span lang="fr">La maison</span><span lang="en">The house</span><span lang="es">La casa</span><span lang="pt">A casa</span></p>
-  <div class="rule"></div>
-  <h2><span lang="fr">Une agence <em>locale</em> et indépendante</span><span lang="en">A <em>local</em>, independent office</span><span lang="es">Una agencia <em>local</em> e independiente</span><span lang="pt">Uma agência <em>local</em> e independente</span></h2>
- </div>
- <div class="txt" data-rv style="--d:.12s">
-  <p class="lead"><span lang="fr">Résidents comme visiteurs trouvent ici, au même guichet, le change, les transferts d'argent et l'or.</span><span lang="en">Residents and visitors alike find currency exchange, money transfers and gold here, all at the same counter.</span><span lang="es">Residentes y visitantes encuentran aquí, en la misma ventanilla, el cambio de divisas, los envíos de dinero y el oro.</span><span lang="pt">Residentes e visitantes encontram aqui, no mesmo balcão, o câmbio, as transferências de dinheiro e o ouro.</span></p>
-  <p><span lang="fr">Change Caraïbes est une agence autonome installée au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.</span><span lang="en">Change Caraïbes is an independent office at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.</span><span lang="es">Change Caraïbes es una agencia independiente situada en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.</span><span lang="pt">A Change Caraïbes é uma agência independente situada no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.</span></p>
- </div>
-</div></section>
 
 <section class="bloc services" id="services"><div class="wrap">
  <div data-rv>
@@ -224,32 +205,16 @@ footer a:hover{color:var(--ivoire)}
   <div class="rule"></div>
   <h2><span lang="fr">Tout au <em>même guichet</em></span><span lang="en">All at <em>one counter</em></span><span lang="es">Todo en la <em>misma ventanilla</em></span><span lang="pt">Tudo no <em>mesmo balcão</em></span></h2>
  </div>
- <div class="grille"><article class="serv" data-rv style="--d:0.00s"><span class="num">01</span><h3><span lang="fr">Change de devises</span><span lang="en">Currency exchange</span><span lang="es">Cambio de divisas</span><span lang="pt">Câmbio de moedas</span></h3><p><span lang="fr">Achat et vente de devises au guichet : dollars américains, livres sterling et autres devises.</span><span lang="en">Buy and sell currency at the counter: US dollars, pounds sterling and other currencies.</span><span lang="es">Compra y venta de divisas en ventanilla: dólares estadounidenses, libras esterlinas y otras divisas.</span><span lang="pt">Compra e venda de moedas no balcão: dólares americanos, libras esterlinas e outras moedas.</span></p></article><article class="serv" data-rv style="--d:0.08s"><span class="num">02</span><h3><span lang="fr">Montants importants</span><span lang="en">Large amounts</span><span lang="es">Importes elevados</span><span lang="pt">Montantes elevados</span></h3><p><span lang="fr">Pour les montants importants, un meilleur cours. Appelez-nous et expliquez-nous votre opération.</span><span lang="en">Get more money for large amounts. Call us and tell us what you need.</span><span lang="es">Para importes elevados, un mejor tipo de cambio. Llámenos y explíquenos su operación.</span><span lang="pt">Para montantes elevados, uma taxa melhor. Ligue-nos e explique-nos a sua operação.</span></p></article><article class="serv" data-rv style="--d:0.16s"><span class="num">03</span><h3><span lang="fr">Transferts d'argent</span><span lang="en">Money transfers</span><span lang="es">Envíos de dinero</span><span lang="pt">Transferências de dinheiro</span></h3><p><span lang="fr">Envoi et réception d'argent avec Western Union, MoneyGram et Global Transfert.</span><span lang="en">Send and receive money with Western Union, MoneyGram and Global Transfert.</span><span lang="es">Envío y recepción de dinero con Western Union, MoneyGram y Global Transfert.</span><span lang="pt">Envio e receção de dinheiro com Western Union, MoneyGram e Global Transfert.</span></p></article><article class="serv" data-rv style="--d:0.24s"><span class="num">04</span><h3><span lang="fr">Or & métaux précieux</span><span lang="en">Gold & precious metals</span><span lang="es">Oro y metales preciosos</span><span lang="pt">Ouro e metais preciosos</span></h3><p><span lang="fr">Achat et vente d'or et de métaux précieux, en toute discrétion.</span><span lang="en">Buying and selling gold and precious metals, with full discretion.</span><span lang="es">Compra y venta de oro y metales preciosos, con total discreción.</span><span lang="pt">Compra e venda de ouro e metais preciosos, com toda a discrição.</span></p></article></div>
+ <div class="grille"><article class="serv" data-rv style="--d:0.00s"><span class="num">01</span><h3><span lang="fr">Change de devises</span><span lang="en">Currency exchange</span><span lang="es">Cambio de divisas</span><span lang="pt">Câmbio de moedas</span></h3><p><span lang="fr">Achat et vente de devises au guichet : dollars américains, livres sterling et autres devises.</span><span lang="en">Buy and sell currency at the counter: US dollars, pounds sterling and other currencies.</span><span lang="es">Compra y venta de divisas en ventanilla: dólares estadounidenses, libras esterlinas y otras divisas.</span><span lang="pt">Compra e venda de moedas no balcão: dólares americanos, libras esterlinas e outras moedas.</span></p></article><article class="serv" data-rv style="--d:0.08s"><span class="num">02</span><h3><span lang="fr">Montants importants</span><span lang="en">Large amounts</span><span lang="es">Importes elevados</span><span lang="pt">Montantes elevados</span></h3><p><span lang="fr">Pour les montants importants, un meilleur cours. Appelez-nous et expliquez-nous votre opération.</span><span lang="en">Get more money for large amounts. Call us and tell us what you need.</span><span lang="es">Para importes elevados, un mejor tipo de cambio. Llámenos y explíquenos su operación.</span><span lang="pt">Para montantes elevados, uma taxa melhor. Ligue-nos e explique-nos a sua operação.</span></p><a class="lien-or" href="tel:+590590275757">05 90 27 57 57 →</a></article><article class="serv" data-rv style="--d:0.16s"><span class="num">03</span><h3><span lang="fr">Transferts d'argent</span><span lang="en">Money transfers</span><span lang="es">Envíos de dinero</span><span lang="pt">Transferências de dinheiro</span></h3><p><span lang="fr">Transfert d'argent immédiat dans le monde, vers des personnes et des comptes bancaires, avec Western Union, MoneyGram et Global Transfert.</span><span lang="en">Instant money transfers worldwide, to people and to bank accounts, with Western Union, MoneyGram and Global Transfert.</span><span lang="es">Envíos de dinero inmediatos a todo el mundo, a personas y a cuentas bancarias, con Western Union, MoneyGram y Global Transfert.</span><span lang="pt">Transferências de dinheiro imediatas para todo o mundo, para pessoas e contas bancárias, com Western Union, MoneyGram e Global Transfert.</span></p></article><article class="serv" data-rv style="--d:0.24s"><span class="num">04</span><h3><span lang="fr">Or & métaux précieux</span><span lang="en">Gold & precious metals</span><span lang="es">Oro y metales preciosos</span><span lang="pt">Ouro e metais preciosos</span></h3><p><span lang="fr">Achat et vente d'or et de métaux précieux, en toute discrétion.</span><span lang="en">Buying and selling gold and precious metals, with full discretion.</span><span lang="es">Compra y venta de oro y metales preciosos, con total discreción.</span><span lang="pt">Compra e venda de ouro e metais preciosos, com toda a discrição.</span></p></article></div>
 </div></section>
 
-<section class="bloc resa" id="montants"><div class="wrap">
- <div class="txt" data-rv>
-  <p class="eyebrow"><span lang="fr">Montants importants</span><span lang="en">Large amounts</span><span lang="es">Importes elevados</span><span lang="pt">Montantes elevados</span></p>
-  <div class="rule"></div>
-  <h2><em>Get more money</em> for large amounts</h2>
-  <p><span lang="fr">Plus le montant est important, meilleur est le cours.</span><span lang="en">The larger the amount, the better the rate.</span><span lang="es">Cuanto mayor es el importe, mejor es el tipo de cambio.</span><span lang="pt">Quanto maior o montante, melhor a taxa.</span></p>
- </div>
- <div class="appeler" data-rv style="--d:.12s">
-  <h3><span lang="fr">Une opération à préparer ?</span><span lang="en">Planning a transaction?</span><span lang="es">¿Una operación que preparar?</span><span lang="pt">Uma operação a preparar?</span></h3>
-  <p><span lang="fr">Le cours varie en permanence : appelez-nous et expliquez-nous exactement ce que vous voulez faire. Nous vous répondons de vive voix.</span><span lang="en">Exchange rates change all the time: call us and tell us exactly what you want to do. We'll answer you in person.</span><span lang="es">El tipo de cambio varía constantemente: llámenos y explíquenos exactamente lo que desea hacer. Le respondemos de viva voz.</span><span lang="pt">A taxa de câmbio varia constantemente: ligue-nos e explique-nos exatamente o que pretende fazer. Respondemos-lhe de viva voz.</span></p>
-  <div class="actions">
-   <a class="btn plein" href="tel:+590590275757">05 90 27 57 57</a>
-   <a class="btn ligne" href="mailto:pmm@wanadoo.fr"><span lang="fr">Écrire</span><span lang="en">Email us</span><span lang="es">Escribir</span><span lang="pt">Escrever</span></a>
-  </div>
- </div>
-</div></section>
 
 <section class="bloc acces" id="acces"><div class="wrap">
  <div data-rv>
   <p class="eyebrow"><span lang="fr">Horaires</span><span lang="en">Opening hours</span><span lang="es">Horario</span><span lang="pt">Horário</span></p>
   <div class="rule"></div>
   <h2><span lang="fr">Nous <em>rendre visite</em></span><span lang="en">Visit <em>us</em></span><span lang="es"><em>Visítenos</em></span><span lang="pt"><em>Visite-nos</em></span></h2>
-  <table class="h"><tbody><tr data-j="1"><th><span lang="fr">Lundi</span><span lang="en">Monday</span><span lang="es">Lunes</span><span lang="pt">Segunda-feira</span></th><td>8h00 – 13h00 · 15h00 – 17h00</td></tr><tr data-j="2"><th><span lang="fr">Mardi</span><span lang="en">Tuesday</span><span lang="es">Martes</span><span lang="pt">Terça-feira</span></th><td>8h00 – 13h00 · 15h00 – 17h00</td></tr><tr data-j="3"><th><span lang="fr">Mercredi</span><span lang="en">Wednesday</span><span lang="es">Miércoles</span><span lang="pt">Quarta-feira</span></th><td>8h00 – 13h00</td></tr><tr data-j="4"><th><span lang="fr">Jeudi</span><span lang="en">Thursday</span><span lang="es">Jueves</span><span lang="pt">Quinta-feira</span></th><td>8h00 – 13h00 · 15h00 – 17h00</td></tr><tr data-j="5"><th><span lang="fr">Vendredi</span><span lang="en">Friday</span><span lang="es">Viernes</span><span lang="pt">Sexta-feira</span></th><td>8h00 – 13h00 · 15h00 – 17h00</td></tr><tr data-j="6"><th><span lang="fr">Samedi</span><span lang="en">Saturday</span><span lang="es">Sábado</span><span lang="pt">Sábado</span></th><td>8h00 – 12h00</td></tr><tr data-j="0"><th><span lang="fr">Dimanche</span><span lang="en">Sunday</span><span lang="es">Domingo</span><span lang="pt">Domingo</span></th><td><span lang="fr">Fermé</span><span lang="en">Closed</span><span lang="es">Cerrado</span><span lang="pt">Fechado</span></td></tr></tbody></table>
+  <table class="h"><tbody><tr data-j="1"><th><span lang="fr">Lundi</span><span lang="en">Monday</span><span lang="es">Lunes</span><span lang="pt">Segunda-feira</span></th><td>8h00 – 13h00<i class=sep> · </i><br class=m>15h00 – 17h00</td></tr><tr data-j="2"><th><span lang="fr">Mardi</span><span lang="en">Tuesday</span><span lang="es">Martes</span><span lang="pt">Terça-feira</span></th><td>8h00 – 13h00<i class=sep> · </i><br class=m>15h00 – 17h00</td></tr><tr data-j="3"><th><span lang="fr">Mercredi</span><span lang="en">Wednesday</span><span lang="es">Miércoles</span><span lang="pt">Quarta-feira</span></th><td>8h00 – 13h00</td></tr><tr data-j="4"><th><span lang="fr">Jeudi</span><span lang="en">Thursday</span><span lang="es">Jueves</span><span lang="pt">Quinta-feira</span></th><td>8h00 – 13h00<i class=sep> · </i><br class=m>15h00 – 17h00</td></tr><tr data-j="5"><th><span lang="fr">Vendredi</span><span lang="en">Friday</span><span lang="es">Viernes</span><span lang="pt">Sexta-feira</span></th><td>8h00 – 13h00<i class=sep> · </i><br class=m>15h00 – 17h00</td></tr><tr data-j="6"><th><span lang="fr">Samedi</span><span lang="en">Saturday</span><span lang="es">Sábado</span><span lang="pt">Sábado</span></th><td>8h00 – 12h00</td></tr><tr data-j="0"><th><span lang="fr">Dimanche</span><span lang="en">Sunday</span><span lang="es">Domingo</span><span lang="pt">Domingo</span></th><td><span lang="fr">Fermé</span><span lang="en">Closed</span><span lang="es">Cerrado</span><span lang="pt">Fechado</span></td></tr></tbody></table>
  </div>
  <div class="carte" data-rv style="--d:.12s">
   <p class="eyebrow"><span lang="fr">Nous trouver</span><span lang="en">Find us</span><span lang="es">Dónde estamos</span><span lang="pt">Onde estamos</span></p>
@@ -258,6 +223,7 @@ footer a:hover{color:var(--ivoire)}
   <ul>
    <li><a href="tel:+590590275757">05 90 27 57 57</a></li>
    <li><a href="mailto:pmm@wanadoo.fr">pmm@wanadoo.fr</a></li>
+   <li><a href="https://www.instagram.com/changecaraibes.sbh/" target="_blank" rel="noopener">Instagram · @changecaraibes.sbh</a></li>
   </ul>
   <div class="actions">
    <a class="btn plein" href="tel:+590590275757"><span lang="fr">Appeler</span><span lang="en">Call</span><span lang="es">Llamar</span><span lang="pt">Ligar</span></a>
@@ -273,7 +239,7 @@ footer a:hover{color:var(--ivoire)}
   <p style="margin-top:22px">© 2026 Change Caraïbes · 10, rue de la République, Gustavia</p></div>
  <div class="bas">
   <span><span lang="fr">Site pilote réalisé par Kapicua</span><span lang="en">Pilot website by Kapicua</span><span lang="es">Sitio piloto realizado por Kapicua</span><span lang="pt">Site piloto criado pela Kapicua</span></span>
-  <a href="gestion/"><span lang="fr">Espace gestion</span><span lang="en">Staff area</span><span lang="es">Área de gestión</span><span lang="pt">Área de gestão</span></a>
+  <a href="https://www.instagram.com/changecaraibes.sbh/" target="_blank" rel="noopener" class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
  </div>
 </div></footer>
 <div class="appel">
@@ -282,8 +248,6 @@ footer a:hover{color:var(--ivoire)}
 </div>
 
 <script>document.documentElement.classList.add("js");</script>
-<script src="config.js"></script>
-<script src="../kp-app/store.js"></script>
 <script>
 (function () {
  var H = document.documentElement, LG = ["fr", "en", "es", "pt"], TX = {"ouvert": ["Ouvert", "Open", "Abierto", "Aberto"], "ferme_now": ["Fermé", "Closed", "Cerrado", "Fechado"], "jusqua": ["jusqu'à", "until", "hasta las", "até às"], "reouv": ["réouverture", "reopens", "reabre", "reabre"], "auj": ["aujourd'hui", "today", "hoy", "hoje"], "dem": ["demain", "tomorrow", "mañana", "amanhã"], "jours": [["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"]], "a": ["à", "at", "a las", "às"]};
@@ -323,12 +287,6 @@ footer a:hover{color:var(--ivoire)}
   txt.textContent = tx("ferme_now");
  }
 
- /* Annonce / fermeture exceptionnelle, devises proposées : réglées depuis l'espace de gestion */
- KPStore.publique().then(function (p) {
-  var s = p.site || {}, hd = $(".bandeau");
-  if (s.ferme) hd.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Fermé exceptionnellement · Exceptionally closed") + "</div>");
-  else if (s.annonce) hd.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="fr">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="es">' + esc(s.annonce_en || s.annonce) + '</span><span lang="pt">' + esc(s.annonce_en || s.annonce) + "</span></div>");
- }).catch(function () {});
 
  /* Apparitions au défilement */
  var cibles = document.querySelectorAll("[data-rv]");
