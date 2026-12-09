@@ -2,6 +2,8 @@
 # (rien n'est débité) et vérifie les redirections. Paramètre : l'adresse à tester.
 name: Test paiements Kapicua
 on:
+  push:
+    branches: [paiements-kapicua]
   workflow_dispatch:
     inputs:
       base:
@@ -13,9 +15,10 @@ jobs:
     steps:
       - name: Tester
         env:
-          BASE: ${{ inputs.base }}
+          BASE: ${{ inputs.base || 'https://paiements-kapicua.kapicua-pilote.pages.dev' }}
         run: |
           set -u; bad=0
+          [ "${{ github.event_name }}" = push ] && sleep 120
           for kind in deposit balance; do
             r=$(curl -sS -X POST "$BASE/offre/api/pay" -H 'content-type: application/json' -H "origin: $BASE" -d "{\"kind\":\"$kind\",\"lang\":\"fr\",\"ref\":\"test-robot\"}")
             echo "pay $kind → $r"; echo "$r" | grep -q '"approve":"https://www.paypal.com' || bad=$((bad+1))
