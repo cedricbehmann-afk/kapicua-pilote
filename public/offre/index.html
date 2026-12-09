@@ -1296,6 +1296,48 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   var start = "fr";
   try { var n = (navigator.language || "fr").slice(0, 2).toLowerCase(); start = localStorage.getItem("kap-lang") || (T[n] ? n : "fr"); } catch (e) {}
   setLang(start);
+
+  /* ── Paiements PayPal (acompte, solde, entretien) ; WhatsApp reste le lien de secours ── */
+  (function () {
+    var qs = new URLSearchParams(location.search);
+    var ref = (qs.get("site") || qs.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+    var PAYMSG = {
+      fr: { wait: "Ouverture de PayPal…", err: "PayPal ne répond pas : nous ouvrons WhatsApp pour régler autrement.", ok: "Paiement reçu, merci ! Un reçu vous a été envoyé par e-mail.", okCare: "Entretien activé, merci ! Un e-mail de confirmation vous a été envoyé.", cancel: "Paiement annulé : rien n'a été débité.", pending: "Votre paiement est en cours de validation chez PayPal. Nous vous confirmons dès réception.", bad: "Le paiement n'a pas pu être confirmé. Écrivez-nous : contact@kapicua.company" },
+      en: { wait: "Opening PayPal…", err: "PayPal is not responding: opening WhatsApp so you can pay another way.", ok: "Payment received, thank you! A receipt has been emailed to you.", okCare: "Care plan activated, thank you! A confirmation email is on its way.", cancel: "Payment cancelled: nothing was charged.", pending: "Your payment is being validated by PayPal. We will confirm as soon as it arrives.", bad: "The payment could not be confirmed. Write to us: contact@kapicua.company" },
+      es: { wait: "Abriendo PayPal…", err: "PayPal no responde: abrimos WhatsApp para pagar de otra forma.", ok: "Pago recibido, ¡gracias! Le enviamos un recibo por correo.", okCare: "Mantenimiento activado, ¡gracias! Le enviamos un correo de confirmación.", cancel: "Pago cancelado: no se cobró nada.", pending: "PayPal está validando su pago. Le confirmamos en cuanto llegue.", bad: "No se pudo confirmar el pago. Escríbanos: contact@kapicua.company" },
+      pt: { wait: "A abrir o PayPal…", err: "O PayPal não responde: abrimos o WhatsApp para pagar de outra forma.", ok: "Pagamento recebido, obrigado! Enviámos-lhe um recibo por e-mail.", okCare: "Manutenção ativada, obrigado! Enviámos um e-mail de confirmação.", cancel: "Pagamento cancelado: nada foi cobrado.", pending: "O PayPal está a validar o seu pagamento. Confirmamos assim que chegar.", bad: "Não foi possível confirmar o pagamento. Escreva-nos: contact@kapicua.company" },
+      it: { wait: "Apertura di PayPal…", err: "PayPal non risponde: apriamo WhatsApp per pagare in altro modo.", ok: "Pagamento ricevuto, grazie! Le abbiamo inviato una ricevuta via e-mail.", okCare: "Manutenzione attivata, grazie! Le abbiamo inviato un'e-mail di conferma.", cancel: "Pagamento annullato: nulla è stato addebitato.", pending: "PayPal sta convalidando il suo pagamento. Confermeremo appena arriva.", bad: "Non è stato possibile confermare il pagamento. Ci scriva: contact@kapicua.company" },
+      de: { wait: "PayPal wird geöffnet…", err: "PayPal antwortet nicht: Wir öffnen WhatsApp, damit Sie anders zahlen können.", ok: "Zahlung erhalten, vielen Dank! Eine Quittung wurde Ihnen per E-Mail geschickt.", okCare: "Wartung aktiviert, vielen Dank! Eine Bestätigung ist per E-Mail unterwegs.", cancel: "Zahlung abgebrochen: Es wurde nichts belastet.", pending: "PayPal prüft Ihre Zahlung noch. Wir bestätigen, sobald sie eingeht.", bad: "Die Zahlung konnte nicht bestätigt werden. Schreiben Sie uns: contact@kapicua.company" }
+    };
+    var P = function () { return PAYMSG[L] || PAYMSG.fr; };
+    function banner(msg) {
+      var el = document.createElement("div");
+      el.setAttribute("role", "status");
+      el.style.cssText = "position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;padding:14px 20px;border-radius:12px;font-size:14px;line-height:1.45;max-width:min(92vw,520px);box-shadow:0 14px 36px rgba(0,0,0,.3);text-align:center";
+      el.textContent = msg; document.body.appendChild(el);
+      setTimeout(function () { el.style.transition = "opacity .6s"; el.style.opacity = "0"; setTimeout(function () { el.remove(); }, 700); }, 9000);
+    }
+    function go(btn, api, body) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (btn.dataset.busy) return; btn.dataset.busy = "1";
+        var fallback = btn.href; banner(P().wait);
+        fetch(api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ lang: L, ref: ref }, body)) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d && d.ok && /^https:\/\/[a-z0-9.-]*paypal\.com\//i.test(d.approve)) location.href = d.approve; else throw 0; })
+          .catch(function () { delete btn.dataset.busy; banner(P().err); setTimeout(function () { window.open(fallback, "_blank", "noopener"); }, 900); });
+      });
+    }
+    go($("#payDeposit"), "/offre/api/pay", { kind: "deposit" });
+    go($("#payBalance"), "/offre/api/pay", { kind: "balance" });
+    go($("#payCare"), "/offre/api/care", {});
+    var st = qs.get("paiement");
+    if (st) {
+      var m = P(), msg = st === "ok" ? (qs.get("type") === "care" ? m.okCare : m.ok) : st === "annule" ? m.cancel : st === "attente" ? m.pending : m.bad;
+      setTimeout(function () { banner(msg); }, 600);
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    }
+  })();
 })();
 </script>
 <script src="/lux/compte.js"></script>
