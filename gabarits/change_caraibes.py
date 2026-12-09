@@ -1,8 +1,8 @@
 # Page sur mesure, haut de gamme, en 4 langues (FR / EN / ES / PT) — Change Caraïbes.
 # Informations confirmées par le commerce (e-mail du 08/12/2026). Rien d'inventé : pas de taux, pas de prix.
-# La page lit config.js (window.KP) et le stockage commun (kp-app/store.js) :
 # Pas de réservation de devises (demande du commerce, 08/12/2026) : les clients appellent.
-# annonce / fermeture se règlent depuis l'espace de gestion.
+# Version allégée (09/12/2026, offre Instagram + site une page) : une seule page, sans espace de gestion ni option.
+# Photos prises sur place le 09/12/2026 (photos/change-caraibes/, plaques et passants floutés).
 import html
 import json
 import math
@@ -68,15 +68,15 @@ def page(s):
            "Para importes elevados, un mejor tipo de cambio. Llámenos y explíquenos su operación.",
            "Para montantes elevados, uma taxa melhor. Ligue-nos e explique-nos a sua operação.")),
         ("03", t("Transferts d'argent", "Money transfers", "Envíos de dinero", "Transferências de dinheiro"),
-         t("Envoi et réception d'argent avec Western Union, MoneyGram et Global Transfert.",
-           "Send and receive money with Western Union, MoneyGram and Global Transfert.",
-           "Envío y recepción de dinero con Western Union, MoneyGram y Global Transfert.",
-           "Envio e receção de dinheiro com Western Union, MoneyGram e Global Transfert.")),
+         t("Transfert d'argent immédiat dans le monde, vers des personnes physiques et des comptes bancaires, avec Western Union, MoneyGram et Global Transfert.",
+           "Instant money transfers worldwide, to individuals and to bank accounts, with Western Union, MoneyGram and Global Transfert.",
+           "Envíos de dinero inmediatos a todo el mundo, a personas físicas y a cuentas bancarias, con Western Union, MoneyGram y Global Transfert.",
+           "Transferências de dinheiro imediatas para todo o mundo, para pessoas singulares e contas bancárias, com Western Union, MoneyGram e Global Transfert.")),
         ("04", t("Or & métaux précieux", "Gold & precious metals", "Oro y metales preciosos", "Ouro e metais preciosos"),
-         t("Achat et vente d'or et de métaux précieux, en toute discrétion.",
-           "Buying and selling gold and precious metals, with full discretion.",
-           "Compra y venta de oro y metales preciosos, con total discreción.",
-           "Compra e venda de ouro e metais preciosos, com toda a discrição.")),
+         t("Achat et vente d'or et de métaux précieux : lingots et pièces d'investissement.",
+           "Buying and selling gold and precious metals: investment bars and coins.",
+           "Compra y venta de oro y metales preciosos: lingotes y monedas de inversión.",
+           "Compra e venda de ouro e metais preciosos: lingotes e moedas de investimento.")),
     ]
     serv_html = "".join(
         f'<article class="serv" data-rv style="--d:{i * .08:.2f}s"><span class="num">{n}</span><h3>{h}</h3><p>{p}</p></article>'
@@ -185,6 +185,13 @@ nav.liens a:hover{{opacity:1}}
 .devise small{{display:block;font:300 13px/1.5 var(--sans);font-style:normal;letter-spacing:.04em;color:rgba(246,242,234,.6);margin-top:6px}}
 html[data-lang=en] .devise small{{display:none}}
 .medaillon{{width:100%;max-width:520px;margin-left:auto}}
+.photo-heros{{width:100%;max-width:460px;margin-left:auto;border:1px solid rgba(198,161,91,.5);padding:10px;background:rgba(255,255,255,.03)}}
+.photo-heros img{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}}
+.photo-heros figcaption{{font-size:12.5px;letter-spacing:.04em;color:rgba(246,242,234,.65);padding:10px 4px 2px}}
+.galerie{{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:60px}}
+.galerie figure{{margin:0}}
+.galerie img{{width:100%;height:420px;object-fit:cover}}
+.galerie figcaption{{font-size:13px;color:var(--gris);padding-top:10px}}
 .guil path{{fill:none;stroke:var(--or);stroke-width:.55;opacity:.55;stroke-dasharray:3200;stroke-dashoffset:3200;animation:trace 3.2s var(--ease) forwards;animation-delay:calc(var(--i,0) * .14s + .2s)}}
 .guil path.fin{{stroke-width:.4;opacity:.35;animation-delay:1.1s}}
 @keyframes trace{{to{{stroke-dashoffset:0}}}}
@@ -253,6 +260,10 @@ footer a:hover{{color:var(--ivoire)}}
  nav.liens{{display:none}}
  .heros .wrap,.maison .wrap,.resa .wrap,.acces .wrap{{grid-template-columns:1fr;gap:50px}}
  .medaillon{{max-width:340px;margin:0 auto;order:-1}}
+ .photo-heros{{max-width:420px;margin:0 auto}}
+ .galerie{{grid-template-columns:1fr 1fr}}
+ .galerie figure:first-child{{grid-column:1/-1}}
+ .galerie img{{height:300px}}
  .heros .wrap{{min-height:0;padding-top:40px;padding-bottom:60px}}
 }}
 @media (max-width:700px){{
@@ -311,7 +322,7 @@ footer a:hover{{color:var(--ivoire)}}
     <a class="btn ligne" href="tel:{tel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>05 90 27 57 57</a>
    </div>
   </div>
-  {medaillon}
+  <figure class="photo-heros" data-rv style="--d:.2s"><img src="photos/porte.jpg" width="1080" height="1350" alt="{html.escape("L'entrée de Change Caraïbes, au 10 rue de la République à Gustavia")}"><figcaption>{t("10, rue de la République · Gustavia", "10 rue de la République · Gustavia", "10, rue de la République · Gustavia", "10, rue de la République · Gustavia")}</figcaption></figure>
  </div>
  <div class="reseaux"><div class="wrap">
   <div><b>Western Union</b>{t("Envoi & réception", "Send & receive", "Envío y recepción", "Envio e receção")}</div>
@@ -347,6 +358,11 @@ footer a:hover{{color:var(--ivoire)}}
   <h2>{t("Tout au <em>même guichet</em>", "All at <em>one counter</em>", "Todo en la <em>misma ventanilla</em>", "Tudo no <em>mesmo balcão</em>")}</h2>
  </div>
  <div class="grille">{serv_html}</div>
+ <div class="galerie">
+  <figure data-rv><img src="photos/facade-rue.jpg" width="1600" height="715" loading="lazy" alt="{html.escape("La façade de Change Caraïbes, rue de la République")}"><figcaption>{t("Rue de la République, au cœur de Gustavia", "Rue de la République, in the heart of Gustavia", "Rue de la République, en el corazón de Gustavia", "Rue de la République, no coração de Gustavia")}</figcaption></figure>
+  <figure data-rv style="--d:.08s"><img src="photos/or.jpg" width="1080" height="1350" loading="lazy" alt="{html.escape("Panneau : or, lingots et pièces d'investissement, achat et vente")}"><figcaption>{t("Lingots & pièces", "Bars & coins", "Lingotes y monedas", "Lingotes e moedas")}</figcaption></figure>
+  <figure data-rv style="--d:.16s"><img src="photos/panneau.jpg" width="1080" height="1350" loading="lazy" alt="{html.escape("Panneau Change Caraïbes et Western Union")}"><figcaption>Western Union</figcaption></figure>
+ </div>
 </div></section>
 
 <section class="bloc resa" id="montants"><div class="wrap">
@@ -383,6 +399,7 @@ footer a:hover{{color:var(--ivoire)}}
   <p class="eyebrow">{t("Nous trouver", "Find us", "Dónde estamos", "Onde estamos")}</p>
   <h3 style="margin-top:18px">Change Caraïbes</h3>
   <address>10, rue de la République<br>97133 Gustavia, Saint-Barthélemy</address>
+  <p style="margin-top:14px;color:rgba(246,242,234,.82)">{t("La porte bleue « Change Caraïbes », à côté de Creed.", "The blue “Change Caraïbes” door, next to Creed.", "La puerta azul «Change Caraïbes», al lado de Creed.", "A porta azul «Change Caraïbes», ao lado da Creed.")}</p>
   <ul>
    <li><a href="tel:{tel}">05 90 27 57 57</a></li>
    <li><a href="mailto:{s['email']}">{s['email']}</a></li>
@@ -400,8 +417,7 @@ footer a:hover{{color:var(--ivoire)}}
  <div><a class="marque" href="#top"><b>Change Caraïbes</b><small>Gustavia · Saint-Barthélemy</small></a>
   <p style="margin-top:22px">© 2026 Change Caraïbes · 10, rue de la République, Gustavia</p></div>
  <div class="bas">
-  <span>{t("Site pilote réalisé par Kapicua", "Pilot website by Kapicua", "Sitio piloto realizado por Kapicua", "Site piloto criado pela Kapicua")}</span>
-  <a href="gestion/">{t("Espace gestion", "Staff area", "Área de gestión", "Área de gestão")}</a>
+  <span>{t("Site réalisé par Kapicua", "Website by Kapicua", "Sitio realizado por Kapicua", "Site criado pela Kapicua")}</span>
  </div>
 </div></footer>
 <div class="appel">
@@ -410,8 +426,6 @@ footer a:hover{{color:var(--ivoire)}}
 </div>
 
 <script>document.documentElement.classList.add("js");</script>
-<script src="config.js"></script>
-<script src="../kp-app/store.js"></script>
 <script>
 (function () {{
  var H = document.documentElement, LG = ["fr", "en", "es", "pt"], TX = {json.dumps(TX, ensure_ascii=False)};
@@ -450,13 +464,6 @@ footer a:hover{{color:var(--ivoire)}}
   }}
   txt.textContent = tx("ferme_now");
  }}
-
- /* Annonce / fermeture exceptionnelle, devises proposées : réglées depuis l'espace de gestion */
- KPStore.publique().then(function (p) {{
-  var s = p.site || {{}}, hd = $(".bandeau");
-  if (s.ferme) hd.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Fermé exceptionnellement · Exceptionally closed") + "</div>");
-  else if (s.annonce) hd.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="fr">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="es">' + esc(s.annonce_en || s.annonce) + '</span><span lang="pt">' + esc(s.annonce_en || s.annonce) + "</span></div>");
- }}).catch(function () {{}});
 
  /* Apparitions au défilement */
  var cibles = document.querySelectorAll("[data-rv]");
