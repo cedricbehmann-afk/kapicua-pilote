@@ -188,9 +188,11 @@ html[data-lang=en] .devise small{{display:none}}
 .photo-heros{{width:100%;max-width:460px;margin-left:auto;border:1px solid rgba(198,161,91,.5);padding:10px;background:rgba(255,255,255,.03)}}
 .photo-heros img{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}}
 .photo-heros figcaption{{font-size:12.5px;letter-spacing:.04em;color:rgba(246,242,234,.65);padding:10px 4px 2px}}
-.galerie{{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:60px}}
+.galerie{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:60px}}
+.galerie figure:first-child{{grid-column:1/-1}}
+.galerie figure:first-child img{{height:440px}}
 .galerie figure{{margin:0}}
-.galerie img{{width:100%;height:420px;object-fit:cover}}
+.galerie img{{width:100%;height:340px;object-fit:cover}}
 .galerie figcaption{{font-size:13px;color:var(--gris);padding-top:10px}}
 .guil path{{fill:none;stroke:var(--or);stroke-width:.55;opacity:.55;stroke-dasharray:3200;stroke-dashoffset:3200;animation:trace 3.2s var(--ease) forwards;animation-delay:calc(var(--i,0) * .14s + .2s)}}
 .guil path.fin{{stroke-width:.4;opacity:.35;animation-delay:1.1s}}
@@ -261,9 +263,8 @@ footer a:hover{{color:var(--ivoire)}}
  .heros .wrap,.maison .wrap,.resa .wrap,.acces .wrap{{grid-template-columns:1fr;gap:50px}}
  .medaillon{{max-width:340px;margin:0 auto;order:-1}}
  .photo-heros{{max-width:420px;margin:0 auto}}
- .galerie{{grid-template-columns:1fr 1fr}}
- .galerie figure:first-child{{grid-column:1/-1}}
- .galerie img{{height:300px}}
+ .galerie{{grid-template-columns:1fr}}
+ .galerie img,.galerie figure:first-child img{{height:auto;aspect-ratio:16/10}}
  .heros .wrap{{min-height:0;padding-top:40px;padding-bottom:60px}}
 }}
 @media (max-width:700px){{
@@ -359,9 +360,9 @@ footer a:hover{{color:var(--ivoire)}}
  </div>
  <div class="grille">{serv_html}</div>
  <div class="galerie">
-  <figure data-rv><img src="photos/facade-rue.jpg" width="1600" height="715" loading="lazy" alt="{html.escape("La façade de Change Caraïbes, rue de la République")}"><figcaption>{t("Rue de la République, au cœur de Gustavia", "Rue de la République, in the heart of Gustavia", "Rue de la République, en el corazón de Gustavia", "Rue de la République, no coração de Gustavia")}</figcaption></figure>
-  <figure data-rv style="--d:.08s"><img src="photos/or.jpg" width="1080" height="1350" loading="lazy" alt="{html.escape("Panneau : or, lingots et pièces d'investissement, achat et vente")}"><figcaption>{t("Lingots & pièces", "Bars & coins", "Lingotes y monedas", "Lingotes e moedas")}</figcaption></figure>
-  <figure data-rv style="--d:.16s"><img src="photos/panneau.jpg" width="1080" height="1350" loading="lazy" alt="{html.escape("Panneau Change Caraïbes et Western Union")}"><figcaption>Western Union</figcaption></figure>
+  <figure data-rv><img src="photos/rue.jpg" width="1800" height="720" loading="lazy" alt="{html.escape("La façade de Change Caraïbes, rue de la République")}"><figcaption>{t("Rue de la République, au cœur de Gustavia", "Rue de la République, in the heart of Gustavia", "Rue de la République, en el corazón de Gustavia", "Rue de la République, no coração de Gustavia")}</figcaption></figure>
+  <figure data-rv style="--d:.08s"><img src="photos/or.jpg" width="1309" height="850" loading="lazy" alt="{html.escape("Panneau : or, lingots et pièces d'investissement, achat et vente")}"><figcaption>{t("Lingots & pièces", "Bars & coins", "Lingotes y monedas", "Lingotes e moedas")}</figcaption></figure>
+  <figure data-rv style="--d:.16s"><img src="photos/panneau.jpg" width="1400" height="803" loading="lazy" alt="{html.escape("Panneau Change Caraïbes et Western Union")}"><figcaption>Western Union</figcaption></figure>
  </div>
 </div></section>
 
