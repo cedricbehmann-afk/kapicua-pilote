@@ -8,13 +8,18 @@
 <meta name="theme-color" content="#14264A">
 <link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts-lux/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts-enc/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:'Inter';src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
 @font-face{font-family:'Inter';src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Inter';src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-:root{--ivoire:#F7F5F0;--sable:#EFEBE2;--encre:#111A2B;--gris:#5C6573;--marine:#14264A;--marine2:#0D1A35;--or:#B8902F;--or2:#D9B866;--trait:rgba(17,26,43,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--ig:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+@font-face{font-family:'DM Serif Display';src:url(/fonts-enc/dm-serif-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Serif Display';src:url(/fonts-enc/dm-serif-display-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts-enc/poppins-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Poppins';src:url(/fonts-enc/poppins-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--ivoire:#F7F5F0;--sable:#EFEBE2;--encre:#111A2B;--gris:#5C6573;--marine:#14264A;--marine2:#0D1A35;--or:#B8902F;--or2:#D9B866;--trait:rgba(17,26,43,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--titre:'DM Serif Display',Georgia,serif;--texte:'Poppins',system-ui,sans-serif;--ig:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:300 16px/1.65 var(--sans);color:var(--encre);background:var(--ivoire);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -51,7 +56,7 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .profil{padding:4px 16px 0}
 .ligne1{display:flex;align-items:center;gap:22px}
 .avatar{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--or),var(--or2),var(--or))}
-.avatar div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--marine);display:flex;align-items:center;justify-content:center;font:500 40px/1 var(--serif);color:var(--or2)}
+.avatar div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--marine);display:flex;align-items:center;justify-content:center;font:400 40px/1 var(--titre);color:var(--or2)}
 .chiffres{display:flex;flex:1;justify-content:space-around;text-align:center;font:400 13px/1.25 var(--ig)}
 .chiffres b{display:block;font-weight:700;font-size:16px}
 .chiffres div{padding:0 3px}
@@ -80,16 +85,16 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .basbar svg{width:24px;height:24px}
 
 /* Visuels de publication (rendus en 4:5, comme le format portrait d'Instagram) */
-.pub{position:absolute;inset:0;font-family:var(--sans);color:#fff;overflow:hidden}
+.pub{position:absolute;inset:0;font-family:var(--texte);color:#fff;overflow:hidden}
 .pub .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pub .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,53,.05) 30%,rgba(13,26,53,.88) 100%)}
 .pub .cad{position:absolute;inset:4.5cqw;border:1px solid rgba(217,184,102,.55)}
 .pub .txt{position:absolute;left:9cqw;right:9cqw;bottom:9cqw}
-.pub .k{font:500 2.6cqw/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--or2)}
-.pub .t{font:500 10cqw/1.02 var(--serif);margin-top:2.5cqw}
+.pub .k{font:500 2.6cqw/1.4 var(--texte);letter-spacing:.24em;text-transform:uppercase;color:var(--or2)}
+.pub .t{font:400 9.4cqw/1.04 var(--titre);margin-top:2.5cqw}
 .pub .t em{font-style:italic;color:var(--or2)}
-.pub .s{font:300 3.4cqw/1.45 var(--sans);margin-top:3cqw;opacity:.92}
-.pub .marque{position:absolute;top:8cqw;left:9cqw;font:500 3cqw/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--or2)}
+.pub .s{font:300 3.4cqw/1.45 var(--texte);margin-top:3cqw;opacity:.92}
+.pub .marque{position:absolute;top:8cqw;left:9cqw;font:400 3.2cqw/1 var(--titre);letter-spacing:.18em;text-transform:uppercase;color:var(--or2)}
 .pub.marine{background:var(--marine)}
 .pub .haut{position:absolute;left:0;right:0;top:0;height:62%;width:100%;object-fit:cover}
 .pub .haut-voile{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,rgba(13,26,53,0) 70%,rgba(20,38,74,1) 100%)}
@@ -101,7 +106,7 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .pub .logos div{background:#fff;border-radius:1.6cqw;padding:3.4cqw 5cqw;display:flex;align-items:center;justify-content:center;height:14cqw}
 .pub .logos img{max-height:100%;width:auto}
 .pub .heures{position:absolute;left:9cqw;right:9cqw;top:30cqw;border-top:1px solid rgba(184,144,47,.45)}
-.pub .heures div{display:flex;justify-content:space-between;gap:3cqw;padding:3.1cqw 0;border-bottom:1px solid rgba(184,144,47,.45);font:300 3.5cqw/1.3 var(--sans)}
+.pub .heures div{display:flex;justify-content:space-between;gap:3cqw;padding:3.1cqw 0;border-bottom:1px solid rgba(184,144,47,.45);font:300 3.5cqw/1.3 var(--texte)}
 .pub .heures div b{font-weight:500}
 
 /* Publications en grand */
@@ -126,13 +131,13 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .story .prog{position:absolute;top:3.5cqw;left:3.5cqw;right:3.5cqw;height:2px;background:rgba(255,255,255,.4);border-radius:2px}
 .story .prog:after{content:"";display:block;width:40%;height:100%;background:#fff;border-radius:2px}
 .story .qui{position:absolute;top:7.5cqw;left:3.5cqw;display:flex;align-items:center;gap:2.5cqw;font:600 4cqw/1 var(--ig);color:#fff}
-.story .qui i{width:8.5cqw;height:8.5cqw;border-radius:50%;background:var(--marine);border:1px solid var(--or2);display:flex;align-items:center;justify-content:center;font:500 5cqw/1 var(--serif);color:var(--or2);font-style:normal}
+.story .qui i{width:8.5cqw;height:8.5cqw;border-radius:50%;background:var(--marine);border:1px solid var(--or2);display:flex;align-items:center;justify-content:center;font:400 5cqw/1 var(--titre);color:var(--or2);font-style:normal}
 .story .qui span{font-weight:400;opacity:.75}
 .story .txt{position:absolute;left:8cqw;right:8cqw;bottom:16cqw;color:#fff}
-.story .k{font:500 3.2cqw/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--or2)}
-.story .t{font:500 12cqw/1 var(--serif);margin:3cqw 0}
+.story .k{font:500 3.2cqw/1.4 var(--texte);letter-spacing:.24em;text-transform:uppercase;color:var(--or2)}
+.story .t{font:400 11cqw/1.02 var(--titre);margin:3cqw 0}
 .story .t em{font-style:italic;color:var(--or2)}
-.story .s{font:300 4.2cqw/1.45 var(--sans)}
+.story .s{font:300 4.2cqw/1.45 var(--texte)}
 .story .sticker{display:inline-flex;align-items:center;gap:2cqw;margin-top:6cqw;background:#fff;color:var(--marine);border-radius:3cqw;padding:3cqw 5cqw;font:600 4.2cqw/1 var(--ig)}
 .story .sticker svg{width:5cqw;height:5cqw}
 
