@@ -170,6 +170,14 @@ nav.liens a:hover,.droite a:hover{{opacity:1}}
 html[data-lang=en] .devise small{{display:none}}
 .actions{{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}}
 
+/* Réseaux de transfert */
+.reseaux{{background:#fff;border-bottom:1px solid var(--trait)}}
+.reseaux .wrap{{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:30px;padding-bottom:30px}}
+.reseaux .caps{{color:var(--gris);max-width:240px}}
+.logos{{display:flex;align-items:center;gap:56px}}
+.logos img{{height:38px;width:auto}}
+.logos img.gt{{height:34px}}
+
 /* Bande de faits */
 .faits{{border-bottom:1px solid var(--trait);background:#fff}}
 .faits .wrap{{display:grid;grid-template-columns:repeat(3,1fr)}}
@@ -200,7 +208,7 @@ ul.liste{{list-style:none;margin-top:70px;border-top:1px solid var(--encre)}}
 .montants .actions{{justify-content:center}}
 
 .galerie .grille{{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}}
-.galerie img{{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover}}
+.galerie img{{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}}
 
 .acces{{border-top:1px solid var(--trait)}}
 .acces .wrap{{display:grid;grid-template-columns:1.1fr .9fr;gap:90px}}
@@ -248,6 +256,10 @@ footer .marque small{{color:var(--or2)}}
  .heros::after{{background:linear-gradient(0deg,rgba(13,26,53,.96) 0%,rgba(13,26,53,.88) 62%,rgba(13,26,53,.5) 100%)}}
  .heros .wrap{{padding-bottom:48px}}
  .heros .actions .btn{{flex:1 1 100%}}
+ .reseaux .wrap{{flex-direction:column;align-items:flex-start;gap:18px}}
+ .logos{{gap:26px;flex-wrap:wrap}}
+ .logos img{{height:28px}}
+ .logos img.gt{{height:26px}}
  .faits .wrap{{grid-template-columns:1fr}}
  .fait,.fait+.fait{{padding:22px 0;border-left:0}}
  .fait+.fait{{border-top:1px solid var(--trait)}}
@@ -295,8 +307,13 @@ footer .marque small{{color:var(--or2)}}
  </div>
 </section>
 
+<div class="reseaux"><div class="wrap">
+ <span class="caps">{t("Transferts d'argent immédiats, partout dans le monde, avec", "Instant money transfers worldwide with", "Envíos de dinero inmediatos a todo el mundo con", "Transferências imediatas para todo o mundo com")}</span>
+ <div class="logos"><img src="photos/western-union.png" width="1134" height="269" alt="Western Union"><img src="photos/moneygram.png" width="899" height="214" alt="MoneyGram"><img class="gt" src="photos/global-transfert.png" width="946" height="170" alt="Global Transfert"></div>
+</div></div>
+
 <div class="faits"><div class="wrap">
- <div class="fait"><span class="caps">{t("Transferts d'argent", "Money transfers", "Envíos de dinero", "Transferências")}</span><b>Western Union · MoneyGram · Global Transfert</b></div>
+ <div class="fait"><span class="caps">{t("Transferts d'argent", "Money transfers", "Envíos de dinero", "Transferências")}</span><b>{t("Vers personnes physiques & comptes bancaires", "To individuals & bank accounts", "A personas físicas y cuentas bancarias", "Para pessoas singulares e contas bancárias")}</b></div>
  <div class="fait"><span class="caps">{t("Métaux précieux", "Precious metals", "Metales preciosos", "Metais preciosos")}</span><b>{t("Lingots & pièces d'investissement", "Investment bars & coins", "Lingotes y monedas de inversión", "Lingotes e moedas de investimento")}</b></div>
  <div class="fait"><span class="caps">{t("Adresse", "Address", "Dirección", "Morada")}</span><b>10, rue de la République</b></div>
 </div></div>
@@ -342,8 +359,8 @@ footer .marque small{{color:var(--or2)}}
  <div data-rv><p class="caps">{t("Sur place", "On site", "En persona", "No local")}</p><div class="filet"></div>
  <h2 style="margin-top:30px">{t("Rue de la République, <em>au cœur de Gustavia</em>", "Rue de la République, <em>in the heart of Gustavia</em>", "Rue de la République, <em>en el corazón de Gustavia</em>", "Rue de la République, <em>no coração de Gustavia</em>")}</h2></div>
  <div class="grille">
-  <figure data-rv><img src="photos/or.jpg" width="1309" height="850" loading="lazy" alt="{a("Panneau : or, lingots et pièces d'investissement, achat et vente")}"><figcaption class="caps legende">{t("Or · lingots & pièces", "Gold · bars & coins", "Oro · lingotes y monedas", "Ouro · lingotes e moedas")}</figcaption></figure>
-  <figure data-rv style="--d:.1s"><img src="photos/panneau.jpg" width="1400" height="803" loading="lazy" alt="{a("Panneau Change Caraïbes et Western Union")}"><figcaption class="caps legende">{t("Transferts · Western Union", "Transfers · Western Union", "Envíos · Western Union", "Transferências · Western Union")}</figcaption></figure>
+  <figure data-rv><img src="photos/or.jpg" width="1250" height="937" loading="lazy" alt="{a("Panneau : or, lingots et pièces d'investissement, achat et vente")}"><figcaption class="caps legende">{t("Or · lingots & pièces", "Gold · bars & coins", "Oro · lingotes y monedas", "Ouro · lingotes e moedas")}</figcaption></figure>
+  <figure data-rv style="--d:.1s"><img src="photos/panneau.jpg" width="1300" height="975" loading="lazy" alt="{a("Panneau Change Caraïbes et Western Union")}"><figcaption class="caps legende">{t("Transferts · Western Union", "Transfers · Western Union", "Envíos · Western Union", "Transferências · Western Union")}</figcaption></figure>
  </div>
 </div></section>
 
