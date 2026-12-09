@@ -104,6 +104,16 @@ ul.liste{list-style:none;margin-top:70px;border-top:1px solid var(--encre)}
 .ligne h3{font-size:clamp(28px,2.8vw,36px)}
 .ligne p{color:var(--gris);max-width:500px;padding-top:6px}
 
+.orbloc{background:#fff}
+.orbloc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.orbloc figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.orbloc p.txt{color:var(--gris);margin-top:26px;max-width:520px}
+.poids{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--encre)}
+.poids span{padding:16px 0;border-bottom:1px solid var(--trait);font:500 24px/1 var(--serif);text-align:center}
+.poids span+span{border-left:1px solid var(--trait)}
+.poids span:nth-child(4n+1){border-left:0}
+.orbloc .note{margin-top:18px;font-size:14px;color:var(--gris)}
+.orbloc img.saamp{margin-top:28px;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:1px solid var(--trait)}
 .montants{background:var(--marine);color:#fff;text-align:center}
 .montants .caps{color:var(--or2)}
 .montants h2{font-size:clamp(46px,6.4vw,92px);margin-top:26px}
@@ -170,6 +180,8 @@ footer .marque small{color:var(--or2)}
  section.bloc{padding:90px 0}
  .ligne{grid-template-columns:1fr;gap:10px;padding:28px 0}
  .galerie .grille{grid-template-columns:1fr}
+ .orbloc .wrap{grid-template-columns:1fr;gap:44px}
+ .poids span{font-size:20px}
  .carte{padding:34px 24px}
  .carte .actions .btn{flex:1 1 100%}
  .appel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--marine);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
@@ -235,6 +247,17 @@ footer .marque small{color:var(--or2)}
   <h2 style="margin-top:30px"><span lang="fr">Tout au <em>même guichet</em></span><span lang="en">All at <em>one counter</em></span><span lang="es">Todo en la <em>misma ventanilla</em></span><span lang="pt">Tudo no <em>mesmo balcão</em></span></h2></div>
  </div>
  <ul class="liste"><li class="ligne" data-rv><h3><span lang="fr">Change de devises</span><span lang="en">Currency exchange</span><span lang="es">Cambio de divisas</span><span lang="pt">Câmbio de moedas</span></h3><p><span lang="fr">Achat et vente de devises au guichet : dollars américains, livres sterling et autres devises.</span><span lang="en">Buy and sell currency at the counter: US dollars, pounds sterling and other currencies.</span><span lang="es">Compra y venta de divisas en ventanilla: dólares estadounidenses, libras esterlinas y otras divisas.</span><span lang="pt">Compra e venda de moedas no balcão: dólares americanos, libras esterlinas e outras moedas.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Montants importants</span><span lang="en">Large amounts</span><span lang="es">Importes elevados</span><span lang="pt">Montantes elevados</span></h3><p><span lang="fr">Pour les montants importants, un meilleur cours. Appelez-nous et expliquez-nous votre opération.</span><span lang="en">Get more money for large amounts. Call us and tell us what you need.</span><span lang="es">Para importes elevados, un mejor tipo de cambio. Llámenos y explíquenos su operación.</span><span lang="pt">Para montantes elevados, uma taxa melhor. Ligue-nos e explique-nos a sua operação.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Transferts d’argent</span><span lang="en">Money transfers</span><span lang="es">Envíos de dinero</span><span lang="pt">Transferências de dinheiro</span></h3><p><span lang="fr">Transfert d’argent immédiat dans le monde, vers des personnes physiques et des comptes bancaires, avec Western Union, MoneyGram et Global Transfert.</span><span lang="en">Instant money transfers worldwide, to individuals and to bank accounts, with Western Union, MoneyGram and Global Transfert.</span><span lang="es">Envíos de dinero inmediatos a todo el mundo, a personas físicas y a cuentas bancarias, con Western Union, MoneyGram y Global Transfert.</span><span lang="pt">Transferências de dinheiro imediatas para todo o mundo, para pessoas singulares e contas bancárias, com Western Union, MoneyGram e Global Transfert.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Or & métaux précieux</span><span lang="en">Gold & precious metals</span><span lang="es">Oro y metales preciosos</span><span lang="pt">Ouro e metais preciosos</span></h3><p><span lang="fr">Achat et vente d’or et de métaux précieux : lingots et pièces d’investissement.</span><span lang="en">Buying and selling gold and precious metals: investment bars and coins.</span><span lang="es">Compra y venta de oro y metales preciosos: lingotes y monedas de inversión.</span><span lang="pt">Compra e venda de ouro e metais preciosos: lingotes e moedas de investimento.</span></p></li></ul>
+</div></section>
+
+<section class="bloc orbloc" id="or"><div class="wrap">
+ <figure data-rv><img src="photos/pieces.jpg" width="1179" height="646" loading="lazy" alt="Pièces d&#x27;or et d&#x27;argent"><figcaption class="caps legende"><span lang="fr">Pièces d’investissement</span><span lang="en">Investment coins</span><span lang="es">Monedas de inversión</span><span lang="pt">Moedas de investimento</span></figcaption>  <img class="saamp" src="photos/lingots-saamp.jpg" width="1179" height="724" loading="lazy" alt="Lingots SAAMP d&#x27;or d&#x27;investissement : 5 g, 10 g, 1 oz, 50 g et 100 g"><figcaption class="caps legende"><span lang="fr">Lingots SAAMP certifiés</span><span lang="en">Certified SAAMP bars</span><span lang="es">Lingotes SAAMP certificados</span><span lang="pt">Lingotes SAAMP certificados</span></figcaption></figure>
+ <div data-rv style="--d:.12s">
+  <p class="caps"><span lang="fr">Or d’investissement</span><span lang="en">Investment gold</span><span lang="es">Oro de inversión</span><span lang="pt">Ouro de investimento</span></p><div class="filet"></div>
+  <h2 style="margin-top:30px"><span lang="fr">Lingots <em>&amp; pièces</em></span><span lang="en">Bars <em>&amp; coins</em></span><span lang="es">Lingotes <em>y monedas</em></span><span lang="pt">Lingotes <em>e moedas</em></span></h2>
+  <p class="txt"><span lang="fr">Achat et vente d’or au guichet : lingots SAAMP d’or fin 999,9, or garanti 100 % français, et pièces d’investissement.</span><span lang="en">Gold bought and sold at the counter: SAAMP bars in 999.9 fine gold, guaranteed 100% French gold, and investment coins.</span><span lang="es">Compra y venta de oro en ventanilla: lingotes SAAMP de oro fino 999,9, oro garantizado 100 % francés, y monedas de inversión.</span><span lang="pt">Compra e venda de ouro no balcão: lingotes SAAMP de ouro fino 999,9, ouro garantido 100 % francês, e moedas de investimento.</span></p>
+  <div class="poids"><span>5 g</span><span>10 g</span><span>1 oz</span><span>50 g</span><span>100 g</span><span>250 g</span><span>500 g</span><span>1 kg</span></div>
+  <p class="note"><span lang="fr">Le cours de l’or varie chaque jour : appelez-nous pour le prix et la disponibilité.</span><span lang="en">Gold prices change daily: call us for prices and availability.</span><span lang="es">El precio del oro varía cada día: llámenos para el precio y la disponibilidad.</span><span lang="pt">O preço do ouro varia todos os dias: ligue-nos para saber o preço e a disponibilidade.</span></p>
+ </div>
 </div></section>
 
 <section class="bloc montants" id="montants"><div class="wrap" data-rv>

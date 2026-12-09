@@ -200,6 +200,16 @@ ul.liste{{list-style:none;margin-top:70px;border-top:1px solid var(--encre)}}
 .ligne h3{{font-size:clamp(28px,2.8vw,36px)}}
 .ligne p{{color:var(--gris);max-width:500px;padding-top:6px}}
 
+.orbloc{{background:#fff}}
+.orbloc .wrap{{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}}
+.orbloc figure img{{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}}
+.orbloc p.txt{{color:var(--gris);margin-top:26px;max-width:520px}}
+.poids{{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--encre)}}
+.poids span{{padding:16px 0;border-bottom:1px solid var(--trait);font:500 24px/1 var(--serif);text-align:center}}
+.poids span+span{{border-left:1px solid var(--trait)}}
+.poids span:nth-child(4n+1){{border-left:0}}
+.orbloc .note{{margin-top:18px;font-size:14px;color:var(--gris)}}
+.orbloc img.saamp{{margin-top:28px;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:1px solid var(--trait)}}
 .montants{{background:var(--marine);color:#fff;text-align:center}}
 .montants .caps{{color:var(--or2)}}
 .montants h2{{font-size:clamp(46px,6.4vw,92px);margin-top:26px}}
@@ -266,6 +276,8 @@ footer .marque small{{color:var(--or2)}}
  section.bloc{{padding:90px 0}}
  .ligne{{grid-template-columns:1fr;gap:10px;padding:28px 0}}
  .galerie .grille{{grid-template-columns:1fr}}
+ .orbloc .wrap{{grid-template-columns:1fr;gap:44px}}
+ .poids span{{font-size:20px}}
  .carte{{padding:34px 24px}}
  .carte .actions .btn{{flex:1 1 100%}}
  .appel{{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--marine);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}}
@@ -343,6 +355,20 @@ footer .marque small{{color:var(--or2)}}
   <h2 style="margin-top:30px">{t("Tout au <em>même guichet</em>", "All at <em>one counter</em>", "Todo en la <em>misma ventanilla</em>", "Tudo no <em>mesmo balcão</em>")}</h2></div>
  </div>
  <ul class="liste">{serv_html}</ul>
+</div></section>
+
+<section class="bloc orbloc" id="or"><div class="wrap">
+ <figure data-rv><img src="photos/pieces.jpg" width="1179" height="646" loading="lazy" alt="{a("Pièces d'or et d'argent")}"><figcaption class="caps legende">{t("Pièces d'investissement", "Investment coins", "Monedas de inversión", "Moedas de investimento")}</figcaption>  <img class="saamp" src="photos/lingots-saamp.jpg" width="1179" height="724" loading="lazy" alt="{a("Lingots SAAMP d'or d'investissement : 5 g, 10 g, 1 oz, 50 g et 100 g")}"><figcaption class="caps legende">{t("Lingots SAAMP certifiés", "Certified SAAMP bars", "Lingotes SAAMP certificados", "Lingotes SAAMP certificados")}</figcaption></figure>
+ <div data-rv style="--d:.12s">
+  <p class="caps">{t("Or d'investissement", "Investment gold", "Oro de inversión", "Ouro de investimento")}</p><div class="filet"></div>
+  <h2 style="margin-top:30px">{t("Lingots <em>&amp; pièces</em>", "Bars <em>&amp; coins</em>", "Lingotes <em>y monedas</em>", "Lingotes <em>e moedas</em>")}</h2>
+  <p class="txt">{t("Achat et vente d'or au guichet : lingots SAAMP d'or fin 999,9, or garanti 100 % français, et pièces d'investissement.",
+                    "Gold bought and sold at the counter: SAAMP bars in 999.9 fine gold, guaranteed 100% French gold, and investment coins.",
+                    "Compra y venta de oro en ventanilla: lingotes SAAMP de oro fino 999,9, oro garantizado 100 % francés, y monedas de inversión.",
+                    "Compra e venda de ouro no balcão: lingotes SAAMP de ouro fino 999,9, ouro garantido 100 % francês, e moedas de investimento.")}</p>
+  <div class="poids"><span>5 g</span><span>10 g</span><span>1 oz</span><span>50 g</span><span>100 g</span><span>250 g</span><span>500 g</span><span>1 kg</span></div>
+  <p class="note">{t("Le cours de l'or varie chaque jour : appelez-nous pour le prix et la disponibilité.", "Gold prices change daily: call us for prices and availability.", "El precio del oro varía cada día: llámenos para el precio y la disponibilidad.", "O preço do ouro varia todos os dias: ligue-nos para saber o preço e a disponibilidade.")}</p>
+ </div>
 </div></section>
 
 <section class="bloc montants" id="montants"><div class="wrap" data-rv>
