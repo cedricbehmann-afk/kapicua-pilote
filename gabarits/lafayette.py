@@ -1,5 +1,5 @@
 # La Fayette Wine Shop (Gustavia) — caviste : catalogue, panier, click & collect, livraison sur l'île,
-# paiement sur place ou PayPal (lien envoyé après confirmation de la cave). Demande de Cédric du 10/12/2026.
+# paiement sur place (au retrait ou à la livraison ; PayPal retiré le 10/12/2026 à la demande de Cédric). Demande de Cédric du 10/12/2026.
 # Direction artistique Kapicua / Encárgalo (Cormorant + Inter, filets fins, capitales espacées) aux couleurs
 # de la carte de visite : rose poudré, bordeaux, pêche, bleu pâle ; mot-marque en Jost comme sur la carte.
 # Rien d'inventé : prix repris des étiquettes visibles sur les photos (les autres « sur demande »),
@@ -188,7 +188,7 @@ ol.etapes li+li{{padding-left:34px;border-left:1px solid var(--trait)}}
 ol.etapes .num{{font:italic 500 46px/1 var(--serif);color:var(--peche2)}}
 ol.etapes h3{{font-size:30px;margin-top:16px}}
 ol.etapes p{{color:var(--gris);margin-top:10px}}
-.paiements{{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}}
+.paiements{{display:grid;grid-template-columns:1fr;gap:20px;margin-top:60px}}
 .paiements div{{background:var(--poudre);padding:28px 30px;border:1px solid var(--trait)}}
 .paiements b{{display:block;font:500 26px/1.15 var(--serif);margin-top:10px}}
 .paiements p{{color:var(--gris);font-size:15px;margin-top:8px}}
@@ -364,7 +364,7 @@ aside.tiroir.on{{transform:none;visibility:visible;transition:transform .5s var(
 <div class="faits"><div class="wrap">
  <div class="fait"><span class="caps">Click &amp; collect</span><b>{t("Votre commande prête en boutique", "Your order ready in store")}</b></div>
  <div class="fait"><span class="caps">{t("Livraison", "Delivery")}</span><b>{t("Villa, bateau, bureau, partout sur l'île", "Villa, boat, office, anywhere on the island")}</b></div>
- <div class="fait"><span class="caps">{t("Paiement", "Payment")}</span><b>{t("Sur place ou en ligne par PayPal", "In person or online with PayPal")}</b></div>
+ <div class="fait"><span class="caps">{t("Paiement", "Payment")}</span><b>{t("Au retrait ou à la livraison", "On pick-up or on delivery")}</b></div>
 </div></div>
 
 <section class="bloc" id="cave"><div class="wrap">
@@ -386,7 +386,6 @@ aside.tiroir.on{{transform:none;visibility:visible;transition:transform .5s var(
  <ol class="etapes">{etapes_html}</ol>
  <div class="paiements">
   <div data-rv><span class="caps" style="color:var(--bdx)">{t("Sur place", "In person")}</span><b>{t("Au retrait ou à la livraison", "On pick-up or on delivery")}</b><p>{t("Vous réglez à la boutique ou au moment où l'on vous livre.", "Pay at the shop, or when your order is delivered.")}</p></div>
-  <div data-rv style="--d:.1s"><span class="caps" style="color:var(--bdx)">{t("En ligne", "Online")}</span><b>PayPal</b><p>{t("Dès que la cave confirme votre commande, vous recevez un lien de paiement PayPal sécurisé.", "As soon as the shop confirms your order, you receive a secure PayPal payment link.")}</p></div>
  </div>
 </div></section>
 
@@ -572,7 +571,7 @@ aside.tiroir.on{{transform:none;visibility:visible;transition:transform .5s var(
     '<label class="l2">' + L("Adresse, nom de la villa ou du bateau", "Address, villa or boat name") + '<input name="adresse" required></label>' : "") +
    '<div class="l2 grp"><span class="lab">' + L("Paiement", "Payment") + '</span><div class="pay">' +
     '<label><input type="radio" name="pay" value="place" checked><span><b>' + (mode === "livraison" ? L("À la livraison", "On delivery") : L("Au retrait, en boutique", "On pick-up, in store")) + "</b>" + L("Vous réglez sur place.", "You pay in person.") + "</span></label>" +
-    '<label><input type="radio" name="pay" value="paypal"><span><b>' + L("En ligne par PayPal", "Online with PayPal") + "</b>" + L("Lien de paiement envoyé dès que la cave confirme.", "Payment link sent once the shop confirms.") + "</span></label></div></div>" +
+    "</div></div>" +
    "<label>" + L("Nom", "Name") + '<input name="nom" required autocomplete="name"></label>' +
    "<label>" + L("Téléphone / WhatsApp", "Phone / WhatsApp") + '<input name="tel" type="tel" required autocomplete="tel"></label>' +
    '<label class="l2"><span>' + L("E-mail", "E-mail") + ' <span id="mail-req"></span></span><input name="email" type="email" autocomplete="email"></label>' +
@@ -582,18 +581,17 @@ aside.tiroir.on{{transform:none;visibility:visible;transition:transform .5s var(
    '<p class="legal">' + L("Rien n'est débité maintenant : la cave confirme la disponibilité, le créneau et le total. Vos coordonnées servent uniquement à traiter votre commande.", "Nothing is charged now: the shop confirms availability, time slot and total. Your details are only used to handle your order.") + "</p></div></form>";
   f = $("#f-cmd");
   for (var k in garde) {{ var el = f.elements[k]; if (!el) continue; if (el.length && el[0] && el[0].type === "radio") $$('[name="' + k + '"]', f).forEach(function (r) {{ r.checked = r.value === garde[k]; }}); else if (el.type === "checkbox") el.checked = !!garde[k]; else el.value = garde[k]; }}
-  function mailReq() {{ var pp = f.pay.value === "paypal"; f.email.required = pp; $("#mail-req").innerHTML = pp ? L("(pour le lien PayPal)", "(for the PayPal link)") : L("(facultatif)", "(optional)"); }}
-  $$('[name="pay"]', f).forEach(function (r) {{ r.onchange = mailReq; }}); mailReq();
+  $("#mail-req").innerHTML = L("(facultatif)", "(optional)");
   $$("[data-tm]", z).forEach(function (b) {{ b.onclick = function () {{ changer(b.dataset.tm, -1); }}; }});
   $$("[data-tp]", z).forEach(function (b) {{ b.onclick = function () {{ changer(b.dataset.tp, 1); }}; }});
   $$("[data-mode]", z).forEach(function (b) {{ b.onclick = function () {{ mode = b.dataset.mode; tiroir(); }}; }});
   f.onsubmit = async function (ev) {{
    ev.preventDefault();
    var btn = $("button[type=submit]", f); btn.disabled = true;
-   var liv = mode === "livraison", pp = f.pay.value === "paypal";
+   var liv = mode === "livraison";
    var d = {{ genre: "commande", mode: mode, retrait: f.jour.value + " " + f.moment.value,
     adresse: liv ? (f.lieu.value + " — " + f.adresse.value.trim() + " (" + f.quartier.value.trim() + ")") : "",
-    paiement: pp ? "PayPal — lien à envoyer" : (liv ? "À la livraison" : "Au retrait"),
+    paiement: liv ? "À la livraison" : "Au retrait",
     nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), note: f.note.value.trim(),
     lignes: lignes().map(function (p) {{ return {{ pid: p.id, nom: p.nom, qte: panier[p.id], prix: p.prix }}; }}) }};
    try {{
@@ -602,7 +600,7 @@ aside.tiroir.on{{transform:none;visibility:visible;transition:transform .5s var(
     panier = {{}}; garder(); compteur(); rendreQte();
     fini = '<div class="ok"><p class="caps" style="color:var(--bdx)">' + L("Commande envoyée", "Order sent") + "</p><h3 style=\\"margin-top:12px\\">" + L("Merci, " + esc(d.nom) + " !", "Thank you, " + esc(d.nom) + "!") + "</h3>" +
      "<p>" + L("La cave vous confirme très vite par téléphone ou WhatsApp : disponibilité, créneau et total.", "The shop will confirm shortly by phone or WhatsApp: availability, time slot and total.") +
-     (pp ? " " + L("Le lien de paiement PayPal suivra.", "The PayPal payment link will follow.") : "") + "</p>" +
+     "</p>" +
      '<p style="color:var(--encre)">' + recap + "</p>" +
      '<p>' + (liv ? L("Livraison", "Delivery") : L("Retrait", "Pick-up")) + " · " + esc(d.retrait) + (liv ? "<br>" + esc(d.adresse) : "") + "</p>" +
      '<div class="actions"><a class="btn" style="color:var(--bdx)" href="tel:+' + TEL + '">' + L("Appeler la cave", "Call the shop") + "</a></div></div>";
