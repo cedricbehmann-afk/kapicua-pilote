@@ -210,6 +210,8 @@ def config(s):
     kp = dict(slug=s["slug"], nom=s["name"], type=s["type"], mode=s.get("mode", "demo"),
               tel=s["tel_display"], email=s["email"], site=site, exemples=s["exemples"])
     if s.get("textes_cc"): kp["textes_cc"] = s["textes_cc"]
+    for k in ("categories", "livraison"):  # facultatifs (caviste : catégories du catalogue, livraison)
+        if s.get(k): kp[k] = s[k]
     return "window.KP = " + json.dumps(kp, ensure_ascii=False) + ";\n"
 
 
