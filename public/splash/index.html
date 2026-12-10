@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Splash — Plongée, snorkeling et sorties en mer à Gustavia, Saint-Barth</title>
+<meta name="description" content="Splash, sur le quai de Gustavia : plongée sous-marine, snorkeling, sorties en mer et charter, photo et vidéo sous-marine à Saint-Barthélemy.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230B2E3F%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-size%3D%2734%27%20text-anchor%3D%27middle%27%20font-family%3D%27Georgia%2Cserif%27%20fill%3D%27%235FC4C9%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts-lux/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+:root{--ink:#111;--soft:#555;--mute:#8d8d8d;--line:#e2dfd9;--ivory:#f6f4f0;--paper:#fff;--acc:#137A86;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html[lang=fr] body [lang]:not([lang=fr]){display:none!important} html[lang=en] body [lang]:not([lang=en]){display:none!important} html[lang=es] body [lang]:not([lang=es]){display:none!important} html[lang=pt] body [lang]:not([lang=pt]){display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:"kern","liga"}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;line-height:1.02;text-wrap:balance}
+h1 em,h2 em{font-style:italic}
+.w{max-width:1280px;margin:0 auto;padding:0 44px}
+.caps{font:400 10.5px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.muet{color:var(--mute)}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
+.u:hover{background-size:0 1px;background-position:100% 100%}
+
+/* Bandeau noir */
+.strip{background:var(--ink);color:#fff}
+.strip .w{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:16px}
+.dispo{display:inline-flex;align-items:center;gap:10px;color:#cfcfcf}
+.dispo i{width:6px;height:6px;border-radius:50%;background:#7dc49a;box-shadow:0 0 0 3px rgba(125,196,154,.18)}
+.langs{display:flex;gap:16px}
+.langs button{background:none;border:0;color:#8f8f8f;font:400 10.5px var(--sans);letter-spacing:.2em;padding:8px 0;border-bottom:1px solid transparent;transition:color .3s}
+.langs button:hover{color:#fff}
+.langs button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
+
+/* En-tête */
+header.tete{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .4s}
+header.tete.bas{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(0,0,0,.35)}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:84px;transition:height .4s var(--ease)}
+header.tete.bas .barre{height:68px}
+.nav{display:flex;gap:30px}
+.nav a,.act a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav a:hover,.act a:hover{border-bottom-color:var(--ink)}
+.mark{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1}
+.mark b{font:500 25px/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;white-space:nowrap}
+.mark small{font:400 9px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-top:9px;padding-left:.32em}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:26px;white-space:nowrap}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;border:1px solid var(--ink);font:400 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
+.btn.noir{background:var(--ink);color:#fff}
+.btn.noir:hover{background:#2a2a2a}
+.btn.vide:hover{background:var(--ink);color:#fff}
+.btn .fl{display:inline-block;width:18px;height:1px;background:currentColor;position:relative;transition:width .35s var(--ease)}
+.btn .fl::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .fl{width:26px}
+
+/* Ouverture */
+.ouv{padding:120px 0 0}
+.ouv .caps{color:var(--mute)}
+.ouv h1{font-size:clamp(54px,8.6vw,132px);margin:26px 0 0;max-width:10.5em}
+.ouv h1 em{color:var(--acc)}
+.sous-ouv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:end;margin-top:54px;padding-bottom:70px}
+.sous-ouv p{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--soft);max-width:31em}
+.sous-ouv .actions{display:flex;gap:12px;flex-wrap:wrap}
+.faits{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fait{padding:28px 0 30px}
+.fait+.fait{padding-left:36px;border-left:1px solid var(--line)}
+.fait .caps{display:block;color:var(--mute)}
+.fait b{display:block;font:500 26px/1.2 var(--serif);margin-top:8px;font-variant-numeric:lining-nums}
+
+/* Sections */
+section.s{padding:140px 0}
+.ivoire{background:var(--ivory)}
+.deux{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}
+.titre .caps{color:var(--mute)}
+.titre h2{font-size:clamp(40px,4.8vw,66px);margin-top:20px}
+.titre .trait{width:40px;height:1px;background:var(--acc);margin-top:30px}
+.maison .lead{font:italic 500 clamp(25px,2.4vw,33px)/1.38 var(--serif);text-wrap:pretty}
+.maison .txt p+p{margin-top:22px;color:var(--soft);max-width:34em}
+
+.liste{margin-top:80px;border-top:1px solid var(--ink)}
+.ligne{display:grid;grid-template-columns:5fr 7fr;gap:90px;padding:38px 0 40px;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+.ligne h3{font-size:clamp(28px,2.6vw,36px)}
+.ligne p{color:var(--soft);max-width:30em;padding-top:8px}
+.ligne:hover{padding-left:14px}
+.ligne:hover h3{font-style:italic}
+
+/* Demande */
+.dem{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}
+.dem .txt p{color:var(--soft);margin-top:26px;max-width:28em}
+.etapes{margin-top:44px;border-top:1px solid var(--line)}
+.etapes li{display:grid;grid-template-columns:52px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rom{font:italic 500 19px/1.4 var(--serif);color:var(--acc)}
+form.f{background:#fff;border:1px solid var(--line);padding:50px 54px 54px;display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ .caps{color:var(--mute)}
+.large{grid-column:1/-1}
+.f input,.f select,.f textarea{font:300 16px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cfcbc4;border-radius:0;padding:10px 0 11px;outline:none;width:100%;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.f textarea{resize:vertical;min-height:84px}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+.f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--ink)}
+.f input::placeholder,.f textarea::placeholder{color:#b5b1aa}
+.f .pied{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:6px}
+.f .mention{font-size:12.5px;color:var(--mute);max-width:26em;line-height:1.55}
+.merci{background:#fff;border:1px solid var(--line);padding:56px}
+.merci h3{font-size:44px}
+.merci p{margin-top:14px;color:var(--soft)}
+
+/* Contact */
+.noir{background:var(--ink);color:#fff}
+.noir .caps{color:#8f8f8f}
+.noir .titre .trait{background:#fff}
+.contact p.note{color:#b9b9b9;margin-top:28px;max-width:28em}
+.coord{border-top:1px solid #333}
+.coord>div{display:grid;grid-template-columns:160px 1fr;padding:24px 0;border-bottom:1px solid #333;align-items:baseline;gap:20px}
+.coord address{font:500 24px/1.35 var(--serif);font-style:normal}
+.coord .tels{display:flex;flex-direction:column;font:500 24px/1.45 var(--serif);font-variant-numeric:lining-nums}
+.coord .mail{font:500 22px/1.35 var(--serif);word-break:break-all}
+.contact .actions{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.noir .btn{border-color:#fff}
+.noir .btn.blanc{background:#fff;color:var(--ink)}
+.noir .btn.blanc:hover{background:#e9e9e9}
+.noir .btn.vide:hover{background:#fff;color:var(--ink)}
+
+footer{background:var(--ink);color:#8f8f8f;border-top:1px solid #2a2a2a;padding:60px 0 64px;font-size:13px}
+footer .w{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .mark{align-items:flex-start;text-align:left;color:#fff}
+footer .mark b{font-size:20px;padding-left:0}
+footer .mark small{padding-left:0}
+footer .liens{display:flex;gap:28px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+.annonce{background:var(--acc);color:#fff;text-align:center;padding:10px 20px;font-size:13.5px;letter-spacing:.02em}
+.annonce.ferme{background:#7a2323}
+.appel{display:none}
+
+/* Apparitions */
+.js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1000px){
+ .nav{display:none}
+ .barre{grid-template-columns:auto 1fr;height:72px}
+ .mark{align-items:flex-start;text-align:left}
+ .mark b{padding-left:0} .mark small{padding-left:0}
+ .deux,.dem,.ligne{grid-template-columns:1fr;gap:28px}
+ .ligne{gap:10px}
+ .sous-ouv{grid-template-columns:1fr;gap:34px}
+}
+@media (max-width:700px){
+ body{font-size:15.5px}
+ .w{padding:0 22px}
+ .strip .dispo span{font-size:10px}
+ .langs{gap:12px}
+ .barre,header.tete.bas .barre{height:64px}
+ .mark b{font-size:15px;letter-spacing:.2em;white-space:normal;line-height:1.25}
+ .mark small{font-size:8.5px;letter-spacing:.24em;margin-top:6px}
+ .act .tel{display:none}
+ .act{gap:0;font-size:9.5px;letter-spacing:.16em}
+ .act a[href='#demande'] span{display:inline-block;max-width:92px;white-space:normal;text-align:right;line-height:1.35}
+ .ouv{padding-top:64px}
+ .ouv h1{font-size:clamp(46px,13vw,64px)}
+ .sous-ouv{margin-top:30px;padding-bottom:48px}
+ .sous-ouv .actions .btn{flex:1 1 100%}
+ .faits{grid-template-columns:1fr}
+ .fait,.fait+.fait{padding:18px 0;border-left:0}
+ .fait+.fait{border-top:1px solid var(--line)}
+ .fait b{font-size:22px}
+ section.s{padding:92px 0}
+ .liste{margin-top:50px}
+ .ligne{padding:28px 0}
+ .ligne:hover{padding-left:0}
+ form.f{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}
+ .f .pied .btn{width:100%}
+ .coord>div{grid-template-columns:1fr;gap:6px}
+ .coord address,.coord .tels{font-size:22px}
+ footer{padding-bottom:110px}
+ .appel{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;transform:translateY(110%);transition:transform .45s var(--ease)}
+ .appel.on{transform:none}
+ .appel .btn{height:48px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<a class="caps" href="#contenu" style="position:absolute;left:-9999px"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span><span lang="pt">Ir para o conteúdo</span></a>
+<div class="strip"><div class="w">
+ <span class="dispo caps"><i></i><span id="statut"><span lang="fr">Sur réservation</span><span lang="en">By reservation</span><span lang="es">Con reserva</span><span lang="pt">Mediante reserva</span></span></span>
+ <div class="langs" id="langs" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-label="Français">FR</button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button><button type="button" data-l="pt" aria-label="Português">PT</button></div>
+</div></div>
+<header class="tete" id="tete"><div class="w barre">
+ <nav class="nav caps" aria-label="Menu">
+  <a href="#services"><span lang="fr">Services</span><span lang="en">Services</span><span lang="es">Servicios</span><span lang="pt">Serviços</span></a>
+  <a href="#demande"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="es">Reservar</span><span lang="pt">Reservar</span></a>
+  <a href="#contact"><span lang="fr">Contact</span><span lang="en">Contact</span><span lang="es">Contacto</span><span lang="pt">Contacto</span></a>
+ </nav>
+ <a class="mark" href="#contenu" aria-label="Splash · Dive &amp; Charter"><b>Splash</b><small>Plongée · Gustavia</small></a>
+ <div class="act caps"><a class="tel" href="tel:+590690569024">06 90 56 90 24</a><a href="#demande"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="es">Reservar</span><span lang="pt">Reservar</span></a></div>
+</div></header>
+
+<main id="contenu">
+<section class="ouv"><div class="w">
+ <p class="caps" data-rv><span lang="fr">Plongée & charter · Gustavia</span><span lang="en">Diving & charter · Gustavia</span><span lang="es">Buceo y chárter · Gustavia</span><span lang="pt">Mergulho e charter · Gustavia</span></p>
+ <h1 data-rv><span lang="fr">Saint-Barth, <em>vue d’en dessous.</em></span><span lang="en">St Barts, <em>from below.</em></span><span lang="es">San Bartolomé, <em>desde abajo.</em></span><span lang="pt">São Bartolomeu, <em>vista de baixo.</em></span></h1>
+ <div class="sous-ouv">
+  <p data-rv><span lang="fr">Plongée, snorkeling et sorties en mer au départ du quai de Gustavia. Réservez votre sortie en direct.</span><span lang="en">Diving, snorkelling and boat trips from Gustavia harbour. Book your trip direct.</span><span lang="es">Buceo, snorkel y salidas en barco desde el muelle de Gustavia. Reserve su salida directamente.</span><span lang="pt">Mergulho, snorkeling e passeios de barco a partir do cais de Gustavia. Reserve a sua saída diretamente.</span></p>
+  <div class="actions" data-rv>
+   <a class="btn noir" href="#demande"><span lang="fr">Réserver une sortie</span><span lang="en">Book a trip</span><span lang="es">Reservar una salida</span><span lang="pt">Reservar uma saída</span><span class="fl"></span></a>
+   <a class="btn vide" href="tel:+590690569024">06 90 56 90 24</a>
+  </div>
+ </div>
+ <div class="faits" data-rv><div class="fait"><span class="caps"><span lang="fr">Départ du quai</span><span lang="en">From the harbour</span><span lang="es">Salida del muelle</span><span lang="pt">Partida do cais</span></span><b>Gustavia</b></div><div class="fait"><span class="caps"><span lang="fr">Snorkeling & charter</span><span lang="en">Snorkelling & charter</span><span lang="es">Snorkel y chárter</span><span lang="pt">Snorkeling e charter</span></span><b><span lang="fr">Plongée</span><span lang="en">Diving</span><span lang="es">Buceo</span><span lang="pt">Mergulho</span></b></div><div class="fait"><span class="caps"><span lang="fr">Téléphone & WhatsApp</span><span lang="en">Phone & WhatsApp</span><span lang="es">Teléfono y WhatsApp</span><span lang="pt">Telefone e WhatsApp</span></span><b>06 90 56 90 24</b></div></div>
+</div></section>
+
+<section class="s maison"><div class="w deux">
+ <div class="titre" data-rv><p class="caps"><span lang="fr">Le club</span><span lang="en">The club</span><span lang="es">El club</span><span lang="pt">O clube</span></p><h2><span lang="fr">Plonger à <em>Saint-Barth</em></span><span lang="en">Diving in <em>St Barts</em></span><span lang="es">Bucear en <em>San Bartolomé</em></span><span lang="pt">Mergulhar em <em>São Bartolomeu</em></span></h2><div class="trait"></div></div>
+ <div class="txt" data-rv><p class="lead"><span lang="fr">Des eaux claires, des fonds vivants, à quelques minutes du port.</span><span lang="en">Clear water and living reefs, a few minutes from the harbour.</span><span lang="es">Aguas claras y fondos vivos, a pocos minutos del puerto.</span><span lang="pt">Águas claras e fundos vivos, a poucos minutos do porto.</span></p><p><span lang="fr">Splash est installé sur le quai de Gustavia. Stephan Poujol vous emmène plonger, faire du snorkeling ou naviguer, et peut garder vos plus beaux moments en photo et en vidéo.</span><span lang="en">Splash is based on Gustavia harbour. Stephan Poujol takes you diving, snorkelling or sailing, and can capture your best moments in photo and video.</span><span lang="es">Splash está en el muelle de Gustavia. Stephan Poujol le lleva a bucear, hacer snorkel o navegar, y puede guardar sus mejores momentos en foto y vídeo.</span><span lang="pt">A Splash está no cais de Gustavia. Stephan Poujol leva-o a mergulhar, fazer snorkeling ou navegar, e pode guardar os seus melhores momentos em foto e vídeo.</span></p></div>
+</div></section>
+
+<section class="s ivoire" id="services"><div class="w">
+ <div class="titre" data-rv><p class="caps"><span lang="fr">Services</span><span lang="en">Services</span><span lang="es">Servicios</span><span lang="pt">Serviços</span></p><h2><span lang="fr">Votre sortie, <em>à votre rythme</em></span><span lang="en">Your trip, <em>your pace</em></span><span lang="es">Su salida, <em>a su ritmo</em></span><span lang="pt">A sua saída, <em>ao seu ritmo</em></span></h2></div>
+ <ul class="liste"><li class="ligne" data-rv><h3><span lang="fr">Plongée sous-marine</span><span lang="en">Scuba diving</span><span lang="es">Buceo</span><span lang="pt">Mergulho</span></h3><p><span lang="fr">Des sorties plongée au départ de Gustavia, autour de Saint-Barth.</span><span lang="en">Dive trips from Gustavia, around St Barts.</span><span lang="es">Salidas de buceo desde Gustavia, alrededor de San Bartolomé.</span><span lang="pt">Saídas de mergulho a partir de Gustavia, à volta de São Bartolomeu.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Snorkeling</span><span lang="en">Snorkelling</span><span lang="es">Snorkel</span><span lang="pt">Snorkeling</span></h3><p><span lang="fr">Masque et tuba pour découvrir les fonds, à partir de la surface.</span><span lang="en">Mask and snorkel to discover the reefs from the surface.</span><span lang="es">Gafas y tubo para descubrir los fondos desde la superficie.</span><span lang="pt">Máscara e tubo para descobrir os fundos a partir da superfície.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Sorties en mer & charter</span><span lang="en">Boat trips & charter</span><span lang="es">Salidas en barco y chárter</span><span lang="pt">Passeios de barco e charter</span></h3><p><span lang="fr">Une sortie sur l’eau, pour vous et vos proches.</span><span lang="en">A trip out on the water, for you and your group.</span><span lang="es">Una salida en el mar, para usted y los suyos.</span><span lang="pt">Um passeio no mar, para si e para os seus.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Photo & vidéo sous-marine</span><span lang="en">Underwater photo & video</span><span lang="es">Foto y vídeo submarino</span><span lang="pt">Foto e vídeo subaquático</span></h3><p><span lang="fr">Gardez un souvenir de votre plongée, en images.</span><span lang="en">Keep a memory of your dive, in pictures.</span><span lang="es">Guarde un recuerdo de su inmersión, en imágenes.</span><span lang="pt">Guarde uma recordação do seu mergulho, em imagens.</span></p></li></ul>
+</div></section>
+
+<section class="s" id="demande"><div class="w dem">
+ <div class="txt" data-rv>
+  <div class="titre"><p class="caps"><span lang="fr">Réserver une sortie</span><span lang="en">Book a trip</span><span lang="es">Reservar una salida</span><span lang="pt">Reservar uma saída</span></p><h2><span lang="fr">Votre sortie, <em>en direct</em></span><span lang="en">Your trip, <em>booked direct</em></span><span lang="es">Su salida, <em>directamente</em></span><span lang="pt">A sua saída, <em>diretamente</em></span></h2><div class="trait"></div></div>
+  <p><span lang="fr">Indiquez la date, le nombre de personnes et l’activité : Splash vous recontacte pour confirmer.</span><span lang="en">Tell us the date, number of people and activity: Splash will get back to you to confirm.</span><span lang="es">Indique la fecha, el número de personas y la actividad: Splash le contactará para confirmar.</span><span lang="pt">Indique a data, o número de pessoas e a atividade: a Splash contacta-o para confirmar.</span></p>
+  <ol class="etapes"><li><span class="rom">I</span><span lang="fr">Vous envoyez votre demande</span><span lang="en">You send your request</span><span lang="es">Envía su solicitud</span><span lang="pt">Envia o seu pedido</span></li><li><span class="rom">II</span><span lang="fr">Splash vous confirme</span><span lang="en">Splash confirms</span><span lang="es">Splash le confirma</span><span lang="pt">A Splash confirma</span></li><li><span class="rom">III</span><span lang="fr">Rendez-vous au quai</span><span lang="en">Meet at the harbour</span><span lang="es">Cita en el muelle</span><span lang="pt">Encontro no cais</span></li></ol>
+ </div>
+ <form class="f" id="resa" data-rv novalidate>
+  <label class="champ large"><span class="caps"><span lang="fr">Activité</span><span lang="en">Activity</span><span lang="es">Actividad</span><span lang="pt">Atividade</span></span><select name="prestation" required></select></label>
+  <label class="champ"><span class="caps"><span lang="fr">Date souhaitée</span><span lang="en">Preferred date</span><span lang="es">Fecha deseada</span><span lang="pt">Data pretendida</span></span><input name="date" type="date" required></label>
+  <label class="champ"><span class="caps"><span lang="fr">Nombre de personnes</span><span lang="en">Number of people</span><span lang="es">Número de personas</span><span lang="pt">Número de pessoas</span></span><input name="personnes" inputmode="numeric" pattern="[0-9]*" placeholder="2"></label>
+  
+  <label class="champ"><span class="caps"><span lang="fr">Nom</span><span lang="en">Name</span><span lang="es">Nombre</span><span lang="pt">Nome</span></span><input name="nom" autocomplete="name" required></label>
+  <label class="champ"><span class="caps"><span lang="fr">Téléphone ou WhatsApp</span><span lang="en">Phone or WhatsApp</span><span lang="es">Teléfono o WhatsApp</span><span lang="pt">Telefone ou WhatsApp</span></span><input name="tel" type="tel" autocomplete="tel" required></label>
+  <label class="champ large"><span class="caps"><span lang="fr">E-mail, facultatif</span><span lang="en">Email, optional</span><span lang="es">Correo, opcional</span><span lang="pt">E-mail, opcional</span></span><input name="email" type="email" autocomplete="email"></label>
+  <label class="champ large"><span class="caps"><span lang="fr">Niveau de plongée, envies, précisions (facultatif)</span><span lang="en">Dive level, wishes, details (optional)</span><span lang="es">Nivel de buceo, deseos, detalles (opcional)</span><span lang="pt">Nível de mergulho, desejos, detalhes (opcional)</span></span><textarea name="note" rows="3"></textarea></label>
+  <div class="pied">
+   <p class="mention"><span lang="fr">Aucun paiement en ligne. Vos coordonnées servent uniquement à répondre à votre demande.</span><span lang="en">No online payment. Your details are only used to reply to your request.</span><span lang="es">Sin pago en línea. Sus datos solo se usan para responder a su solicitud.</span><span lang="pt">Sem pagamento online. Os seus dados servem apenas para responder ao seu pedido.</span></p>
+   <button class="btn noir"><span lang="fr">Envoyer la demande</span><span lang="en">Send request</span><span lang="es">Enviar solicitud</span><span lang="pt">Enviar pedido</span><span class="fl"></span></button>
+  </div>
+ </form>
+</div></section>
+
+<section class="s noir contact" id="contact"><div class="w deux">
+ <div data-rv>
+  <div class="titre"><p class="caps"><span lang="fr">Réservation</span><span lang="en">Booking</span><span lang="es">Reserva</span><span lang="pt">Reserva</span></p><h2><span lang="fr">Une question ? <em>Écrivez-nous</em></span><span lang="en">A question? <em>Get in touch</em></span><span lang="es">¿Una pregunta? <em>Escríbanos</em></span><span lang="pt">Uma pergunta? <em>Escreva-nos</em></span></h2><div class="trait"></div></div>
+  <p class="note"><span lang="fr">Sorties sur réservation. Appelez le 06 90 56 90 24, écrivez sur WhatsApp ou envoyez votre demande ci-dessus.</span><span lang="en">Trips by reservation. Call +590 690 56 90 24, message on WhatsApp or send your request above.</span><span lang="es">Salidas con reserva. Llame al +590 690 56 90 24, escriba por WhatsApp o envíe su solicitud arriba.</span><span lang="pt">Saídas mediante reserva. Ligue para +590 690 56 90 24, escreva por WhatsApp ou envie o seu pedido acima.</span></p>
+ </div>
+ <div data-rv>
+  <div class="coord">
+   <div><span class="caps"><span lang="fr">Adresse</span><span lang="en">Address</span><span lang="es">Dirección</span><span lang="pt">Morada</span></span><address>Quai de Gustavia<br>97133 Saint-Barthélemy</address></div>
+   <div><span class="caps"><span lang="fr">Téléphone</span><span lang="en">Phone</span><span lang="es">Teléfono</span><span lang="pt">Telefone</span></span><span class="tels"><a href="tel:+590690569024">06 90 56 90 24</a></span></div>
+   <div><span class="caps">E-mail</span><a class="mail" href="mailto:splashfwi@gmail.com">splashfwi@gmail.com</a></div>
+  </div>
+  <div class="actions">
+   <a class="btn blanc" href="tel:+590690569024"><span lang="fr">Appeler</span><span lang="en">Call</span><span lang="es">Llamar</span><span lang="pt">Ligar</span></a>
+   <a class="btn vide" href="https://wa.me/590690569024" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div><a class="mark" href="#contenu"><b>Splash</b><small>Plongée · Gustavia</small></a>
+  <p style="margin-top:24px">© 2026 Splash · Dive & Charter</p></div>
+ <div class="liens caps">
+  <span><span lang="fr">Site pilote · Kapicua</span><span lang="en">Pilot site · Kapicua</span><span lang="es">Sitio piloto · Kapicua</span><span lang="pt">Site piloto · Kapicua</span></span>
+  <a href="gestion/"><span lang="fr">Espace gestion</span><span lang="en">Back office</span><span lang="es">Área de gestión</span><span lang="pt">Área de gestão</span></a>
+ </div>
+</div></footer>
+<div class="appel" id="appel">
+ <a class="btn vide" href="tel:+590690569024"><span lang="fr">Appeler</span><span lang="en">Call</span><span lang="es">Llamar</span><span lang="pt">Ligar</span></a>
+ <a class="btn noir" href="#demande"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="es">Reservar</span><span lang="pt">Reservar</span></a>
+</div>
+
+<script>document.documentElement.classList.add("js");</script>
+<script src="config.js"></script>
+<script src="../kp-app/store.js"></script>
+<script>
+(function () {
+ var H = document.documentElement, LG = ["fr", "en", "es", "pt"], TX = {"statut": ["Sur réservation", "By reservation", "Con reserva", "Mediante reserva"], "ok_t": ["Demande envoyée.", "Request sent.", "Solicitud enviada.", "Pedido enviado."], "ok_p": ["Splash vous recontacte pour confirmer votre sortie.", "Splash will get back to you to confirm your trip.", "Splash le contactará para confirmar su salida.", "A Splash vai contactá-lo para confirmar a sua saída."], "err": ["Envoi impossible pour le moment. Appelez le 06 90 56 90 24.", "Couldn't send right now. Please call +590 690 56 90 24.", "No se pudo enviar. Llame al +590 690 56 90 24.", "Não foi possível enviar. Ligue para +590 690 56 90 24."], "choisir": ["Choisir", "Choose", "Elegir", "Escolher"]}, PREST = [["Plongée", "Diving", "Buceo", "Mergulho"], ["Snorkeling", "Snorkelling", "Snorkel", "Snorkeling"], ["Sortie en mer / charter", "Boat trip / charter", "Salida en barco / chárter", "Passeio de barco / charter"], ["Autre demande", "Other request", "Otra solicitud", "Outro pedido"]];
+ function $(s) { return document.querySelector(s); }
+ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+ function li() { return Math.max(0, LG.indexOf(H.lang)); }
+ function quatre(a) { return LG.map(function (l, i) { return '<span lang="' + l + '">' + esc(a[i]) + "</span>"; }).join(""); }
+ var cle = "kp-lang4", f = $("#resa");
+ function remplir() {
+  var sel = f.prestation, g = sel.value;
+  sel.innerHTML = PREST.map(function (p, i) { return '<option value="' + i + '">' + esc(p[li()]) + "</option>"; }).join("");
+  if (g) sel.value = g;
+ }
+ function choisir(l) {
+  H.lang = l;
+  document.querySelectorAll("#langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+  try { localStorage.setItem(cle, l); } catch (e) {}
+  remplir();
+ }
+ document.querySelectorAll("#langs button").forEach(function (b) { b.onclick = function () { choisir(b.dataset.l); }; });
+
+ /* Date : à partir d'aujourd'hui, à l'heure de Saint-Barth (UTC-4) */
+ var n = new Date(Date.now() + new Date().getTimezoneOffset() * 6e4 - 4 * 36e5);
+ f.date.min = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+
+ f.onsubmit = async function (ev) {
+  ev.preventDefault();
+  var manque = [f.date, f.nom, f.tel].filter(function (x) { return !x.value.trim(); });
+  if (manque.length) { manque[0].focus(); manque.forEach(function (x) { x.style.borderBottomColor = "#9b2c2c"; }); return; }
+  var p = PREST[+f.prestation.value] || PREST[0], ex = [];
+  if (f.lieu && f.lieu.value.trim()) ex.push("Lieu : " + f.lieu.value.trim());
+  if (f.note.value.trim()) ex.push(f.note.value.trim());
+  ex.push("langue du client : " + H.lang.toUpperCase());
+  try {
+   await KPStore.demande({ genre: "rdv", date: f.date.value, heure: "", personnes: f.personnes ? f.personnes.value.trim() : "", prestation: p[0],
+     nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), note: ex.join(" — ") });
+   var box = document.createElement("div"); box.className = "merci";
+   box.innerHTML = "<h3>" + quatre(TX.ok_t) + "</h3><p>" + quatre(TX.ok_p) + "</p>";
+   f.replaceWith(box);
+  } catch (e) { alert(TX.err[li()]); }
+ };
+
+ /* Annonce ou fermeture exceptionnelle, réglées depuis l'espace de gestion */
+ KPStore.publique().then(function (p) {
+  var s = p.site || {}, st = $(".strip");
+  if (s.ferme) st.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Fermé exceptionnellement · Exceptionally closed") + "</div>");
+  else if (s.annonce) st.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="fr">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="es">' + esc(s.annonce_en || s.annonce) + '</span><span lang="pt">' + esc(s.annonce_en || s.annonce) + "</span></div>");
+ }).catch(function () {});
+
+ /* En-tête qui s'affine, barre d'appel mobile après l'ouverture */
+ var tete = $("#tete"), appel = $("#appel");
+ function defile() { var y = scrollY; tete.classList.toggle("bas", y > 40); appel.classList.toggle("on", y > 520); }
+ addEventListener("scroll", defile, { passive: true }); defile();
+
+ var cibles = document.querySelectorAll("[data-rv]");
+ if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  cibles.forEach(function (c) { io.observe(c); });
+ } else cibles.forEach(function (c) { c.classList.add("in"); });
+
+ var l; try { l = localStorage.getItem(cle); } catch (e) {}
+ if (LG.indexOf(l) < 0) { var nv = (navigator.language || "fr").slice(0, 2); l = LG.indexOf(nv) >= 0 ? nv : "en"; }
+ choisir(l);
+})();
+</script>
+</body>
+</html>
