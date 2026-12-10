@@ -37,7 +37,10 @@
       e.stock.push({ id: uid(), nom: s[0], qte: s[1], unite: s[2], seuil: s[3], fournisseur: f.id, prixAchat: null, exemple: true });
     });
     (C.exemples.produits || []).forEach(function (p, i) {
-      e.produits.push({ id: uid(), nom: p[0], desc: p[1], prix: null, dispo: true, stockId: e.stock[i] ? e.stock[i].id : "", photo: "", exemple: true });
+      var sid = e.stock[i] ? e.stock[i].id : "";
+      if (Array.isArray(p)) e.produits.push({ id: uid(), nom: p[0], desc: p[1], prix: null, dispo: true, stockId: sid, photo: "", exemple: true });
+      /* Catalogue réel du commerce (objet) : prix connus, catégorie ; pas marqué « exemple ». */
+      else e.produits.push({ id: uid(), nom: p.nom, desc: p.desc || "", prix: p.prix == null ? null : p.prix, cat: p.cat || "", dispo: true, stockId: sid, photo: p.photo || "" });
     });
     var montants = [320, 280, 410, 190, 350, 460, 300];
     montants.forEach(function (m, j) {
@@ -80,7 +83,9 @@
     if (d.genre === "rdv") {
       e.rdv.push({ id: d.id, date: d.date, heure: d.heure, email: d.email || "", personnes: d.personnes || "", prestation: d.prestation || "", nom: d.nom, tel: d.tel, client: cid, statut: "demandée", note: d.note || "", source: "site" });
     } else if (d.genre === "commande") {
-      e.commandes.push({ id: d.id, cree: d.cree, retrait: d.retrait, nom: d.nom, tel: d.tel, client: cid, lignes: d.lignes, statut: "nouvelle", note: d.note || "" });
+      var c = { id: d.id, cree: d.cree, retrait: d.retrait, nom: d.nom, tel: d.tel, client: cid, lignes: d.lignes, statut: "nouvelle", note: d.note || "" };
+      ["mode", "adresse", "paiement", "email"].forEach(function (k) { if (d[k]) c[k] = d[k]; });  /* livraison, paiement (facultatifs) */
+      e.commandes.push(c);
     }
   }
 

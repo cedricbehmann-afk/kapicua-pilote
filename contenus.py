@@ -1356,6 +1356,50 @@ SITES.append(_maison(
     ),
     _splash_serv, "+590690569024", "06 90 56 90 24", "+590 690 56 90 24", "splashfwi@gmail.com"))
 
+# ───────── La Fayette Wine Shop (Gustavia) — caviste, catalogue + click & collect + livraison (10/12/2026) ─────────
+# Coordonnées : carte de visite remise par Franck. Catalogue : bouteilles lisibles sur les photos de la boutique ;
+# prix = étiquettes visibles (Querciabella), les autres « sur demande » (à compléter par Franck dans /gestion/).
+SITES.append(dict(
+    slug="la-fayette", gabarit="lafayette", name="La Fayette Wine Shop",
+    title="La Fayette Wine Shop — Caviste à Gustavia, Saint-Barth · Click & collect et livraison",
+    meta_desc="La Fayette Wine Shop, rue La Fayette à Gustavia : champagnes, bordeaux, bourgognes, vins d'Italie et spiritueux. Commande en ligne, retrait en boutique ou livraison sur l'île.",
+    favicon=fav("F", "#7A1D2B", "#F5DDD1"),
+    tel_e164="+590690548227", tel_display="06 90 54 82 27", tel_int="+590 690 54 82 27", email="franck@fp-wines.com",
+    maps="https://www.google.com/maps/search/?api=1&query=" + quote("La Fayette Wine Shop, Rue La Fayette, Gustavia, Saint-Barthélemy"),
+    hours=[], cards=[],
+    livraison=True,
+    categories=[["champagne", "Champagnes", "Champagne", "#D9B36A"], ["bordeaux", "Bordeaux", "Bordeaux", "#7A1D2B"],
+                ["bourgogne", "Bourgogne", "Burgundy", "#A33A4A"], ["italie", "Italie", "Italy", "#B5533A"],
+                ["spiritueux", "Spiritueux", "Spirits", "#C98A3B"], ["accessoires", "Accessoires", "Accessories", "#8FAECA"],
+                ["epicerie", "Épicerie fine", "Fine foods", "#EE9C78"]],
+    type="boutique", gestion_couleur="#7A1D2B",
+    creneaux=dict(ouv="09:00", fer="19:00", pas=60, fermes=[]),
+    exemples=dict(
+        produits=[
+            dict(nom="Champagne Frédéric Savart", desc="Champagne de vigneron · Écueil, Montagne de Reims", cat="champagne"),
+            dict(nom="Champagne Laherte Frères", desc="Champagne de vigneron · Chavot, Coteaux Sud d'Épernay", cat="champagne"),
+            dict(nom="Querciabella Palafreno 2019", desc="Toscana IGT · Agricola Querciabella", prix=165, cat="italie"),
+            dict(nom="Querciabella Chianti Classico Riserva 2019", desc="Chianti Classico DOCG Riserva · Toscane", prix=49, cat="italie"),
+            dict(nom="Querciabella 2016", desc="Toscane · Agricola Querciabella", prix=24, cat="italie"),
+            dict(nom="Château Lynch-Bages", desc="Pauillac · Grand cru classé en 1855", cat="bordeaux"),
+            dict(nom="Château Clinet", desc="Pomerol", cat="bordeaux"),
+            dict(nom="Château Tertre Rôtebœuf", desc="Saint-Émilion Grand Cru", cat="bordeaux"),
+            dict(nom="Volnay 1er Cru Clos des Ducs", desc="Domaine Marquis d'Angerville · Bourgogne", cat="bourgogne"),
+            dict(nom="Rhum Bologne", desc="Rhum agricole · Guadeloupe", cat="spiritueux"),
+            dict(nom="Grey Goose", desc="Vodka · France", cat="spiritueux"),
+            dict(nom="818 Tequila", desc="Tequila · Mexique", cat="spiritueux"),
+            dict(nom="Carafes Riedel", desc="Carafes à décanter et verres à vin Riedel, en boutique", cat="accessoires"),
+            dict(nom="Accessoires Pulltex", desc="Tire-bouchons et accessoires de service", cat="accessoires"),
+            dict(nom="Archer Bison Jerky", desc="Bison élevé en pâturage · Original", cat="epicerie"),
+            dict(nom="Archer Grass-Fed Beef Jerky", desc="Bœuf nourri à l'herbe · Original", cat="epicerie"),
+        ],
+        # Quantités d'exemple (marquées « exemple ») pour montrer le suivi des bouteilles qui sortent et qui rentrent.
+        stock=[["Champagne Frédéric Savart (quantité exemple)", 24, "bouteille(s)", 6],
+               ["Champagne Laherte Frères (quantité exemple)", 18, "bouteille(s)", 6],
+               ["Querciabella Palafreno 2019 (quantité exemple)", 4, "bouteille(s)", 2],
+               ["Querciabella Chianti Classico Riserva 2019 (quantité exemple)", 12, "bouteille(s)", 4]]),
+))
+
 # ───────── Paramètres de l'espace de gestion (type, créneaux, exemples) ─────────
 GESTION = {
     "les-bananiers": dict(type="restaurant", gestion_couleur="#2F6B45",
@@ -1412,4 +1456,4 @@ for _s in SITES:
         _s.update(GESTION[_s["slug"]])
 
 LOT = ["les-bananiers", "ti-salon", "ti-corail", "we-play", "brin-d-ile", "laplace-services", "change-caraibes",
-       "chef-carte-d-or", "villa-management-services", "saint-barth-baby-sitting", "lbp-charpente", "splash"]
+       "chef-carte-d-or", "villa-management-services", "saint-barth-baby-sitting", "lbp-charpente", "splash", "la-fayette"]
