@@ -66,15 +66,15 @@
 [data-ks-newsletter] .ks-err{color:#f0b3a8;border-color:#f0b3a8;margin:12px 0 0}
 [data-ks-newsletter] .ks-ok{color:#bfe3cc;border-color:#bfe3cc}
 /* Bandeau cookies */
-.ks-cookie{position:fixed;left:24px;bottom:24px;z-index:250;width:min(440px,calc(100vw - 48px));background:#fff;color:#111;border:1px solid #111;padding:24px;box-sizing:border-box;font:300 14px/1.65 Inter,sans-serif;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s}
+.ks-cookie{position:fixed;left:16px;bottom:16px;z-index:250;width:min(360px,calc(100vw - 32px));background:#fff;color:#111;border:1px solid #111;padding:14px 16px;box-sizing:border-box;font:300 12.5px/1.5 Inter,sans-serif;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s}
 .ks-cookie.on{transform:none;opacity:1}
-.ks-cookie p{margin:0 0 16px}
+.ks-cookie p{margin:0 0 10px}
 .ks-cookie a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ks-ck-opts{display:grid;gap:10px;margin:0 0 18px}
 .ks-ck-opts label{display:flex;gap:10px;align-items:flex-start;font-size:13px}
 .ks-ck-opts input{accent-color:#111;margin-top:4px}
 .ks-ck-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.ks-ck-btns .ks-b{min-height:44px;padding:0 18px;flex:1 1 auto}
+.ks-ck-btns .ks-b{min-height:38px;padding:0 14px;flex:1 1 auto;font-size:10.5px}
 .ks-ck-btns .ks-link{margin-left:4px}
 /* Bouton d'en-tête */
 .ks-acc{display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
@@ -116,3 +116,6 @@
 .ks-bad legend,.ks-f.ks-bad span{color:#b3261e}
 .ks-bad .ks-chip{border-color:#e3a29c}
 .ks-f.ks-bad input,.ks-bad .ks-other{border-bottom-color:#b3261e}
+
+@media(max-width:600px){.ks-cookie{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px;font-size:11px;line-height:1.4}.ks-cookie p{margin:0 0 8px}.ks-ck-btns{gap:6px}.ks-ck-btns .ks-b{min-height:32px;padding:0 10px;font-size:10px}}
+@media(min-width:601px){.ks-cookie{left:0;right:0;bottom:0;width:100%;border:0;border-top:1px solid #111;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px 28px}.ks-cookie p{margin:0;flex:1 1 420px}.ks-ck-opts{margin:0}.ks-ck-btns{flex:0 0 auto}.ks-ck-btns .ks-b{flex:0 0 auto}}
