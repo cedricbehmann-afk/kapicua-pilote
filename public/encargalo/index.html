@@ -1087,7 +1087,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   function renderRewards() {
     const g = $("rwGrid"); if (!g) return;
     const k = RT[L], d = CLUBD; g.textContent = "";
-    const list = (d && d.rewards) || []; const bal = d && d.user ? d.points || 0 : null;
+    const list = (d && d.rewards) || []; const bal = d && d.user ? d.points || 0 : null; { const sec = $("recompensas"); if (sec) sec.hidden = !list.length; }
     list.forEach(r => {
       const cost = rwCost(r, d), ok = bal !== null && bal >= cost;
       const c = el("article", "rw" + (ok ? " ok" : ""));
