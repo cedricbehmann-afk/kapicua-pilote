@@ -44,6 +44,7 @@ h2{font-size:clamp(40px,5vw,64px)}
 .bandeau{background:var(--marine);color:rgba(255,255,255,.8)}
 .bandeau .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
 .statut{display:inline-flex;align-items:center;gap:9px}
+@media (max-width:420px){.statut.caps{letter-spacing:.1em}}
 .statut i{width:6px;height:6px;border-radius:50%;background:#8C95A3}
 .statut.on i{background:#6FCB98}
 .langues{display:flex;gap:16px}
@@ -332,7 +333,7 @@ footer .marque small{color:var(--or2)}
  function statut() {
   var n = sbh(), j = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), p = PLAN[j] || [], el = $("#statut"), txt = $("#statut-t");
   document.querySelectorAll("table.h tr").forEach(function (tr) { tr.classList.toggle("auj", +tr.dataset.j === j); });
-  for (var i = 0; i < p.length; i++) if (m >= p[i][0] && m < p[i][1]) { el.classList.add("on"); txt.textContent = tx("ouvert") + " · " + tx("jusqua") + " " + hm(p[i][1]); return; }
+  for (var i = 0; i < p.length; i++) if (m >= p[i][0] && m < p[i][1]) { el.classList.add("on"); txt.textContent = tx("ouvert") + " · " + p.map(function (c) { return hm(c[0]) + "–" + hm(c[1]); }).join(" · "); return; }
   el.classList.remove("on");
   for (var k = 0; k < 8; k++) {
    var jj = (j + k) % 7, pp = PLAN[jj] || [];
