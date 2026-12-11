@@ -265,7 +265,7 @@
     var items = E.commandes.filter(function (c) { return filtreCmd === "tout" || (filtreCmd === "cours" ? ["nouvelle", "prête"].indexOf(c.statut) >= 0 : ["retirée", "annulée"].indexOf(c.statut) >= 0); })
       .sort(function (a, b) { return String(a.retrait).localeCompare(b.retrait); });
     z.innerHTML = '<div class="tools"><div class="seg">' + [["cours", "En cours"], ["fini", "Terminées"], ["tout", "Tout"]].map(function (x) { return '<button data-f="' + x[0] + '"' + (filtreCmd === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") + '</div><a class="b" href="#/produits">Gérer les produits</a></div>' +
-      '<p class="muted petit">' + (BTP ? "Vos clients réservent du matériel sur votre site ; vous confirmez la disponibilité et le tarif." : (C.livraison ? "Les clients commandent sur votre site : retrait en boutique ou livraison, paiement sur place ou par PayPal." : "Les clients commandent sur votre site et paient au retrait.")) + " " + MOT_CC + " : " + (E.site.cc ? "<b>ouvert</b>" : "<b>fermé</b>") + ' (Mon site).</p>' +
+      '<p class="muted petit">' + (BTP ? "Vos clients réservent du matériel sur votre site ; vous confirmez la disponibilité et le tarif." : (C.livraison ? "Les clients commandent sur votre site : retrait en boutique ou livraison, paiement sur place." : "Les clients commandent sur votre site et paient au retrait.")) + " " + MOT_CC + " : " + (E.site.cc ? "<b>ouvert</b>" : "<b>fermé</b>") + ' (Mon site).</p>' +
       (items.length ? items.map(function (c) {
         var t = total(c);
         var quand = esc(fdate(String(c.retrait).slice(0, 10)) + (c.mode ? " · " : " à ") + String(c.retrait).slice(11));
