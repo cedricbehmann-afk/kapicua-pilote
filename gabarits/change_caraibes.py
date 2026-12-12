@@ -162,6 +162,7 @@ nav.liens a:hover,.droite a:hover{{opacity:1}}
 .heros::after{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,53,.93) 0%,rgba(13,26,53,.84) 40%,rgba(13,26,53,.3) 72%,rgba(13,26,53,.08) 100%),linear-gradient(0deg,rgba(13,26,53,.5),rgba(13,26,53,0) 45%)}}
 .heros .wrap{{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:76px}}
 .heros .caps{{color:var(--or2)}}
+.heros .caps .pt{{font-style:normal}}.heros .caps .an{{white-space:nowrap}}
 .heros h1{{font-size:clamp(54px,7.6vw,112px);margin-top:22px;max-width:780px}}
 .heros h1 em{{color:var(--or2)}}
 .heros .intro{{max-width:520px;margin-top:24px;font-size:18px;color:rgba(255,255,255,.84)}}
@@ -262,6 +263,7 @@ footer .marque small{{color:var(--or2)}}
  .marque small{{display:none}}
  .droite .num{{display:none}}
  .heros{{min-height:88vh}}
+ .heros .caps .pt{{display:none}}.heros .caps .an{{display:block;margin-top:6px}}
  .heros img{{object-position:22% 40%}}
  .heros::after{{background:linear-gradient(0deg,rgba(13,26,53,.96) 0%,rgba(13,26,53,.88) 62%,rgba(13,26,53,.5) 100%)}}
  .heros .wrap{{padding-bottom:48px}}
@@ -304,7 +306,7 @@ footer .marque small{{color:var(--or2)}}
 <section class="heros">
  <img src="photos/hero.jpg" width="2000" height="1087" alt="{a("La façade de Change Caraïbes, rue de la République à Gustavia")}">
  <div class="wrap">
-  <p class="caps" data-rv>{t("Bureau de change · Gustavia", "Currency exchange · Gustavia", "Casa de cambio · Gustavia", "Casa de câmbio · Gustavia")}</p>
+  <p class="caps" data-rv>{t("Bureau de change · Gustavia<i class=\"pt\"> · </i><span class=\"an\">Depuis 1995</span>", "Currency exchange · Gustavia<i class=\"pt\"> · </i><span class=\"an\">Since 1995</span>", "Casa de cambio · Gustavia<i class=\"pt\"> · </i><span class=\"an\">Desde 1995</span>", "Casa de câmbio · Gustavia<i class=\"pt\"> · </i><span class=\"an\">Desde 1995</span>")}</p>
   <h1 data-rv style="--d:.1s">{t("Devises, transferts<br><em>&amp; or.</em>", "Currency, transfers<br><em>&amp; gold.</em>", "Divisas, envíos<br><em>y oro.</em>", "Moedas, transferências<br><em>e ouro.</em>")}</h1>
   <p class="intro" data-rv style="--d:.2s">{t(
       "Au cœur de Gustavia, une agence indépendante pour changer vos devises, envoyer de l'argent partout dans le monde, acheter ou vendre de l'or.",
@@ -341,10 +343,10 @@ footer .marque small{{color:var(--or2)}}
       "Residentes y visitantes encuentran aquí, en la misma ventanilla, el cambio de divisas, los envíos de dinero y el oro.",
       "Residentes e visitantes encontram aqui, no mesmo balcão, o câmbio, as transferências de dinheiro e o ouro.")}</p>
   <p class="txt">{t(
-      "Change Caraïbes est une agence autonome installée au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.",
-      "Change Caraïbes is an independent office at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.",
-      "Change Caraïbes es una agencia independiente situada en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.",
-      "A Change Caraïbes é uma agência independente situada no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.")}</p>
+      "Change Caraïbes est une agence autonome, au service de ses clients depuis 1995. Vous la trouverez au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.",
+      "Change Caraïbes is an independent office that has been serving its customers since 1995. You will find it at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.",
+      "Change Caraïbes es una agencia independiente, al servicio de sus clientes desde 1995. La encontrará en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.",
+      "A Change Caraïbes é uma agência independente, ao serviço dos seus clientes desde 1995. Encontra-a no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.")}</p>
  </div>
  <figure data-rv style="--d:.12s"><img src="photos/porte.jpg" width="1080" height="1350" loading="lazy" alt="{a("L'entrée de Change Caraïbes, au 10 rue de la République")}"><figcaption class="caps legende">{t("La porte bleue, au n° 10", "The blue door, at no. 10", "La puerta azul, en el n.º 10", "A porta azul, no n.º 10")}</figcaption></figure>
 </div></section>
