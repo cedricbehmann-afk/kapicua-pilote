@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Change Caraïbes — Bureau de change, transfert d’argent et or à Gustavia, Saint-Barth</title>
-<meta name="description" content="Change Caraïbes, 10 rue de la République à Gustavia : change de devises, transfert d&#x27;argent immédiat dans le monde, achat et vente de métaux précieux.">
+<meta name="description" content="Change Caraïbes, depuis 1995 au service de ses clients, 10 rue de la République à Gustavia : change de devises, transfert d&#x27;argent immédiat dans le monde, achat et vente de métaux précieux.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#14264A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2316324F%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-size%3D%2734%27%20text-anchor%3D%27middle%27%20font-family%3D%27Georgia%2Cserif%27%20fill%3D%27%23E2BC4A%27%3EC%3C/text%3E%3C/svg%3E">
@@ -44,7 +44,8 @@ h2{font-size:clamp(40px,5vw,64px)}
 .bandeau{background:var(--marine);color:rgba(255,255,255,.8)}
 .bandeau .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
 .statut{display:inline-flex;align-items:center;gap:9px}
-@media (max-width:420px){.statut.caps{letter-spacing:.1em}}
+@media (max-width:420px){
+ .heros .caps .pt{display:none}.heros .caps .an{display:block;margin-top:6px}.statut.caps{letter-spacing:.1em}}
 .statut i{width:6px;height:6px;border-radius:50%;background:#8C95A3}
 .statut.on i{background:#6FCB98}
 .langues{display:flex;gap:16px}
@@ -67,7 +68,7 @@ nav.liens a:hover,.droite a:hover{opacity:1}
 @keyframes zoom{to{transform:scale(1)}}
 .heros::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,53,.93) 0%,rgba(13,26,53,.84) 40%,rgba(13,26,53,.3) 72%,rgba(13,26,53,.08) 100%),linear-gradient(0deg,rgba(13,26,53,.5),rgba(13,26,53,0) 45%)}
 .heros .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:76px}
-.heros .caps{color:var(--or2)}
+.heros .caps{color:var(--or2)}.heros .caps .pt{font-style:normal}.heros .caps .an{white-space:nowrap}
 .heros .bdc{font-weight:700;font-size:15px;letter-spacing:.2em;color:#fff}
 .heros h1{font-size:clamp(54px,7.6vw,112px);margin-top:22px;max-width:780px}
 .heros h1 em{color:var(--or2)}
@@ -211,7 +212,7 @@ footer .marque small{color:var(--or2)}
 <section class="heros">
  <img src="photos/hero-bureau.jpg" width="790" height="1087" alt="La façade de Change Caraïbes, rue de la République à Gustavia">
  <div class="wrap">
-  <p class="caps bdc" data-rv><span lang="fr">Bureau de change · Gustavia</span><span lang="en">Currency exchange · Gustavia</span><span lang="es">Casa de cambio · Gustavia</span><span lang="pt">Casa de câmbio · Gustavia</span></p>
+  <p class="caps bdc" data-rv><span lang="fr">Bureau de change · Gustavia<i class="pt"> · </i><span class="an">Depuis 1995</span></span><span lang="en">Currency exchange · Gustavia<i class="pt"> · </i><span class="an">Since 1995</span></span><span lang="es">Casa de cambio · Gustavia<i class="pt"> · </i><span class="an">Desde 1995</span></span><span lang="pt">Casa de câmbio · Gustavia<i class="pt"> · </i><span class="an">Desde 1995</span></span></p>
   <h1 data-rv style="--d:.1s"><span lang="fr">Devises, transferts<br><em>&amp; or.</em></span><span lang="en">Currency, transfers<br><em>&amp; gold.</em></span><span lang="es">Divisas, envíos<br><em>y oro.</em></span><span lang="pt">Moedas, transferências<br><em>e ouro.</em></span></h1>
   <p class="intro" data-rv style="--d:.2s"><span lang="fr">Au cœur de Gustavia, une agence indépendante pour changer vos devises, envoyer de l’argent partout dans le monde, acheter ou vendre de l’or.</span><span lang="en">In the heart of Gustavia, an independent office to exchange currency, send money worldwide, and buy or sell gold.</span><span lang="es">En el corazón de Gustavia, una agencia independiente para cambiar divisas, enviar dinero a todo el mundo y comprar o vender oro.</span><span lang="pt">No coração de Gustavia, uma agência independente para trocar moeda, enviar dinheiro para todo o mundo e comprar ou vender ouro.</span></p>
   <p class="devise" data-rv style="--d:.25s">« Get more money for large amounts »<small><span lang="fr">Un meilleur cours pour les montants importants</span><span lang="en"></span><span lang="es">Un mejor tipo de cambio para importes elevados</span><span lang="pt">Uma taxa melhor para montantes elevados</span></small></p>
@@ -238,7 +239,7 @@ footer .marque small{color:var(--or2)}
   <div class="filet"></div>
   <h2 style="margin-top:30px"><span lang="fr">Une agence <em>locale</em> et indépendante</span><span lang="en">A <em>local</em>, independent office</span><span lang="es">Una agencia <em>local</em> e independiente</span><span lang="pt">Uma agência <em>local</em> e independente</span></h2>
   <p class="lead"><span lang="fr">Résidents comme visiteurs trouvent ici, au même guichet, le change, les transferts d’argent et l’or.</span><span lang="en">Residents and visitors alike find currency exchange, money transfers and gold here, all at the same counter.</span><span lang="es">Residentes y visitantes encuentran aquí, en la misma ventanilla, el cambio de divisas, los envíos de dinero y el oro.</span><span lang="pt">Residentes e visitantes encontram aqui, no mesmo balcão, o câmbio, as transferências de dinheiro e o ouro.</span></p>
-  <p class="txt"><span lang="fr">Change Caraïbes est une agence autonome installée au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.</span><span lang="en">Change Caraïbes is an independent office at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.</span><span lang="es">Change Caraïbes es una agencia independiente situada en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.</span><span lang="pt">A Change Caraïbes é uma agência independente situada no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.</span></p>
+  <p class="txt"><span lang="fr">Change Caraïbes est une agence autonome, au service de ses clients depuis 1995. Vous la trouverez au 10, rue de la République, à Gustavia. Un seul interlocuteur, sur place, pour toutes vos opérations.</span><span lang="en">Change Caraïbes is an independent office that has been serving its customers since 1995. You will find it at 10 rue de la République in Gustavia. One point of contact, on site, for all your transactions.</span><span lang="es">Change Caraïbes es una agencia independiente, al servicio de sus clientes desde 1995. La encontrará en el 10 de la rue de la République, en Gustavia. Un único interlocutor, en persona, para todas sus operaciones.</span><span lang="pt">A Change Caraïbes é uma agência independente, ao serviço dos seus clientes desde 1995. Encontra-a no n.º 10 da rue de la République, em Gustavia. Um único interlocutor, no local, para todas as suas operações.</span></p>
  </div>
  <figure data-rv style="--d:.12s"><img src="photos/porte-bureau.jpg" width="1080" height="1350" loading="lazy" alt="L&#x27;entrée de Change Caraïbes, au 10 rue de la République"><figcaption class="caps legende"><span lang="fr">La porte bleue, au n° 10</span><span lang="en">The blue door, at no. 10</span><span lang="es">La puerta azul, en el n.º 10</span><span lang="pt">A porta azul, no n.º 10</span></figcaption></figure>
 </div></section>
