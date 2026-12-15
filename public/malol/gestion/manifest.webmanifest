@@ -1,0 +1,17 @@
+{
+ "name": "Gestion — Malol St Barth",
+ "short_name": "Malol St Bar",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f6f8",
+ "theme_color": "#A8644A",
+ "icons": [
+  {
+   "src": "icone.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
