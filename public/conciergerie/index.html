@@ -569,7 +569,7 @@ function set(l){
  try{localStorage.setItem('kc-lang',l)}catch(e){}
 }
 var q=new URLSearchParams(location.search).get('lang'),saved;try{saved=localStorage.getItem('kc-lang')}catch(e){}
-var nav=(navigator.language||'en').slice(0,2),start=q||saved||'fr';
+var nav=(navigator.language||'en').slice(0,2),start=q||'en';
 if(!/^(fr|en|es)$/.test(start))start='en';
 set(start);
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
