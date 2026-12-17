@@ -106,6 +106,18 @@ section{position:relative}
 .svc.rabe h3::after{content:"24/7";margin-left:12px;vertical-align:middle;font:500 9.5px/1 var(--sans);letter-spacing:.22em;border:1px solid var(--sand);color:var(--sand2);padding:5px 7px}
 @media(max-width:820px){.list{grid-template-columns:1fr}}
 /* Journey */
+/* En mer */
+.sea{padding:clamp(90px,12vw,170px) 0;background:var(--ivory)}
+.sea .gal{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.sea figure{position:relative;overflow:hidden;background:var(--night)}
+.sea figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.sea figure:hover img{transform:scale(1.035)}
+.sea .big{grid-row:1/3;aspect-ratio:4/3.3}
+.sea .seafacts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--line);padding-top:28px}
+.sea .seafacts b{display:block;font:500 clamp(22px,2.4vw,32px)/1.1 var(--serif);margin-bottom:6px}
+.sea .seafacts span{color:var(--soft);font-size:14px}
+.sea .credit{margin-top:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:820px){.sea .gal{grid-template-columns:1fr;grid-template-rows:auto}.sea .big{grid-row:auto;aspect-ratio:4/3}.sea figure:not(.big){aspect-ratio:16/9}.sea .seafacts{grid-template-columns:1fr 1fr}}
 .journey{padding:clamp(90px,12vw,170px) 0;background:var(--paper)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
 .step{padding:30px clamp(16px,2vw,30px) 10px 0;border-right:1px solid var(--line);margin-right:clamp(16px,2vw,30px)}
@@ -365,6 +377,27 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
  </div>
 </section>
 
+<section class="sea" id="en-mer">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow" data-rv data-k="sea_eye">En mer · Péninsule de Samaná</p><h2 data-rv data-k="sea_t">La baie de Samaná, <em>rien que pour eux.</em></h2></div>
+   <p data-rv data-k="sea_p">Un bateau privatisé au départ de Las Terrenas, son équipage, et un déjeuner préparé sur une plage où il n'y a personne d'autre. Los Haïtises, Cayo Levantado, Playa Rincón, Playa Frontón : nous composons la journée selon leurs envies et la mer du jour.</p>
+  </div>
+  <div class="gal">
+   <figure class="big" data-rv><img src="img/mer-samana-1.jpg" alt="Bateau privé au mouillage dans une eau turquoise, péninsule de Samaná" loading="lazy"></figure>
+   <figure data-rv><img src="img/mer-samana-pont.jpg" alt="Pont du bateau, banquettes et bimini" loading="lazy"></figure>
+   <figure data-rv><img src="img/mer-samana-poste.jpg" alt="Poste de pilotage du bateau" loading="lazy"></figure>
+  </div>
+  <div class="seafacts" data-rv>
+   <div><b data-k="sea1b">25 hôtes</b><span data-k="sea1s">Le bateau entièrement privatisé, pour une famille ou une grande tablée.</span></div>
+   <div><b data-k="sea2b">Pont supérieur</b><span data-k="sea2s">Un second pont pour le soleil et la vue sur la baie.</span></div>
+   <div><b data-k="sea3b">Déjeuner sur la plage</b><span data-k="sea3s">Préparé par l'équipage, les pieds dans le sable.</span></div>
+   <div><b data-k="sea4b">Équipage à bord</b><span data-k="sea4s">Capitaine et marins qui connaissent chaque crique de la péninsule.</span></div>
+  </div>
+  <p class="credit" data-k="sea_c">En mer avec Cap Caraïbes, notre partenaire à Las Terrenas</p>
+ </div>
+</section>
+
 <section class="journey">
  <div class="wrap">
   <div class="head">
@@ -488,7 +521,7 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
 <script>
 (function(){
 var D={
-en:{d9:"A secret, unspoilt coast for those seeking absolute calm.",d8:"Cliffs, wild beaches and wide open spaces, north of Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: the historic community, dear to Oscar de la Renta.",f6s:"No one adapts to the Dominican Republic like someone who comes from it: we bring Saint-Barth savoir-faire, without ever being strangers here.",f6b:"The country",nav5:"Destinations",fg1:"A presence, day and night",fg2:"One single contact, from start to finish",fg3:"Compromises on detail",
+en:{sea_eye:"At sea · Samaná Peninsula",sea_t:"Samaná Bay, <em>theirs alone.</em>",sea_p:"A private boat from Las Terrenas, its crew, and lunch served on a beach with no one else on it. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: we shape the day around their wishes and the sea of the day.",sea1b:"25 guests",sea1s:"The whole boat to themselves, for a family or a large party.",sea2b:"Upper deck",sea2s:"A second deck for the sun and the view over the bay.",sea3b:"Lunch on the beach",sea3s:"Prepared by the crew, toes in the sand.",sea4b:"Crew on board",sea4s:"A captain and sailors who know every cove of the peninsula.",sea_c:"At sea with Cap Caraïbes, our partner in Las Terrenas",d9:"A secret, unspoilt coast for those seeking absolute calm.",d8:"Cliffs, wild beaches and wide open spaces, north of Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: the historic community, dear to Oscar de la Renta.",f6s:"No one adapts to the Dominican Republic like someone who comes from it: we bring Saint-Barth savoir-faire, without ever being strangers here.",f6b:"The country",nav5:"Destinations",fg1:"A presence, day and night",fg2:"One single contact, from start to finish",fg3:"Compromises on detail",
 d_eye:"Our destinations",d_t:"The whole island, <em>made to measure.</em>",d_p:"Casa de Campo is where we started. But your guests sometimes dream of elsewhere: we accompany them to every great destination of the Dominican Republic, with the same standards and the same trusted partners.",
 d1:"Legendary golf, the marina, Altos de Chavón: our home port.",d2:"Marina, Juanillo beach, Punta Espada golf: the most contemporary villas in the country.",d3:"Palm groves, wild beaches and the bohemian soul of the north coast.",d4:"Humpback whales in winter, Los Haitises, Cayo Levantado.",d5:"The Colonial Zone, the great tables and the art of the capital.",d6:"Mountains plunging into the Atlantic, wind, surf and the Sea Horse Ranch estate.",
 cp_eye:"Compose your stay",cp_t:"Tell us who you are. <em>We will do the rest.</em>",cp_p:"A few words are enough. We come back to you with a stay proposal, written for you.",
@@ -524,7 +557,7 @@ f1b:"Origin",f1s:"Born in Saint-Barthélemy, where he grew up. Dominican by bloo
 v1t:"Excellence",v1p:"The Saint-Barth standard, uncompromising, at every stay.",v2t:"Presence",v2p:"Someone on site who knows your guests by their first name.",v3t:"Secrecy",v3p:"Your home and your guests will never be a showcase.",
 c_eye:"Owners of exceptional villas",c_t:"Let's talk about <em>your villa.</em>",c_p:"A first ten-minute conversation, in complete confidence, to understand your home and your expectations. We will gladly come to you.",c_wa:"WhatsApp",
 foot:"© 2026 Kapicua · Private concierge · Dominican Republic"},
-es:{d9:"Una costa secreta y preservada, para quienes buscan la calma absoluta.",d8:"Acantilados, playas salvajes y grandes espacios, al norte de Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: la comunidad histórica, tan querida por Oscar de la Renta.",f6s:"Nadie se adapta a la República Dominicana como quien viene de ella: aportamos el saber hacer de Saint-Barth, sin ser nunca extranjeros aquí.",f6b:"El país",nav5:"Destinos",fg1:"Una presencia, día y noche",fg2:"Un solo interlocutor, de principio a fin",fg3:"Concesiones en el detalle",
+es:{sea_eye:"En el mar · Península de Samaná",sea_t:"La bahía de Samaná, <em>solo para ellos.</em>",sea_p:"Un barco privado desde Las Terrenas, su tripulación y un almuerzo servido en una playa donde no hay nadie más. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: componemos el día según sus deseos y el mar del día.",sea1b:"25 huéspedes",sea1s:"El barco entero para ellos, para una familia o un gran grupo.",sea2b:"Cubierta superior",sea2s:"Una segunda cubierta para el sol y la vista sobre la bahía.",sea3b:"Almuerzo en la playa",sea3s:"Preparado por la tripulación, con los pies en la arena.",sea4b:"Tripulación a bordo",sea4s:"Un capitán y marineros que conocen cada rincón de la península.",sea_c:"En el mar con Cap Caraïbes, nuestro socio en Las Terrenas",d9:"Una costa secreta y preservada, para quienes buscan la calma absoluta.",d8:"Acantilados, playas salvajes y grandes espacios, al norte de Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: la comunidad histórica, tan querida por Oscar de la Renta.",f6s:"Nadie se adapta a la República Dominicana como quien viene de ella: aportamos el saber hacer de Saint-Barth, sin ser nunca extranjeros aquí.",f6b:"El país",nav5:"Destinos",fg1:"Una presencia, día y noche",fg2:"Un solo interlocutor, de principio a fin",fg3:"Concesiones en el detalle",
 d_eye:"Nuestros destinos",d_t:"Toda la isla, <em>a su medida.</em>",d_p:"Casa de Campo es donde empezamos. Pero sus huéspedes a veces sueñan con otros lugares: los acompañamos a todos los grandes destinos de la República Dominicana, con la misma exigencia y los mismos socios de confianza.",
 d1:"Golf de leyenda, la marina, Altos de Chavón: nuestro puerto base.",d2:"Marina, playa Juanillo, golf de Punta Espada: las villas más contemporáneas del país.",d3:"Cocoteros, playas salvajes y el alma bohemia de la costa norte.",d4:"Ballenas jorobadas en invierno, Los Haitises, Cayo Levantado.",d5:"La Zona Colonial, las grandes mesas y el arte de la capital.",d6:"Montañas que caen al Atlántico, viento, surf y la finca de Sea Horse Ranch.",
 cp_eye:"Componga su estadía",cp_t:"Díganos quién es. <em>Nosotros hacemos el resto.</em>",cp_p:"Bastan unas palabras. Le respondemos con una propuesta de estadía escrita para usted.",
