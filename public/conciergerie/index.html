@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kapicua Company · Conciergerie privée · Casa de Campo</title>
-<meta name="description" content="Conciergerie privée pour les villas d'exception de Casa de Campo, à la manière de Saint-Barth : accueil en personne, chauffeurs, séjour composé sur mesure, assistant 24 h/24.">
+<title>Kapicua Company · Conciergerie privée · République dominicaine</title>
+<meta name="description" content="Conciergerie privée pour les villas d'exception de République dominicaine, à la manière de Saint-Barth : accueil en personne, chauffeurs, séjour composé sur mesure, assistant 24 h/24.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d1617">
 <link rel="icon" href="/offre/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,6 @@
 <style>
 @font-face{font-family:Cormorant;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Cormorant;font-style:italic;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
-@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(/lux/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}
@@ -60,7 +59,7 @@ header:not(.solid) .cta:hover span{color:var(--night)}
 .hero .lead{max-width:520px;margin-top:30px;font-size:clamp(15px,1.25vw,17px);color:rgba(243,239,231,.82)}
 .hero .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:46px;padding-top:22px;border-top:1px solid rgba(243,239,231,.22);font:400 10.5px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(243,239,231,.7)}
 .hero .eyebrow{margin-bottom:26px;color:var(--sand2)}
-@media(max-width:700px){.hero .foot{flex-direction:column;align-items:flex-start;gap:8px}.hero{justify-content:flex-start}.hero .wrap{padding-top:118px}.sky{background:linear-gradient(180deg,#0d1617 0%,#16282b 46%,#3a4a49 66%,#8d7c63 79%,#c9a978 83.4%,#2a3c3e 83.6%,#14262a 91%,#0b1416 100%)}.sun,.glint{top:83.5%;left:70%}.sun{width:44vw}.glint{width:60vw;height:16%}}
+@media(max-width:700px){.hero .foot{flex-direction:column;align-items:flex-start;gap:8px}.hero{justify-content:flex-start}.hero .wrap{padding-top:118px}.sky{background:linear-gradient(180deg,#0d1617 0%,#16282b 52%,#3a4a49 72%,#8d7c63 84%,#c9a978 88.4%,#2a3c3e 88.6%,#14262a 94%,#0b1416 100%)}.sun,.glint{top:88.5%;left:70%}.sun{width:36vw}.glint{width:50vw;height:11%}}
 /* Sections */
 section{position:relative}
 .manifesto{padding:clamp(90px,14vw,200px) 0;background:var(--paper)}
@@ -158,6 +157,65 @@ section{position:relative}
 footer{background:var(--night);color:rgba(239,233,221,.6);padding:40px 0;font:400 12px/1.7 var(--sans)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer .brand{color:#efe9dd}
+/* Hero entrance */
+.hero .eyebrow{animation:up 1.2s .15s var(--ease) both}
+.hero h1{animation:up 1.5s .3s var(--ease) both}
+.hero .lead{animation:up 1.5s .55s var(--ease) both}
+.hero .foot{animation:up 1.5s .8s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.cue{position:absolute;left:50%;bottom:22px;width:1px;height:46px;background:linear-gradient(rgba(243,239,231,0),rgba(243,239,231,.7));transform-origin:top;animation:cue 2.6s 1.6s var(--ease) infinite;z-index:2}
+@keyframes cue{0%{transform:scaleY(0);opacity:0}30%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:700px){.cue{display:none}}
+/* Marquee */
+.marquee{background:var(--night);color:var(--sand2);overflow:hidden;border-top:1px solid rgba(216,195,160,.18);border-bottom:1px solid rgba(216,195,160,.18);padding:24px 0}
+.track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.track span{font:italic 500 clamp(26px,3.2vw,44px)/1 var(--serif);white-space:nowrap;padding-right:56px}
+.track span::after{content:"";display:inline-block;width:7px;height:7px;border:1px solid var(--sand);transform:rotate(45deg) translateY(-6px);margin-left:56px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* Figures */
+.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.fig{padding:34px 24px 0 0}
+.fig + .fig{padding-left:24px;border-left:1px solid var(--line)}
+.fig b{display:block;font:500 clamp(56px,7vw,104px)/.9 var(--serif);letter-spacing:-.02em}
+.fig b em{color:var(--sand)}
+.fig span{display:block;margin-top:16px;font:500 10.5px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:700px){.figs{grid-template-columns:1fr}.fig + .fig{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* Destinations */
+.dest{padding:clamp(90px,12vw,170px) 0;background:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px) clamp(18px,2.4vw,34px)}
+.card{cursor:default}
+.plate{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(180deg,var(--a) 0%,var(--b) calc(var(--h) - 22%),var(--c) calc(var(--h) - .2%),var(--d) var(--h),var(--e) 100%)}
+.plate::before{content:"";position:absolute;left:var(--x);top:var(--h);width:38%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--s) 0 33%,rgba(255,220,170,.35) 34%,rgba(255,220,170,0) 68%);clip-path:inset(0 0 50% 0);transition:transform 1.4s var(--ease)}
+.plate::after{content:"";position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.plate i{position:absolute;left:0;right:0;top:var(--h);height:1px;background:rgba(255,236,205,.55)}
+.plate .ridge{position:absolute;left:-5%;right:-5%;bottom:calc(100% - var(--h));height:var(--rh,0);background:var(--r,transparent);clip-path:polygon(0 100%,0 62%,14% 40%,27% 58%,41% 22%,55% 50%,68% 30%,82% 55%,100% 38%,100% 100%)}
+.card:hover .plate::before{transform:translate(-50%,-58%)}
+.plate .no{position:absolute;left:18px;top:16px;font:italic 500 18px/1 var(--serif);color:rgba(255,244,228,.85)}
+.card h3{font:500 clamp(26px,2.4vw,34px)/1.1 var(--serif);margin:20px 0 6px}
+.card .rg{font:500 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sand)}
+.card p{color:var(--soft);font-size:15px;margin-top:10px;max-width:36ch}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+/* Compose */
+.compose{padding:clamp(90px,12vw,170px) 0;background:var(--night);color:#efe9dd}
+.compose .head p{color:rgba(239,233,221,.68)}
+.compose .head h2 em{color:var(--sand2)}
+form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-top:1px solid rgba(239,233,221,.22);padding-top:40px}
+.cf label{display:block;font:500 10px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sand2);margin-bottom:12px}
+.cf input,.cf select,.cf textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(239,233,221,.3);color:#f3efe7;font:400 17px/1.5 var(--sans);padding:8px 0 12px;border-radius:0;outline:none;transition:border-color .3s;color-scheme:dark}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--sand2)}
+.cf select option{background:var(--night)}
+.cf textarea{resize:vertical;min-height:90px}
+.cf .wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:transparent;border:1px solid rgba(239,233,221,.28);color:rgba(239,233,221,.85);font:400 14px/1 var(--sans);padding:12px 18px;border-radius:999px;cursor:pointer;transition:all .3s var(--ease)}
+.chips button[aria-pressed=true]{background:var(--sand2);border-color:var(--sand2);color:var(--night)}
+.cf .send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:10px}
+.cf .send p{color:rgba(239,233,221,.6);font-size:14px;max-width:520px}
+.cf .btn{border-color:var(--sand2);background:var(--sand2);color:var(--night);cursor:pointer;font-family:var(--sans)}
+.cf .btn:hover{background:transparent;color:var(--sand2)}
+@media(max-width:860px){form.cf{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){form.cf{grid-template-columns:1fr}}
 /* Reveal */
 [data-rv]{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 [data-rv].in{opacity:1;transform:none}
@@ -173,8 +231,9 @@ footer .brand{color:#efe9dd}
   <nav class="main">
    <a href="#sur-mesure" data-k="nav1">Sur mesure</a>
    <a href="#services" data-k="nav2">Services</a>
+   <a href="#destinations" data-k="nav5">Destinations</a>
    <a href="#proprietaires" data-k="nav3">Propriétaires</a>
-   <a href="#maison" data-k="nav4">La maison</a>
+   <a href="#maison" data-k="nav4">Notre histoire</a>
   </nav>
   <div class="tools">
    <div class="langs" role="group" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
@@ -184,22 +243,51 @@ footer .brand{color:#efe9dd}
 </header>
 
 <section class="hero">
- <div class="sky"></div><div class="sun"></div><div class="glint"></div><div class="grain"></div>
+ <div class="sky"></div><div class="sun"></div><div class="glint"></div><div class="grain"></div><span class="cue" aria-hidden="true"></span>
  <div class="wrap">
-  <p class="eyebrow" data-k="h_eye">Casa de Campo · République dominicaine</p>
+  <p class="eyebrow" data-k="h_eye">Casa de Campo · Cap Cana · Las Terrenas · Toute la République dominicaine</p>
   <h1 data-k="h_t">L'art de recevoir, <em>à la manière de Saint-Barth.</em></h1>
-  <p class="lead" data-k="h_l">Une conciergerie privée pour les villas d'exception de Casa de Campo. Nous accueillons vos hôtes en personne, nous composons leur séjour sur mesure et nous veillons sur la maison comme si c'était la nôtre.</p>
+  <p class="lead" data-k="h_l">Une conciergerie privée pour les villas d'exception de République dominicaine, de Casa de Campo à Cap Cana, de Las Terrenas à Santo Domingo. Nous accueillons vos hôtes en personne, nous composons leur séjour sur mesure et nous veillons sur la maison comme si c'était la nôtre.</p>
   <div class="foot"><span data-k="h_f1">Accueil en personne · Chauffeurs privés · Séjour sur mesure</span><span data-k="h_f2">Assistant privé 24 h/24</span></div>
  </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Casa de Campo</span><span>Cap Cana</span><span>Puntacana Resort</span><span>Uvero Alto</span><span>Las Terrenas</span><span>Samaná</span><span>Cabrera</span><span>Cabarete</span><span>Santo Domingo</span><span>Saint-Barthélemy</span><span>Casa de Campo</span><span>Cap Cana</span><span>Puntacana Resort</span><span>Uvero Alto</span><span>Las Terrenas</span><span>Samaná</span><span>Cabrera</span><span>Cabarete</span><span>Santo Domingo</span><span>Saint-Barthélemy</span></div></div>
 
 <section class="manifesto">
  <div class="wrap grid">
   <p class="eyebrow" data-rv data-k="m_eye">Notre manifeste</p>
   <div>
    <blockquote data-rv data-k="m_q">La perfection n'est pas un détail. <em>C'est la seule mesure</em> que nous connaissons.</blockquote>
-   <p class="body" data-rv data-k="m_p">Nous venons de Saint-Barthélemy, l'île où un séjour se prépare comme une œuvre : l'heure exacte du bateau, la bouteille déjà au frais, la table que personne d'autre n'obtient, le chauffeur qui attend sans qu'on ait eu à le demander. C'est cette exigence que nous apportons aujourd'hui aux plus belles villas de Casa de Campo. Rien n'est standard, rien n'est laissé au hasard, et tout reste d'une discrétion absolue.</p>
+   <p class="body" data-rv data-k="m_p">Nous venons de Saint-Barthélemy, l'île où un séjour se prépare comme une œuvre : l'heure exacte du bateau, la bouteille déjà au frais, la table que personne d'autre n'obtient, le chauffeur qui attend sans qu'on ait eu à le demander. C'est cette exigence que nous apportons aujourd'hui aux plus belles villas de République dominicaine. Rien n'est standard, rien n'est laissé au hasard, et tout reste d'une discrétion absolue.</p>
    <p class="sig" data-rv>Kapicua Company</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="figs">
+   <div class="fig" data-rv><b>24<em>/</em>7</b><span data-k="fg1">Une présence, jour et nuit</span></div>
+   <div class="fig" data-rv><b>1</b><span data-k="fg2">Un seul interlocuteur, du début à la fin</span></div>
+   <div class="fig" data-rv><b>0</b><span data-k="fg3">Compromis sur le détail</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="dest" id="destinations">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow" data-rv data-k="d_eye">Nos destinations</p><h2 data-rv data-k="d_t">Toute l'île, <em>à votre mesure.</em></h2></div>
+   <p data-rv data-k="d_p">Casa de Campo est notre point de départ. Mais vos hôtes rêvent parfois d'ailleurs : nous les accompagnons dans toutes les grandes destinations de la République dominicaine, avec la même exigence et les mêmes partenaires de confiance.</p>
+  </div>
+  <div class="cards">
+   <article class="card" data-rv><div class="plate" style="--a:#1b2b33;--b:#4f5d63;--c:#e0b67c;--d:#20383d;--e:#0e1c1f;--h:64%;--x:66%;--s:#ffe2ae"><i></i><span class="no">i.</span></div><p class="rg">La Romana</p><h3>Casa de Campo</h3><p data-k="d1">Golf de légende, marina, Altos de Chavón : notre port d'attache.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#2c4a5c;--b:#6f8fa0;--c:#f2d3a2;--d:#2f6f7a;--e:#123b44;--h:58%;--x:34%;--s:#fff0cf"><i></i><span class="no">ii.</span></div><p class="rg">Punta Cana</p><h3>Cap Cana</h3><p data-k="d2">Marina, plage de Juanillo, golf de Punta Espada : les villas les plus contemporaines du pays.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#24404c;--b:#5f8a95;--c:#f4dcb0;--d:#2a6b72;--e:#0f363c;--h:62%;--x:70%;--s:#fff3d6"><i></i><span class="no">iii.</span></div><p class="rg">Punta Cana</p><h3>Puntacana Resort & Club</h3><p data-k="d7">Tortuga Bay, Corales, La Cana : la communauté historique, chère à Oscar de la Renta.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#2b3a4a;--b:#6b7e8e;--c:#e9c08d;--d:#2c5560;--e:#11272d;--h:60%;--x:46%;--s:#ffe6bd;--r:#28433c;--rh:10%"><i></i><span class="ridge"></span><span class="no">iv.</span></div><p class="rg">La Altagracia</p><h3>Uvero Alto & Miches</h3><p data-k="d8">Falaises, plages sauvages et grands espaces, au nord de Punta Cana.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#3b2f3f;--b:#8b6a6a;--c:#f0b48a;--d:#3a5a5a;--e:#17302f;--h:66%;--x:50%;--s:#ffd9b0;--r:#24403a;--rh:14%"><i></i><span class="ridge"></span><span class="no">v.</span></div><p class="rg">Samaná</p><h3>Las Terrenas</h3><p data-k="d3">Cocotiers, plages sauvages et l'âme bohème de la côte nord.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#1d2d3a;--b:#476272;--c:#c9cfc4;--d:#2b5964;--e:#102a31;--h:60%;--x:72%;--s:#f7f1dc;--r:#1f3a35;--rh:18%"><i></i><span class="ridge"></span><span class="no">vi.</span></div><p class="rg">Baie de Samaná</p><h3>Samaná & Las Galeras</h3><p data-k="d4">Les baleines à bosse en hiver, Los Haitises, Cayo Levantado.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#2e3b36;--b:#6d8077;--c:#e6c99c;--d:#2f5e5a;--e:#122c2a;--h:63%;--x:30%;--s:#fff0d0;--r:#2c4636;--rh:12%"><i></i><span class="ridge"></span><span class="no">vii.</span></div><p class="rg">Côte nord</p><h3>Cabrera</h3><p data-k="d9">Une côte secrète et préservée, pour ceux qui cherchent le calme absolu.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#203445;--b:#5d7f8c;--c:#e7c79a;--d:#285f6e;--e:#0f2e37;--h:62%;--x:58%;--s:#fff1d2;--r:#2a4a3c;--rh:22%"><i></i><span class="ridge"></span><span class="no">viii.</span></div><p class="rg">Puerto Plata</p><h3>Cabarete & Sea Horse Ranch</h3><p data-k="d6">Montagnes plongeant dans l'Atlantique, vent, surf et le domaine de Sea Horse Ranch.</p></article>
+   <article class="card" data-rv><div class="plate" style="--a:#2a2220;--b:#6b4f3f;--c:#d79a62;--d:#3c3029;--e:#1a1412;--h:70%;--x:40%;--s:#ffd3a0"><i></i><span class="no">ix.</span></div><p class="rg">Distrito Nacional</p><h3>Santo Domingo</h3><p data-k="d5">La Zone coloniale, les grandes tables et l'art de la capitale.</p></article>
   </div>
  </div>
 </section>
@@ -263,10 +351,10 @@ footer .brand{color:#efe9dd}
    <p data-rv data-k="s_p">De l'atterrissage au dernier au revoir, vos hôtes n'ont qu'un seul interlocuteur. Nous coordonnons chaque prestataire et nous répondons de chacun.</p>
   </div>
   <div class="list">
-   <div class="svc" data-rv><span class="n">01</span><div><h3 data-k="s1t">Accueil en personne</h3><p data-k="s1p">Nous attendons vos hôtes au pied de l'avion, à La Romana, Punta Cana, Santo Domingo ou en aviation privée, et nous les conduisons nous-mêmes jusqu'à la villa.</p></div></div>
+   <div class="svc" data-rv><span class="n">01</span><div><h3 data-k="s1t">Accueil en personne</h3><p data-k="s1p">Nous attendons vos hôtes au pied de l'avion, à La Romana, Punta Cana, Santo Domingo, Samaná, Puerto Plata ou en aviation privée, et nous les conduisons nous-mêmes jusqu'à la villa.</p></div></div>
    <div class="svc" data-rv><span class="n">02</span><div><h3 data-k="s2t">Chauffeurs & voitures de prestige</h3><p data-k="s2p">Des chauffeurs privés de confiance et de vraies belles voitures, disponibles à toute heure, pour le golf, la marina ou un dîner à Santo Domingo.</p></div></div>
    <div class="svc" data-rv><span class="n">03</span><div><h3 data-k="s3t">La villa prête avant eux</h3><p data-k="s3p">Courses, fleurs, cave, literie, température : la maison est préparée selon leurs préférences, avant même qu'ils ne franchissent la porte.</p></div></div>
-   <div class="svc" data-rv><span class="n">04</span><div><h3 data-k="s4t">Chef privé & tables d'exception</h3><p data-k="s4p">Un chef à domicile, des dîners privés dans des lieux inattendus, et les meilleures tables de Casa de Campo réservées pour eux.</p></div></div>
+   <div class="svc" data-rv><span class="n">04</span><div><h3 data-k="s4t">Chef privé & tables d'exception</h3><p data-k="s4p">Un chef à domicile, des dîners privés dans des lieux inattendus, et les meilleures tables de l'île réservées pour eux.</p></div></div>
    <div class="svc" data-rv><span class="n">05</span><div><h3 data-k="s5t">Golf, polo & sports</h3><p data-k="s5p">Départs sur Teeth of the Dog et Dye Fore, polo, équitation, tir, tennis : organisés, réservés, coordonnés.</p></div></div>
    <div class="svc" data-rv><span class="n">06</span><div><h3 data-k="s6t">Yachts & sorties en mer</h3><p data-k="s6p">Yacht privé, catamaran, pêche au gros, île Saona et Catalina : la mer des Caraïbes, sans la foule.</p></div></div>
    <div class="svc" data-rv><span class="n">07</span><div><h3 data-k="s7t">Bien-être à la villa</h3><p data-k="s7p">Massages, soins, coach sportif, yoga au lever du soleil : le spa vient à eux.</p></div></div>
@@ -289,6 +377,27 @@ footer .brand{color:#efe9dd}
    <div class="step" data-rv><div class="k">iii.</div><h3 data-k="j3t">Le séjour</h3><p data-k="j3p">Le programme se déroule ; l'imprévu se gère en silence, à toute heure.</p></div>
    <div class="step" data-rv><div class="k">iv.</div><h3 data-k="j4t">Le départ</h3><p data-k="j4p">Raccompagnement, état des lieux, compte rendu au propriétaire, et la maison remise en ordre.</p></div>
   </div>
+ </div>
+</section>
+
+<section class="compose" id="composer">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow" data-rv data-k="cp_eye">Composez votre séjour</p><h2 data-rv data-k="cp_t">Dites-nous qui vous êtes. <em>Nous ferons le reste.</em></h2></div>
+   <p data-rv data-k="cp_p">Quelques mots suffisent. Nous revenons vers vous avec une proposition de séjour, écrite pour vous.</p>
+  </div>
+  <form class="cf" id="cf" data-rv>
+   <div><label for="f-dest" data-k="f_dest">Destination</label><select id="f-dest"><option>Casa de Campo</option><option>Cap Cana</option><option>Puntacana Resort & Club</option><option>Uvero Alto / Miches</option><option>Las Terrenas</option><option>Samaná / Las Galeras</option><option>Cabrera</option><option>Santo Domingo</option><option>Cabarete / Sea Horse Ranch</option><option data-k="f_other">Plusieurs, ou à définir</option></select></div>
+   <div><label for="f-in" data-k="f_in">Arrivée</label><input id="f-in" type="date"></div>
+   <div><label for="f-out" data-k="f_out">Départ</label><input id="f-out" type="date"></div>
+   <div><label for="f-n" data-k="f_n">Nombre d'hôtes</label><input id="f-n" type="number" min="1" max="60" value="4"></div>
+   <div class="wide"><label data-k="f_wish">Vos envies</label>
+    <div class="chips" id="chips">
+     <button type="button" aria-pressed="false" data-k="c1">Villa d'exception</button><button type="button" aria-pressed="false" data-k="c2">Chauffeur privé</button><button type="button" aria-pressed="false" data-k="c3">Chef à la villa</button><button type="button" aria-pressed="false" data-k="c4">Yacht</button><button type="button" aria-pressed="false" data-k="c5">Golf</button><button type="button" aria-pressed="false" data-k="c6">Bien-être</button><button type="button" aria-pressed="false" data-k="c7">Enfants</button><button type="button" aria-pressed="false" data-k="c8">Célébration</button><button type="button" aria-pressed="false" data-k="c9">Discrétion absolue</button>
+    </div></div>
+   <div class="wide"><label for="f-msg" data-k="f_msg">Ce qui rendrait ce séjour parfait</label><textarea id="f-msg"></textarea></div>
+   <div class="send"><p data-k="f_note">Votre demande nous parvient directement sur WhatsApp, en toute confidentialité.</p><button class="btn" type="submit"><span data-k="f_btn">Envoyer ma demande</span> →</button></div>
+  </form>
  </div>
 </section>
 
@@ -335,15 +444,16 @@ footer .brand{color:#efe9dd}
  <div class="wrap">
   <div class="grid">
    <div>
-    <p class="eyebrow" data-rv data-k="m2_eye">La maison</p>
-    <h2 data-rv data-k="m2_t">Nés à Saint-Barth. <em>Formés à Paris.</em></h2>
-    <p class="intro" data-rv data-k="m2_p">Kapicua Company est née à Saint-Barthélemy, où le luxe ne se raconte pas : il se vit, dans les moindres détails. Nous en avons gardé le regard, les réflexes et le carnet d'adresses.</p>
+    <p class="eyebrow" data-rv data-k="m2_eye">Notre histoire</p>
+    <h2 data-rv data-k="m2_t">Saint-Barth, la République dominicaine. <em>Et Paris.</em></h2>
+    <p class="intro" data-rv data-k="m2_p">Notre fondateur est né à Saint-Barthélemy, et il est dominicain. Deux îles, deux maisons. De Saint-Barth, il a gardé le regard, l'exigence et les réflexes d'un service où rien n'est laissé au hasard. De la République dominicaine, il a la langue, la culture et les gens. Paris a fait le reste : la rigueur, le goût, le sens du détail.</p>
    </div>
    <ul class="facts">
-    <li data-rv><b data-k="f1b">Origine</b><span data-k="f1s">Saint-Barthélemy, où notre fondateur est né et a grandi.</span></li>
-    <li data-rv><b data-k="f2b">Formation</b><span data-k="f2s">Trois années d'études à Paris, puis Kedge Business School.</span></li>
+    <li data-rv><b data-k="f1b">Origine</b><span data-k="f1s">Né à Saint-Barthélemy, où il a grandi. Dominicain de sang et de cœur : ce pays est sa maison autant que Saint-Barth.</span></li>
+    <li data-rv><b data-k="f2b">Formation</b><span data-k="f2s">Trois années d'études à Paris, puis Kedge Business School : une formation façonnée par l'exigence parisienne.</span></li>
     <li data-rv><b data-k="f3b">Immobilier</b><span data-k="f3s">Une expérience en agence immobilière à Saint-Barth, et la location courte durée de villas aux côtés d'un grand réseau international de l'immobilier de prestige.</span></li>
     <li data-rv><b data-k="f4b">Villas</b><span data-k="f4s">L'entretien et le management de villas de célébrités, dont celle d'une icône internationale de la musique.</span></li>
+    <li data-rv><b data-k="f6b">Le pays</b><span data-k="f6s">Personne ne s'adapte à la République dominicaine comme quelqu'un qui en vient : nous y apportons le savoir-faire de Saint-Barth, sans jamais y être étrangers.</span></li>
     <li data-rv><b data-k="f5b">Clientèle</b><span data-k="f5s">De très grands noms de la musique et du cinéma. Leur anonymat est sacré : vous ne le lirez jamais ici.</span></li>
    </ul>
   </div>
@@ -357,30 +467,35 @@ footer .brand{color:#efe9dd}
 
 <section class="contact" id="contact">
  <div class="wrap">
-  <p class="eyebrow" data-rv data-k="c_eye">Propriétaires de Casa de Campo</p>
+  <p class="eyebrow" data-rv data-k="c_eye">Propriétaires de villas d'exception</p>
   <h2 data-rv data-k="c_t">Parlons de <em>votre villa.</em></h2>
   <p class="l" data-rv data-k="c_p">Un premier échange de dix minutes, en toute confidentialité, pour comprendre votre maison et vos attentes. Nous nous déplaçons volontiers.</p>
   <div class="ctas" data-rv>
    <a class="btn dark" href="https://wa.me/590690391800" target="_blank" rel="noopener"><span data-k="c_wa">WhatsApp</span> →</a>
    <a class="btn" href="mailto:contact@kapicua.company?subject=Conciergerie%20Casa%20de%20Campo">contact@kapicua.company</a>
   </div>
-  <div class="where" data-rv><span>Casa de Campo</span><span>La Romana</span><span>Saint-Barthélemy</span><span>+590 690 39 18 00</span></div>
+  <div class="where" data-rv><span>Casa de Campo</span><span>Cap Cana</span><span>Las Terrenas</span><span>Santo Domingo</span><span>Saint-Barthélemy</span><span>+590 690 39 18 00</span></div>
  </div>
 </section>
 
 <footer>
  <div class="wrap">
   <span class="brand"><svg class="dom"><use href="#dom"/></svg><span><b>Kapicua Company</b></span></span>
-  <span data-k="foot">© 2026 Kapicua · Conciergerie privée · Casa de Campo, République dominicaine</span>
+  <span data-k="foot">© 2026 Kapicua · Conciergerie privée · République dominicaine</span>
  </div>
 </footer>
 
 <script>
 (function(){
 var D={
-en:{brandsub:"Private concierge",nav1:"Bespoke",nav2:"Services",nav3:"Owners",nav4:"The house",cta:"Contact us",
-h_eye:"Casa de Campo · Dominican Republic",h_t:"The art of hosting, <em>the Saint-Barth way.</em>",h_l:"A private concierge for the exceptional villas of Casa de Campo. We welcome your guests in person, compose their stay to measure and look after the house as if it were our own.",h_f1:"Personal welcome · Private drivers · Bespoke stays",h_f2:"Private assistant 24/7",
-m_eye:"Our manifesto",m_q:"Perfection is not a detail. <em>It is the only standard</em> we know.",m_p:"We come from Saint-Barthélemy, the island where a stay is prepared like a work of art: the exact time of the boat, the bottle already chilled, the table no one else can get, the driver waiting before anyone thought to ask. This is the standard we now bring to the finest villas of Casa de Campo. Nothing is standard, nothing is left to chance, and everything remains absolutely discreet.",
+en:{d9:"A secret, unspoilt coast for those seeking absolute calm.",d8:"Cliffs, wild beaches and wide open spaces, north of Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: the historic community, dear to Oscar de la Renta.",f6s:"No one adapts to the Dominican Republic like someone who comes from it: we bring Saint-Barth savoir-faire, without ever being strangers here.",f6b:"The country",nav5:"Destinations",fg1:"A presence, day and night",fg2:"One single contact, from start to finish",fg3:"Compromises on detail",
+d_eye:"Our destinations",d_t:"The whole island, <em>made to measure.</em>",d_p:"Casa de Campo is where we started. But your guests sometimes dream of elsewhere: we accompany them to every great destination of the Dominican Republic, with the same standards and the same trusted partners.",
+d1:"Legendary golf, the marina, Altos de Chavón: our home port.",d2:"Marina, Juanillo beach, Punta Espada golf: the most contemporary villas in the country.",d3:"Palm groves, wild beaches and the bohemian soul of the north coast.",d4:"Humpback whales in winter, Los Haitises, Cayo Levantado.",d5:"The Colonial Zone, the great tables and the art of the capital.",d6:"Mountains plunging into the Atlantic, wind, surf and the Sea Horse Ranch estate.",
+cp_eye:"Compose your stay",cp_t:"Tell us who you are. <em>We will do the rest.</em>",cp_p:"A few words are enough. We come back to you with a stay proposal, written for you.",
+f_dest:"Destination",f_other:"Several, or to be decided",f_in:"Arrival",f_out:"Departure",f_n:"Number of guests",f_wish:"Your wishes",c1:"Exceptional villa",c2:"Private driver",c3:"Chef at the villa",c4:"Yacht",c5:"Golf",c6:"Wellness",c7:"Children",c8:"Celebration",c9:"Absolute discretion",f_msg:"What would make this stay perfect",f_note:"Your request reaches us directly on WhatsApp, in complete confidence.",f_btn:"Send my request",
+brandsub:"Private concierge",nav1:"Bespoke",nav2:"Services",nav3:"Owners",nav4:"Our story",cta:"Contact us",
+h_eye:"Casa de Campo · Cap Cana · Las Terrenas · All of the Dominican Republic",h_t:"The art of hosting, <em>the Saint-Barth way.</em>",h_l:"A private concierge for the exceptional villas of the Dominican Republic, from Casa de Campo to Cap Cana, from Las Terrenas to Santo Domingo. We welcome your guests in person, compose their stay to measure and look after the house as if it were our own.",h_f1:"Personal welcome · Private drivers · Bespoke stays",h_f2:"Private assistant 24/7",
+m_eye:"Our manifesto",m_q:"Perfection is not a detail. <em>It is the only standard</em> we know.",m_p:"We come from Saint-Barthélemy, the island where a stay is prepared like a work of art: the exact time of the boat, the bottle already chilled, the table no one else can get, the driver waiting before anyone thought to ask. This is the standard we now bring to the finest villas of the Dominican Republic. Nothing is standard, nothing is left to chance, and everything remains absolutely discreet.",
 b_eye:"The bespoke stay",b_t:"A programme written <em>for one person only.</em>",b_p:"Before every arrival, we take the time to understand who your guests are: their rhythm, their habits, what soothes them and what amazes them. Then we compose their stay hour by hour, the way a tailor cuts a suit. Four examples among countless others.",
 p1n:"The executive",p2n:"The family",p3n:"The artist",p4n:"The celebration",
 p1b:"Discretion · Efficiency · Golf",p1w:"He lands by private jet, has only four days and wants every minute to count.",p1a:"First tee time at Teeth of the Dog, cart ready, a caddie who knows his game.",p1b2:"An office set up in the villa: connection checked, printer, coffee exactly as he likes it.",p1c:"Private lunch on the deck of a yacht, away from the marina.",p1d:"A private chef at the villa, a cellar chosen to his taste. No one else knows he is there.",
@@ -389,10 +504,10 @@ p3b:"Silence · Inspiration · Beauty",p3w:"She comes to create, to step away fr
 p4b:"Celebration · Sharing · Controlled extravagance",p4w:"A birthday, friends flying in from all over the world, and the wish for a night people will talk about for years.",p4a:"Every guest met at all three airports, cars in convoy to the villa.",p4b2:"Private yacht, a DJ on board, swimming along the south coast.",p4c:"Dinner laid out by the pool, flowers, musicians and sparklers.",p4d:"Everyone driven home by chauffeur. By the next morning, the villa is already immaculate.",
 b_note:"In Saint-Barthélemy, some of the biggest names in music, film and business have already been in our care. Out of respect, we will never name anyone. But it is this habit that teaches us, every day, that no two guests are alike, and that no programme should ever be copied.",
 s_eye:"What we take care of",s_t:"Everything. <em>Truly everything.</em>",s_p:"From landing to the final goodbye, your guests have a single point of contact. We coordinate every provider and we answer for each of them.",
-s1t:"Personal welcome",s1p:"We meet your guests at the foot of the plane, in La Romana, Punta Cana, Santo Domingo or by private aviation, and drive them to the villa ourselves.",
+s1t:"Personal welcome",s1p:"We meet your guests at the foot of the plane, in La Romana, Punta Cana, Santo Domingo, Samaná, Puerto Plata or by private aviation, and drive them to the villa ourselves.",
 s2t:"Drivers & prestige cars",s2p:"Trusted private drivers and truly beautiful cars, available at any hour, for golf, the marina or dinner in Santo Domingo.",
 s3t:"The villa ready before them",s3p:"Groceries, flowers, wine, bedding, temperature: the house is prepared to their preferences before they even walk through the door.",
-s4t:"Private chef & exceptional tables",s4p:"A private chef at home, private dinners in unexpected places, and the best tables in Casa de Campo reserved for them.",
+s4t:"Private chef & exceptional tables",s4p:"A private chef at home, private dinners in unexpected places, and the best tables on the island reserved for them.",
 s5t:"Golf, polo & sport",s5p:"Tee times on Teeth of the Dog and Dye Fore, polo, riding, shooting, tennis: organised, booked, coordinated.",
 s6t:"Yachts & days at sea",s6p:"Private yacht, catamaran, deep-sea fishing, Saona and Catalina islands: the Caribbean Sea, without the crowds.",
 s7t:"Wellness at the villa",s7p:"Massages, treatments, personal trainer, sunrise yoga: the spa comes to them.",
@@ -404,14 +519,19 @@ j1t:"Before",j1p:"A conversation to understand their wishes, then a programme pr
 o_eye:"For owners",o_t:"Two ways <em>to work together.</em>",o_p:"Whether you wish to entrust us with your villa entirely or simply offer your guests a service worthy of your home, we adapt to you.",
 o1t:"Full management",o1g:"We rent, host and look after",o1p:"You entrust us with your villa: we showcase it, choose your guests and take care of everything, from booking to upkeep.",o1a:"Showcasing and marketing of the villa",o1b:"Careful selection of guests",o1c:"Full concierge service during every stay",o1d:"Oversight of the house, staff and maintenance",o1e:"A clear report after every stay",o1f:"A commission on rentals, agreed together.",
 o2t:"Concierge for your guests",o2g:"You rent, we elevate the stay",o2p:"You keep your own bookings. We take care of your guests' welcome and stay so that they leave delighted, and come back.",o2a:"Personal welcome and transfers",o2b:"A bespoke stay programme",o2c:"Drivers, chef, yacht, golf, wellness",o2d:"A 24/7 private assistant in the villa",o2e:"Better reviews, and therefore more bookings",o2f:"No minimum term, based on the services chosen.",
-m2_eye:"The house",m2_t:"Born in Saint-Barth. <em>Educated in Paris.</em>",m2_p:"Kapicua Company was born in Saint-Barthélemy, where luxury is never told: it is lived, down to the smallest detail. We have kept its eye, its reflexes and its little black book.",
-f1b:"Origin",f1s:"Saint-Barthélemy, where our founder was born and raised.",f2b:"Education",f2s:"Three years of study in Paris, then Kedge Business School.",f3b:"Real estate",f3s:"Experience with a real estate agency in Saint-Barth, and short-term villa rentals alongside a major international luxury real estate network.",f4b:"Villas",f4s:"Upkeep and management of celebrity villas, including that of an international music icon.",f5b:"Clientele",f5s:"Some of the biggest names in music and film. Their anonymity is sacred: you will never read it here.",
+m2_eye:"Our story",m2_t:"Saint-Barth, the Dominican Republic. <em>And Paris.</em>",m2_p:"Our founder was born in Saint-Barthélemy, and he is Dominican. Two islands, two homes. From Saint-Barth he kept the eye, the standards and the reflexes of a service where nothing is left to chance. From the Dominican Republic he has the language, the culture and the people. Paris did the rest: rigour, taste and a sense of detail.",
+f1b:"Origin",f1s:"Born in Saint-Barthélemy, where he grew up. Dominican by blood and by heart: this country is his home as much as Saint-Barth.",f2b:"Education",f2s:"Three years of study in Paris, then Kedge Business School: an education shaped by Parisian standards.",f3b:"Real estate",f3s:"Experience with a real estate agency in Saint-Barth, and short-term villa rentals alongside a major international luxury real estate network.",f4b:"Villas",f4s:"Upkeep and management of celebrity villas, including that of an international music icon.",f5b:"Clientele",f5s:"Some of the biggest names in music and film. Their anonymity is sacred: you will never read it here.",
 v1t:"Excellence",v1p:"The Saint-Barth standard, uncompromising, at every stay.",v2t:"Presence",v2p:"Someone on site who knows your guests by their first name.",v3t:"Secrecy",v3p:"Your home and your guests will never be a showcase.",
-c_eye:"Casa de Campo owners",c_t:"Let's talk about <em>your villa.</em>",c_p:"A first ten-minute conversation, in complete confidence, to understand your home and your expectations. We will gladly come to you.",c_wa:"WhatsApp",
-foot:"© 2026 Kapicua · Private concierge · Casa de Campo, Dominican Republic"},
-es:{brandsub:"Conserjería privada",nav1:"A medida",nav2:"Servicios",nav3:"Propietarios",nav4:"La casa",cta:"Escríbanos",
-h_eye:"Casa de Campo · República Dominicana",h_t:"El arte de recibir, <em>al estilo de Saint-Barth.</em>",h_l:"Una conserjería privada para las villas excepcionales de Casa de Campo. Recibimos a sus huéspedes en persona, componemos su estadía a medida y cuidamos la casa como si fuera nuestra.",h_f1:"Recibimiento en persona · Choferes privados · Estadías a medida",h_f2:"Asistente privado 24/7",
-m_eye:"Nuestro manifiesto",m_q:"La perfección no es un detalle. <em>Es la única medida</em> que conocemos.",m_p:"Venimos de Saint-Barthélemy, la isla donde una estadía se prepara como una obra de arte: la hora exacta del barco, la botella ya fría, la mesa que nadie más consigue, el chofer que espera sin que nadie lo haya pedido. Es esa exigencia la que hoy traemos a las villas más bellas de Casa de Campo. Nada es estándar, nada se deja al azar y todo permanece en la más absoluta discreción.",
+c_eye:"Owners of exceptional villas",c_t:"Let's talk about <em>your villa.</em>",c_p:"A first ten-minute conversation, in complete confidence, to understand your home and your expectations. We will gladly come to you.",c_wa:"WhatsApp",
+foot:"© 2026 Kapicua · Private concierge · Dominican Republic"},
+es:{d9:"Una costa secreta y preservada, para quienes buscan la calma absoluta.",d8:"Acantilados, playas salvajes y grandes espacios, al norte de Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: la comunidad histórica, tan querida por Oscar de la Renta.",f6s:"Nadie se adapta a la República Dominicana como quien viene de ella: aportamos el saber hacer de Saint-Barth, sin ser nunca extranjeros aquí.",f6b:"El país",nav5:"Destinos",fg1:"Una presencia, día y noche",fg2:"Un solo interlocutor, de principio a fin",fg3:"Concesiones en el detalle",
+d_eye:"Nuestros destinos",d_t:"Toda la isla, <em>a su medida.</em>",d_p:"Casa de Campo es donde empezamos. Pero sus huéspedes a veces sueñan con otros lugares: los acompañamos a todos los grandes destinos de la República Dominicana, con la misma exigencia y los mismos socios de confianza.",
+d1:"Golf de leyenda, la marina, Altos de Chavón: nuestro puerto base.",d2:"Marina, playa Juanillo, golf de Punta Espada: las villas más contemporáneas del país.",d3:"Cocoteros, playas salvajes y el alma bohemia de la costa norte.",d4:"Ballenas jorobadas en invierno, Los Haitises, Cayo Levantado.",d5:"La Zona Colonial, las grandes mesas y el arte de la capital.",d6:"Montañas que caen al Atlántico, viento, surf y la finca de Sea Horse Ranch.",
+cp_eye:"Componga su estadía",cp_t:"Díganos quién es. <em>Nosotros hacemos el resto.</em>",cp_p:"Bastan unas palabras. Le respondemos con una propuesta de estadía escrita para usted.",
+f_dest:"Destino",f_other:"Varios, o por definir",f_in:"Llegada",f_out:"Salida",f_n:"Número de huéspedes",f_wish:"Sus deseos",c1:"Villa excepcional",c2:"Chofer privado",c3:"Chef en la villa",c4:"Yate",c5:"Golf",c6:"Bienestar",c7:"Niños",c8:"Celebración",c9:"Discreción absoluta",f_msg:"Lo que haría perfecta esta estadía",f_note:"Su solicitud nos llega directamente por WhatsApp, con total confidencialidad.",f_btn:"Enviar mi solicitud",
+brandsub:"Conserjería privada",nav1:"A medida",nav2:"Servicios",nav3:"Propietarios",nav4:"Nuestra historia",cta:"Escríbanos",
+h_eye:"Casa de Campo · Cap Cana · Las Terrenas · Toda la República Dominicana",h_t:"El arte de recibir, <em>al estilo de Saint-Barth.</em>",h_l:"Una conserjería privada para las villas excepcionales de la República Dominicana, de Casa de Campo a Cap Cana, de Las Terrenas a Santo Domingo. Recibimos a sus huéspedes en persona, componemos su estadía a medida y cuidamos la casa como si fuera nuestra.",h_f1:"Recibimiento en persona · Choferes privados · Estadías a medida",h_f2:"Asistente privado 24/7",
+m_eye:"Nuestro manifiesto",m_q:"La perfección no es un detalle. <em>Es la única medida</em> que conocemos.",m_p:"Venimos de Saint-Barthélemy, la isla donde una estadía se prepara como una obra de arte: la hora exacta del barco, la botella ya fría, la mesa que nadie más consigue, el chofer que espera sin que nadie lo haya pedido. Es esa exigencia la que hoy traemos a las villas más bellas de la República Dominicana. Nada es estándar, nada se deja al azar y todo permanece en la más absoluta discreción.",
 b_eye:"La estadía a medida",b_t:"Un programa escrito <em>para una sola persona.</em>",b_p:"Antes de cada llegada, nos tomamos el tiempo de entender quiénes son sus huéspedes: su ritmo, sus costumbres, lo que los relaja y lo que los maravilla. Luego componemos su estadía hora por hora, como un sastre corta un traje. Cuatro ejemplos, entre infinitos.",
 p1n:"El ejecutivo",p2n:"La familia",p3n:"La artista",p4n:"La celebración",
 p1b:"Discreción · Eficacia · Golf",p1w:"Llega en jet privado, tiene solo cuatro días y quiere que cada minuto cuente.",p1a:"Primera salida en Teeth of the Dog, carrito listo, un caddie que conoce su juego.",p1b2:"Oficina instalada en la villa: conexión verificada, impresora, café como a él le gusta.",p1c:"Almuerzo privado en la cubierta de un yate, lejos de la marina.",p1d:"Chef privado en la villa, vinos elegidos a su gusto. Nadie más sabe que está allí.",
@@ -420,10 +540,10 @@ p3b:"Silencio · Inspiración · Belleza",p3w:"Viene a crear, a apartarse del mu
 p4b:"Fiesta · Compartir · Exceso bajo control",p4w:"Un cumpleaños, amigos llegados del mundo entero y el deseo de una noche de la que se hablará por mucho tiempo.",p4a:"Recibimiento de todos los invitados en los tres aeropuertos, carros en caravana hasta la villa.",p4b2:"Yate privado, DJ a bordo, baño en las aguas de la costa sur.",p4c:"Cena junto a la piscina, flores, músicos y bengalas.",p4d:"Cada uno vuelve en carro con chofer. Al día siguiente, la villa ya está impecable.",
 b_note:"En Saint-Barthélemy, grandes nombres de la música, del cine y de los negocios ya han pasado por nuestras manos. Por respeto, nunca citaremos a nadie. Pero es esa costumbre la que nos enseña, cada día, que ningún huésped se parece a otro y que ningún programa debe copiarse jamás.",
 s_eye:"De qué nos ocupamos",s_t:"De todo. <em>De verdad, de todo.</em>",s_p:"Desde el aterrizaje hasta la última despedida, sus huéspedes tienen un solo interlocutor. Coordinamos a cada proveedor y respondemos por cada uno.",
-s1t:"Recibimiento en persona",s1p:"Esperamos a sus huéspedes al pie del avión, en La Romana, Punta Cana, Santo Domingo o en aviación privada, y los llevamos nosotros mismos hasta la villa.",
+s1t:"Recibimiento en persona",s1p:"Esperamos a sus huéspedes al pie del avión, en La Romana, Punta Cana, Santo Domingo, Samaná, Puerto Plata o en aviación privada, y los llevamos nosotros mismos hasta la villa.",
 s2t:"Choferes y carros de prestigio",s2p:"Choferes privados de confianza y carros verdaderamente bellos, disponibles a cualquier hora, para el golf, la marina o una cena en Santo Domingo.",
 s3t:"La villa lista antes que ellos",s3p:"Compras, flores, vinos, ropa de cama, temperatura: la casa se prepara según sus preferencias antes de que crucen la puerta.",
-s4t:"Chef privado y mesas excepcionales",s4p:"Un chef a domicilio, cenas privadas en lugares inesperados y las mejores mesas de Casa de Campo reservadas para ellos.",
+s4t:"Chef privado y mesas excepcionales",s4p:"Un chef a domicilio, cenas privadas en lugares inesperados y las mejores mesas de la isla reservadas para ellos.",
 s5t:"Golf, polo y deportes",s5p:"Salidas en Teeth of the Dog y Dye Fore, polo, equitación, tiro, tenis: organizado, reservado, coordinado.",
 s6t:"Yates y salidas al mar",s6p:"Yate privado, catamarán, pesca de altura, islas Saona y Catalina: el mar Caribe, sin multitudes.",
 s7t:"Bienestar en la villa",s7p:"Masajes, tratamientos, entrenador personal, yoga al amanecer: el spa va hacia ellos.",
@@ -435,11 +555,11 @@ j1t:"Antes",j1p:"Una conversación para entender sus deseos, luego un programa p
 o_eye:"Para los propietarios",o_t:"Dos formas <em>de trabajar juntos.</em>",o_p:"Ya sea que desee confiarnos su villa por completo o simplemente ofrecer a sus huéspedes un servicio a la altura de su casa, nos adaptamos a usted.",
 o1t:"Gestión completa",o1g:"Alquilamos, recibimos y cuidamos",o1p:"Usted nos confía su villa: la ponemos en valor, elegimos a sus huéspedes y nos ocupamos de todo, de la reserva al mantenimiento.",o1a:"Puesta en valor y comercialización de la villa",o1b:"Selección cuidadosa de los huéspedes",o1c:"Conserjería completa durante cada estadía",o1d:"Supervisión de la casa, del personal y del mantenimiento",o1e:"Un informe claro después de cada estadía",o1f:"Una comisión sobre los alquileres, definida juntos.",
 o2t:"Conserjería para sus huéspedes",o2g:"Usted alquila, nosotros elevamos la estadía",o2p:"Usted mantiene sus propias reservas. Nosotros nos encargamos del recibimiento y la estadía de sus huéspedes para que se vayan encantados, y vuelvan.",o2a:"Recibimiento en persona y traslados",o2b:"Programa de estadía compuesto a medida",o2c:"Choferes, chef, yate, golf, bienestar",o2d:"Asistente privado 24/7 en la villa",o2e:"Mejores reseñas, y por lo tanto más reservas",o2f:"Sin compromiso de duración, según los servicios elegidos.",
-m2_eye:"La casa",m2_t:"Nacidos en Saint-Barth. <em>Formados en París.</em>",m2_p:"Kapicua Company nació en Saint-Barthélemy, donde el lujo no se cuenta: se vive, hasta en el más mínimo detalle. De allí conservamos la mirada, los reflejos y la libreta de contactos.",
-f1b:"Origen",f1s:"Saint-Barthélemy, donde nuestro fundador nació y creció.",f2b:"Formación",f2s:"Tres años de estudios en París, y luego Kedge Business School.",f3b:"Inmobiliaria",f3s:"Experiencia en una agencia inmobiliaria en Saint-Barth y en el alquiler de villas de corta estancia junto a una gran red internacional de inmobiliaria de prestigio.",f4b:"Villas",f4s:"El mantenimiento y la gestión de villas de celebridades, entre ellas la de un ícono internacional de la música.",f5b:"Clientela",f5s:"Grandes nombres de la música y del cine. Su anonimato es sagrado: nunca lo leerá aquí.",
+m2_eye:"Nuestra historia",m2_t:"Saint-Barth, la República Dominicana. <em>Y París.</em>",m2_p:"Nuestro fundador nació en Saint-Barthélemy, y es dominicano. Dos islas, dos casas. De Saint-Barth conservó la mirada, la exigencia y los reflejos de un servicio donde nada se deja al azar. De la República Dominicana tiene la lengua, la cultura y su gente. París hizo el resto: rigor, gusto y sentido del detalle.",
+f1b:"Origen",f1s:"Nacido en Saint-Barthélemy, donde creció. Dominicano de sangre y de corazón: este país es su casa tanto como Saint-Barth.",f2b:"Formación",f2s:"Tres años de estudios en París, y luego Kedge Business School: una formación forjada por la exigencia parisina.",f3b:"Inmobiliaria",f3s:"Experiencia en una agencia inmobiliaria en Saint-Barth y en el alquiler de villas de corta estancia junto a una gran red internacional de inmobiliaria de prestigio.",f4b:"Villas",f4s:"El mantenimiento y la gestión de villas de celebridades, entre ellas la de un ícono internacional de la música.",f5b:"Clientela",f5s:"Grandes nombres de la música y del cine. Su anonimato es sagrado: nunca lo leerá aquí.",
 v1t:"La exigencia",v1p:"El nivel de Saint-Barth, sin concesiones, en cada estadía.",v2t:"La presencia",v2p:"Alguien en el lugar, que conoce a sus huéspedes por su nombre.",v3t:"El secreto",v3p:"Su casa y sus huéspedes nunca serán una vitrina.",
-c_eye:"Propietarios de Casa de Campo",c_t:"Hablemos de <em>su villa.</em>",c_p:"Una primera conversación de diez minutos, con total confidencialidad, para entender su casa y sus expectativas. Con gusto nos desplazamos.",c_wa:"WhatsApp",
-foot:"© 2026 Kapicua · Conserjería privada · Casa de Campo, República Dominicana"}};
+c_eye:"Propietarios de villas excepcionales",c_t:"Hablemos de <em>su villa.</em>",c_p:"Una primera conversación de diez minutos, con total confidencialidad, para entender su casa y sus expectativas. Con gusto nos desplazamos.",c_wa:"WhatsApp",
+foot:"© 2026 Kapicua · Conserjería privada · República Dominicana"}};
 var els=[].slice.call(document.querySelectorAll('[data-k]')),FR={};
 els.forEach(function(e){FR[e.dataset.k]=e.innerHTML});
 function set(l){
@@ -449,10 +569,20 @@ function set(l){
  try{localStorage.setItem('kc-lang',l)}catch(e){}
 }
 var q=new URLSearchParams(location.search).get('lang'),saved;try{saved=localStorage.getItem('kc-lang')}catch(e){}
-var nav=(navigator.language||'en').slice(0,2),start=q||saved||(nav==='fr'||nav==='es'?nav:'en');
+var nav=(navigator.language||'en').slice(0,2),start=q||saved||'fr';
 if(!/^(fr|en|es)$/.test(start))start='en';
 set(start);
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+// compose -> WhatsApp
+[].forEach.call(document.querySelectorAll('#chips button'),function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
+document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();
+ function L(id){var el=document.querySelector('label[for='+id+']');return el?el.textContent:''}
+ function V(id){return document.getElementById(id).value}
+ var sel=document.getElementById('f-dest'),w=[].map.call(document.querySelectorAll('#chips button[aria-pressed=true]'),function(b){return b.textContent});
+ var t='Kapicua Company \u2014 '+document.querySelector('[data-k=cp_eye]').textContent+'\n'+L('f-dest')+' : '+sel.options[sel.selectedIndex].text+'\n'+L('f-in')+' : '+(V('f-in')||'\u2014')+'\n'+L('f-out')+' : '+(V('f-out')||'\u2014')+'\n'+L('f-n')+' : '+V('f-n');
+ if(w.length)t+='\n'+document.querySelector('[data-k=f_wish]').textContent+' : '+w.join(', ');
+ if(V('f-msg'))t+='\n'+L('f-msg')+' : '+V('f-msg');
+ window.open('https://wa.me/590690391800?text='+encodeURIComponent(t),'_blank','noopener');});
 // tabs
 var tabs=[].slice.call(document.querySelectorAll('.tabs button')),pp=document.querySelectorAll('.persona');
 tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});pp.forEach(function(p){p.classList.toggle('on',p.dataset.pp===t.dataset.p)})})});
