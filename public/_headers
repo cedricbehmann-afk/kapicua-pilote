@@ -1,3 +1,6 @@
+/conciergerie/
+  Cache-Control: no-cache
+
 /offre/
   Cache-Control: no-cache
 
