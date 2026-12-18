@@ -203,6 +203,8 @@ footer .brand{color:#efe9dd}
 .plate i{position:absolute;left:0;right:0;top:var(--h);height:1px;background:rgba(255,236,205,.55)}
 .plate .ridge{position:absolute;left:-5%;right:-5%;bottom:calc(100% - var(--h));height:var(--rh,0);background:var(--r,transparent);clip-path:polygon(0 100%,0 62%,14% 40%,27% 58%,41% 22%,55% 50%,68% 30%,82% 55%,100% 38%,100% 100%)}
 .card:hover .plate::before{transform:translate(-50%,-58%)}
+.plate.photo{background:var(--img) center/cover no-repeat}.plate.photo::before{display:none}.plate.photo img{display:block}
+.plate.photo{transition:transform 1.4s var(--ease)}.card:hover .plate.photo{transform:scale(1.015)}
 .plate .no{position:absolute;left:18px;top:16px;font:italic 500 18px/1 var(--serif);color:rgba(255,244,228,.85)}
 .card h3{font:500 clamp(26px,2.4vw,34px)/1.1 var(--serif);margin:20px 0 6px}
 .card .rg{font:500 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sand)}
@@ -301,7 +303,7 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
    <article class="card" data-rv><div class="plate" style="--a:#1d2d3a;--b:#476272;--c:#c9cfc4;--d:#2b5964;--e:#102a31;--h:60%;--x:72%;--s:#f7f1dc;--r:#1f3a35;--rh:18%"><i></i><span class="ridge"></span><span class="no">vi.</span></div><p class="rg">Baie de Samaná</p><h3>Samaná & Las Galeras</h3><p data-k="d4">Les baleines à bosse en hiver, Los Haitises, Cayo Levantado.</p></article>
    <article class="card" data-rv><div class="plate" style="--a:#2e3b36;--b:#6d8077;--c:#e6c99c;--d:#2f5e5a;--e:#122c2a;--h:63%;--x:30%;--s:#fff0d0;--r:#2c4636;--rh:12%"><i></i><span class="ridge"></span><span class="no">vii.</span></div><p class="rg">Côte nord</p><h3>Cabrera</h3><p data-k="d9">Une côte secrète et préservée, pour ceux qui cherchent le calme absolu.</p></article>
    <article class="card" data-rv><div class="plate" style="--a:#203445;--b:#5d7f8c;--c:#e7c79a;--d:#285f6e;--e:#0f2e37;--h:62%;--x:58%;--s:#fff1d2;--r:#2a4a3c;--rh:22%"><i></i><span class="ridge"></span><span class="no">viii.</span></div><p class="rg">Puerto Plata</p><h3>Cabarete & Sea Horse Ranch</h3><p data-k="d6">Montagnes plongeant dans l'Atlantique, vent, surf et le domaine de Sea Horse Ranch.</p></article>
-   <article class="card" data-rv><div class="plate" style="--a:#2a2220;--b:#6b4f3f;--c:#d79a62;--d:#3c3029;--e:#1a1412;--h:70%;--x:40%;--s:#ffd3a0"><i></i><span class="no">ix.</span></div><p class="rg">Distrito Nacional</p><h3>Santo Domingo</h3><p data-k="d5">La Zone coloniale, les grandes tables et l'art de la capitale.</p></article>
+   <article class="card" data-rv><div class="plate photo" style="--img:url(img/santo-domingo.jpg)" role="img" aria-label="Santo Domingo au crépuscule, vue aérienne"><span class="no">ix.</span></div><p class="rg">Distrito Nacional</p><h3>Santo Domingo</h3><p data-k="d5">La Zone coloniale, les grandes tables et l'art de la capitale.</p></article>
   </div>
  </div>
 </section>
