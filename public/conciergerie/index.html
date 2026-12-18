@@ -200,6 +200,33 @@ footer .brand{color:#efe9dd}
 .fig span{display:block;margin-top:16px;font:500 10.5px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:700px){.figs{grid-template-columns:1fr}.fig + .fig{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 /* Destinations */
+/* Roulette destinations */
+.wheel-wrap{position:relative;margin:0 calc(var(--pad)*-1)}
+.wheel{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px calc(50% - clamp(110px,13vw,160px)) 26px;-webkit-overflow-scrolling:touch}
+.wheel::-webkit-scrollbar{display:none}
+.wc{flex:0 0 clamp(220px,26vw,320px);scroll-snap-align:center;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;transform:scale(.84);opacity:.45;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+.wc.on{transform:scale(1);opacity:1}
+.wc .plate{aspect-ratio:4/5}
+.wc h3{font:500 clamp(22px,2vw,30px)/1.1 var(--serif);margin:16px 0 4px}
+.wc .rg{font:500 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sand)}
+.wc p[data-k]{display:none}
+.warr{position:absolute;top:calc(50% - 40px);z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(250,248,243,.92);font-size:18px;cursor:pointer;transition:background .3s}
+.warr:hover{background:var(--ink);color:var(--paper)}
+.warr.prev{left:max(12px,calc(var(--pad) - 26px))}.warr.next{right:max(12px,calc(var(--pad) - 26px))}
+.whint{text-align:center;font:500 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.dpanel{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,80px);margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,52px);border-top:1px solid var(--line);transition:opacity .35s var(--ease)}
+.dpanel.fade{opacity:0}
+.dp-l .rg{font:500 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sand)}
+.dp-l h3{font:500 clamp(38px,4.6vw,64px)/1.02 var(--serif);margin:10px 0 18px}
+.dp-intro{color:var(--soft);font-size:16px;max-width:40ch;margin-bottom:30px}
+.dp-r .eyebrow{margin-bottom:16px}
+.dp-act{list-style:none;padding:0;margin:0 0 36px;counter-reset:a}
+.dp-act li{counter-increment:a;display:grid;grid-template-columns:42px 1fr;padding:13px 0;border-bottom:1px solid var(--line);font:500 clamp(19px,1.7vw,23px)/1.3 var(--serif)}
+.dp-act li::before{content:counter(a,decimal-leading-zero);font:500 11px/2.2 var(--sans);letter-spacing:.14em;color:var(--sand)}
+.dp-svc{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dp-svc li{padding:9px 14px;border:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media(max-width:820px){.dpanel{grid-template-columns:1fr}.warr{display:none}}
+
 .dest{padding:clamp(90px,12vw,170px) 0;background:var(--paper)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px) clamp(18px,2.4vw,34px)}
 .card{cursor:default}
@@ -300,16 +327,32 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
    <div><p class="eyebrow" data-rv data-k="d_eye">Nos destinations</p><h2 data-rv data-k="d_t">Toute l'île, <em>à votre mesure.</em></h2></div>
    <p data-rv data-k="d_p">Casa de Campo est notre point de départ. Mais vos hôtes rêvent parfois d'ailleurs : nous les accompagnons dans toutes les grandes destinations de la République dominicaine, avec la même exigence et les mêmes partenaires de confiance.</p>
   </div>
-  <div class="cards">
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/casa-de-campo.jpg)" role="img" aria-label="Marina de Casa de Campo, vue aérienne"><span class="no">i.</span></div><p class="rg">La Romana</p><h3>Casa de Campo</h3><p data-k="d1">Golf de légende, marina, Altos de Chavón : notre port d'attache.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/cap-cana.jpg)" role="img" aria-label="Marina et plage de Cap Cana, vue aérienne"><span class="no">ii.</span></div><p class="rg">Punta Cana</p><h3>Cap Cana</h3><p data-k="d2">Marina, plage de Juanillo, golf de Punta Espada : les villas les plus contemporaines du pays.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/puntacana.jpg)" role="img" aria-label="Plage de Tortuga Bay, Puntacana Resort & Club"><span class="no">iii.</span></div><p class="rg">Punta Cana</p><h3>Puntacana Resort & Club</h3><p data-k="d7">Tortuga Bay, Corales, La Cana : la communauté historique, chère à Oscar de la Renta.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/uvero-alto.jpg)" role="img" aria-label="Plage de sable blanc et cocotiers, côte est"><span class="no">iv.</span></div><p class="rg">La Altagracia</p><h3>Uvero Alto & Miches</h3><p data-k="d8">Falaises, plages sauvages et grands espaces, au nord de Punta Cana.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/las-terrenas.jpg)" role="img" aria-label="Plage de Las Terrenas au coucher du soleil, sous les cocotiers"><span class="no">v.</span></div><p class="rg">Samaná</p><h3>Las Terrenas</h3><p data-k="d3">Cocotiers, plages sauvages et l'âme bohème de la côte nord.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/samana.jpg)" role="img" aria-label="Playa Rincón, péninsule de Samaná"><span class="no">vi.</span></div><p class="rg">Baie de Samaná</p><h3>Samaná & Las Galeras</h3><p data-k="d4">Les baleines à bosse en hiver, Los Haitises, Cayo Levantado.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/cabrera.jpg)" role="img" aria-label="Côte de Cabrera, vue aérienne"><span class="no">vii.</span></div><p class="rg">Côte nord</p><h3>Cabrera</h3><p data-k="d9">Une côte secrète et préservée, pour ceux qui cherchent le calme absolu.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/cabarete.jpg)" role="img" aria-label="Plage de Cabarete au coucher du soleil"><span class="no">viii.</span></div><p class="rg">Puerto Plata</p><h3>Cabarete & Sea Horse Ranch</h3><p data-k="d6">Montagnes plongeant dans l'Atlantique, vent, surf et le domaine de Sea Horse Ranch.</p></article>
-   <article class="card" data-rv><div class="plate photo" style="--img:url(img/santo-domingo.jpg)" role="img" aria-label="Santo Domingo au crépuscule, vue aérienne"><span class="no">ix.</span></div><p class="rg">Distrito Nacional</p><h3>Santo Domingo</h3><p data-k="d5">La Zone coloniale, les grandes tables et l'art de la capitale.</p></article>
+  <div class="wheel-wrap" data-rv>
+   <button type="button" class="warr prev" aria-label="Précédente">&#8592;</button>
+   <div class="wheel" id="wheel" role="listbox" aria-label="Destinations">
+   <button type="button" class="wc" data-i="0" data-opt="0" aria-pressed="false"><div class="plate photo" style="--img:url(img/casa-de-campo.jpg)" role="img" aria-label="Marina de Casa de Campo, vue aérienne"><span class="no">i.</span></div><p class="rg">La Romana</p><h3>Casa de Campo</h3><p data-k="d1">Golf de légende, marina, Altos de Chavón : notre port d'attache.</p></button>
+   <button type="button" class="wc" data-i="1" data-opt="1" aria-pressed="false"><div class="plate photo" style="--img:url(img/cap-cana.jpg)" role="img" aria-label="Marina et plage de Cap Cana, vue aérienne"><span class="no">ii.</span></div><p class="rg">Punta Cana</p><h3>Cap Cana</h3><p data-k="d2">Marina, plage de Juanillo, golf de Punta Espada : les villas les plus contemporaines du pays.</p></button>
+   <button type="button" class="wc" data-i="2" data-opt="2" aria-pressed="false"><div class="plate photo" style="--img:url(img/puntacana.jpg)" role="img" aria-label="Plage de Tortuga Bay, Puntacana Resort & Club"><span class="no">iii.</span></div><p class="rg">Punta Cana</p><h3>Puntacana Resort & Club</h3><p data-k="d7">Tortuga Bay, Corales, La Cana : la communauté historique, chère à Oscar de la Renta.</p></button>
+   <button type="button" class="wc" data-i="3" data-opt="3" aria-pressed="false"><div class="plate photo" style="--img:url(img/uvero-alto.jpg)" role="img" aria-label="Plage de sable blanc et cocotiers, côte est"><span class="no">iv.</span></div><p class="rg">La Altagracia</p><h3>Uvero Alto & Miches</h3><p data-k="d8">Falaises, plages sauvages et grands espaces, au nord de Punta Cana.</p></button>
+   <button type="button" class="wc" data-i="4" data-opt="4" aria-pressed="false"><div class="plate photo" style="--img:url(img/las-terrenas.jpg)" role="img" aria-label="Plage de Las Terrenas au coucher du soleil, sous les cocotiers"><span class="no">v.</span></div><p class="rg">Samaná</p><h3>Las Terrenas</h3><p data-k="d3">Cocotiers, plages sauvages et l'âme bohème de la côte nord.</p></button>
+   <button type="button" class="wc" data-i="5" data-opt="5" aria-pressed="false"><div class="plate photo" style="--img:url(img/samana.jpg)" role="img" aria-label="Playa Rincón, péninsule de Samaná"><span class="no">vi.</span></div><p class="rg">Baie de Samaná</p><h3>Samaná & Las Galeras</h3><p data-k="d4">Les baleines à bosse en hiver, Los Haitises, Cayo Levantado.</p></button>
+   <button type="button" class="wc" data-i="6" data-opt="6" aria-pressed="false"><div class="plate photo" style="--img:url(img/cabrera.jpg)" role="img" aria-label="Côte de Cabrera, vue aérienne"><span class="no">vii.</span></div><p class="rg">Côte nord</p><h3>Cabrera</h3><p data-k="d9">Une côte secrète et préservée, pour ceux qui cherchent le calme absolu.</p></button>
+   <button type="button" class="wc" data-i="7" data-opt="8" aria-pressed="false"><div class="plate photo" style="--img:url(img/cabarete.jpg)" role="img" aria-label="Plage de Cabarete au coucher du soleil"><span class="no">viii.</span></div><p class="rg">Puerto Plata</p><h3>Cabarete & Sea Horse Ranch</h3><p data-k="d6">Montagnes plongeant dans l'Atlantique, vent, surf et le domaine de Sea Horse Ranch.</p></button>
+   <button type="button" class="wc" data-i="8" data-opt="7" aria-pressed="false"><div class="plate photo" style="--img:url(img/santo-domingo.jpg)" role="img" aria-label="Santo Domingo au crépuscule, vue aérienne"><span class="no">ix.</span></div><p class="rg">Distrito Nacional</p><h3>Santo Domingo</h3><p data-k="d5">La Zone coloniale, les grandes tables et l'art de la capitale.</p></button>
+   </div>
+   <button type="button" class="warr next" aria-label="Suivante">&#8594;</button>
+  </div>
+  <p class="whint" data-k="dw_hint">Faites tourner, choisissez une destination</p>
+  <div class="dpanel" id="dpanel" aria-live="polite">
+   <div class="dp-l"><p class="rg" id="dp-rg"></p><h3 id="dp-name"></h3><p class="dp-intro" id="dp-intro"></p>
+    <a class="btn dark" href="#composer" id="dp-cta"><span data-k="dp_cta">Composer un séjour ici</span> <span aria-hidden="true">&#8594;</span></a></div>
+   <div class="dp-r">
+    <p class="eyebrow" data-k="dp_act">Sur place, nous organisons</p>
+    <ol class="dp-act" id="dp-act"></ol>
+    <p class="eyebrow" data-k="dp_svc">Et partout, nos services</p>
+    <ul class="dp-svc" id="dp-svc"></ul>
+   </div>
+  </div>
   </div>
  </div>
 </section>
@@ -593,7 +636,7 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
 <script>
 (function(){
 var D={
-en:{rt_eye:"On the road · Private drivers",rt_t:"Expected <em>from the moment they land.</em>",rt_p:"Black Suburbans and Escalades, tinted windows, leather and individual seats: your guests are met at the airport and driven to the villa, and the car stays at their disposal for the whole stay, for golf, the marina or dinner in Santo Domingo.",rt1b:"Suburban & Escalade",rt1s:"An immaculate black fleet, for one family or a whole convoy.",rt2b:"Individual seats",rt2s:"Leather, rear screens, room for everyone and for the luggage.",rt3b:"Tinted windows",rt3s:"Discretion, from the airport to the villa door.",rt4b:"At any hour",rt4s:"A driver available day and night, throughout the stay.",rt_c:"On the road with PJ Transporte RD, our chauffeur partner",sea_eye:"At sea · Samaná Peninsula",sea_t:"Samaná Bay, <em>theirs alone.</em>",sea_p:"A private boat from Las Terrenas, its crew, and lunch served on a beach with no one else on it. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: we shape the day around their wishes and the sea of the day.",sea1b:"25 guests",sea1s:"The whole boat to themselves, for a family or a large party.",sea2b:"Upper deck",sea2s:"A second deck for the sun and the view over the bay.",sea3b:"Lunch on the beach",sea3s:"Prepared by the crew, toes in the sand.",sea4b:"Crew on board",sea4s:"A captain and sailors who know every cove of the peninsula.",sea_c:"At sea with Cap Caraïbes, our partner in Las Terrenas",d9:"A secret, unspoilt coast for those seeking absolute calm.",d8:"Cliffs, wild beaches and wide open spaces, north of Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: the historic community, dear to Oscar de la Renta.",f6s:"No one adapts to the Dominican Republic like someone who comes from it: we bring Saint-Barth savoir-faire, without ever being strangers here.",f6b:"The country",nav5:"Destinations",fg1:"A presence, day and night",fg2:"One single contact, from start to finish",fg3:"Compromises on detail",
+en:{dw_hint:"Spin the wheel, choose a destination",dp_cta:"Plan a stay here",dp_act:"On site, we arrange",dp_svc:"And everywhere, our services",rt_eye:"On the road · Private drivers",rt_t:"Expected <em>from the moment they land.</em>",rt_p:"Black Suburbans and Escalades, tinted windows, leather and individual seats: your guests are met at the airport and driven to the villa, and the car stays at their disposal for the whole stay, for golf, the marina or dinner in Santo Domingo.",rt1b:"Suburban & Escalade",rt1s:"An immaculate black fleet, for one family or a whole convoy.",rt2b:"Individual seats",rt2s:"Leather, rear screens, room for everyone and for the luggage.",rt3b:"Tinted windows",rt3s:"Discretion, from the airport to the villa door.",rt4b:"At any hour",rt4s:"A driver available day and night, throughout the stay.",rt_c:"On the road with PJ Transporte RD, our chauffeur partner",sea_eye:"At sea · Samaná Peninsula",sea_t:"Samaná Bay, <em>theirs alone.</em>",sea_p:"A private boat from Las Terrenas, its crew, and lunch served on a beach with no one else on it. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: we shape the day around their wishes and the sea of the day.",sea1b:"25 guests",sea1s:"The whole boat to themselves, for a family or a large party.",sea2b:"Upper deck",sea2s:"A second deck for the sun and the view over the bay.",sea3b:"Lunch on the beach",sea3s:"Prepared by the crew, toes in the sand.",sea4b:"Crew on board",sea4s:"A captain and sailors who know every cove of the peninsula.",sea_c:"At sea with Cap Caraïbes, our partner in Las Terrenas",d9:"A secret, unspoilt coast for those seeking absolute calm.",d8:"Cliffs, wild beaches and wide open spaces, north of Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: the historic community, dear to Oscar de la Renta.",f6s:"No one adapts to the Dominican Republic like someone who comes from it: we bring Saint-Barth savoir-faire, without ever being strangers here.",f6b:"The country",nav5:"Destinations",fg1:"A presence, day and night",fg2:"One single contact, from start to finish",fg3:"Compromises on detail",
 d_eye:"Our destinations",d_t:"The whole island, <em>made to measure.</em>",d_p:"Casa de Campo is where we started. But your guests sometimes dream of elsewhere: we accompany them to every great destination of the Dominican Republic, with the same standards and the same trusted partners.",
 d1:"Legendary golf, the marina, Altos de Chavón: our home port.",d2:"Marina, Juanillo beach, Punta Espada golf: the most contemporary villas in the country.",d3:"Palm groves, wild beaches and the bohemian soul of the north coast.",d4:"Humpback whales in winter, Los Haitises, Cayo Levantado.",d5:"The Colonial Zone, the great tables and the art of the capital.",d6:"Mountains plunging into the Atlantic, wind, surf and the Sea Horse Ranch estate.",
 cp_eye:"Compose your stay",cp_t:"Tell us who you are. <em>We will do the rest.</em>",cp_p:"A few words are enough. We come back to you with a stay proposal, written for you.",
@@ -632,7 +675,7 @@ f1b:"Origin",f1s:"Born in Saint-Barthélemy, where he grew up. Dominican by bloo
 v1t:"Excellence",v1p:"The Saint-Barth standard, uncompromising, at every stay.",v2t:"Presence",v2p:"Someone on site who knows your guests by their first name.",v3t:"Secrecy",v3p:"Your home and your guests will never be a showcase.",
 c_eye:"Owners of exceptional villas",c_t:"Let's talk about <em>your villa.</em>",c_p:"A first ten-minute conversation, in complete confidence, to understand your home and your expectations. We will gladly come to you.",c_wa:"WhatsApp",
 foot:"© 2026 Kapicua · Private concierge · Dominican Republic"},
-es:{rt_eye:"En la carretera · Choferes privados",rt_t:"Los esperamos <em>desde el aterrizaje.</em>",rt_p:"Suburban y Escalade negros, vidrios tintados, cuero y asientos individuales: sus huéspedes son recibidos en el aeropuerto y llevados hasta la villa, y el vehículo queda a su disposición durante toda la estadía, para el golf, la marina o una cena en Santo Domingo.",rt1b:"Suburban y Escalade",rt1s:"Una flota negra, impecable, para una familia o un convoy entero.",rt2b:"Asientos individuales",rt2s:"Cuero, pantallas atrás, espacio para cada uno y para el equipaje.",rt3b:"Vidrios tintados",rt3s:"Discreción, del aeropuerto a la puerta de la villa.",rt4b:"A cualquier hora",rt4s:"Un chofer disponible de día y de noche, durante toda la estadía.",rt_c:"En la carretera con PJ Transporte RD, nuestro socio de choferes",sea_eye:"En el mar · Península de Samaná",sea_t:"La bahía de Samaná, <em>solo para ellos.</em>",sea_p:"Un barco privado desde Las Terrenas, su tripulación y un almuerzo servido en una playa donde no hay nadie más. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: componemos el día según sus deseos y el mar del día.",sea1b:"25 huéspedes",sea1s:"El barco entero para ellos, para una familia o un gran grupo.",sea2b:"Cubierta superior",sea2s:"Una segunda cubierta para el sol y la vista sobre la bahía.",sea3b:"Almuerzo en la playa",sea3s:"Preparado por la tripulación, con los pies en la arena.",sea4b:"Tripulación a bordo",sea4s:"Un capitán y marineros que conocen cada rincón de la península.",sea_c:"En el mar con Cap Caraïbes, nuestro socio en Las Terrenas",d9:"Una costa secreta y preservada, para quienes buscan la calma absoluta.",d8:"Acantilados, playas salvajes y grandes espacios, al norte de Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: la comunidad histórica, tan querida por Oscar de la Renta.",f6s:"Nadie se adapta a la República Dominicana como quien viene de ella: aportamos el saber hacer de Saint-Barth, sin ser nunca extranjeros aquí.",f6b:"El país",nav5:"Destinos",fg1:"Una presencia, día y noche",fg2:"Un solo interlocutor, de principio a fin",fg3:"Concesiones en el detalle",
+es:{dw_hint:"Gire la rueda, elija un destino",dp_cta:"Componer una estadía aquí",dp_act:"Allí, organizamos",dp_svc:"Y en todas partes, nuestros servicios",rt_eye:"En la carretera · Choferes privados",rt_t:"Los esperamos <em>desde el aterrizaje.</em>",rt_p:"Suburban y Escalade negros, vidrios tintados, cuero y asientos individuales: sus huéspedes son recibidos en el aeropuerto y llevados hasta la villa, y el vehículo queda a su disposición durante toda la estadía, para el golf, la marina o una cena en Santo Domingo.",rt1b:"Suburban y Escalade",rt1s:"Una flota negra, impecable, para una familia o un convoy entero.",rt2b:"Asientos individuales",rt2s:"Cuero, pantallas atrás, espacio para cada uno y para el equipaje.",rt3b:"Vidrios tintados",rt3s:"Discreción, del aeropuerto a la puerta de la villa.",rt4b:"A cualquier hora",rt4s:"Un chofer disponible de día y de noche, durante toda la estadía.",rt_c:"En la carretera con PJ Transporte RD, nuestro socio de choferes",sea_eye:"En el mar · Península de Samaná",sea_t:"La bahía de Samaná, <em>solo para ellos.</em>",sea_p:"Un barco privado desde Las Terrenas, su tripulación y un almuerzo servido en una playa donde no hay nadie más. Los Haitises, Cayo Levantado, Playa Rincón, Playa Frontón: componemos el día según sus deseos y el mar del día.",sea1b:"25 huéspedes",sea1s:"El barco entero para ellos, para una familia o un gran grupo.",sea2b:"Cubierta superior",sea2s:"Una segunda cubierta para el sol y la vista sobre la bahía.",sea3b:"Almuerzo en la playa",sea3s:"Preparado por la tripulación, con los pies en la arena.",sea4b:"Tripulación a bordo",sea4s:"Un capitán y marineros que conocen cada rincón de la península.",sea_c:"En el mar con Cap Caraïbes, nuestro socio en Las Terrenas",d9:"Una costa secreta y preservada, para quienes buscan la calma absoluta.",d8:"Acantilados, playas salvajes y grandes espacios, al norte de Punta Cana.",d7:"Tortuga Bay, Corales, La Cana: la comunidad histórica, tan querida por Oscar de la Renta.",f6s:"Nadie se adapta a la República Dominicana como quien viene de ella: aportamos el saber hacer de Saint-Barth, sin ser nunca extranjeros aquí.",f6b:"El país",nav5:"Destinos",fg1:"Una presencia, día y noche",fg2:"Un solo interlocutor, de principio a fin",fg3:"Concesiones en el detalle",
 d_eye:"Nuestros destinos",d_t:"Toda la isla, <em>a su medida.</em>",d_p:"Casa de Campo es donde empezamos. Pero sus huéspedes a veces sueñan con otros lugares: los acompañamos a todos los grandes destinos de la República Dominicana, con la misma exigencia y los mismos socios de confianza.",
 d1:"Golf de leyenda, la marina, Altos de Chavón: nuestro puerto base.",d2:"Marina, playa Juanillo, golf de Punta Espada: las villas más contemporáneas del país.",d3:"Cocoteros, playas salvajes y el alma bohemia de la costa norte.",d4:"Ballenas jorobadas en invierno, Los Haitises, Cayo Levantado.",d5:"La Zona Colonial, las grandes mesas y el arte de la capital.",d6:"Montañas que caen al Atlántico, viento, surf y la finca de Sea Horse Ranch.",
 cp_eye:"Componga su estadía",cp_t:"Díganos quién es. <em>Nosotros hacemos el resto.</em>",cp_p:"Bastan unas palabras. Le respondemos con una propuesta de estadía escrita para usted.",
@@ -678,12 +721,64 @@ function set(l){
  document.documentElement.lang=l;
  document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
  try{localStorage.setItem('kc-lang',l)}catch(e){}
+ if(window.renderDest)renderDest();
 }
 var q=new URLSearchParams(location.search).get('lang'),saved;try{saved=localStorage.getItem('kc-lang')}catch(e){}
 var nav=(navigator.language||'en').slice(0,2),start=q||'en';
 if(!/^(fr|en|es)$/.test(start))start='en';
 set(start);
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+// roulette destinations
+var DA=[
+{fr:["Golf de Teeth of the Dog et Dye Fore","Marina de Casa de Campo","Altos de Chavón et son amphithéâtre","Île Saona et Catalina en yacht privé","Polo et équitation","Centre de tir et tennis","Plage de Minitas"],
+ en:["Teeth of the Dog and Dye Fore golf","Casa de Campo Marina","Altos de Chavón and its amphitheatre","Saona and Catalina islands by private yacht","Polo and horse riding","Shooting centre and tennis","Minitas Beach"],
+ es:["Golf en Teeth of the Dog y Dye Fore","Marina de Casa de Campo","Altos de Chavón y su anfiteatro","Isla Saona y Catalina en yate privado","Polo y equitación","Centro de tiro y tenis","Playa Minitas"]},
+{fr:["Golf de Punta Espada","Marina de Cap Cana et pêche au gros","Plage de Juanillo","Scape Park et le cénote Hoyo Azul","Balade à cheval sur la plage","Yacht et catamaran privés","Dîners les pieds dans le sable"],
+ en:["Punta Espada golf","Cap Cana Marina and deep-sea fishing","Juanillo Beach","Scape Park and the Hoyo Azul cenote","Horse riding on the beach","Private yacht and catamaran","Dinners with your feet in the sand"],
+ es:["Golf en Punta Espada","Marina de Cap Cana y pesca de altura","Playa Juanillo","Scape Park y el cenote Hoyo Azul","Paseo a caballo por la playa","Yate y catamarán privados","Cenas con los pies en la arena"]},
+{fr:["Golf de Corales et La Cana","Tortuga Bay","Réserve écologique et ses lagunes","Marina et pêche au gros","Spa et bien-être","Tennis et sports nautiques","Dîners privés sur la plage"],
+ en:["Corales and La Cana golf","Tortuga Bay","The ecological reserve and its lagoons","Marina and deep-sea fishing","Spa and wellness","Tennis and water sports","Private dinners on the beach"],
+ es:["Golf en Corales y La Cana","Tortuga Bay","La reserva ecológica y sus lagunas","Marina y pesca de altura","Spa y bienestar","Tenis y deportes náuticos","Cenas privadas en la playa"]},
+{fr:["Montaña Redonda et sa vue à 360°","Playa Esmeralda","Lagunes Redonda et Limón","Balades à cheval et en quad","Plages désertes de Miches","Pique-nique privé en bord de mer"],
+ en:["Montaña Redonda and its 360° view","Playa Esmeralda","Redonda and Limón lagoons","Horse and quad rides","The deserted beaches of Miches","Private picnic by the sea"],
+ es:["Montaña Redonda y su vista de 360°","Playa Esmeralda","Lagunas Redonda y Limón","Paseos a caballo y en cuatrimoto","Las playas desiertas de Miches","Picnic privado frente al mar"]},
+{fr:["Bateau privatisé avec équipage","Playa Bonita et Playa Cosón","Cascade d'El Limón à cheval","Los Haitises en bateau","Kitesurf","Tables du village des pêcheurs","Excursions en quad"],
+ en:["Private boat with crew","Playa Bonita and Playa Cosón","El Limón waterfall on horseback","Los Haitises by boat","Kitesurfing","Tables at the fishermen's village","Quad excursions"],
+ es:["Barco privado con tripulación","Playa Bonita y Playa Cosón","Cascada El Limón a caballo","Los Haitises en barco","Kitesurf","Mesas en el pueblo de los pescadores","Excursiones en cuatrimoto"]},
+{fr:["Baleines à bosse, de janvier à mars","Cayo Levantado","Los Haitises : mangroves et grottes","Playa Rincón","Playa Frontón et snorkeling","Cascade d'El Limón","Playa Madama"],
+ en:["Humpback whales, January to March","Cayo Levantado","Los Haitises: mangroves and caves","Playa Rincón","Playa Frontón and snorkelling","El Limón waterfall","Playa Madama"],
+ es:["Ballenas jorobadas, de enero a marzo","Cayo Levantado","Los Haitises: manglares y cuevas","Playa Rincón","Playa Frontón y snorkel","Cascada El Limón","Playa Madama"]},
+{fr:["Laguna Dudú et ses eaux turquoise","Playa Diamante","Laguna Gri-Gri en bateau","Playa Grande","Golf de Playa Grande","Dîners sur la falaise"],
+ en:["Laguna Dudú and its turquoise waters","Playa Diamante","Gri-Gri Lagoon by boat","Playa Grande","Playa Grande golf","Clifftop dinners"],
+ es:["Laguna Dudú y sus aguas turquesa","Playa Diamante","Laguna Gri-Gri en bote","Playa Grande","Golf en Playa Grande","Cenas sobre el acantilado"]},
+{fr:["Kitesurf et windsurf","Surf à Playa Encuentro","Les 27 cascades de Damajagua","Équitation à Sea Horse Ranch","Téléphérique du Pico Isabel de Torres","Golf de Playa Dorada","Sosúa et ses fonds marins"],
+ en:["Kitesurfing and windsurfing","Surfing at Playa Encuentro","The 27 waterfalls of Damajagua","Horse riding at Sea Horse Ranch","Pico Isabel de Torres cable car","Playa Dorada golf","Sosúa and its reefs"],
+ es:["Kitesurf y windsurf","Surf en Playa Encuentro","Los 27 Charcos de Damajagua","Equitación en Sea Horse Ranch","Teleférico del Pico Isabel de Torres","Golf en Playa Dorada","Sosúa y sus fondos marinos"]},
+{fr:["La Zone coloniale, avec un guide privé","Grandes tables et bars à cocktails","Galeries d'art et ateliers","Shopping","Los Tres Ojos","Concerts et Teatro Nacional"],
+ en:["The Colonial Zone, with a private guide","Fine dining and cocktail bars","Art galleries and studios","Shopping","Los Tres Ojos","Concerts and the Teatro Nacional"],
+ es:["La Zona Colonial, con guía privado","Grandes restaurantes y coctelerías","Galerías de arte y talleres","Compras","Los Tres Ojos","Conciertos y Teatro Nacional"]}];
+var DS={fr:["Accueil en personne à l'aéroport","Chauffeur privé","Villa préparée avant l'arrivée","Chef privé","Hélicoptère et vols privés","Yacht","Bien-être à la villa","Événements privés","Assistant privé 24 h/24","Discrétion absolue"],
+ en:["Personal welcome at the airport","Private driver","Villa prepared before arrival","Private chef","Helicopter and private flights","Yacht","Wellness at the villa","Private events","24/7 private assistant","Absolute discretion"],
+ es:["Recibimiento en persona en el aeropuerto","Chofer privado","Villa preparada antes de la llegada","Chef privado","Helicóptero y vuelos privados","Yate","Bienestar en la villa","Eventos privados","Asistente privado 24/7","Discreción absoluta"]};
+var wh=document.getElementById('wheel'),wcs=[].slice.call(wh.querySelectorAll('.wc')),dp=document.getElementById('dpanel'),cur=-1;
+function lg(){var l=document.documentElement.lang;return /^(fr|en|es)$/.test(l)?l:'en'}
+function li(a){return a.map(function(t){return '<li>'+t+'</li>'}).join('')}
+function renderDest(){if(cur<0)return;var c=wcs[cur],l=lg();
+ document.getElementById('dp-rg').textContent=c.querySelector('.rg').textContent;
+ document.getElementById('dp-name').textContent=c.querySelector('h3').textContent;
+ document.getElementById('dp-intro').innerHTML=c.querySelector('p[data-k]').innerHTML;
+ document.getElementById('dp-act').innerHTML=li(DA[cur][l]);
+ document.getElementById('dp-svc').innerHTML=li(DS[l]);}
+window.renderDest=renderDest;
+function pick(i){if(i===cur)return;cur=i;wcs.forEach(function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-pressed',k===i)});
+ dp.classList.add('fade');setTimeout(function(){renderDest();dp.classList.remove('fade')},180);}
+function center(i){var c=wcs[i];wh.scrollTo({left:c.offsetLeft-(wh.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}
+var st;wh.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var m=wh.scrollLeft+wh.clientWidth/2,b=0,bd=1e9;wcs.forEach(function(c,k){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;b=k}});pick(b)},60)},{passive:true});
+wcs.forEach(function(c,k){c.addEventListener('click',function(){center(k);pick(k)})});
+document.querySelector('.warr.prev').addEventListener('click',function(){var i=Math.max(0,cur-1);center(i);pick(i)});
+document.querySelector('.warr.next').addEventListener('click',function(){var i=Math.min(wcs.length-1,cur+1);center(i);pick(i)});
+document.getElementById('dp-cta').addEventListener('click',function(){var s=document.getElementById('f-dest');if(s&&cur>=0)s.selectedIndex=+wcs[cur].dataset.opt});
+pick(0);renderDest();
 // compose -> WhatsApp
 [].forEach.call(document.querySelectorAll('#chips button'),function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
 document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();
