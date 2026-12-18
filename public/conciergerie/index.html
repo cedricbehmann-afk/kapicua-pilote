@@ -141,6 +141,7 @@ section{position:relative}
 .offer li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:1px;background:var(--sand)}
 .offer .fee{margin-top:auto;padding-top:20px;font:italic 500 20px/1.4 var(--serif);color:var(--ink)}
 @media(max-width:860px){.offers{grid-template-columns:1fr}}
+.acquire{background:var(--paper)}.acquire .offer{background:var(--ivory)}
 /* Heritage */
 .heritage{padding:clamp(90px,12vw,170px) 0;background:var(--night2);color:#efe9dd;overflow:hidden}
 .heritage .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
@@ -245,6 +246,7 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
    <a href="#services" data-k="nav2">Services</a>
    <a href="#destinations" data-k="nav5">Destinations</a>
    <a href="#proprietaires" data-k="nav3">Propriétaires</a>
+   <a href="#acquerir" data-k="nav6">Immobilier</a>
    <a href="#maison" data-k="nav4">Notre histoire</a>
   </nav>
   <div class="tools">
@@ -473,6 +475,43 @@ form.cf{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 26px;border-to
  </div>
 </section>
 
+<section class="owners acquire" id="acquerir">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow" data-rv data-k="a_eye">Immobilier de prestige</p><h2 data-rv data-k="a_t">Et si vous restiez <em>pour toujours ?</em></h2></div>
+   <p data-rv data-k="a_p">Beaucoup de nos hôtes tombent amoureux du pays. Villa, terrain face à la mer, appartement à la marina : nous accompagnons ceux qui veulent acheter, et les propriétaires qui souhaitent vendre, avec la même discrétion que pour un séjour.</p>
+  </div>
+  <div class="offers">
+   <article class="offer" data-rv>
+    <span class="rn">I.</span>
+    <h3 data-k="a1t">Acquérir</h3>
+    <p class="tag" data-k="a1g">Trouver la maison, sans perdre de temps</p>
+    <p data-k="a1p">Vous nous dites ce que vous cherchez, nous faisons le tri. Vous ne visitez que ce qui vous ressemble, souvent avant que le bien ne soit annoncé.</p>
+    <ul>
+     <li data-k="a1a">Recherche sur mesure, y compris hors marché</li>
+     <li data-k="a1b">Visites privées organisées et accompagnées, en avion ou en voiture</li>
+     <li data-k="a1c">Mise en relation avec notaires et avocats de confiance</li>
+     <li data-k="a1d">Après l'achat, votre maison confiée à notre conciergerie</li>
+    </ul>
+    <p class="fee" data-k="a1f">Des honoraires annoncés dès le départ, selon le bien.</p>
+   </article>
+   <article class="offer" data-rv>
+    <span class="rn">II.</span>
+    <h3 data-k="a2t">Vendre</h3>
+    <p class="tag" data-k="a2g">Votre bien devant les bons acheteurs</p>
+    <p data-k="a2p">Nous présentons votre propriété, discrètement, à une clientèle internationale qui séjourne déjà dans les plus belles villas du pays.</p>
+    <ul>
+     <li data-k="a2a">Présentation confidentielle, sans annonce publique si vous le souhaitez</li>
+     <li data-k="a2b">Photos et films professionnels de la maison</li>
+     <li data-k="a2c">Visites encadrées, acheteurs sérieux uniquement</li>
+     <li data-k="a2d">Un seul interlocuteur jusqu'à la signature</li>
+    </ul>
+    <p class="fee" data-k="a2f">Une commission à la vente, définie ensemble.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
 <section class="heritage" id="maison">
  <div class="wrap">
   <div class="grid">
@@ -552,6 +591,9 @@ j1t:"Before",j1p:"A conversation to understand their wishes, then a programme pr
 o_eye:"For owners",o_t:"Two ways <em>to work together.</em>",o_p:"Whether you wish to entrust us with your villa entirely or simply offer your guests a service worthy of your home, we adapt to you.",
 o1t:"Full management",o1g:"We rent, host and look after",o1p:"You entrust us with your villa: we showcase it, choose your guests and take care of everything, from booking to upkeep.",o1a:"Showcasing and marketing of the villa",o1b:"Careful selection of guests",o1c:"Full concierge service during every stay",o1d:"Oversight of the house, staff and maintenance",o1e:"A clear report after every stay",o1f:"A commission on rentals, agreed together.",
 o2t:"Concierge for your guests",o2g:"You rent, we elevate the stay",o2p:"You keep your own bookings. We take care of your guests' welcome and stay so that they leave delighted, and come back.",o2a:"Personal welcome and transfers",o2b:"A bespoke stay programme",o2c:"Drivers, chef, yacht, golf, wellness",o2d:"A 24/7 private assistant in the villa",o2e:"Better reviews, and therefore more bookings",o2f:"No minimum term, based on the services chosen.",
+nav6:"Real estate",a_eye:"Prestige real estate",a_t:"What if you stayed <em>for good?</em>",a_p:"Many of our guests fall in love with the country. A villa, an oceanfront plot, an apartment at the marina: we accompany those who wish to buy, and owners who wish to sell, with the same discretion as for a stay.",
+a1t:"Buy",a1g:"Find the house, without wasting time",a1p:"Tell us what you are looking for and we do the sorting. You only visit what truly suits you, often before the property is even listed.",a1a:"Bespoke search, including off-market",a1b:"Private viewings, organised and accompanied, by plane or by car",a1c:"Introductions to trusted notaries and lawyers",a1d:"After the purchase, your home entrusted to our concierge",a1f:"Fees stated from the outset, depending on the property.",
+a2t:"Sell",a2g:"Your property before the right buyers",a2p:"We present your property, discreetly, to an international clientele already staying in the finest villas of the country.",a2a:"Confidential presentation, with no public listing if you prefer",a2b:"Professional photos and film of the house",a2c:"Supervised viewings, serious buyers only",a2d:"One single contact until the signing",a2f:"A commission on the sale, agreed together.",
 m2_eye:"Our story",m2_t:"Saint-Barth, the Dominican Republic. <em>And Paris.</em>",m2_p:"Our founder was born in Saint-Barthélemy, and he is Dominican. Two islands, two homes. From Saint-Barth he kept the eye, the standards and the reflexes of a service where nothing is left to chance. From the Dominican Republic he has the language, the culture and the people. Paris did the rest: rigour, taste and a sense of detail.",
 f1b:"Origin",f1s:"Born in Saint-Barthélemy, where he grew up. Dominican by blood and by heart: this country is his home as much as Saint-Barth.",f2b:"Education",f2s:"Three years of study in Paris, then Kedge Business School: an education shaped by Parisian standards.",f3b:"Real estate",f3s:"Experience with a real estate agency in Saint-Barth, and short-term villa rentals alongside a major international luxury real estate network.",f4b:"Villas",f4s:"Upkeep and management of celebrity villas, including that of an international music icon.",f5b:"Clientele",f5s:"Some of the biggest names in music and film. Their anonymity is sacred: you will never read it here.",
 v1t:"Excellence",v1p:"The Saint-Barth standard, uncompromising, at every stay.",v2t:"Presence",v2p:"Someone on site who knows your guests by their first name.",v3t:"Secrecy",v3p:"Your home and your guests will never be a showcase.",
@@ -588,6 +630,9 @@ j1t:"Antes",j1p:"Una conversación para entender sus deseos, luego un programa p
 o_eye:"Para los propietarios",o_t:"Dos formas <em>de trabajar juntos.</em>",o_p:"Ya sea que desee confiarnos su villa por completo o simplemente ofrecer a sus huéspedes un servicio a la altura de su casa, nos adaptamos a usted.",
 o1t:"Gestión completa",o1g:"Alquilamos, recibimos y cuidamos",o1p:"Usted nos confía su villa: la ponemos en valor, elegimos a sus huéspedes y nos ocupamos de todo, de la reserva al mantenimiento.",o1a:"Puesta en valor y comercialización de la villa",o1b:"Selección cuidadosa de los huéspedes",o1c:"Conserjería completa durante cada estadía",o1d:"Supervisión de la casa, del personal y del mantenimiento",o1e:"Un informe claro después de cada estadía",o1f:"Una comisión sobre los alquileres, definida juntos.",
 o2t:"Conserjería para sus huéspedes",o2g:"Usted alquila, nosotros elevamos la estadía",o2p:"Usted mantiene sus propias reservas. Nosotros nos encargamos del recibimiento y la estadía de sus huéspedes para que se vayan encantados, y vuelvan.",o2a:"Recibimiento en persona y traslados",o2b:"Programa de estadía compuesto a medida",o2c:"Choferes, chef, yate, golf, bienestar",o2d:"Asistente privado 24/7 en la villa",o2e:"Mejores reseñas, y por lo tanto más reservas",o2f:"Sin compromiso de duración, según los servicios elegidos.",
+nav6:"Inmobiliaria",a_eye:"Inmobiliaria de prestigio",a_t:"¿Y si se quedara <em>para siempre?</em>",a_p:"Muchos de nuestros huéspedes se enamoran del país. Una villa, un terreno frente al mar, un apartamento en la marina: acompañamos a quienes desean comprar, y a los propietarios que desean vender, con la misma discreción que en una estadía.",
+a1t:"Comprar",a1g:"Encontrar la casa, sin perder tiempo",a1p:"Usted nos dice lo que busca y nosotros hacemos la selección. Solo visita lo que de verdad se le parece, a menudo antes de que la propiedad se anuncie.",a1a:"Búsqueda a medida, incluso fuera del mercado",a1b:"Visitas privadas organizadas y acompañadas, en avión o en carro",a1c:"Contacto con notarios y abogados de confianza",a1d:"Después de la compra, su casa confiada a nuestra conserjería",a1f:"Honorarios anunciados desde el inicio, según la propiedad.",
+a2t:"Vender",a2g:"Su propiedad ante los compradores correctos",a2p:"Presentamos su propiedad, con discreción, a una clientela internacional que ya se hospeda en las villas más bellas del país.",a2a:"Presentación confidencial, sin anuncio público si así lo desea",a2b:"Fotos y video profesionales de la casa",a2c:"Visitas supervisadas, solo compradores serios",a2d:"Un solo interlocutor hasta la firma",a2f:"Una comisión sobre la venta, definida juntos.",
 m2_eye:"Nuestra historia",m2_t:"Saint-Barth, la República Dominicana. <em>Y París.</em>",m2_p:"Nuestro fundador nació en Saint-Barthélemy, y es dominicano. Dos islas, dos casas. De Saint-Barth conservó la mirada, la exigencia y los reflejos de un servicio donde nada se deja al azar. De la República Dominicana tiene la lengua, la cultura y su gente. París hizo el resto: rigor, gusto y sentido del detalle.",
 f1b:"Origen",f1s:"Nacido en Saint-Barthélemy, donde creció. Dominicano de sangre y de corazón: este país es su casa tanto como Saint-Barth.",f2b:"Formación",f2s:"Tres años de estudios en París, y luego Kedge Business School: una formación forjada por la exigencia parisina.",f3b:"Inmobiliaria",f3s:"Experiencia en una agencia inmobiliaria en Saint-Barth y en el alquiler de villas de corta estancia junto a una gran red internacional de inmobiliaria de prestigio.",f4b:"Villas",f4s:"El mantenimiento y la gestión de villas de celebridades, entre ellas la de un ícono internacional de la música.",f5b:"Clientela",f5s:"Grandes nombres de la música y del cine. Su anonimato es sagrado: nunca lo leerá aquí.",
 v1t:"La exigencia",v1p:"El nivel de Saint-Barth, sin concesiones, en cada estadía.",v2t:"La presencia",v2p:"Alguien en el lugar, que conoce a sus huéspedes por su nombre.",v3t:"El secreto",v3p:"Su casa y sus huéspedes nunca serán una vitrina.",
