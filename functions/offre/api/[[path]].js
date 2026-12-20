@@ -1,9 +1,9 @@
 // Paiements de l'offre de sites Kapicua (kapicua.company/offre/) — PayPal, en euros.
 //   POST /offre/api/pay      { plan?, kind: "deposit" | "balance", lang, ref }  → { ok, approve }
-//        plan : "pro" (défaut, 145 + 145 €), "essentiel" (95 + 95 €), "tout" (Tout-en-un, 195 + 195 €), "reseaux" (création des comptes, 75 + 75 €)
+//        plan : "pro" (défaut, 145 + 145 €), "essentiel" (95 + 95 €), "tout" (Tout-en-un, 195 + 195 €), "reseaux" (création des comptes, 75 + 75 €), "mesure" (Sur mesure tout compris, 245 + 245 €)
 //   GET  /offre/api/paypal/return?token=…                                → capture, e-mails, retour sur /offre/
 //   POST /offre/api/care     { plan?, lang, ref }                        → { ok, approve }
-//        plan : "care" (défaut, entretien 25 €/mois), "tout" (Tout-en-un 199 €/mois), "reseaux" (réseaux sociaux 190 €/mois)
+//        plan : "care" (défaut, entretien 25 €/mois), "tout" (Tout-en-un 199 €/mois), "reseaux" (réseaux sociaux 190 €/mois), "mesure" (Sur mesure tout compris 200 €/mois)
 //   GET  /offre/api/paypal/care-return?subscription_id=…                 → vérification, e-mails, retour sur /offre/
 // Mêmes identifiants PayPal que le reste du site (KAP_PAYPAL_CLIENT_ID / KAP_PAYPAL_SECRET s'ils existent, sinon PAYPAL_CLIENT_ID / PAYPAL_SECRET).
 // Aucune donnée de carte n'arrive ici : on ne garde que la référence PayPal, le nom et l'e-mail du payeur.
@@ -11,11 +11,12 @@
 
 const PRICES = { deposit: "145.00", balance: "145.00", care: "25.00" };
 // Grille du 09/12/2026 : chaque formule se règle en deux fois (acompte à la commande, solde quand c'est prêt)
-const PLANS = { pro: "145.00", essentiel: "95.00", tout: "195.00", reseaux: "75.00" };
+const PLANS = { pro: "145.00", essentiel: "95.00", tout: "195.00", reseaux: "75.00", mesure: "245.00" };
 // Abonnements mensuels PayPal (sans engagement)
 const SUBS = {
   care: { price: "25.00", kind: "care", product: "Kapicua · entretien du site", desc: "Hébergement, sécurité, sauvegardes, modifications et assistance", plan: "Entretien du site · mensuel", planDesc: "Entretien du site Kapicua, 25 € par mois, sans engagement" },
   tout: { price: "199.00", kind: "tout-mois", product: "Kapicua · Tout-en-un", desc: "Site, espace de gestion, réseaux sociaux et entretien", plan: "Tout-en-un · mensuel", planDesc: "Formule Tout-en-un Kapicua, 199 € par mois, sans engagement" },
+  mesure: { price: "200.00", kind: "mesure-mois", product: "Kapicua · Sur mesure tout compris", desc: "Site sur mesure ajusté à chaque demande, hébergement, entretien et assistance", plan: "Sur mesure tout compris · mensuel", planDesc: "Formule Sur mesure tout compris Kapicua, 200 € par mois, sans engagement" },
   reseaux: { price: "190.00", kind: "reseaux-mois", product: "Kapicua · réseaux sociaux", desc: "Instagram, Facebook et TikTok : publications et vidéos chaque mois", plan: "Réseaux sociaux · mensuel", planDesc: "Gestion des réseaux sociaux Kapicua, 190 € par mois, sans engagement" },
 };
 const LANGS = ["fr", "en", "es", "pt", "it", "de"];
@@ -25,11 +26,13 @@ const LABEL = {
   balance: { fr: "Solde site internet", en: "Website balance", es: "Saldo sitio web", pt: "Saldo do site", it: "Saldo sito web", de: "Restbetrag Website" },
   care: { fr: "Entretien du site (25 €/mois)", en: "Website care plan (€25/month)", es: "Mantenimiento del sitio (25 €/mes)", pt: "Manutenção do site (25 €/mês)", it: "Manutenzione del sito (25 €/mese)", de: "Website-Wartung (25 €/Monat)" },
   "tout-mois": { fr: "Formule Tout-en-un (199 €/mois)", en: "All-in-one plan (€199/month)", es: "Fórmula Todo en uno (199 €/mes)", pt: "Fórmula Tudo em um (199 €/mês)", it: "Formula Tutto in uno (199 €/mese)", de: "Paket Alles in einem (199 €/Monat)" },
+  "mesure-mois": { fr: "Formule Sur mesure tout compris (200 €/mois)", en: "Tailor-made all-inclusive plan (€200/month)", es: "Fórmula A medida todo incluido (200 €/mes)", pt: "Fórmula À medida tudo incluído (200 €/mês)", it: "Formula Su misura tutto compreso (200 €/mese)", de: "Paket Maßgeschneidert alles inklusive (200 €/Monat)" },
   "reseaux-mois": { fr: "Réseaux sociaux (190 €/mois)", en: "Social media (€190/month)", es: "Redes sociales (190 €/mes)", pt: "Redes sociais (190 €/mês)", it: "Social media (190 €/mese)", de: "Social Media (190 €/Monat)" },
 };
 const PLAN_NAME = {
   essentiel: { fr: "site Essentiel", en: "Essential website", es: "sitio Esencial", pt: "site Essencial", it: "sito Essenziale", de: "Website Essenziell" },
   tout: { fr: "formule Tout-en-un", en: "All-in-one plan", es: "fórmula Todo en uno", pt: "fórmula Tudo em um", it: "formula Tutto in uno", de: "Paket Alles in einem" },
+  mesure: { fr: "formule Sur mesure tout compris", en: "Tailor-made all-inclusive plan", es: "fórmula A medida todo incluido", pt: "fórmula À medida tudo incluído", it: "formula Su misura tutto compreso", de: "Paket Maßgeschneidert alles inklusive" },
   reseaux: { fr: "création des réseaux sociaux", en: "social media setup", es: "creación de redes sociales", pt: "criação das redes sociais", it: "creazione dei social", de: "Einrichtung Social Media" },
 };
 const WORD = { deposit: { fr: "Acompte", en: "Deposit", es: "Anticipo", pt: "Sinal", it: "Acconto", de: "Anzahlung" }, balance: { fr: "Solde", en: "Balance", es: "Saldo", pt: "Saldo", it: "Saldo", de: "Restbetrag" } };
