@@ -216,10 +216,10 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .grille-ph{{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}}
 .grille-ph figure{{margin:0;overflow:hidden;background:var(--sable)}}
 .grille-ph figure:nth-child(1){{grid-column:span 2;grid-row:span 2}}
-.grille-ph figure:nth-child(6){{grid-column:span 2}}
+.grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9),.grille-ph figure:nth-child(10){{grid-column:span 2}}
 .grille-ph img{{transition:transform 1.2s var(--ease)}}
 .grille-ph figure:hover img{{transform:scale(1.04)}}
-@media (max-width:700px){{.ph-ouv{{aspect-ratio:4/3;margin-top:34px}}.ph-large{{aspect-ratio:4/3}}.grille-ph{{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}}.galerie{{padding-bottom:90px}}}}
+@media (max-width:700px){{.ph-ouv{{aspect-ratio:4/3;margin-top:34px}}.ph-large{{aspect-ratio:4/3}}.grille-ph{{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}}.grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9){{grid-column:span 1}}.galerie{{padding-bottom:90px}}}}
 
 /* Avis */
 .avis-tete{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:end}}
