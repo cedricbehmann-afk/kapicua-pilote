@@ -321,6 +321,8 @@ footer a:hover{{color:#fff}}
  .ligne{{gap:8px}}
  .logt{{grid-template-columns:1fr 1.3fr;gap:16px 26px}}
  .logt-pied{{grid-column:2;align-items:flex-start;text-align:start}}
+ .ph-logt{{grid-row:span 2}}
+ .logt-pied{{justify-content:flex-end}}
  .sous-ouv{{grid-template-columns:1fr;gap:34px}}
 }}
 @media (max-width:700px){{
@@ -351,6 +353,7 @@ footer a:hover{{color:#fff}}
  .logts,.liste{{margin-top:48px}}
  .logt{{grid-template-columns:1fr;padding:30px 0}}
  .logt-pied{{grid-column:1}}
+ .ph-logt{{grid-row:auto}}
  .logt-pied .btn{{width:100%}}
  form.f{{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}}
  .recap{{flex-direction:column;gap:4px}}
