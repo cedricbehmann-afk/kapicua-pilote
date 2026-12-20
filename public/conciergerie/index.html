@@ -289,11 +289,14 @@ em{font-style:normal;color:inherit!important}
 .mnav a{display:block;padding:15px 0;border-bottom:1px solid rgba(239,233,221,.14);font:500 27px/1.15 var(--serif)}
 .mnav a.c{margin-top:28px;border:1px solid var(--sand2);text-align:center;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;padding:19px}
 body.lock{overflow:hidden}
-nav.main{gap:clamp(14px,1.7vw,34px)}nav.main a,.cta,.brand small,.brand b{white-space:nowrap}
+nav.main{gap:clamp(14px,1.7vw,34px)}nav.main a,.cta,.brand small{white-space:nowrap}
 @media(max-width:1200px){.brand small{display:none}}
 @media(max-width:1020px){.burger{display:inline-flex}}
 @media(max-width:560px){.tools{gap:6px}.brand{gap:9px}.brand b{letter-spacing:.2em;font-size:12px}.langs button{padding:8px 4px}.burger{padding:11px 11px;gap:8px;letter-spacing:.18em}}
-@media(max-width:360px){.burger{font-size:0;gap:0}}
+@media(max-width:430px){.burger{font-size:0;gap:0;padding:12px}.brand b{font-size:11.5px;letter-spacing:.18em}}
+.mnav{height:100vh;height:100dvh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.mnav .mtop{margin-bottom:6px}.mnav a{padding:11px 0;font-size:23px}.mnav a.c{margin-top:20px}}
+.hero .foot{text-shadow:0 1px 10px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -336,7 +339,7 @@ nav.main{gap:clamp(14px,1.7vw,34px)}nav.main a,.cta,.brand small,.brand b{white-
  <div class="wrap">
   <p class="eyebrow" data-k="h_eye">Casa de Campo · Cap Cana · Las Terrenas · Toute la République dominicaine</p>
   <h1 data-k="h_t">La conciergerie de Saint-Barth, <em>en République dominicaine.</em></h1>
-  <p class="lead" data-k="h_l">Une conciergerie privée pour les villas d'exception de République dominicaine, de Casa de Campo à Cap Cana, de Las Terrenas à Santo Domingo. Nous accueillons vos hôtes en personne, nous composons leur séjour sur mesure et nous veillons sur la maison comme si c'était la nôtre.</p>
+  <p class="lead" data-k="h_l">Une conciergerie privée pour les villas d'exception de République dominicaine, de Casa de Campo à Cap Cana, de Las Terrenas à Santo Domingo. Nous accueillons vos hôtes en personne, nous organisons leur séjour de A à Z et nous veillons sur la maison comme si c'était la nôtre.</p>
   <div class="foot"><span data-k="h_f1">Accueil en personne · Chauffeurs privés · Séjour organisé de A à Z</span><span data-k="h_f2">Assistant privé 24 h/24</span></div>
  </div>
 </section>
@@ -687,7 +690,7 @@ d1:"Legendary golf, the marina, Altos de Chavón: our home port.",d2:"Marina, Ju
 cp_eye:"Compose your stay",cp_t:"Tell us who you are. <em>We will do the rest.</em>",cp_p:"A few words are enough. We come back to you with a stay proposal, written for you.",
 f_dest:"Destination",f_other:"Several, or to be decided",f_in:"Arrival",f_out:"Departure",f_n:"Number of guests",f_wish:"Your wishes",c1:"Exceptional villa",c2:"Private driver",c3:"Chef at the villa",c4:"Yacht",c5:"Golf",c6:"Wellness",c7:"Children",c8:"Celebration",c9:"Full confidentiality",f_msg:"What would make this stay perfect",f_note:"Your request reaches us directly on WhatsApp, in complete confidence.",f_btn:"Send my request",
 brandsub:"Private concierge",nav1:"The stay",nav7:"Drivers",nav8:"At sea",nav9:"Plan a stay",nav10:"Contact us",nav2:"Services",nav3:"Owners",nav4:"Our story",cta:"Contact us",
-h_eye:"Casa de Campo · Cap Cana · Las Terrenas · All of the Dominican Republic",h_t:"The Saint-Barth concierge, <em>in the Dominican Republic.</em>",h_l:"A private concierge for the exceptional villas of the Dominican Republic, from Casa de Campo to Cap Cana, from Las Terrenas to Santo Domingo. We welcome your guests in person, compose their stay to measure and look after the house as if it were our own.",h_f1:"Personal welcome · Private drivers · Tailored stays",h_f2:"Private assistant 24/7",
+h_eye:"Casa de Campo · Cap Cana · Las Terrenas · All of the Dominican Republic",h_t:"The Saint-Barth concierge, <em>in the Dominican Republic.</em>",h_l:"A private concierge for the exceptional villas of the Dominican Republic, from Casa de Campo to Cap Cana, from Las Terrenas to Santo Domingo. We welcome your guests in person, organise their stay from A to Z and look after the house as if it were our own.",h_f1:"Personal welcome · Private drivers · Tailored stays",h_f2:"Private assistant 24/7",
 m_eye:"Our manifesto",m_q:"Perfection is not a detail. <em>It is the only standard</em> we know.",m_p:"We come from Saint-Barthélemy, the island where a stay is prepared like a work of art: the exact time of the boat, the bottle already chilled, the table no one else can get, the driver waiting before anyone thought to ask. This is the standard we now bring to the finest villas of the Dominican Republic. Nothing is standard, nothing is left to chance, and everything remains absolutely discreet.",
 b_eye:"The stay",b_t:"A programme written <em>for one person only.</em>",b_p:"Before every arrival, we take the time to understand who your guests are: their rhythm, their habits, what soothes them and what amazes them. Then we compose their stay hour by hour, the way a tailor cuts a suit. Four examples among countless others.",
 p1n:"The executive",p2n:"The family",p3n:"The artist",p4n:"The celebration",
@@ -726,7 +729,7 @@ d1:"Golf de leyenda, la marina, Altos de Chavón: nuestro puerto base.",d2:"Mari
 cp_eye:"Componga su estadía",cp_t:"Díganos quién es. <em>Nosotros hacemos el resto.</em>",cp_p:"Bastan unas palabras. Le respondemos con una propuesta de estadía escrita para usted.",
 f_dest:"Destino",f_other:"Varios, o por definir",f_in:"Llegada",f_out:"Salida",f_n:"Número de huéspedes",f_wish:"Sus deseos",c1:"Villa excepcional",c2:"Chofer privado",c3:"Chef en la villa",c4:"Yate",c5:"Golf",c6:"Bienestar",c7:"Niños",c8:"Celebración",c9:"Confidencialidad total",f_msg:"Lo que haría perfecta esta estadía",f_note:"Su solicitud nos llega directamente por WhatsApp, con total confidencialidad.",f_btn:"Enviar mi solicitud",
 brandsub:"Conserjería privada",nav1:"La estadía",nav7:"Choferes",nav8:"En el mar",nav9:"Componer una estadía",nav10:"Contáctenos",nav2:"Servicios",nav3:"Propietarios",nav4:"Nuestra historia",cta:"Escríbanos",
-h_eye:"Casa de Campo · Cap Cana · Las Terrenas · Toda la República Dominicana",h_t:"La conserjería de Saint-Barth, <em>en República Dominicana.</em>",h_l:"Una conserjería privada para las villas excepcionales de la República Dominicana, de Casa de Campo a Cap Cana, de Las Terrenas a Santo Domingo. Recibimos a sus huéspedes en persona, componemos su estadía a medida y cuidamos la casa como si fuera nuestra.",h_f1:"Recibimiento en persona · Choferes privados · Estadía organizada de la A a la Z",h_f2:"Asistente privado 24/7",
+h_eye:"Casa de Campo · Cap Cana · Las Terrenas · Toda la República Dominicana",h_t:"La conserjería de Saint-Barth, <em>en República Dominicana.</em>",h_l:"Una conserjería privada para las villas excepcionales de la República Dominicana, de Casa de Campo a Cap Cana, de Las Terrenas a Santo Domingo. Recibimos a sus huéspedes en persona, organizamos su estadía de la A a la Z y cuidamos la casa como si fuera nuestra.",h_f1:"Recibimiento en persona · Choferes privados · Estadía organizada de la A a la Z",h_f2:"Asistente privado 24/7",
 m_eye:"Nuestro manifiesto",m_q:"La perfección no es un detalle. <em>Es la única medida</em> que conocemos.",m_p:"Venimos de Saint-Barthélemy, la isla donde una estadía se prepara como una obra de arte: la hora exacta del barco, la botella ya fría, la mesa que nadie más consigue, el chofer que espera sin que nadie lo haya pedido. Es esa exigencia la que hoy traemos a las villas más bellas de la República Dominicana. Nada es estándar, nada se deja al azar y todo permanece en la más absoluta discreción.",
 b_eye:"La estadía",b_t:"Un programa escrito <em>para una sola persona.</em>",b_p:"Antes de cada llegada, nos tomamos el tiempo de entender quiénes son sus huéspedes: su ritmo, sus costumbres, lo que los relaja y lo que los maravilla. Luego componemos su estadía hora por hora, como un sastre corta un traje. Cuatro ejemplos, entre infinitos.",
 p1n:"El ejecutivo",p2n:"La familia",p3n:"La artista",p4n:"La celebración",
