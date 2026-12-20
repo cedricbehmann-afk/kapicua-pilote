@@ -57,17 +57,21 @@ def page(s):
     LOGTS = [list(L["nom"]) for L in W["logements"]]
     galerie = "".join(f'<figure data-rv><img src="{x}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>' for x in W["galerie"])
     A = W["avis"]
-    scores = "".join(f'<div><span class="caps muet">{t(n)}</span><b>{v}</b></div>' for n, v in A["scores"])
+    scores = "".join(f'<div class="score"><span class="caps">{t(n)}</span><b>{v}</b><span class="barre-n"><i style="width:{float(v.replace(",", ".")) * 10:.0f}%"></i></span></div>' for n, v in A["scores"])
     citations = "".join(
-        f'<figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="{c["lang"]}" dir="ltr">{html.escape(c["texte"])}</blockquote>'
-        f'<p class="caps muet">{html.escape(c["nom"])} · {t(c["pays"])} · {t(c["date"])}</p></figure>'
+        f'<figure class="citation" data-rv data-src="{c["lang"]}" style="margin:0">'
+        f'<blockquote class="orig" dir="ltr">{html.escape(c["texte"])}</blockquote>'
+        + "".join(f'<blockquote class="trad" lang="{l}" hidden>{html.escape(x)}</blockquote>' for l, x in zip(LANGS, c["tr"]))
+        + f'<p class="caps muet">{html.escape(c["nom"])} · {t(c["pays"])} · {t(c["date"])}</p>'
+        f'<button type="button" class="trad-btn caps">{t("Traduire", "Translate", "ترجمة")}</button>'
+        f'<button type="button" class="orig-btn caps" hidden>{t("Voir l’original", "See original", "النص الأصلي")}</button></figure>'
         for c in A["citations"])
 
     TX = {
         "ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."],
-        "ok_p": ["Nous vous confirmons la disponibilité et le tarif par WhatsApp ou par e-mail, puis vous recevez le lien de paiement PayPal.",
-                 "We'll confirm availability and the rate by WhatsApp or email, then send you the PayPal payment link.",
-                 "سنؤكد لكم التوفر والسعر عبر واتساب أو البريد الإلكتروني، ثم نرسل لكم رابط الدفع عبر PayPal."],
+        "ok_p": ["Nous vous confirmons la disponibilité et le tarif par WhatsApp ou par e-mail, puis vous recevez le lien de paiement.",
+                 "We'll confirm availability and the rate by WhatsApp or email, then send you the payment link.",
+                 "سنؤكد لكم التوفر والسعر عبر واتساب أو البريد الإلكتروني، ثم نرسل لكم رابط الدفع."],
         "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.",
                 "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."],
         "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]],
@@ -212,6 +216,7 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{{width:100%;height:100%;object-fit:cover;display:block}}
 .ph-large{{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}}
 .ph-logt{{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e0d3}}
+.logt:nth-child(2) .ph-logt img{{transform:scale(1.12);object-position:50% 60%}}
 .ph-logt .num{{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--acc);padding:4px 10px 3px}}
 .galerie{{padding:0 0 140px}}
 .grille-ph{{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}}
@@ -227,19 +232,23 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .note-g{{display:flex;align-items:baseline;gap:18px}}
 .note-g b{{font:500 clamp(84px,9vw,128px)/.9 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}}
 .note-g span{{color:var(--soft)}}
-.scores{{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}}
-.scores div{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}}
-.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){{padding-inline-start:26px;border-inline-start:1px solid var(--line)}}
-.scores b{{font:500 24px/1 var(--serif);font-variant-numeric:lining-nums}}
+.scores{{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;border-top:1px solid var(--ink);padding-top:10px}}
+.score{{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px;padding:20px 0 18px}}
+.score .barre-n{{grid-column:1/-1;height:2px;background:var(--line);position:relative;overflow:hidden}}
+.score .barre-n i{{position:absolute;inset-block:0;inset-inline-start:0;background:var(--acc)}}
+.score b{{font:500 26px/1 var(--serif);font-variant-numeric:lining-nums}}
+.score .caps{{color:var(--soft)}}
 .citations{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}}
 .citation{{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}}
 .citation:not(:nth-child(3n+1)){{padding-inline-start:34px;border-inline-start:1px solid var(--line)}}
 .citation blockquote{{margin:0;font:italic 500 22px/1.45 var(--serif);text-wrap:pretty}}
 .citation blockquote::before{{content:"“";display:block;font:500 54px/.6 var(--serif);color:var(--acc);margin-bottom:14px;font-style:normal}}
 .citation p{{margin-top:22px}}
+.trad-btn,.orig-btn{{background:none;border:0;padding:0;margin-top:14px;color:var(--acc);border-bottom:1px solid currentColor;cursor:pointer}}
+.citation .trad[lang=ar]{{font:600 19px/1.8 Naskh,serif}}
 .source{{margin-top:34px;color:var(--mute);font-size:13px}}
 @media (max-width:1000px){{.avis-tete{{grid-template-columns:1fr;gap:34px}}.citations{{grid-template-columns:1fr}}.citation,.citation:not(:nth-child(3n+1)){{padding:30px 0;border-inline-start:0}}}}
-@media (max-width:700px){{.scores{{grid-template-columns:1fr 1fr}}.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){{padding-inline-start:0;border-inline-start:0}}.scores div:nth-child(2n){{padding-inline-start:18px;border-inline-start:1px solid var(--line)}}.citation blockquote{{font-size:20px}}}}
+@media (max-width:700px){{.scores{{grid-template-columns:1fr}}.citation blockquote{{font-size:20px}}}}
 
 /* Réserver */
 .dem{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}}
@@ -496,9 +505,24 @@ footer a:hover{{color:#fff}}
   H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("#langs button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.l === l); }});
   try {{ localStorage.setItem(cle, l); }} catch (e) {{}}
-  remplir(); recap();
+  remplir(); recap(); avis();
  }}
  document.querySelectorAll("#langs button").forEach(function (b) {{ b.onclick = function () {{ choisir(b.dataset.l); }}; }});
+
+ /* Avis : traduire dans la langue de la page, ou revenir à l'original */
+ function avis() {{
+  document.querySelectorAll(".citation").forEach(function (c) {{
+   var meme = c.dataset.src === H.lang, tr = c.classList.contains("tr");
+   c.querySelector(".orig").hidden = tr && !meme;
+   c.querySelectorAll(".trad").forEach(function (b) {{ b.hidden = !(tr && !meme); }});
+   c.querySelector(".trad-btn").hidden = meme || tr;
+   c.querySelector(".orig-btn").hidden = meme || !tr;
+  }});
+ }}
+ document.querySelectorAll(".citation").forEach(function (c) {{
+  c.querySelector(".trad-btn").onclick = function () {{ c.classList.add("tr"); avis(); }};
+  c.querySelector(".orig-btn").onclick = function () {{ c.classList.remove("tr"); avis(); }};
+ }});
 
  /* « Réserver » sur un logement : il est présélectionné dans le formulaire */
  document.querySelectorAll("[data-logt]").forEach(function (a) {{ a.addEventListener("click", function () {{ f.logt.value = a.dataset.logt; }}); }});
