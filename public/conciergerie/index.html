@@ -26,7 +26,7 @@ em{font-style:italic}
 .serif{font-family:var(--serif);font-weight:500}
 /* Header */
 header{position:fixed;inset:0 0 auto;z-index:20;color:#f3efe7;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
-header.solid{background:rgba(243,239,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-color:var(--line)}
+header.solid{background:rgba(13,22,23,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3efe7;border-color:rgba(239,233,221,.14)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
 .brand{display:flex;align-items:center;gap:12px;line-height:1}
 .dom{width:34px;height:17px;flex:none}
@@ -43,7 +43,7 @@ nav.main a:hover::after{right:0}
 .cta{display:inline-flex;align-items:center;gap:12px;border:1px solid currentColor;padding:14px 22px;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease)}
 .cta:hover{background:currentColor}
 .cta:hover span{color:var(--ivory)}
-header:not(.solid) .cta:hover span{color:var(--night)}
+header .cta:hover span{color:var(--night)!important}
 @media(max-width:1020px){nav.main{display:none}}
 @media(max-width:560px){.bar .cta{display:none}.brand small{display:none}}
 /* Hero */
@@ -805,9 +805,9 @@ var DA=[
 {fr:["La Zone coloniale, avec un guide privé","Grandes tables et bars à cocktails","Galeries d'art et ateliers","Shopping","Los Tres Ojos","Concerts et Teatro Nacional"],
  en:["The Colonial Zone, with a private guide","Fine dining and cocktail bars","Art galleries and studios","Shopping","Los Tres Ojos","Concerts and the Teatro Nacional"],
  es:["La Zona Colonial, con guía privado","Grandes restaurantes y coctelerías","Galerías de arte y talleres","Compras","Los Tres Ojos","Conciertos y Teatro Nacional"]}];
-var DS={fr:["Accueil en personne à l'aéroport","Chauffeur privé","Villa préparée avant l'arrivée","Chef privé","Hélicoptère et vols privés","Yacht","Bien-être à la villa","Événements privés","Assistant privé 24 h/24","Discrétion absolue"],
- en:["Personal welcome at the airport","Private driver","Villa prepared before arrival","Private chef","Helicopter and private flights","Yacht","Wellness at the villa","Private events","24/7 private assistant","Absolute discretion"],
- es:["Recibimiento en persona en el aeropuerto","Chofer privado","Villa preparada antes de la llegada","Chef privado","Helicóptero y vuelos privados","Yate","Bienestar en la villa","Eventos privados","Asistente privado 24/7","Discreción absoluta"]};
+var DS={fr:["Accueil en personne à l'aéroport","Chauffeur privé","Villa préparée avant l'arrivée","Chef privé","Hélicoptère et vols privés","Yacht","Bien-être à la villa","Événements privés","Assistant privé 24 h/24","Confidentialité totale"],
+ en:["Personal welcome at the airport","Private driver","Villa prepared before arrival","Private chef","Helicopter and private flights","Yacht","Wellness at the villa","Private events","24/7 private assistant","Full confidentiality"],
+ es:["Recibimiento en persona en el aeropuerto","Chofer privado","Villa preparada antes de la llegada","Chef privado","Helicóptero y vuelos privados","Yate","Bienestar en la villa","Eventos privados","Asistente privado 24/7","Confidencialidad total"]};
 var wh=document.getElementById('wheel'),wcs=[].slice.call(wh.querySelectorAll('.wc')),dp=document.getElementById('dpanel'),cur=-1;
 function lg(){var l=document.documentElement.lang;return /^(fr|en|es)$/.test(l)?l:'en'}
 function li(a){return a.map(function(t){return '<li>'+t+'</li>'}).join('')}
