@@ -9,6 +9,7 @@
   var dloc = S.dloc;
   var RESA = C.type !== "boutique";
   var BTP = C.type === "btp";
+  var HEB = C.type === "hebergement";  /* chambres, bungalows, gîtes : logement + voyageurs, sans heure */
   var MOT_RDV = C.type === "salon" ? "Rendez-vous" : BTP ? "Devis & chantiers" : "Réservations";
   var MOT_CC = BTP ? "Location de matériel" : "Click & collect";
 
@@ -152,8 +153,8 @@
   };
   if (RESA) DEF.rdv = {
     titre: MOT_RDV === "Rendez-vous" ? "Rendez-vous" : BTP ? "Demande de devis" : "Réservation",
-    champs: [{ k: "date", l: BTP ? "Date souhaitée" : "Date", t: "date", def: dloc }].concat(BTP ? [] : [{ k: "heure", l: "Heure", t: "time" }])
-      .concat(C.type === "salon" || BTP ? [{ k: "prestation", l: BTP ? "Type de travaux" : "Prestation", t: "select", o: function () { return E.site.cartes.map(function (c) { return c.fr; }); } }] : [{ k: "personnes", l: "Personnes", t: "number", def: 2 }])
+    champs: [{ k: "date", l: BTP ? "Date souhaitée" : "Date", t: "date", def: dloc }].concat(BTP || HEB ? [] : [{ k: "heure", l: "Heure", t: "time" }])
+      .concat(HEB ? [{ k: "prestation", l: "Logement", t: "select", o: function () { return E.site.cartes.map(function (c) { return c.fr; }); } }, { k: "personnes", l: "Voyageurs", t: "number", def: 2 }] : C.type === "salon" || BTP ? [{ k: "prestation", l: BTP ? "Type de travaux" : "Prestation", t: "select", o: function () { return E.site.cartes.map(function (c) { return c.fr; }); } }] : [{ k: "personnes", l: "Personnes", t: "number", def: 2 }])
       .concat([{ k: "nom", l: "Client", t: "text" }, { k: "tel", l: "Téléphone", t: "tel" }, { k: "statut", l: "Statut", t: "select", o: BTP ? ["demandée", "devis envoyé", "accepté", "en cours", "terminé", "refusée"] : ["demandée", "confirmée", "venue", "refusée", "annulée"], def: BTP ? "demandée" : "confirmée" }])
       .concat(BTP ? [{ k: "montant", l: "Montant du devis (€)", t: "money" }] : [])
       .concat([{ k: "note", l: BTP ? "Description / adresse du chantier" : "Note", t: "textarea", large: true }])
@@ -225,9 +226,9 @@
     z.innerHTML = '<div class="tools"><div class="seg">' + [["jour", "Aujourd'hui"], ["avenir", "À venir"], ["passes", "Passés"], ["tout", "Tout"]].map(function (x) { return '<button data-f="' + x[0] + '"' + (filtreRdv === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") + '</div><button class="b main" data-add>+ Ajouter</button></div>' +
       (items.length ? Object.keys(parJour).map(function (d) {
         return '<h4 class="jour">' + fdate(d) + "</h4>" + parJour[d].map(function (r) {
-          return '<div class="carte" data-id="' + r.id + '"><div class="h">' + (r.heure ? "<b>" + esc(r.heure) + "</b> " : "") + esc(r.nom) + " " + chip(r.statut) + (r.exemple ? ' <span class="ex">exemple</span>' : "") + '</div><div class="muted">' + (r.personnes ? esc(r.personnes) + " personne(s)" : "") + (r.prestation ? esc(r.prestation) : "") + (r.montant != null && r.montant !== "" ? " · devis " + eur(r.montant) : "") + (r.source === "site" ? " · via le site" : "") + (r.note ? " · " + esc(r.note) : "") + '</div><div class="acts">' +
+          return '<div class="carte" data-id="' + r.id + '"><div class="h">' + (r.heure ? "<b>" + esc(r.heure) + "</b> " : "") + esc(r.nom) + " " + chip(r.statut) + (r.exemple ? ' <span class="ex">exemple</span>' : "") + '</div><div class="muted">' + (r.prestation ? esc(r.prestation) : "") + (r.prestation && r.personnes ? " · " : "") + (r.personnes ? esc(r.personnes) + " personne(s)" : "") + (r.montant != null && r.montant !== "" ? " · devis " + eur(r.montant) : "") + (r.source === "site" ? " · via le site" : "") + (r.note ? " · " + esc(r.note) : "") + '</div><div class="acts">' +
             (BTP ? (r.statut === "demandée" ? '<a class="b main" data-a="recu" href="' + wa(r.tel, "Bonjour " + r.nom + ", c'est " + C.nom + " : nous avons bien reçu votre demande (" + (r.prestation || "travaux") + "). Nous vous rappelons pour convenir d'une visite et vous envoyer le devis.") + '" target="_blank">Accuser réception ' + ico("wa") + '</a><button class="b" data-a="devis">Devis envoyé</button>' : r.statut === "devis envoyé" ? '<button class="b main" data-a="accepte">Devis accepté</button><button class="b" data-a="non">Refusé</button>' : r.statut === "accepté" ? '<button class="b main" data-a="encours">Chantier commencé</button>' : r.statut === "en cours" ? '<button class="b main" data-a="fini">Chantier terminé</button>' : "") : "") +
-            (!BTP && r.statut === "demandée" ? '<a class="b main" data-a="ok" href="' + wa(r.tel, "Bonjour " + r.nom + ", c'est " + C.nom + " : votre " + (C.type === "salon" ? "rendez-vous" : "réservation") + " du " + fdate(r.date) + " à " + r.heure + " est confirmé(e). À bientôt !") + '" target="_blank">Confirmer ' + ico("wa") + '</a><button class="b" data-a="non">Refuser</button>' : "") +
+            (!BTP && r.statut === "demandée" ? '<a class="b main" data-a="ok" href="' + wa(r.tel, "Bonjour " + r.nom + ", c'est " + C.nom + " : votre " + (C.type === "salon" ? "rendez-vous" : "réservation") + " du " + fdate(r.date) + (r.heure ? " à " + r.heure : "") + (HEB && r.prestation ? " (" + r.prestation + ")" : "") + " est confirmé(e). À bientôt !") + '" target="_blank">Confirmer ' + ico("wa") + '</a><button class="b" data-a="non">Refuser</button>' : "") +
             (!BTP && r.statut === "confirmée" && r.date <= auj ? '<button class="b" data-a="venue">Venu(e)</button>' : "") +
             '<a class="b" href="' + telh(r.tel) + '">' + ico("tel") + "</a><button class=\"b\" data-a=\"edit\">Modifier</button></div></div>";
         }).join("");
@@ -352,7 +353,7 @@
       champHTML({ k: "jours", l: "Jours fermés (créneaux)", t: "text" }, (s.creneaux.fermes || []).join(", ")) +
       '</div><p class="muted petit">Jours fermés : numéros séparés par des virgules (0 = dimanche, 1 = lundi…).</p></section>' +
       '<section class="panel"><h3>Horaires affichés</h3><div id="hrs">' + s.horaires.map(ligneH).join("") + '</div><button class="b" id="addh">+ Ligne</button></section>' +
-      '<section class="panel"><h3>' + (C.type === "salon" ? "Prestations" : BTP ? "Nos métiers" : C.type === "boutique" ? "Rayons" : "La carte") + '</h3><div id="crt">' + s.cartes.map(ligneC).join("") + '</div><button class="b" id="addc">+ Ajouter</button></section>' +
+      '<section class="panel"><h3>' + (HEB ? "Nos logements" : C.type === "salon" ? "Prestations" : BTP ? "Nos métiers" : C.type === "boutique" ? "Rayons" : "La carte") + '</h3><div id="crt">' + s.cartes.map(ligneC).join("") + '</div><button class="b" id="addc">+ Ajouter</button></section>' +
       '<div class="raccourcis"><button class="b main" id="save">Enregistrer et publier</button><a class="b" href="../" target="_blank">Voir mon site ↗</a></div>';
     brancherMicros(z);
     function lire() {
