@@ -45,7 +45,7 @@ def page(s):
     langs = "".join(f'<button type="button" data-l="{l}" aria-label="{n}">{c}</button>' for l, (c, n) in zip(LANGS, NOMS))
 
     logts = "".join(f"""<li class="logt" data-rv>
-  <span class="num">{i + 1:02d}</span>
+  <figure class="ph-logt"><img src="{L['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">{i + 1:02d}</span></figure>
   <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p></div>
   <div class="logt-pied"><span class="caps muet">{t(L['detail'])}</span>
    <a class="btn vide" href="#reserver" data-logt="{i}">{t("Réserver", "Book", "احجز")}<span class="fl"></span></a></div>
@@ -55,6 +55,13 @@ def page(s):
     romains = ("I", "II", "III")
     etapes = "".join(f'<li><span class="rom">{romains[i]}</span>{t(e)}</li>' for i, e in enumerate(W["etapes"]))
     LOGTS = [list(L["nom"]) for L in W["logements"]]
+    galerie = "".join(f'<figure data-rv><img src="{x}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>' for x in W["galerie"])
+    A = W["avis"]
+    scores = "".join(f'<div><span class="caps muet">{t(n)}</span><b>{v}</b></div>' for n, v in A["scores"])
+    citations = "".join(
+        f'<figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="{c["lang"]}" dir="ltr">{html.escape(c["texte"])}</blockquote>'
+        f'<p class="caps muet">{html.escape(c["nom"])} · {t(c["pays"])} · {t(c["date"])}</p></figure>'
+        for c in A["citations"])
 
     TX = {
         "ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."],
@@ -186,8 +193,8 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 
 /* Logements */
 .logts{{margin-top:80px;border-top:1px solid var(--ink)}}
-.logt{{display:grid;grid-template-columns:90px 5fr 4fr;gap:40px;padding:40px 0 42px;border-bottom:1px solid var(--line);align-items:start}}
-.logt .num{{font:italic 500 22px/1.2 var(--serif);color:var(--acc);padding-top:6px}}
+.logt{{display:grid;grid-template-columns:4fr 5fr 3fr;gap:44px;padding:40px 0 42px;border-bottom:1px solid var(--line);align-items:start}}
+.logt .num{{font:italic 500 20px/1.2 var(--serif);color:var(--acc)}}
 .logt h3{{font-size:clamp(30px,2.8vw,40px)}}
 .logt p{{color:var(--soft);max-width:30em;margin-top:12px}}
 .logt-pied{{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}}
@@ -198,6 +205,40 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .ligne{{display:grid;grid-template-columns:5fr 7fr;gap:90px;padding:34px 0 36px;border-bottom:1px solid var(--line)}}
 .ligne h3{{font-size:clamp(26px,2.4vw,33px)}}
 .ligne p{{color:var(--soft);max-width:30em;padding-top:6px}}
+
+/* Photos */
+.ph-ouv{{margin:52px 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--sable)}}
+.ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{{width:100%;height:100%;object-fit:cover;display:block}}
+.ph-large{{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}}
+.ph-logt{{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e0d3}}
+.ph-logt .num{{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--acc);padding:4px 10px 3px}}
+.galerie{{padding:0 0 140px}}
+.grille-ph{{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}}
+.grille-ph figure{{margin:0;overflow:hidden;background:var(--sable)}}
+.grille-ph figure:nth-child(1){{grid-column:span 2;grid-row:span 2}}
+.grille-ph figure:nth-child(6){{grid-column:span 2}}
+.grille-ph img{{transition:transform 1.2s var(--ease)}}
+.grille-ph figure:hover img{{transform:scale(1.04)}}
+@media (max-width:700px){{.ph-ouv{{aspect-ratio:4/3;margin-top:34px}}.ph-large{{aspect-ratio:4/3}}.grille-ph{{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}}.galerie{{padding-bottom:90px}}}}
+
+/* Avis */
+.avis-tete{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:end}}
+.note-g{{display:flex;align-items:baseline;gap:18px}}
+.note-g b{{font:500 clamp(84px,9vw,128px)/.9 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}}
+.note-g span{{color:var(--soft)}}
+.scores{{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}}
+.scores div{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}}
+.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){{padding-inline-start:26px;border-inline-start:1px solid var(--line)}}
+.scores b{{font:500 24px/1 var(--serif);font-variant-numeric:lining-nums}}
+.citations{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}}
+.citation{{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}}
+.citation:not(:nth-child(3n+1)){{padding-inline-start:34px;border-inline-start:1px solid var(--line)}}
+.citation blockquote{{margin:0;font:italic 500 22px/1.45 var(--serif);text-wrap:pretty}}
+.citation blockquote::before{{content:"“";display:block;font:500 54px/.6 var(--serif);color:var(--acc);margin-bottom:14px;font-style:normal}}
+.citation p{{margin-top:22px}}
+.source{{margin-top:34px;color:var(--mute);font-size:13px}}
+@media (max-width:1000px){{.avis-tete{{grid-template-columns:1fr;gap:34px}}.citations{{grid-template-columns:1fr}}.citation,.citation:not(:nth-child(3n+1)){{padding:30px 0;border-inline-start:0}}}}
+@media (max-width:700px){{.scores{{grid-template-columns:1fr 1fr}}.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){{padding-inline-start:0;border-inline-start:0}}.scores div:nth-child(2n){{padding-inline-start:18px;border-inline-start:1px solid var(--line)}}.citation blockquote{{font-size:20px}}}}
 
 /* Réserver */
 .dem{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}}
@@ -268,7 +309,7 @@ footer a:hover{{color:#fff}}
  .barre{{grid-template-columns:auto 1fr;height:74px}}
  .deux,.dem,.ligne{{grid-template-columns:1fr;gap:28px}}
  .ligne{{gap:8px}}
- .logt{{grid-template-columns:60px 1fr;gap:10px 20px}}
+ .logt{{grid-template-columns:1fr 1.3fr;gap:16px 26px}}
  .logt-pied{{grid-column:2;align-items:flex-start;text-align:start}}
  .sous-ouv{{grid-template-columns:1fr;gap:34px}}
 }}
@@ -320,6 +361,7 @@ footer a:hover{{color:#fff}}
 <header class="tete" id="tete"><div class="w barre">
  <nav class="nav caps" aria-label="Menu">
   <a href="#logements">{t("Les logements", "The rooms", "الإقامات")}</a>
+  <a href="#avis">{t("Avis", "Reviews", "التقييمات")}</a>
   <a href="#oasis">{t("L'oasis", "The oasis", "الواحة")}</a>
   <a href="#venir">{t("Venir", "Getting here", "الوصول")}</a>
  </nav>
@@ -331,7 +373,8 @@ footer a:hover{{color:#fff}}
 <section class="ouv"><div class="w">
  <p class="caps" data-rv>{t(W['eyebrow'])}</p>
  <h1 data-rv>{t(W['h1'])}</h1>
- <svg class="horizon" data-rv viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+ <figure class="ph-ouv" data-rv><img src="{W['photo_ouv']}" alt="WAFLA, Siwa" referrerpolicy="no-referrer" fetchpriority="high"></figure>
+ <svg class="horizon" hidden data-rv viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
   <circle cx="930" cy="44" r="22"/>
   <path d="M0 104c90-24 170-36 260-26s150 30 240 22 170-48 280-50 190 34 270 40 110-6 150-12"/>
   <path d="M0 116c120-14 240-18 380-8s260 6 420-6 300-4 400 4" opacity=".45"/>
@@ -357,8 +400,23 @@ footer a:hover{{color:#fff}}
  <p class="note-tarif" data-rv>{t(W['note_tarif'])}</p>
 </div></section>
 
+<section class="s" id="avis"><div class="w">
+ <div class="avis-tete">
+  <div class="titre" data-rv><p class="caps">{t("Avis des voyageurs", "Guest reviews", "تقييمات الضيوف")}</p><h2>{t(A['h2'])}</h2><div class="trait"></div></div>
+  <div data-rv>
+   <div class="note-g"><b>{A['note']}</b><span>{t(A['sous'])}</span></div>
+  </div>
+ </div>
+ <div class="scores" data-rv style="margin-top:60px">{scores}</div>
+ <div class="citations">{citations}</div>
+ <p class="source" data-rv>{t(A['source'])}</p>
+</div></section>
+
+<section class="galerie" aria-label="Photos"><div class="w"><div class="grille-ph">{galerie}</div></div></section>
+
 <section class="s" id="oasis"><div class="w">
  <div class="titre" data-rv><p class="caps">{t("Autour de vous", "Around you", "من حولكم")}</p><h2>{t(W['oasis_h2'])}</h2></div>
+ <figure class="ph-large" data-rv><img src="{W['photo_oasis']}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
  <ul class="liste">{oasis}</ul>
 </div></section>
 

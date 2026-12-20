@@ -115,8 +115,8 @@ html[lang=ar] .lieu .lead{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}
 
 /* Logements */
 .logts{margin-top:80px;border-top:1px solid var(--ink)}
-.logt{display:grid;grid-template-columns:90px 5fr 4fr;gap:40px;padding:40px 0 42px;border-bottom:1px solid var(--line);align-items:start}
-.logt .num{font:italic 500 22px/1.2 var(--serif);color:var(--acc);padding-top:6px}
+.logt{display:grid;grid-template-columns:4fr 5fr 3fr;gap:44px;padding:40px 0 42px;border-bottom:1px solid var(--line);align-items:start}
+.logt .num{font:italic 500 20px/1.2 var(--serif);color:var(--acc)}
 .logt h3{font-size:clamp(30px,2.8vw,40px)}
 .logt p{color:var(--soft);max-width:30em;margin-top:12px}
 .logt-pied{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}
@@ -127,6 +127,40 @@ html[lang=ar] .lieu .lead{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}
 .ligne{display:grid;grid-template-columns:5fr 7fr;gap:90px;padding:34px 0 36px;border-bottom:1px solid var(--line)}
 .ligne h3{font-size:clamp(26px,2.4vw,33px)}
 .ligne p{color:var(--soft);max-width:30em;padding-top:6px}
+
+/* Photos */
+.ph-ouv{margin:52px 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--sable)}
+.ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-large{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}
+.ph-logt{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e0d3}
+.ph-logt .num{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--acc);padding:4px 10px 3px}
+.galerie{padding:0 0 140px}
+.grille-ph{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}
+.grille-ph figure{margin:0;overflow:hidden;background:var(--sable)}
+.grille-ph figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.grille-ph figure:nth-child(6){grid-column:span 2}
+.grille-ph img{transition:transform 1.2s var(--ease)}
+.grille-ph figure:hover img{transform:scale(1.04)}
+@media (max-width:700px){.ph-ouv{aspect-ratio:4/3;margin-top:34px}.ph-large{aspect-ratio:4/3}.grille-ph{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}.galerie{padding-bottom:90px}}
+
+/* Avis */
+.avis-tete{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:end}
+.note-g{display:flex;align-items:baseline;gap:18px}
+.note-g b{font:500 clamp(84px,9vw,128px)/.9 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
+.note-g span{color:var(--soft)}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.scores div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){padding-inline-start:26px;border-inline-start:1px solid var(--line)}
+.scores b{font:500 24px/1 var(--serif);font-variant-numeric:lining-nums}
+.citations{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.citation{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}
+.citation:not(:nth-child(3n+1)){padding-inline-start:34px;border-inline-start:1px solid var(--line)}
+.citation blockquote{margin:0;font:italic 500 22px/1.45 var(--serif);text-wrap:pretty}
+.citation blockquote::before{content:"“";display:block;font:500 54px/.6 var(--serif);color:var(--acc);margin-bottom:14px;font-style:normal}
+.citation p{margin-top:22px}
+.source{margin-top:34px;color:var(--mute);font-size:13px}
+@media (max-width:1000px){.avis-tete{grid-template-columns:1fr;gap:34px}.citations{grid-template-columns:1fr}.citation,.citation:not(:nth-child(3n+1)){padding:30px 0;border-inline-start:0}}
+@media (max-width:700px){.scores{grid-template-columns:1fr 1fr}.scores div:nth-child(3n+2),.scores div:nth-child(3n+3){padding-inline-start:0;border-inline-start:0}.scores div:nth-child(2n){padding-inline-start:18px;border-inline-start:1px solid var(--line)}.citation blockquote{font-size:20px}}
 
 /* Réserver */
 .dem{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}
@@ -197,7 +231,7 @@ footer a:hover{color:#fff}
  .barre{grid-template-columns:auto 1fr;height:74px}
  .deux,.dem,.ligne{grid-template-columns:1fr;gap:28px}
  .ligne{gap:8px}
- .logt{grid-template-columns:60px 1fr;gap:10px 20px}
+ .logt{grid-template-columns:1fr 1.3fr;gap:16px 26px}
  .logt-pied{grid-column:2;align-items:flex-start;text-align:start}
  .sous-ouv{grid-template-columns:1fr;gap:34px}
 }
@@ -249,6 +283,7 @@ footer a:hover{color:#fff}
 <header class="tete" id="tete"><div class="w barre">
  <nav class="nav caps" aria-label="Menu">
   <a href="#logements"><span lang="fr">Les logements</span><span lang="en">The rooms</span><span lang="ar">الإقامات</span></a>
+  <a href="#avis"><span lang="fr">Avis</span><span lang="en">Reviews</span><span lang="ar">التقييمات</span></a>
   <a href="#oasis"><span lang="fr">L’oasis</span><span lang="en">The oasis</span><span lang="ar">الواحة</span></a>
   <a href="#venir"><span lang="fr">Venir</span><span lang="en">Getting here</span><span lang="ar">الوصول</span></a>
  </nav>
@@ -260,7 +295,8 @@ footer a:hover{color:#fff}
 <section class="ouv"><div class="w">
  <p class="caps" data-rv><span lang="fr">Oasis de Siwa · Désert occidental, Égypte</span><span lang="en">Siwa Oasis · Western Desert, Egypt</span><span lang="ar">واحة سيوة · الصحراء الغربية، مصر</span></p>
  <h1 data-rv><span lang="fr">Le calme de l’oasis, <em>à votre porte.</em></span><span lang="en">The quiet of the oasis, <em>at your door.</em></span><span lang="ar">هدوء الواحة <em>على عتبة بابكم.</em></span></h1>
- <svg class="horizon" data-rv viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+ <figure class="ph-ouv" data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/518254028.jpg?k=3a2284849d6aa94986fc3cd0b8d76aab91d66869a2c2934e14840d4ce6005944" alt="WAFLA, Siwa" referrerpolicy="no-referrer" fetchpriority="high"></figure>
+ <svg class="horizon" hidden data-rv viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
   <circle cx="930" cy="44" r="22"/>
   <path d="M0 104c90-24 170-36 260-26s150 30 240 22 170-48 280-50 190 34 270 40 110-6 150-12"/>
   <path d="M0 116c120-14 240-18 380-8s260 6 420-6 300-4 400 4" opacity=".45"/>
@@ -283,17 +319,17 @@ footer a:hover{color:#fff}
 <section class="s sable" id="logements"><div class="w">
  <div class="titre" data-rv><p class="caps"><span lang="fr">Les logements</span><span lang="en">The rooms</span><span lang="ar">الإقامات</span></p><h2><span lang="fr">Trois logements, <em>une piscine</em></span><span lang="en">Three stays, <em>one pool</em></span><span lang="ar">ثلاث إقامات <em>ومسبح واحد</em></span></h2></div>
  <ul class="logts"><li class="logt" data-rv>
-  <span class="num">01</span>
+  <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312232.jpg?k=27a88df0df6062abd91be31f81fab0ef4fa54b639860d2c8a676bbedaddedb03" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">01</span></figure>
   <div><h3><span lang="fr">Bungalow I</span><span lang="en">Bungalow I</span><span lang="ar">البنغالو الأول</span></h3><p><span lang="fr">Un bungalow indépendant sous sa coupole, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained domed bungalow with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بنغالو مستقل بسقفه المقبّب، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p></div>
   <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · 2 personnes · un lit double et un lit simple</span><span lang="en">20 m² · 2 guests · one double and one single bed</span><span lang="ar">20 م² · شخصان · سرير مزدوج وسرير مفرد</span></span>
    <a class="btn vide" href="#reserver" data-logt="0"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
  </li><li class="logt" data-rv>
-  <span class="num">02</span>
+  <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911477.jpg?k=61257836aaafa106ace0efc5c2c82f9377548b9b5a68e8996b7c9b59295255e8" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">02</span></figure>
   <div><h3><span lang="fr">Bungalow II</span><span lang="en">Bungalow II</span><span lang="ar">البنغالو الثاني</span></h3><p><span lang="fr">Le jumeau du premier : le même confort, le même calme, à quelques pas de l’eau.</span><span lang="en">The twin of the first: the same comfort, the same calm, a few steps from the water.</span><span lang="ar">توأم الأول: الراحة نفسها والهدوء نفسه، على بُعد خطوات من الماء.</span></p></div>
   <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · 2 personnes · un lit double et un lit simple</span><span lang="en">20 m² · 2 guests · one double and one single bed</span><span lang="ar">20 م² · شخصان · سرير مزدوج وسرير مفرد</span></span>
    <a class="btn vide" href="#reserver" data-logt="1"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
  </li><li class="logt" data-rv>
-  <span class="num">03</span>
+  <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/947082741.jpg?k=a8e5df69f99dd5f886e28438b322e1e8adb7d1a8d724ba51762837035d279f54" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">03</span></figure>
   <div><h3><span lang="fr">La Maison</span><span lang="en">The House</span><span lang="ar">البيت</span></h3><p><span lang="fr">Une maison indépendante d’une chambre, la plus spacieuse, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained one-bedroom house, the most spacious, with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بيت مستقل بغرفة نوم واحدة، الأوسع بينها، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p></div>
   <div class="logt-pied"><span class="caps muet"><span lang="fr">38 m² · 2 personnes · un grand lit double</span><span lang="en">38 m² · 2 guests · one king-size bed</span><span lang="ar">38 م² · شخصان · سرير مزدوج كبير</span></span>
    <a class="btn vide" href="#reserver" data-logt="2"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
@@ -301,8 +337,23 @@ footer a:hover{color:#fff}
  <p class="note-tarif" data-rv><span lang="fr">Petit-déjeuner compris · wifi et parking gratuits · animaux acceptés. Arrivée de 12 h à minuit, départ avant 12 h. Le tarif par nuit vous est confirmé avec la disponibilité, dès votre demande.</span><span lang="en">Breakfast included · free wifi and parking · pets welcome. Check-in from noon to midnight, check-out by noon. The nightly rate is confirmed with availability as soon as you send your request.</span><span lang="ar">الإفطار مشمول · واي فاي وموقف سيارات مجانًا · يُسمح بالحيوانات الأليفة. الوصول من الظهر حتى منتصف الليل، والمغادرة قبل الظهر. يتم تأكيد سعر الليلة مع التوفر فور إرسال طلبكم.</span></p>
 </div></section>
 
+<section class="s" id="avis"><div class="w">
+ <div class="avis-tete">
+  <div class="titre" data-rv><p class="caps"><span lang="fr">Avis des voyageurs</span><span lang="en">Guest reviews</span><span lang="ar">تقييمات الضيوف</span></p><h2><span lang="fr">Ils en <em>parlent mieux</em> que nous</span><span lang="en">Our guests <em>say it best</em></span><span lang="ar">ضيوفنا <em>يصفونها أفضل منا</em></span></h2><div class="trait"></div></div>
+  <div data-rv>
+   <div class="note-g"><b>9,8</b><span><span lang="fr">sur 10 · « Exceptionnel »<br>134 avis vérifiés sur Booking.com</span><span lang="en">out of 10 · “Exceptional”<br>134 verified reviews on Booking.com</span><span lang="ar">من 10 · «استثنائي»<br>134 تقييمًا موثقًا على Booking.com</span></span></div>
+  </div>
+ </div>
+ <div class="scores" data-rv style="margin-top:60px"><div><span class="caps muet"><span lang="fr">Personnel</span><span lang="en">Staff</span><span lang="ar">الطاقم</span></span><b>10</b></div><div><span class="caps muet"><span lang="fr">Rapport qualité-prix</span><span lang="en">Value for money</span><span lang="ar">القيمة مقابل السعر</span></span><b>10</b></div><div><span class="caps muet"><span lang="fr">Propreté</span><span lang="en">Cleanliness</span><span lang="ar">النظافة</span></span><b>9,9</b></div><div><span class="caps muet"><span lang="fr">Confort</span><span lang="en">Comfort</span><span lang="ar">الراحة</span></span><b>9,8</b></div><div><span class="caps muet"><span lang="fr">Équipements</span><span lang="en">Facilities</span><span lang="ar">المرافق</span></span><b>9,7</b></div><div><span class="caps muet"><span lang="fr">Emplacement</span><span lang="en">Location</span><span lang="ar">الموقع</span></span><b>9,3</b></div></div>
+ <div class="citations"><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="en" dir="ltr">Mr. Ahmed has created something truly exceptional. From the time we arrived we were so well looked after and cared for, we felt right at home. Do not miss this oasis within an oasis. It’s unforgettable.</blockquote><p class="caps muet">Andrea · <span lang="fr">Royaume-Uni</span><span lang="en">United Kingdom</span><span lang="ar">المملكة المتحدة</span> · <span lang="fr">avril 2026</span><span lang="en">April 2026</span><span lang="ar">أبريل 2026</span></p></figure><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="es" dir="ltr">Sin duda, el mejor alojamiento para hospedarse en Siwa. La habitación es acogedora, muy limpia y hermosa.</blockquote><p class="caps muet">Daniel · <span lang="fr">Colombie</span><span lang="en">Colombia</span><span lang="ar">كولومبيا</span> · <span lang="fr">janvier 2026</span><span lang="en">January 2026</span><span lang="ar">يناير 2026</span></p></figure><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="en" dir="ltr">Amazing spacious clean and serene place. Quiet and breathtaking of nature. Staff are super kind and friendly.</blockquote><p class="caps muet">Heidy · <span lang="fr">Pays-Bas</span><span lang="en">Netherlands</span><span lang="ar">هولندا</span> · <span lang="fr">avril 2026</span><span lang="en">April 2026</span><span lang="ar">أبريل 2026</span></p></figure><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="en" dir="ltr">A small private property located away from the hustle and bustle of the downtown. Extremely helpful and friendly owner Ahmed, he helps with practically everything you need.</blockquote><p class="caps muet">Priya · <span lang="fr">Inde</span><span lang="en">India</span><span lang="ar">الهند</span> · <span lang="fr">octobre 2025</span><span lang="en">October 2025</span><span lang="ar">أكتوبر 2025</span></p></figure><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="en" dir="ltr">The hotel’s atmosphere and maintenance were top-notch, but it was the manager’s dedicated, personalized help with trip planning that made the short stay truly special.</blockquote><p class="caps muet">Laura · <span lang="fr">Suisse</span><span lang="en">Switzerland</span><span lang="ar">سويسرا</span> · <span lang="fr">février 2026</span><span lang="en">February 2026</span><span lang="ar">فبراير 2026</span></p></figure><figure class="citation" data-rv style="margin:0"><blockquote data-lang-src="en" dir="ltr">Quiet, in a beautiful setting; a place for relaxation; close enough to the city; bicycle rental available; friendly hosts; option to arrange excursions.</blockquote><p class="caps muet">Vlasta · <span lang="fr">Slovénie</span><span lang="en">Slovenia</span><span lang="ar">سلوفينيا</span> · <span lang="fr">décembre 2026</span><span lang="en">December 2026</span><span lang="ar">ديسمبر 2026</span></p></figure></div>
+ <p class="source" data-rv><span lang="fr">Avis laissés par des voyageurs sur Booking.com, cités dans leur langue d’origine.</span><span lang="en">Reviews left by guests on Booking.com, quoted in their original language.</span><span lang="ar">تقييمات تركها ضيوف على Booking.com، منقولة بلغتها الأصلية.</span></p>
+</div></section>
+
+<section class="galerie" aria-label="Photos"><div class="w"><div class="grille-ph"><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911883.jpg?k=19f41eadac931d091e2c410f2905284d99a798c2a7ba7144d871e19ddef1071a" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544399.jpg?k=7f4dc3c0ba4efb78ff1bbdac284c6d363338473fd776d9194e7b9f0b6452d80a" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911307.jpg?k=aedf81f8ea765320eb601c75bc4b9b4adf3bd4c883f8b0a88e5d525f0893caa6" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728910909.jpg?k=72ab57f0be12a6f6517abd43c257dd670ac2ae701c23951354e546d8a61d7b59" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729311845.jpg?k=6de33f266abd75161fbec63709e4b6a123f189c6722fc967536af7015c69ece4" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544381.jpg?k=56c216bf99988ace5b7b8ee35330c35588a80d5e9916d8c00fd109deb2e66cf8" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/947075455.jpg?k=0e6a8de02512077c1e39f4175e78ca1e5aa2bf7fe904df27c0a2ccb089ae9b21" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312914.jpg?k=9cee09b0530c51cfc07df69199b25187ed8d31cc5e7715ad4d028f8a396ef8e4" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544287.jpg?k=b95b13c01dc07a609c26783b7cac4ad01ff263d2c758b52d9432ce38d2a9bcb9" alt="" loading="lazy" referrerpolicy="no-referrer"></figure><figure data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544389.jpg?k=c94d1b9816285ee8d165572b32e19580fa64b8b2180195eeaeef7e36fcedd120" alt="" loading="lazy" referrerpolicy="no-referrer"></figure></div></div></section>
+
 <section class="s" id="oasis"><div class="w">
  <div class="titre" data-rv><p class="caps"><span lang="fr">Autour de vous</span><span lang="en">Around you</span><span lang="ar">من حولكم</span></p><h2><span lang="fr">Siwa, <em>à quelques pas</em></span><span lang="en">Siwa, <em>close at hand</em></span><span lang="ar">سيوة <em>على بُعد خطوات</em></span></h2></div>
+ <figure class="ph-large" data-rv><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544339.jpg?k=735c1a66c66d0d776034226d01687be1f24875ea56737a6cfb40ed85d1d26478" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
  <ul class="liste"><li class="ligne" data-rv><h3><span lang="fr">La forteresse de Shali</span><span lang="en">Shali Fortress</span><span lang="ar">قلعة شالي</span></h3><p><span lang="fr">La vieille ville en terre salée, au centre de l’oasis : le plus beau point de vue au coucher du soleil.</span><span lang="en">The old town built of salt-mud, in the middle of the oasis: the finest viewpoint at sunset.</span><span lang="ar">البلدة القديمة المبنية من الكرشيف وسط الواحة، وأجمل إطلالة عند الغروب.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Les sources</span><span lang="en">The springs</span><span lang="ar">العيون</span></h3><p><span lang="fr">Dont la célèbre source de Cléopâtre, pour une baignade au milieu des palmiers.</span><span lang="en">Including the famous Cleopatra’s Spring, for a swim among the palm trees.</span><span lang="ar">ومنها عين كليوباترا الشهيرة، للسباحة بين أشجار النخيل.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">Les lacs salés</span><span lang="en">The salt lakes</span><span lang="ar">البحيرات المالحة</span></h3><p><span lang="fr">Une eau turquoise où l’on flotte sans effort, entourée de blanc.</span><span lang="en">Turquoise water where you float effortlessly, framed in white.</span><span lang="ar">مياه فيروزية تطفون فيها دون عناء، تحيط بها الملوحة البيضاء.</span></p></li><li class="ligne" data-rv><h3><span lang="fr">La Grande Mer de Sable</span><span lang="en">The Great Sand Sea</span><span lang="ar">بحر الرمال الأعظم</span></h3><p><span lang="fr">Les dunes commencent aux portes de l’oasis : sorties en 4x4 et nuits sous les étoiles.</span><span lang="en">The dunes begin at the edge of the oasis: 4x4 trips and nights under the stars.</span><span lang="ar">تبدأ الكثبان عند أطراف الواحة: رحلات بسيارات الدفع الرباعي وليالٍ تحت النجوم.</span></p></li></ul>
 </div></section>
 
