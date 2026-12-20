@@ -1849,7 +1849,7 @@ _wafla_svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect
               "<g fill='none' stroke='%23A8643A' stroke-width='3'><path d='M17 52V30a15 15 0 0 1 30 0v22'/><circle cx='32' cy='31' r='5.5'/>"
               "<path d='M17 46c5-3.5 10-3.5 15-1s10 2.5 15-1'/><path d='M11 52h42'/></g></svg>")
 _wafla_logts = [
-    dict(nom=("Bungalow I", "Bungalow I", "البنغالو الأول"), photo="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312232.jpg?k=27a88df0df6062abd91be31f81fab0ef4fa54b639860d2c8a676bbedaddedb03",
+    dict(nom=("Bungalow I", "Bungalow I", "البنغالو الأول"), photo="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312496.jpg?k=5e7fdd81cb0ac46758651373d44ed236f4800a879200b4bc301e5d98aff699a2",
          desc=("Un bungalow indépendant sous sa coupole, avec balcon sur le jardin, climatisation et salle de bain privée.",
                "A self-contained domed bungalow with a balcony over the garden, air conditioning and a private bathroom.",
                "بنغالو مستقل بسقفه المقبّب، مع شرفة تطل على الحديقة وتكييف وحمّام خاص."),
@@ -1879,7 +1879,7 @@ SITES.append(dict(
     wafla=dict(
         accent="#A8643A", lat=29.2066, lon=25.4994,
         # Photos : celles de l'annonce Booking de WAFLA (photos de Valérie), affichées depuis Booking en attendant ses fichiers
-        photo_ouv="https://cf.bstatic.com/xdata/images/hotel/max1280x900/518254028.jpg?k=3a2284849d6aa94986fc3cd0b8d76aab91d66869a2c2934e14840d4ce6005944", photo_oasis="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544339.jpg?k=735c1a66c66d0d776034226d01687be1f24875ea56737a6cfb40ed85d1d26478",
+        photo_ouv="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312733.jpg?k=b6f8adcc0717482927a6c6b0d5325803c32ac700f013f3982219c036e641f4bb", photo_oasis="https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544339.jpg?k=735c1a66c66d0d776034226d01687be1f24875ea56737a6cfb40ed85d1d26478",
         galerie=['https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911883.jpg?k=19f41eadac931d091e2c410f2905284d99a798c2a7ba7144d871e19ddef1071a', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544399.jpg?k=7f4dc3c0ba4efb78ff1bbdac284c6d363338473fd776d9194e7b9f0b6452d80a', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911307.jpg?k=aedf81f8ea765320eb601c75bc4b9b4adf3bd4c883f8b0a88e5d525f0893caa6', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/728910909.jpg?k=72ab57f0be12a6f6517abd43c257dd670ac2ae701c23951354e546d8a61d7b59', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/729311845.jpg?k=6de33f266abd75161fbec63709e4b6a123f189c6722fc967536af7015c69ece4', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544381.jpg?k=56c216bf99988ace5b7b8ee35330c35588a80d5e9916d8c00fd109deb2e66cf8', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/947075455.jpg?k=0e6a8de02512077c1e39f4175e78ca1e5aa2bf7fe904df27c0a2ccb089ae9b21', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312914.jpg?k=9cee09b0530c51cfc07df69199b25187ed8d31cc5e7715ad4d028f8a396ef8e4', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544287.jpg?k=b95b13c01dc07a609c26783b7cac4ad01ff263d2c758b52d9432ce38d2a9bcb9', 'https://cf.bstatic.com/xdata/images/hotel/max1280x900/611544389.jpg?k=c94d1b9816285ee8d165572b32e19580fa64b8b2180195eeaeef7e36fcedd120'],
         sous=("Siwa · Égypte", "Siwa · Egypt", "سيوة · مصر"),
         strip=("Oasis de Siwa · réservation en direct", "Siwa Oasis · book direct", "واحة سيوة · حجز مباشر"),

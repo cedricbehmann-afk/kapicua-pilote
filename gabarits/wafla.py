@@ -207,6 +207,7 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .ligne p{{color:var(--soft);max-width:30em;padding-top:6px}}
 
 /* Photos */
+.ph-ouv img{{object-position:50% 62%}}
 .ph-ouv{{margin:52px 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--sable)}}
 .ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{{width:100%;height:100%;object-fit:cover;display:block}}
 .ph-large{{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}}
