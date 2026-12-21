@@ -75,10 +75,10 @@ header.tete.bas .barre{height:70px}
 .ouv{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
 .ouv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:respire 14s var(--ease) forwards}
 @keyframes respire{to{transform:scale(1)}}
-.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,.15) 0%,rgba(21,33,44,.05) 35%,rgba(21,33,44,.78) 100%)}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,.30) 0%,rgba(21,33,44,.22) 38%,rgba(21,33,44,.86) 100%),linear-gradient(90deg,rgba(21,33,44,.45),rgba(21,33,44,0) 65%)}
 .ouv .w{position:relative;z-index:1;width:100%;padding-bottom:64px;padding-top:120px}
 .ouv .caps{color:#e6dccf}
-.ouv h1{font-size:clamp(50px,7.6vw,116px);margin:22px 0 0;max-width:11em}
+.ouv h1{font-size:clamp(50px,7vw,108px);margin:22px 0 0;max-width:11em;text-shadow:0 2px 30px rgba(10,18,26,.35)}
 .ouv h1 em{color:#f0c7b3}
 .ouv-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:50px;align-items:end;margin-top:34px}
 .ouv-bas p{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:#e9eef2;max-width:32em}
@@ -115,12 +115,13 @@ section.s{padding:140px 0}
 .ph-bien img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
 .bien:hover .ph-bien img{transform:scale(1.045)}
 .lieu-b{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);padding:6px 11px 5px;color:var(--ink)}
-.bien-c{padding-top:24px;display:flex;flex-direction:column;height:calc(100% - 0px)}
+.bien{display:flex;flex-direction:column}
+.bien-c{padding-top:24px;display:flex;flex-direction:column;flex:1}
 .prix{font:500 26px/1 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
 .bien h3{font-size:clamp(25px,2vw,29px);margin-top:12px}
 .bien .desc{color:var(--soft);margin-top:12px;font-size:15px;line-height:1.7}
-.spec{margin-top:16px}
-.bien-pied{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.spec{margin:16px 0 22px}
+.bien-pied{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
 .tout{margin-top:64px;display:flex;justify-content:center}
 
 /* Catégories */
@@ -420,11 +421,11 @@ footer a:hover{color:#fff}
 <section class="s"><div class="w">
  <div class="titre" data-rv><p class="caps"><span lang="es">Buscar por tipo</span><span lang="en">Browse by type</span><span lang="fr">Chercher par type</span></p><h2><span lang="es">Villa, apartamento <em>o terreno</em></span><span lang="en">Villa, apartment <em>or land</em></span><span lang="fr">Villa, appartement <em>ou terrain</em></span></h2></div>
  <div class="cats"><a class="cat" href="https://leo.estate/propiedades?category=13&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
-  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/4UBO0TCJ0M/b63ymdes6f/close-to-the-beach.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-  <span class="cat-t"><b><span lang="es">Villas</span><span lang="en">Villas</span><span lang="fr">Villas</span></b><span><span lang="es">Frente al mar, con vista o a pocos pasos de la playa.</span><span lang="en">Beachfront, sea-view or a short walk to the sand.</span><span lang="fr">Front de mer, vue mer ou à quelques pas du sable.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=1&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
-  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/6COLGMGBWH/naKPsJYMkH/las-terrenas-paradise-the-diamond-of-dominican-republic-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-  <span class="cat-t"><b><span lang="es">Apartamentos</span><span lang="en">Apartments</span><span lang="fr">Appartements</span></b><span><span lang="es">Del estudio al penthouse, también en planos.</span><span lang="en">From studios to penthouses, off-plan too.</span><span lang="fr">Du studio au penthouse, sur plan aussi.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=12&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
   <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/VORIKD0IXM/qxTmnQsy2R/las-terrenas-real-estate-propertys-for-sale-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+  <span class="cat-t"><b><span lang="es">Villas</span><span lang="en">Villas</span><span lang="fr">Villas</span></b><span><span lang="es">Frente al mar, con vista o a pocos pasos de la playa.</span><span lang="en">Beachfront, sea-view or a short walk to the sand.</span><span lang="fr">Front de mer, vue mer ou à quelques pas du sable.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=1&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
+  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/4UBO0TCJ0M/b63ymdes6f/close-to-the-beach.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+  <span class="cat-t"><b><span lang="es">Apartamentos</span><span lang="en">Apartments</span><span lang="fr">Appartements</span></b><span><span lang="es">Del estudio al penthouse, también en planos.</span><span lang="en">From studios to penthouses, off-plan too.</span><span lang="fr">Du studio au penthouse, sur plan aussi.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=12&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
+  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/6COLGMGBWH/naKPsJYMkH/las-terrenas-paradise-the-diamond-of-dominican-republic-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
   <span class="cat-t"><b><span lang="es">Terrenos</span><span lang="en">Land</span><span lang="fr">Terrains</span></b><span><span lang="es">Solares para construir su casa o un proyecto.</span><span lang="en">Plots to build your home or a project.</span><span lang="fr">Des parcelles pour bâtir votre maison ou un projet.</span></span></span><span class="fl"></span></a></div>
 </div></section>
 

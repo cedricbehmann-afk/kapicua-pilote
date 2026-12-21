@@ -94,13 +94,13 @@ BIENS = [
 CATS = [
     (("Villas", "Villas", "Villas"), "/propiedades?category=13&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0",
      ("Frente al mar, con vista o a pocos pasos de la playa.", "Beachfront, sea-view or a short walk to the sand.", "Front de mer, vue mer ou à quelques pas du sable."),
-     CF + "4UBO0TCJ0M/b63ymdes6f/close-to-the-beach.webp"),
+     CF + "VORIKD0IXM/qxTmnQsy2R/las-terrenas-real-estate-propertys-for-sale-80.webp"),
     (("Apartamentos", "Apartments", "Appartements"), "/propiedades?category=1&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0",
      ("Del estudio al penthouse, también en planos.", "From studios to penthouses, off-plan too.", "Du studio au penthouse, sur plan aussi."),
-     CF + "6COLGMGBWH/naKPsJYMkH/las-terrenas-paradise-the-diamond-of-dominican-republic-80.webp"),
+     CF + "4UBO0TCJ0M/b63ymdes6f/close-to-the-beach.webp"),
     (("Terrenos", "Land", "Terrains"), "/propiedades?category=12&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0",
      ("Solares para construir su casa o un proyecto.", "Plots to build your home or a project.", "Des parcelles pour bâtir votre maison ou un projet."),
-     CF + "VORIKD0IXM/qxTmnQsy2R/las-terrenas-real-estate-propertys-for-sale-80.webp"),
+     CF + "6COLGMGBWH/naKPsJYMkH/las-terrenas-paradise-the-diamond-of-dominican-republic-80.webp"),
 ]
 
 BARRIOS = [
@@ -288,10 +288,10 @@ header.tete.bas .barre{{height:70px}}
 .ouv{{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}}
 .ouv>img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:respire 14s var(--ease) forwards}}
 @keyframes respire{{to{{transform:scale(1)}}}}
-.ouv::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,.15) 0%,rgba(21,33,44,.05) 35%,rgba(21,33,44,.78) 100%)}}
+.ouv::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,.30) 0%,rgba(21,33,44,.22) 38%,rgba(21,33,44,.86) 100%),linear-gradient(90deg,rgba(21,33,44,.45),rgba(21,33,44,0) 65%)}}
 .ouv .w{{position:relative;z-index:1;width:100%;padding-bottom:64px;padding-top:120px}}
 .ouv .caps{{color:#e6dccf}}
-.ouv h1{{font-size:clamp(50px,7.6vw,116px);margin:22px 0 0;max-width:11em}}
+.ouv h1{{font-size:clamp(50px,7vw,108px);margin:22px 0 0;max-width:11em;text-shadow:0 2px 30px rgba(10,18,26,.35)}}
 .ouv h1 em{{color:#f0c7b3}}
 .ouv-bas{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:50px;align-items:end;margin-top:34px}}
 .ouv-bas p{{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:#e9eef2;max-width:32em}}
@@ -328,12 +328,13 @@ section.s{{padding:140px 0}}
 .ph-bien img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}}
 .bien:hover .ph-bien img{{transform:scale(1.045)}}
 .lieu-b{{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);padding:6px 11px 5px;color:var(--ink)}}
-.bien-c{{padding-top:24px;display:flex;flex-direction:column;height:calc(100% - 0px)}}
+.bien{{display:flex;flex-direction:column}}
+.bien-c{{padding-top:24px;display:flex;flex-direction:column;flex:1}}
 .prix{{font:500 26px/1 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}}
 .bien h3{{font-size:clamp(25px,2vw,29px);margin-top:12px}}
 .bien .desc{{color:var(--soft);margin-top:12px;font-size:15px;line-height:1.7}}
-.spec{{margin-top:16px}}
-.bien-pied{{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}}
+.spec{{margin:16px 0 22px}}
+.bien-pied{{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}}
 .tout{{margin-top:64px;display:flex;justify-content:center}}
 
 /* Catégories */
