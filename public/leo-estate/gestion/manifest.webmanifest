@@ -1,0 +1,17 @@
+{
+ "name": "Gestion — Leo Estate Group",
+ "short_name": "Leo Estate G",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f6f8",
+ "theme_color": "#15212C",
+ "icons": [
+  {
+   "src": "icone.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leo Estate Group — Inmobiliaria en Las Terrenas · Villas, apartamentos y terrenos</title>
+<meta name="description" content="Leo Estate Group, inmobiliaria en Las Terrenas (Samaná, República Dominicana): villas frente al mar, apartamentos y terrenos. Un equipo local en español, inglés y francés.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23F4EFE8%27/%3E%3Cg%20fill%3D%27%2315212C%27%3E%3Cpath%20d%3D%27M32%2022c-3-8-11-12-20-10%206%201%2011%204%2014%209-6-3-13-2-18%203%207-2%2013-1%2018%202-4%202-7%206-8%2011%204-5%209-8%2014-9z%27/%3E%3Cpath%20d%3D%27M32%2022c3-8%2011-12%2020-10-6%201-11%204-14%209%206-3%2013-2%2018%203-7-2-13-1-18%202%204%202%207%206%208%2011-4-5-9-8-14-9z%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23A4573F%27%20d%3D%27M30%2024h4l1%2025h-6zM20%2052h24v3H20z%27/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts-lux/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+:root{--ink:#15212C;--soft:#4f5a64;--mute:#87909a;--line:#e3dfd8;--sable:#f4efe8;--paper:#fff;--acc:#A4573F;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html[lang=es] body [lang]:not([lang=es]){display:none!important} html[lang=en] body [lang]:not([lang=en]){display:none!important} html[lang=fr] body [lang]:not([lang=fr]){display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;line-height:1.04;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.w{max-width:1280px;margin:0 auto;padding:0 44px}
+.caps{font:400 10.5px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.muet{color:var(--mute)}
+
+.strip{background:var(--ink);color:#fff}
+.strip .w{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}
+.dispo{display:inline-flex;align-items:center;gap:10px;color:#c9cfd5}
+.dispo i{width:6px;height:6px;border-radius:50%;background:#A4573F;box-shadow:0 0 0 3px rgba(164,87,63,.3)}
+.langs{display:flex;gap:18px}
+.langs button{background:none;border:0;color:#8f99a3;font:400 10.5px var(--sans);letter-spacing:.2em;padding:8px 0;border-bottom:1px solid transparent;transition:color .3s}
+.langs button:hover{color:#fff}
+.langs button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
+
+header.tete{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .4s}
+header.tete.bas{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(0,0,0,.35)}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:88px;transition:height .4s var(--ease)}
+header.tete.bas .barre{height:70px}
+.nav{display:flex;gap:28px}
+.nav a,.act a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav a:hover,.act a:hover{border-bottom-color:var(--ink)}
+.mark{display:flex;align-items:center;gap:14px;line-height:1}
+.mark .signe{width:36px;height:36px;flex:none}
+.mark span{display:flex;flex-direction:column;align-items:center}
+.mark b{font:400 17px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;white-space:nowrap;margin-right:-.42em}
+.mark small{font:500 9px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--acc);margin-top:8px;margin-right:-.38em}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:26px;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;border:1px solid var(--ink);font:400 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s;background:none}
+.btn.petit{height:44px;padding:0 20px}
+.btn.noir{background:var(--ink);color:#fff}
+.btn.noir:hover{background:#24333f}
+.btn.terre{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.terre:hover{background:#8e4834;border-color:#8e4834}
+.btn.vide:hover{background:var(--ink);color:#fff}
+.fl{display:inline-block;width:18px;height:1px;background:currentColor;position:relative;transition:width .35s var(--ease);flex:none}
+.fl::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .fl,.cat:hover .fl{width:26px}
+.lien{border-bottom:1px solid currentColor;padding-bottom:3px;color:var(--soft)}
+.lien:hover{color:var(--ink)}
+
+/* Ouverture */
+.ouv{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
+.ouv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:respire 14s var(--ease) forwards}
+@keyframes respire{to{transform:scale(1)}}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,.15) 0%,rgba(21,33,44,.05) 35%,rgba(21,33,44,.78) 100%)}
+.ouv .w{position:relative;z-index:1;width:100%;padding-bottom:64px;padding-top:120px}
+.ouv .caps{color:#e6dccf}
+.ouv h1{font-size:clamp(50px,7.6vw,116px);margin:22px 0 0;max-width:11em}
+.ouv h1 em{color:#f0c7b3}
+.ouv-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:50px;align-items:end;margin-top:34px}
+.ouv-bas p{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:#e9eef2;max-width:32em}
+.ouv .actions{display:flex;gap:12px;flex-wrap:wrap}
+.ouv .btn{border-color:#fff}
+.ouv .btn.blanc{background:#fff;color:var(--ink)}
+.ouv .btn.blanc:hover{background:#ebe6df}
+.ouv .btn.vide{color:#fff}
+.ouv .btn.vide:hover{background:#fff;color:var(--ink)}
+.faits{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.fait{padding:30px 0 32px}
+.fait+.fait{padding-left:32px;border-left:1px solid var(--line)}
+.fait .caps{display:block;color:var(--mute)}
+.fait b{display:block;font:500 28px/1.2 var(--serif);margin-top:8px}
+
+section.s{padding:140px 0}
+.sable{background:var(--sable)}
+.deux{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}
+.titre .caps{color:var(--mute)}
+.titre h2{font-size:clamp(40px,4.8vw,66px);margin-top:20px}
+.titre .trait{width:40px;height:1px;background:var(--acc);margin-top:30px}
+.tete-s{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.lead{font:italic 500 clamp(25px,2.4vw,33px)/1.38 var(--serif);text-wrap:pretty}
+.txt p+p{margin-top:22px;color:var(--soft);max-width:34em}
+.signature{margin-top:34px;display:flex;align-items:center;gap:16px}
+.signature .signe{width:30px;height:30px}
+.presse{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;display:grid;gap:12px}
+.presse a{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--soft)}
+.presse a:hover{color:var(--ink)}
+
+/* Biens */
+.biens{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 34px;margin-top:70px}
+.ph-bien{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7e1d8}
+.ph-bien img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.bien:hover .ph-bien img{transform:scale(1.045)}
+.lieu-b{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);padding:6px 11px 5px;color:var(--ink)}
+.bien-c{padding-top:24px;display:flex;flex-direction:column;height:calc(100% - 0px)}
+.prix{font:500 26px/1 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
+.bien h3{font-size:clamp(25px,2vw,29px);margin-top:12px}
+.bien .desc{color:var(--soft);margin-top:12px;font-size:15px;line-height:1.7}
+.spec{margin-top:16px}
+.bien-pied{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.tout{margin-top:64px;display:flex;justify-content:center}
+
+/* Catégories */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:70px}
+.cat{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;color:#fff;background:var(--ink)}
+.cat figure,.cat img{position:absolute;inset:0;width:100%;height:100%}
+.cat img{object-fit:cover;transition:transform 1.4s var(--ease)}
+.cat:hover img{transform:scale(1.05)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,33,44,0) 40%,rgba(21,33,44,.82))}
+.cat-t{position:absolute;left:30px;right:30px;bottom:30px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.cat-t b{font:500 40px/1 var(--serif)}
+.cat-t>span{color:#dfe5ea;font-size:15px}
+.cat>.fl{position:absolute;right:30px;top:30px;z-index:1;color:#fff}
+
+/* Las Terrenas */
+.ph-large{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}
+.ph-large img{width:100%;height:100%;object-fit:cover;display:block}
+.liste{margin-top:60px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:70px}
+.ligne{padding:30px 0 32px;border-bottom:1px solid var(--line)}
+.ligne h3{font-size:clamp(26px,2.2vw,31px)}
+.ligne p{color:var(--soft);margin-top:8px;max-width:30em}
+
+/* Accompagnement */
+.etapes{border-top:1px solid var(--ink)}
+.etapes li{display:grid;grid-template-columns:70px 1fr;padding:28px 0 30px;border-bottom:1px solid var(--line)}
+.etapes h3{font-size:28px}
+.etapes p{color:var(--soft);margin-top:8px;max-width:34em}
+.rom{font:italic 500 22px/1.3 var(--serif);color:var(--acc)}
+.guides{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}
+
+/* Équipe */
+.equipe{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:60px}
+.equipe li{border-bottom:1px solid var(--line)}
+.equipe li:not(:nth-child(4n+1)){border-left:1px solid var(--line)}
+.equipe a{display:flex;flex-direction:column;gap:6px;padding:26px 24px 24px;height:100%;transition:background .3s}
+.equipe li:nth-child(4n+1) a{padding-left:0}
+.equipe a:hover{background:var(--sable)}
+.equipe b{font:500 25px/1.15 var(--serif)}
+.equipe .wa{color:var(--acc);margin-top:auto;padding-top:10px}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}
+.note-g{display:flex;align-items:baseline;gap:18px}
+.note-g b{font:500 clamp(90px,10vw,140px)/.9 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
+.etoiles{color:var(--acc);letter-spacing:.3em;font-size:15px;margin-top:14px}
+.citations{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.citation{padding:34px 30px 34px 0;border-bottom:1px solid var(--line)}
+.citation+.citation{padding-left:30px;border-left:1px solid var(--line)}
+.citation blockquote{margin:0;font:italic 500 26px/1.35 var(--serif)}
+.citation blockquote::before{content:"“";display:block;font:500 54px/.6 var(--serif);color:var(--acc);margin-bottom:12px;font-style:normal}
+.citation p{margin-top:18px}
+
+/* Visite */
+.dem{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}
+.dem .txt>p{color:var(--soft);margin-top:26px;max-width:28em}
+.direct{margin-top:34px;display:grid;gap:0;border-top:1px solid var(--line)}
+.direct a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font:500 22px/1.3 var(--serif)}
+.direct a .caps{color:var(--mute)}
+.direct a:hover{color:var(--acc)}
+form.f{background:#fff;border:1px solid var(--line);padding:50px 54px 54px;display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ .caps{color:var(--mute)}
+.large{grid-column:1/-1}
+.f input,.f select,.f textarea{font:300 16px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cfd3d7;border-radius:0;padding:10px 0 11px;outline:none;width:100%;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.f input[type=date]{min-height:46px}
+.f textarea{resize:vertical;min-height:84px}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+.f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--ink)}
+.f input::placeholder,.f textarea::placeholder{color:#adb4ba}
+.f .pied{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:6px}
+.f .mention{font-size:12.5px;color:var(--mute);max-width:27em;line-height:1.6}
+.f .err{grid-column:1/-1;color:#9b2c2c;font-size:14px;display:none}
+.merci{background:#fff;border:1px solid var(--line);padding:56px}
+.merci h3{font-size:44px}
+.merci p{margin-top:14px;color:var(--soft)}
+
+/* Venir */
+.noir{background:var(--ink);color:#fff}
+.noir .caps{color:#8f99a3}
+.noir .titre .trait{background:var(--acc)}
+.venir p.note{color:#c3cad1;margin-top:28px;max-width:28em}
+.coord{border-top:1px solid #2f3e4b}
+.coord>div{display:grid;grid-template-columns:150px 1fr;padding:22px 0;border-bottom:1px solid #2f3e4b;align-items:baseline;gap:20px}
+.coord address,.coord .v{font:500 22px/1.4 var(--serif);font-style:normal}
+.coord a:hover{color:#f0c7b3}
+.carte{margin-top:34px;border:1px solid #2f3e4b;aspect-ratio:16/10;background:#1c2a36;overflow:hidden}
+.carte iframe{width:100%;height:100%;border:0;filter:grayscale(.7) contrast(1.05)}
+.venir .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.noir .btn{border-color:#fff}
+.noir .btn.blanc{background:#fff;color:var(--ink)}
+.noir .btn.blanc:hover{background:#ebe6df}
+.noir .btn.vide:hover{background:#fff;color:var(--ink)}
+
+footer{background:var(--ink);color:#8f99a3;border-top:1px solid #2a3946;padding:60px 0 64px;font-size:13px}
+footer .w{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .mark{color:#fff}
+footer .mark .signe{--ink:#fff}
+footer .liens{display:flex;gap:24px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+.annonce{background:var(--acc);color:#fff;text-align:center;padding:10px 20px;font-size:13.5px}
+.annonce.ferme{background:#7a2323}
+.appel{display:none}
+.js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none;transition:none}.ouv>img{animation:none;transform:none}}
+
+@media (max-width:1100px){.biens{grid-template-columns:1fr 1fr}.equipe{grid-template-columns:repeat(3,1fr)}.equipe li:not(:nth-child(4n+1)){border-left:0}.equipe li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}.equipe li:nth-child(4n+1) a{padding-left:24px}.equipe li:nth-child(3n+1) a{padding-left:0}}
+@media (max-width:1000px){
+ .nav{display:none}
+ .barre{grid-template-columns:auto 1fr;height:74px}
+ .deux,.dem,.avis{grid-template-columns:1fr;gap:34px}
+ .ouv-bas{grid-template-columns:1fr;gap:30px}
+ .faits{grid-template-columns:1fr 1fr}
+ .fait:nth-child(3){padding-left:0;border-left:0}
+ .fait:nth-child(n+3){border-top:1px solid var(--line)}
+ .liste{grid-template-columns:1fr}
+ .cats{grid-template-columns:1fr 1fr 1fr}
+ .cat-t{left:18px;right:18px;bottom:20px}.cat-t b{font-size:30px}.cat>.fl{right:18px;top:20px}
+}
+@media (max-width:700px){
+ body{font-size:15.5px}
+ .w{padding:0 20px}
+ .strip .dispo span{font-size:9.5px;letter-spacing:.16em}
+ .langs{gap:12px}
+ .barre,header.tete.bas .barre{height:66px}
+ .mark{gap:10px}
+ .mark .signe{width:28px;height:28px}
+ .mark b{font-size:13px;letter-spacing:.34em}
+ .mark small{font-size:7.5px;margin-top:6px}
+ .act .tel-l{display:none}
+ .act{font-size:9.5px;letter-spacing:.16em}
+ .ouv{min-height:86vh}
+ .ouv .w{padding-bottom:40px}
+ .ouv h1{font-size:clamp(42px,12vw,58px)}
+ .ouv .actions .btn{flex:1 1 100%}
+ .fait{padding:20px 0}
+ .fait+.fait{padding-left:20px}
+ .fait:nth-child(3){padding-left:0}
+ .fait b{font-size:22px}
+ section.s{padding:90px 0}
+ .biens{grid-template-columns:1fr;gap:48px;margin-top:46px}
+ .cats{grid-template-columns:1fr;margin-top:46px}
+ .cat{aspect-ratio:16/11}
+ .ph-large{aspect-ratio:4/3;margin-top:40px}
+ .liste{margin-top:40px}
+ .etapes li{grid-template-columns:48px 1fr}
+ .equipe{grid-template-columns:1fr 1fr}
+ .equipe li:not(:nth-child(3n+1)){border-left:0}
+ .equipe li:nth-child(even){border-left:1px solid var(--line)}
+ .equipe li a,.equipe li:nth-child(3n+1) a{padding:20px 0 18px 16px}
+ .equipe li:nth-child(odd) a{padding-left:0}
+ .equipe b{font-size:21px}
+ .citations{grid-template-columns:1fr}
+ .citation+.citation{padding-left:0;border-left:0}
+ form.f{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}
+ .f .pied .btn{width:100%}
+ .coord>div{grid-template-columns:1fr;gap:6px}
+ footer{padding-bottom:110px}
+ .appel{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .45s var(--ease)}
+ .appel.on{transform:none}
+ .appel .btn{height:48px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="w">
+ <span class="dispo caps"><i></i><span><span lang="es">Las Terrenas · Samaná · República Dominicana</span><span lang="en">Las Terrenas · Samaná · Dominican Republic</span><span lang="fr">Las Terrenas · Samaná · République dominicaine</span></span></span>
+ <div class="langs" id="langs" role="group" aria-label="Idioma / Language / Langue"><button type="button" data-l="es" aria-label="Español">ES</button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="fr" aria-label="Français">FR</button></div>
+</div></div>
+<header class="tete" id="tete"><div class="w barre">
+ <nav class="nav caps" aria-label="Menu">
+  <a href="#propiedades"><span lang="es">Propiedades</span><span lang="en">Properties</span><span lang="fr">Biens</span></a>
+  <a href="#las-terrenas">Las Terrenas</a>
+  <a href="#equipo"><span lang="es">Equipo</span><span lang="en">Team</span><span lang="fr">Équipe</span></a>
+  <a href="#visita"><span lang="es">Contacto</span><span lang="en">Contact</span><span lang="fr">Contact</span></a>
+ </nav>
+ <a class="mark" href="#contenido" aria-label="Leo Estate Group"><svg class="signe" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--ink)"><path d="M32 22c-3-8-11-12-20-10 6 1 11 4 14 9-6-3-13-2-18 3 7-2 13-1 18 2-4 2-7 6-8 11 4-5 9-8 14-9z"/><path d="M32 22c3-8 11-12 20-10-6 1-11 4-14 9 6-3 13-2 18 3-7-2-13-1-18 2 4 2 7 6 8 11-4-5-9-8-14-9z"/><path d="M32 23c-1-6 0-11 2-15-1 5-1 10 0 15z"/></g><path fill="var(--acc)" d="M30 24h4l1 25h-6zM29 49h6l2 3H27zM20 52h24v3H20z"/></svg><span><b>Leo Estate</b><small>Group</small></span></a>
+ <div class="act caps"><a class="tel-l" href="tel:+18297070999">+1 829 707 0999</a><a href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener">WhatsApp</a></div>
+</div></header>
+
+<main id="contenido">
+<section class="ouv">
+ <img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/LSI1EZ50JG/joN56bQgCz/las-terrenas-beach-front-80.webp" alt="Las Terrenas" referrerpolicy="no-referrer" fetchpriority="high">
+ <div class="w">
+  <p class="caps" data-rv><span lang="es">Inmobiliaria en Las Terrenas</span><span lang="en">Real estate in Las Terrenas</span><span lang="fr">Agence immobilière à Las Terrenas</span></p>
+  <h1 data-rv><span lang="es">Su casa en el Caribe, <em>elegida con quien conoce cada playa.</em></span><span lang="en">Your home in the Caribbean, <em>chosen with those who know every beach.</em></span><span lang="fr">Votre maison aux Caraïbes, <em>choisie avec ceux qui connaissent chaque plage.</em></span></h1>
+  <div class="ouv-bas">
+   <p data-rv><span lang="es">Villas, apartamentos y terrenos en Las Terrenas y la península de Samaná. Un equipo local que le acompaña desde la primera visita hasta la firma, en español, inglés o francés.</span><span lang="en">Villas, apartments and land in Las Terrenas and across the Samaná peninsula. A local team with you from the first viewing to the signing, in Spanish, English or French.</span><span lang="fr">Villas, appartements et terrains à Las Terrenas et dans la péninsule de Samaná. Une équipe locale à vos côtés de la première visite à la signature, en espagnol, anglais ou français.</span></p>
+   <div class="actions" data-rv>
+    <a class="btn blanc" href="#propiedades"><span lang="es">Ver las propiedades</span><span lang="en">See the properties</span><span lang="fr">Voir les biens</span><span class="fl"></span></a>
+    <a class="btn vide" href="#visita"><span lang="es">Pedir una visita</span><span lang="en">Book a viewing</span><span lang="fr">Demander une visite</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="w"><div class="faits" data-rv>
+ <div class="fait"><span class="caps"><span lang="es">En venta</span><span lang="en">For sale</span><span lang="fr">À vendre</span></span><b><span lang="es">278 propiedades</span><span lang="en">278 properties</span><span lang="fr">278 biens</span></b></div>
+ <div class="fait"><span class="caps"><span lang="es">Opiniones de clientes</span><span lang="en">Client reviews</span><span lang="fr">Avis clients</span></span><b>5,0 / 5 · 86</b></div>
+ <div class="fait"><span class="caps"><span lang="es">Asesores</span><span lang="en">Advisors</span><span lang="fr">Conseillers</span></span><b><span lang="es">11 en Las Terrenas</span><span lang="en">11 in Las Terrenas</span><span lang="fr">11 à Las Terrenas</span></b></div>
+ <div class="fait"><span class="caps"><span lang="es">Idiomas</span><span lang="en">Languages</span><span lang="fr">Langues</span></span><b>ES · EN · FR</b></div>
+</div></div>
+
+<section class="s"><div class="w deux">
+ <div class="titre" data-rv><p class="caps">Leo Estate Group</p><h2><span lang="es">Una agencia <em>de aquí</em></span><span lang="en">An agency <em>from here</em></span><span lang="fr">Une agence <em>d’ici</em></span></h2><div class="trait"></div></div>
+ <div class="txt" data-rv>
+  <p class="lead"><span lang="es">Comprar en Las Terrenas es elegir una playa, un barrio, una forma de vivir. Ese conocimiento no está en los portales: está en el terreno.</span><span lang="en">Buying in Las Terrenas means choosing a beach, a neighbourhood, a way of life. That knowledge isn’t on the portals: it’s on the ground.</span><span lang="fr">Acheter à Las Terrenas, c’est choisir une plage, un quartier, une façon de vivre. Ce savoir n’est pas sur les portails : il est sur le terrain.</span></p>
+  <p><span lang="es">Leo Faboux fundó Leo Estate Group apoyándose en años de experiencia en la hotelería. Hoy, once asesores presentan villas frente al mar, apartamentos con servicios, terrenos para construir y oportunidades fuera de mercado, con una disponibilidad que no se mide en horarios de oficina.</span><span lang="en">Leo Faboux founded Leo Estate Group on years of experience in hospitality. Today, eleven advisors present beachfront villas, serviced apartments, building plots and off-market opportunities, with an availability that isn’t measured in office hours.</span><span lang="fr">Leo Faboux a fondé Leo Estate Group en s’appuyant sur des années d’expérience dans l’hôtellerie. Aujourd’hui, onze conseillers présentent villas en front de mer, appartements avec services, terrains à bâtir et opportunités hors marché, avec une disponibilité qui ne se compte pas en heures de bureau.</span></p>
+  <div class="presse">
+   <a href="https://leo.estate/post/leo-estate-with-compass-1-brokerage-in-the-us" target="_blank" rel="noopener"><span><span lang="es">Socio de Compass en Estados Unidos</span><span lang="en">Partner of Compass in the United States</span><span lang="fr">Partenaire de Compass aux États-Unis</span></span><span class="fl"></span></a>
+   <a href="https://leo-estate-group.alterestate.com/post/descubre-la-revista-bo-en-las-terrenas-el-referente-de-estilo-de-vida-y-lujo-en-la-costa-dominicana" target="_blank" rel="noopener"><span><span lang="es">En las páginas de BO Magazine</span><span lang="en">Featured in BO Magazine</span><span lang="fr">Dans les pages de BO Magazine</span></span><span class="fl"></span></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="s sable" id="propiedades"><div class="w">
+ <div class="tete-s">
+  <div class="titre" data-rv><p class="caps"><span lang="es">Selección del momento</span><span lang="en">Current selection</span><span lang="fr">Sélection du moment</span></p><h2><span lang="es">Seis propiedades, <em>seis maneras de vivir</em></span><span lang="en">Six properties, <em>six ways to live</em></span><span lang="fr">Six biens, <em>six façons de vivre</em></span></h2></div>
+  <a class="lien caps" data-rv href="https://leo.estate/propiedades?listing_type=1&currency=USD&page=1" target="_blank" rel="noopener"><span lang="es">Las 278 propiedades</span><span lang="en">All 278 properties</span><span lang="fr">Les 278 biens</span></a>
+ </div>
+ <ul class="biens"><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/TKOMGJH816/YZ9zcu7Xpx/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 800,000</p>
+   <h3><span lang="es">Frente al mar, Portillo Exclusive Residences</span><span lang="en">Beachfront at Portillo Exclusive Residences</span><span lang="fr">Les pieds dans l’eau, Portillo Exclusive Residences</span></h3>
+   <p class="desc"><span lang="es">Sobre la playa El Portillo, en una residencia con piscina, gimnasio, canchas, restaurante y un lago natural con tortugas.</span><span lang="en">On El Portillo beach, in a residence with a pool, gym, courts, a restaurant and a natural lake with turtles.</span><span lang="fr">Sur la plage d’El Portillo, dans une résidence avec piscine, salle de sport, terrains, restaurant et un lac naturel où vivent des tortues.</span></p>
+   <p class="caps muet spec"><span lang="es">4 hab. · 4 baños · 276 m² · amueblado</span><span lang="en">4 bed · 4 bath · 276 m² · furnished</span><span lang="fr">4 ch. · 4 sdb · 276 m² · meublé</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1568</a>
+    <a class="btn vide petit" href="#visita" data-bien="0"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/villa-a-pocos-pasos-de-la-playa-1558" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/3JA0K2EA4J/PUEU8FbD8o/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">La Bonita</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 750,000</p>
+   <h3><span lang="es">Villa a pocos pasos de la playa</span><span lang="en">Villa a few steps from the beach</span><span lang="fr">Villa à quelques pas de la plage</span></h3>
+   <p class="desc"><span lang="es">A unos tres minutos a pie de la playa, en un residencial cerrado y vigilado 24 h: tres suites, piscina privada y gazebo.</span><span lang="en">About a three-minute walk to the beach, in a gated estate guarded 24/7: three suites, a private pool and a gazebo.</span><span lang="fr">À trois minutes à pied de la plage, dans une résidence fermée et gardée 24 h/24 : trois suites, piscine privée et gazebo.</span></p>
+   <p class="caps muet spec"><span lang="es">3 hab. · 3 baños · 250 m² · terreno de 920 m²</span><span lang="en">3 bed · 3 bath · 250 m² · 920 m² plot</span><span lang="fr">3 ch. · 3 sdb · 250 m² · terrain de 920 m²</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/villa-a-pocos-pasos-de-la-playa-1558" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1558</a>
+    <a class="btn vide petit" href="#visita" data-bien="1"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/DJFJHMW9LW/mjhAdCVAFN/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 339,000</p>
+   <h3><span lang="es">Terraza con jacuzzi, Spirit of Terrenas</span><span lang="en">Jacuzzi terrace, Spirit of Terrenas</span><span lang="fr">Terrasse et jacuzzi, Spirit of Terrenas</span></h3>
+   <p class="desc"><span lang="es">Remodelado, amueblado y equipado, listo para entrar: 45 m² de terraza privada con jacuzzi, piscinas, beach club y conserjería 24/7.</span><span lang="en">Remodelled, furnished and equipped, ready to move in: a 45 m² private terrace with jacuzzi, pools, a beach club and 24/7 concierge.</span><span lang="fr">Rénové, meublé et équipé, prêt à vivre : 45 m² de terrasse privée avec jacuzzi, piscines, beach club et conciergerie 24 h/24.</span></p>
+   <p class="caps muet spec"><span lang="es">3 hab. · 3 baños · 131 m² · amueblado</span><span lang="en">3 bed · 3 bath · 131 m² · furnished</span><span lang="fr">3 ch. · 3 sdb · 131 m² · meublé</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1574</a>
+    <a class="btn vide petit" href="#visita" data-bien="2"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/hotel-condo-frente-a-playa-ballenas-1567" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/87XWF5VMFI/y5bNmwFB9W/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 2,400,000</p>
+   <h3><span lang="es">Hotel boutique frente a playa Las Ballenas</span><span lang="en">Boutique hotel on Las Ballenas beach</span><span lang="fr">Hôtel de charme face à la plage Las Ballenas</span></h3>
+   <p class="desc"><span lang="es">Un complejo ya en funcionamiento, con unidades independientes, acceso directo a la playa, seguridad 24 h y planta eléctrica.</span><span lang="en">A complex already in operation, with independent units, direct beach access, 24/7 security and a backup generator.</span><span lang="fr">Un ensemble déjà en activité, aux unités indépendantes, avec accès direct à la plage, sécurité 24 h/24 et groupe électrogène.</span></p>
+   <p class="caps muet spec"><span lang="es">10 hab. · 677 m² · terreno de 2.700 m²</span><span lang="en">10 bed · 677 m² · 2,700 m² plot</span><span lang="fr">10 ch. · 677 m² · terrain de 2 700 m²</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/hotel-condo-frente-a-playa-ballenas-1567" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1567</a>
+    <a class="btn vide petit" href="#visita" data-bien="3"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/ZLIVS1UMEQ/82mcSYTvuC/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 265,000</p>
+   <h3><span lang="es">Villa a 300 metros de la playa</span><span lang="en">Villa 300 metres from the beach</span><span lang="fr">Villa à 300 mètres de la plage</span></h3>
+   <p class="desc"><span lang="es">Jardín privado y piscina compartida en un residencial privado: para vivir en el Caribe o para alquilar.</span><span lang="en">A private garden and a shared pool in a private community: to live in the Caribbean or to rent out.</span><span lang="fr">Jardin privatif et piscine partagée dans une résidence privée : pour vivre aux Caraïbes ou pour louer.</span></p>
+   <p class="caps muet spec"><span lang="es">3 hab. · 2 baños · 113 m² · amueblado</span><span lang="en">3 bed · 2 bath · 113 m² · furnished</span><span lang="fr">3 ch. · 2 sdb · 113 m² · meublé</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1571</a>
+    <a class="btn vide petit" href="#visita" data-bien="4"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li><li class="bien" data-rv>
+  <a class="ph-bien" href="https://leo.estate/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/V8ZQ349G46/9h9XbNtpnA/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Cosón</span></a>
+  <div class="bien-c">
+   <p class="prix">US$ 1,500,000</p>
+   <h3><span lang="es">Terreno a pasos de playa Cosón</span><span lang="en">Land steps from Cosón beach</span><span lang="fr">Terrain à deux pas de la plage Cosón</span></h3>
+   <p class="desc"><span lang="es">5.000 m² planos en segunda línea de playa, con acceso directo, agua y electricidad: para un proyecto turístico o residencial.</span><span lang="en">5,000 flat m² on the second row from the beach, with direct access, water and power: for a tourism or residential project.</span><span lang="fr">5 000 m² plats en deuxième ligne de plage, avec accès direct, eau et électricité : pour un projet touristique ou résidentiel.</span></p>
+   <p class="caps muet spec"><span lang="es">Terreno · 5.000 m²</span><span lang="en">Land · 5,000 m²</span><span lang="fr">Terrain · 5 000 m²</span></p>
+   <div class="bien-pied">
+    <a class="lien caps" href="https://leo.estate/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557" target="_blank" rel="noopener"><span lang="es">Ver la ficha</span><span lang="en">See the listing</span><span lang="fr">Voir la fiche</span> #1557</a>
+    <a class="btn vide petit" href="#visita" data-bien="5"><span lang="es">Visitar</span><span lang="en">View it</span><span lang="fr">Visiter</span><span class="fl"></span></a>
+   </div>
+  </div>
+ </li></ul>
+ <p class="caps muet" style="margin-top:40px" data-rv><span lang="es">Precios de venta en dólares, publicados por Leo Estate en diciembre de 2026.</span><span lang="en">Sale prices in US dollars, as published by Leo Estate in December 2026.</span><span lang="fr">Prix de vente en dollars, tels que publiés par Leo Estate en décembre 2026.</span></p>
+</div></section>
+
+<section class="s"><div class="w">
+ <div class="titre" data-rv><p class="caps"><span lang="es">Buscar por tipo</span><span lang="en">Browse by type</span><span lang="fr">Chercher par type</span></p><h2><span lang="es">Villa, apartamento <em>o terreno</em></span><span lang="en">Villa, apartment <em>or land</em></span><span lang="fr">Villa, appartement <em>ou terrain</em></span></h2></div>
+ <div class="cats"><a class="cat" href="https://leo.estate/propiedades?category=13&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
+  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/4UBO0TCJ0M/b63ymdes6f/close-to-the-beach.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+  <span class="cat-t"><b><span lang="es">Villas</span><span lang="en">Villas</span><span lang="fr">Villas</span></b><span><span lang="es">Frente al mar, con vista o a pocos pasos de la playa.</span><span lang="en">Beachfront, sea-view or a short walk to the sand.</span><span lang="fr">Front de mer, vue mer ou à quelques pas du sable.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=1&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
+  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/6COLGMGBWH/naKPsJYMkH/las-terrenas-paradise-the-diamond-of-dominican-republic-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+  <span class="cat-t"><b><span lang="es">Apartamentos</span><span lang="en">Apartments</span><span lang="fr">Appartements</span></b><span><span lang="es">Del estudio al penthouse, también en planos.</span><span lang="en">From studios to penthouses, off-plan too.</span><span lang="fr">Du studio au penthouse, sur plan aussi.</span></span></span><span class="fl"></span></a><a class="cat" href="https://leo.estate/propiedades?category=12&country=149&currency=USD&listing_type=1&page=1&value_max=&value_min=0" target="_blank" rel="noopener" data-rv>
+  <figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/VORIKD0IXM/qxTmnQsy2R/las-terrenas-real-estate-propertys-for-sale-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+  <span class="cat-t"><b><span lang="es">Terrenos</span><span lang="en">Land</span><span lang="fr">Terrains</span></b><span><span lang="es">Solares para construir su casa o un proyecto.</span><span lang="en">Plots to build your home or a project.</span><span lang="fr">Des parcelles pour bâtir votre maison ou un projet.</span></span></span><span class="fl"></span></a></div>
+</div></section>
+
+<section class="s sable" id="las-terrenas"><div class="w">
+ <div class="titre" data-rv><p class="caps">Las Terrenas</p><h2><span lang="es">Cada playa, <em>un barrio distinto</em></span><span lang="en">Every beach, <em>a different neighbourhood</em></span><span lang="fr">Chaque plage, <em>un quartier différent</em></span></h2></div>
+ <figure class="ph-large" data-rv><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/YP9SWHEP6F/cvSpnQXGri/water-sport-at-las-terrenas-80.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+ <ul class="liste"><li class="ligne" data-rv><h3>El Portillo</h3><p><span lang="es">Al este del pueblo: una playa larga y tranquila, y las residencias con más servicios.</span><span lang="en">East of town: a long, quiet beach and the residences with the most amenities.</span><span lang="fr">À l’est du village : une longue plage paisible et les résidences les plus équipées.</span></p></li><li class="ligne" data-rv><h3>Punta Popy</h3><p><span lang="es">La playa del centro hacia el este, la de los kitesurfistas, a un paseo de los restaurantes.</span><span lang="en">The beach running east from the centre, the kitesurfers’ beach, a stroll from the restaurants.</span><span lang="fr">La plage qui part du centre vers l’est, celle des kitesurfeurs, à deux pas des restaurants.</span></p></li><li class="ligne" data-rv><h3>Las Ballenas</h3><p><span lang="es">Al oeste, frente a los islotes que le dan su nombre: arena fina y aguas calmas.</span><span lang="en">To the west, facing the islets that give it its name: fine sand and calm water.</span><span lang="fr">À l’ouest, face aux îlots qui lui donnent son nom : sable fin et eau calme.</span></p></li><li class="ligne" data-rv><h3>La Bonita</h3><p><span lang="es">Entre Las Ballenas y Cosón, un sector residencial sereno; aquí está nuestra oficina.</span><span lang="en">Between Las Ballenas and Cosón, a serene residential area; our office is here.</span><span lang="fr">Entre Las Ballenas et Cosón, un secteur résidentiel serein ; notre bureau y est installé.</span></p></li><li class="ligne" data-rv><h3>El Cosón</h3><p><span lang="es">Kilómetros de playa casi salvaje, palmeras y grandes terrenos.</span><span lang="en">Miles of almost wild beach, palm trees and large plots.</span><span lang="fr">Des kilomètres de plage presque sauvage, des cocotiers et de grands terrains.</span></p></li><li class="ligne" data-rv><h3>Centro</h3><p><span lang="es">El corazón del pueblo: todo a pie, ideal para el alquiler y para vivir todo el año.</span><span lang="en">The heart of town: everything on foot, ideal for rentals and for living year-round.</span><span lang="fr">Le cœur du village : tout à pied, idéal pour la location et pour vivre à l’année.</span></p></li></ul>
+</div></section>
+
+<section class="s"><div class="w deux">
+ <div data-rv>
+  <div class="titre"><p class="caps"><span lang="es">Comprar en República Dominicana</span><span lang="en">Buying in the Dominican Republic</span><span lang="fr">Acheter en République dominicaine</span></p><h2><span lang="es">A su lado, <em>de principio a fin</em></span><span lang="en">By your side, <em>start to finish</em></span><span lang="fr">À vos côtés, <em>du début à la fin</em></span></h2><div class="trait"></div></div>
+  <div class="guides">
+   <a class="lien caps" href="https://leo.estate/post/permisos-de-construccion-en-republica-dominicana-lo-que-necesitas-saber" target="_blank" rel="noopener"><span lang="es">Guía · permisos de construcción</span><span lang="en">Guide · building permits</span><span lang="fr">Guide · permis de construire</span></a>
+   <a class="lien caps" href="https://leo.estate/post/impuestos-y-beneficios-en-republica-dominicana-guia-completa-para-inversores" target="_blank" rel="noopener"><span lang="es">Guía · impuestos y beneficios</span><span lang="en">Guide · taxes and incentives</span><span lang="fr">Guide · impôts et avantages</span></a>
+  </div>
+ </div>
+ <ol class="etapes"><li data-rv><span class="rom">I</span><div><h3><span lang="es">Su búsqueda</span><span lang="en">Your search</span><span lang="fr">Votre recherche</span></h3><p><span lang="es">Nos cuenta lo que busca —vivir, invertir, alquilar— y le enviamos una selección de 278 propiedades y de las que no están publicadas.</span><span lang="en">Tell us what you’re after — to live, invest or rent out — and we send a selection from 278 listings and from those that aren’t published.</span><span lang="fr">Vous nous dites ce que vous cherchez — vivre, investir, louer — et nous vous envoyons une sélection parmi 278 biens et ceux qui ne sont pas publiés.</span></p></div></li><li data-rv><span class="rom">II</span><div><h3><span lang="es">Las visitas</span><span lang="en">Viewings</span><span lang="fr">Les visites</span></h3><p><span lang="es">En persona en Las Terrenas o en video si aún está lejos, en español, inglés o francés.</span><span lang="en">In person in Las Terrenas, or by video if you’re still far away, in Spanish, English or French.</span><span lang="fr">Sur place à Las Terrenas, ou en vidéo si vous êtes encore loin, en espagnol, anglais ou français.</span></p></div></li><li data-rv><span class="rom">III</span><div><h3><span lang="es">La oferta y el cierre</span><span lang="en">Offer and closing</span><span lang="fr">L’offre et la signature</span></h3><p><span lang="es">Negociamos por usted y le acompañamos hasta la firma, con un equipo local que conoce el terreno.</span><span lang="en">We negotiate on your behalf and stay with you until signing, with a local team that knows the ground.</span><span lang="fr">Nous négocions pour vous et vous accompagnons jusqu’à la signature, avec une équipe locale qui connaît le terrain.</span></p></div></li><li data-rv><span class="rom">IV</span><div><h3><span lang="es">Después</span><span lang="en">Afterwards</span><span lang="fr">Après</span></h3><p><span lang="es">Seguimos aquí: permisos de construcción, impuestos, la vida en Las Terrenas.</span><span lang="en">We’re still here: building permits, taxes, life in Las Terrenas.</span><span lang="fr">Nous restons là : permis de construire, impôts, la vie à Las Terrenas.</span></p></div></li></ol>
+</div></section>
+
+<section class="s sable" id="equipo"><div class="w">
+ <div class="tete-s">
+  <div class="titre" data-rv><p class="caps"><span lang="es">El equipo</span><span lang="en">The team</span><span lang="fr">L’équipe</span></p><h2><span lang="es">Once asesores, <em>un solo número a marcar</em></span><span lang="en">Eleven advisors, <em>one number to call</em></span><span lang="fr">Onze conseillers, <em>un seul numéro à composer</em></span></h2></div>
+  <a class="btn noir" data-rv href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener"><span lang="es">Escribir a Leo</span><span lang="en">Message Leo</span><span lang="fr">Écrire à Leo</span><span class="fl"></span></a>
+ </div>
+ <ul class="equipe"><li data-rv><a href="https://wa.me/18297070999" target="_blank" rel="noopener"><b>Leo Faboux</b><span class="caps muet"><span lang="es">Broker propietario</span><span lang="en">Broker owner</span><span lang="fr">Fondateur, broker</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18098206528" target="_blank" rel="noopener"><b>Sasha Telloli</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18293340494" target="_blank" rel="noopener"><b>Maya Boomstra</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18498791205" target="_blank" rel="noopener"><b>Thomas Carlotti</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18297756673" target="_blank" rel="noopener"><b>Sandra Kublik</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18298615305" target="_blank" rel="noopener"><b>Iloe Charlier</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18494515422" target="_blank" rel="noopener"><b>Louis Garcia</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18493544658" target="_blank" rel="noopener"><b>Karen Lopez</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/19549992875" target="_blank" rel="noopener"><b>Megan Probst</b><span class="caps muet"><span lang="es">Luxury Global Partner</span><span lang="en">Luxury Global Partner</span><span lang="fr">Luxury Global Partner</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18168532526" target="_blank" rel="noopener"><b>Alan Davenport</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/15132270381" target="_blank" rel="noopener"><b>James Trey Knecht</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+</div></section>
+
+<section class="s"><div class="w avis">
+ <div data-rv>
+  <div class="titre"><p class="caps"><span lang="es">Opiniones</span><span lang="en">Reviews</span><span lang="fr">Avis</span></p><h2><span lang="es">Ellos lo cuentan <em>mejor que nosotros</em></span><span lang="en">Our clients <em>say it best</em></span><span lang="fr">Ils en parlent <em>mieux que nous</em></span></h2><div class="trait"></div></div>
+ </div>
+ <div data-rv>
+  <div class="note-g"><b>5,0</b><span class="muet"><span lang="es">sobre 5<br>86 opiniones de clientes</span><span lang="en">out of 5<br>86 client reviews</span><span lang="fr">sur 5<br>86 avis clients</span></span></div>
+  <p class="etoiles">★★★★★</p>
+  <div class="citations" style="margin-top:40px">
+   <figure class="citation"><blockquote>100% recommend Sasha and Leo!</blockquote><p class="caps muet">Scarlet Camacho</p></figure>
+   <figure class="citation"><blockquote>Very professional.</blockquote><p class="caps muet">Olivier Taquin</p></figure>
+  </div>
+  <p style="margin-top:26px"><a class="lien caps" href="https://leo.estate/testimonios" target="_blank" rel="noopener"><span lang="es">Leer las 86 opiniones</span><span lang="en">Read all 86 reviews</span><span lang="fr">Lire les 86 avis</span></a></p>
+ </div>
+</div></section>
+
+<section class="s sable" id="visita"><div class="w dem">
+ <div class="txt" data-rv>
+  <div class="titre"><p class="caps"><span lang="es">Visitas y contacto</span><span lang="en">Viewings and contact</span><span lang="fr">Visites et contact</span></p><h2><span lang="es">Cuéntenos <em>su proyecto</em></span><span lang="en">Tell us <em>about your project</em></span><span lang="fr">Parlez-nous <em>de votre projet</em></span></h2><div class="trait"></div></div>
+  <p><span lang="es">Comprar, invertir o vender: deje su solicitud y un asesor le responde con una selección a su medida y fechas de visita, en persona o en video.</span><span lang="en">Buying, investing or selling: leave your request and an advisor will reply with a tailored selection and viewing dates, in person or by video.</span><span lang="fr">Acheter, investir ou vendre : laissez votre demande, un conseiller vous répond avec une sélection sur mesure et des dates de visite, sur place ou en vidéo.</span></p>
+  <div class="direct">
+   <a href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener"><span>WhatsApp</span><span class="caps">+1 829 707 0999</span></a>
+   <a href="mailto:faboux@leo.estate"><span>faboux@leo.estate</span><span class="caps">E-mail</span></a>
+  </div>
+ </div>
+ <form class="f" id="visite" data-rv novalidate>
+  <label class="champ"><span class="caps"><span lang="es">Su proyecto</span><span lang="en">Your project</span><span lang="fr">Votre projet</span></span><select name="projet"></select></label>
+  <label class="champ"><span class="caps"><span lang="es">Presupuesto</span><span lang="en">Budget</span><span lang="fr">Budget</span></span><select name="budget"></select></label>
+  <label class="champ large"><span class="caps"><span lang="es">Una propiedad en particular</span><span lang="en">A specific property</span><span lang="fr">Un bien en particulier</span></span><select name="bien"></select></label>
+  <label class="champ"><span class="caps"><span lang="es">Fecha de visita deseada</span><span lang="en">Preferred viewing date</span><span lang="fr">Date de visite souhaitée</span></span><input name="date" type="date"></label>
+  <label class="champ"><span class="caps"><span lang="es">Nombre</span><span lang="en">Name</span><span lang="fr">Nom</span></span><input name="nom" autocomplete="name" required></label>
+  <label class="champ"><span class="caps"><span lang="es">Teléfono o WhatsApp</span><span lang="en">Phone or WhatsApp</span><span lang="fr">Téléphone ou WhatsApp</span></span><input name="tel" type="tel" autocomplete="tel" required></label>
+  <label class="champ"><span class="caps">E-mail</span><input name="email" type="email" autocomplete="email"></label>
+  <label class="champ large"><span class="caps"><span lang="es">Un mensaje, opcional</span><span lang="en">A message, optional</span><span lang="fr">Un message, facultatif</span></span><textarea name="note" rows="3"></textarea></label>
+  <p class="err" id="err"></p>
+  <div class="pied">
+   <p class="mention"><span lang="es">Sin compromiso. Sus datos solo sirven para responder a su solicitud.</span><span lang="en">No commitment. Your details are only used to answer your request.</span><span lang="fr">Sans engagement. Vos coordonnées servent uniquement à répondre à votre demande.</span></p>
+   <button class="btn terre"><span lang="es">Enviar</span><span lang="en">Send</span><span lang="fr">Envoyer</span><span class="fl"></span></button>
+  </div>
+ </form>
+</div></section>
+
+<section class="s noir venir" id="oficina"><div class="w deux">
+ <div data-rv>
+  <div class="titre"><p class="caps"><span lang="es">La oficina</span><span lang="en">The office</span><span lang="fr">Le bureau</span></p><h2><span lang="es">Pase <em>a vernos</em></span><span lang="en">Come and <em>see us</em></span><span lang="fr">Passez <em>nous voir</em></span></h2><div class="trait"></div></div>
+  <p class="note"><span lang="es">En La Bonita, al lado del Edificio Lorena Apart, entre el Mosquito Boutique Hotel y el restaurante Cayuco.</span><span lang="en">In La Bonita, next to the Lorena Apart building, between Mosquito Boutique Hotel and Cayuco restaurant.</span><span lang="fr">À La Bonita, à côté de l’immeuble Lorena Apart, entre le Mosquito Boutique Hotel et le restaurant Cayuco.</span></p>
+ </div>
+ <div data-rv>
+  <div class="coord">
+   <div><span class="caps"><span lang="es">Dirección</span><span lang="en">Address</span><span lang="fr">Adresse</span></span><address>Calle José Antonio Martínez<br>Sector La Bonita, Las Terrenas 32000</address></div>
+   <div><span class="caps"><span lang="es">Teléfono</span><span lang="en">Phone</span><span lang="fr">Téléphone</span></span><a class="v" href="tel:+18297070999">+1 829 707 0999</a></div>
+   <div><span class="caps">E-mail</span><a class="v" href="mailto:faboux@leo.estate">faboux@leo.estate</a></div>
+  </div>
+  <div class="carte"><iframe title="Mapa · Map · Carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-69.5750%2C19.3076%2C-69.5430%2C19.3276&layer=mapnik&marker=19.3176%2C-69.559"></iframe></div>
+  <div class="actions">
+   <a class="btn blanc" href="https://www.google.com/maps/search/?api=1&query=Leo+Estate+Group+Las+Terrenas" target="_blank" rel="noopener"><span lang="es">Cómo llegar</span><span lang="en">Directions</span><span lang="fr">Itinéraire</span><span class="fl"></span></a>
+   <a class="btn vide" href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div><a class="mark" href="#contenido"><svg class="signe" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--ink)"><path d="M32 22c-3-8-11-12-20-10 6 1 11 4 14 9-6-3-13-2-18 3 7-2 13-1 18 2-4 2-7 6-8 11 4-5 9-8 14-9z"/><path d="M32 22c3-8 11-12 20-10-6 1-11 4-14 9 6-3 13-2 18 3-7-2-13-1-18 2 4 2 7 6 8 11-4-5-9-8-14-9z"/><path d="M32 23c-1-6 0-11 2-15-1 5-1 10 0 15z"/></g><path fill="var(--acc)" d="M30 24h4l1 25h-6zM29 49h6l2 3H27zM20 52h24v3H20z"/></svg><span><b>Leo Estate</b><small>Group</small></span></a>
+  <p style="margin-top:24px">© 2026 Leo Estate Group · Las Terrenas</p></div>
+ <div class="liens caps">
+  <a href="https://www.instagram.com/leo.estate/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.facebook.com/LeoEstateGroup" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.youtube.com/@LeoEstateGroup" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@leoestategroup" target="_blank" rel="noopener">TikTok</a>
+  <span><span lang="es">Sitio piloto · Kapicua</span><span lang="en">Pilot site · Kapicua</span><span lang="fr">Site pilote · Kapicua</span></span>
+  <a href="gestion/"><span lang="es">Gestión</span><span lang="en">Back office</span><span lang="fr">Gestion</span></a>
+ </div>
+</div></footer>
+<div class="appel" id="appel">
+ <a class="btn vide" href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn noir" href="#visita"><span lang="es">Visitar</span><span lang="en">Viewing</span><span lang="fr">Visiter</span></a>
+</div>
+
+<script>document.documentElement.classList.add("js");</script>
+<script src="config.js"></script>
+<script src="../kp-app/store.js"></script>
+<script>
+(function () {
+ var H = document.documentElement, LG = ["es", "en", "fr"], TX = {"ok_t": ["Solicitud enviada.", "Request sent.", "Demande envoyée."], "ok_p": ["Un asesor le escribe por WhatsApp o por e-mail para proponerle una selección y fechas de visita.", "An advisor will write to you by WhatsApp or email with a selection and viewing dates.", "Un conseiller vous écrit par WhatsApp ou par e-mail pour vous proposer une sélection et des dates de visite."], "err": ["No se pudo enviar. Inténtelo de nuevo en un momento.", "Couldn't send right now. Please try again in a moment.", "Envoi impossible pour le moment. Réessayez dans un instant."], "manque": ["Indíquenos su nombre y un teléfono o WhatsApp.", "Please give us your name and a phone or WhatsApp number.", "Indiquez-nous votre nom et un téléphone ou WhatsApp."], "proj": [["Comprar una villa", "Comprar un apartamento", "Comprar un terreno", "Invertir para alquilar", "Vender mi propiedad", "Otra cosa"], ["Buy a villa", "Buy an apartment", "Buy land", "Invest for rental income", "Sell my property", "Something else"], ["Acheter une villa", "Acheter un appartement", "Acheter un terrain", "Investir pour louer", "Vendre mon bien", "Autre chose"]], "budg": [["Presupuesto, opcional", "Menos de US$ 200,000", "US$ 200,000 – 400,000", "US$ 400,000 – 800,000", "Más de US$ 800,000"], ["Budget, optional", "Under US$ 200,000", "US$ 200,000 – 400,000", "US$ 400,000 – 800,000", "Over US$ 800,000"], ["Budget, facultatif", "Moins de 200 000 US$", "200 000 – 400 000 US$", "400 000 – 800 000 US$", "Plus de 800 000 US$"]], "aucun": ["Ninguna propiedad en particular", "No particular property", "Aucun bien en particulier"]}, BIENS = [["Frente al mar, Portillo Exclusive Residences (#1568)", "Beachfront at Portillo Exclusive Residences (#1568)", "Les pieds dans l'eau, Portillo Exclusive Residences (#1568)"], ["Villa a pocos pasos de la playa (#1558)", "Villa a few steps from the beach (#1558)", "Villa à quelques pas de la plage (#1558)"], ["Terraza con jacuzzi, Spirit of Terrenas (#1574)", "Jacuzzi terrace, Spirit of Terrenas (#1574)", "Terrasse et jacuzzi, Spirit of Terrenas (#1574)"], ["Hotel boutique frente a playa Las Ballenas (#1567)", "Boutique hotel on Las Ballenas beach (#1567)", "Hôtel de charme face à la plage Las Ballenas (#1567)"], ["Villa a 300 metros de la playa (#1571)", "Villa 300 metres from the beach (#1571)", "Villa à 300 mètres de la plage (#1571)"], ["Terreno a pasos de playa Cosón (#1557)", "Land steps from Cosón beach (#1557)", "Terrain à deux pas de la plage Cosón (#1557)"]];
+ function $(s) { return document.querySelector(s); }
+ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+ function li() { return Math.max(0, LG.indexOf(H.lang)); }
+ function trois(a) { return LG.map(function (l, i) { return '<span lang="' + l + '">' + esc(a[i]) + "</span>"; }).join(""); }
+ var cle = "leoestate-lang", f = $("#visite");
+
+ function opts(sel, liste, vide) {
+  var g = sel.value;
+  sel.innerHTML = liste.map(function (x, i) { return '<option value="' + (vide && i === 0 ? "" : i) + '">' + esc(x) + "</option>"; }).join("");
+  sel.value = g || sel.options[0].value;
+ }
+ function remplir() {
+  opts(f.projet, TX.proj[li()]);
+  opts(f.budget, TX.budg[li()], true);
+  opts(f.bien, [TX.aucun[li()]].concat(BIENS.map(function (b) { return b[li()]; })), true);
+ }
+ function choisir(l) {
+  H.lang = l;
+  document.querySelectorAll("#langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+  try { localStorage.setItem(cle, l); } catch (e) {}
+  remplir();
+ }
+ document.querySelectorAll("#langs button").forEach(function (b) { b.onclick = function () { choisir(b.dataset.l); }; });
+
+ /* « Visitar » sur un bien : il est présélectionné dans le formulaire */
+ document.querySelectorAll("[data-bien]").forEach(function (a) { a.addEventListener("click", function () { f.bien.value = String(+a.dataset.bien + 1); }); });
+
+ function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+ f.date.min = iso(new Date());
+
+ f.onsubmit = async function (ev) {
+  ev.preventDefault();
+  var err = $("#err"); err.style.display = "none";
+  var manque = [f.nom, f.tel].filter(function (x) { return !x.value.trim(); });
+  manque.forEach(function (x) { x.style.borderBottomColor = "#9b2c2c"; });
+  if (manque.length) { err.textContent = TX.manque[li()]; err.style.display = "block"; manque[0].focus(); return; }
+  var projet = TX.proj[0][+f.projet.value] || TX.proj[0][0];
+  var ex = [];
+  if (f.bien.value) ex.push("Propiedad: " + BIENS[+f.bien.value - 1][0]);
+  if (f.budget.value) ex.push("Presupuesto: " + TX.budg[0][+f.budget.value]);
+  if (f.note.value.trim()) ex.push(f.note.value.trim());
+  ex.push("idioma del cliente: " + H.lang.toUpperCase());
+  try {
+   await KPStore.demande({ genre: "rdv", date: f.date.value || "", heure: "", personnes: "", prestation: projet,
+     nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), note: ex.join(" — ") });
+   var box = document.createElement("div"); box.className = "merci";
+   box.innerHTML = "<h3>" + trois(TX.ok_t) + "</h3><p>" + trois(TX.ok_p) + "</p>";
+   f.replaceWith(box);
+  } catch (e) { err.textContent = TX.err[li()]; err.style.display = "block"; }
+ };
+
+ KPStore.publique().then(function (p) {
+  var s = p.site || {}, st = $(".strip");
+  if (s.ferme) st.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Oficina cerrada · Office closed · Bureau fermé") + "</div>");
+  else if (s.annonce) st.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="es">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="fr">' + esc(s.annonce) + "</span></div>");
+ }).catch(function () {});
+
+ var tete = $("#tete"), appel = $("#appel");
+ function defile() { var y = scrollY; tete.classList.toggle("bas", y > 40); appel.classList.toggle("on", y > 520); }
+ addEventListener("scroll", defile, { passive: true }); defile();
+
+ var cibles = document.querySelectorAll("[data-rv]");
+ if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  cibles.forEach(function (c) { io.observe(c); });
+ } else cibles.forEach(function (c) { c.classList.add("in"); });
+
+ var l; try { l = localStorage.getItem(cle); } catch (e) {}
+ if (LG.indexOf(l) < 0) { var nv = (navigator.language || "es").slice(0, 2); l = LG.indexOf(nv) >= 0 ? nv : "es"; }
+ choisir(l);
+})();
+</script>
+</body>
+</html>

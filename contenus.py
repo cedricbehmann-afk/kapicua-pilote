@@ -1965,3 +1965,27 @@ SITES.append(dict(
     ),
 ))
 LOT = LOT + ["wafla"]
+
+# ───────── LEO ESTATE GROUP — agence immobilière, Las Terrenas (RD) (21/12/2026) — gabarit « leoestate », ES / EN / FR ─────────
+# Refonte complète de leo.estate proposée en site pilote. Contact : Leo Faboux (broker owner), +1 829 707 0999, faboux@leo.estate.
+# Contenus relevés sur leo.estate le 20/12/2026 (278 biens en vente, 86 avis à 5,0, 11 conseillers) ; photos affichées
+# depuis leur hébergement AlterEstate en attendant leurs fichiers.
+_leo_svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F4EFE8'/>"
+            "<g fill='%2315212C'><path d='M32 22c-3-8-11-12-20-10 6 1 11 4 14 9-6-3-13-2-18 3 7-2 13-1 18 2-4 2-7 6-8 11 4-5 9-8 14-9z'/>"
+            "<path d='M32 22c3-8 11-12 20-10-6 1-11 4-14 9 6-3 13-2 18 3-7-2-13-1-18 2 4 2 7 6 8 11-4-5-9-8-14-9z'/></g>"
+            "<path fill='%23A4573F' d='M30 24h4l1 25h-6zM20 52h24v3H20z'/></svg>")
+SITES.append(dict(
+    slug="leo-estate", gabarit="leoestate", name="Leo Estate Group",
+    title="Leo Estate Group — Inmobiliaria en Las Terrenas · Villas, apartamentos y terrenos",
+    meta_desc="Leo Estate Group, inmobiliaria en Las Terrenas (Samaná, República Dominicana): villas frente al mar, apartamentos y terrenos. Un equipo local en español, inglés y francés.",
+    favicon=quote(_leo_svg.replace("%23", "#")),
+    tel_display="+1 829 707 0999", tel_e164="+18297070999", email="faboux@leo.estate",
+    type="salon", gestion_couleur="#15212C",
+    hours=[], creneaux=dict(ouv="09:00", fer="18:00", pas=60, fermes=[]),
+    cards=[dict(fr="Villas", en="Villas", dfr="Front de mer, vue mer ou près de la plage.", den="Beachfront, sea-view or near the beach.", ico=""),
+           dict(fr="Appartements", en="Apartments", dfr="Du studio au penthouse.", den="From studios to penthouses.", ico=""),
+           dict(fr="Terrains", en="Land", dfr="Parcelles résidentielles et projets.", den="Residential plots and projects.", ico="")],
+    exemples=dict(produits=[["Visite d'une villa (exemple)", "Sur rendez-vous."], ["Estimation d'un bien (exemple)", "Sur demande."]],
+                  stock=[["Panneaux « En venta » (exemple)", 10, "pièce(s)", 4], ["Brochures (exemple)", 50, "pièce(s)", 20]]),
+))
+LOT = LOT + ["leo-estate"]
