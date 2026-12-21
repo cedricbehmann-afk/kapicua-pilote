@@ -47,42 +47,54 @@ CF = "https://d2p0bx8wfdkjkb.cloudfront.net/static/properties/9TXI8O96MH/"
 
 # Sélection relevée sur leo.estate le 20/12/2026 (prix de vente en USD, surfaces construites)
 BIENS = [
-    dict(code=1568, url="/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568", prix="US$ 800,000",
+    dict(code=1568, fotos=[ae("TKOMGJH816/YZ9zcu7Xpx"), ae("QOGXD0HP92/ZpL56o45zC"), ae("K93970C7PD/UFm9pFX6qg"), ae("I00IIHZEHE/5jcLQY8yi7")],
+         beats=[('En la arena de El Portillo', 'On the sand at El Portillo', "Sur le sable d'El Portillo"), ('Cuatro habitaciones, 276 m²', 'Four bedrooms, 276 m²', 'Quatre chambres, 276 m²'), ('Piscina, gimnasio y restaurante', 'Pool, gym and restaurant', 'Piscine, salle de sport et restaurant'), ('Un lago donde viven tortugas', 'A lake where turtles live', 'Un lac où vivent des tortues')],
+         url="/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568", prix="US$ 800,000",
          photo=ae("TKOMGJH816/YZ9zcu7Xpx"), lieu="El Portillo",
          nom=("Frente al mar, Portillo Exclusive Residences", "Beachfront at Portillo Exclusive Residences", "Les pieds dans l'eau, Portillo Exclusive Residences"),
          desc=("Sobre la playa El Portillo, en una residencia con piscina, gimnasio, canchas, restaurante y un lago natural con tortugas.",
                "On El Portillo beach, in a residence with a pool, gym, courts, a restaurant and a natural lake with turtles.",
                "Sur la plage d'El Portillo, dans une résidence avec piscine, salle de sport, terrains, restaurant et un lac naturel où vivent des tortues."),
          spec=("4 hab. · 4 baños · 276 m² · amueblado", "4 bed · 4 bath · 276 m² · furnished", "4 ch. · 4 sdb · 276 m² · meublé")),
-    dict(code=1558, url="/propiedad/villa-a-pocos-pasos-de-la-playa-1558", prix="US$ 750,000",
+    dict(code=1558, fotos=[ae("3JA0K2EA4J/PUEU8FbD8o"), ae("JYS9G88MWR/u6JHRaX5vS"), ae("DDK8F6VUVX/yEj8vWmGpR"), ae("7RIAY8F0CJ/6vmwaFFCh7")],
+         beats=[('A tres minutos de la playa', 'Three minutes from the beach', 'À trois minutes de la plage'), ('Tres suites, cada una con su baño', 'Three suites, each with its own bath', 'Trois suites, chacune sa salle de bain'), ('Piscina privada y gazebo para veinte', 'A private pool and a gazebo for twenty', 'Piscine privée et gazebo pour vingt'), ('920 m² en un residencial vigilado', '920 m² in a guarded estate', '920 m² dans une résidence gardée')],
+         url="/propiedad/villa-a-pocos-pasos-de-la-playa-1558", prix="US$ 750,000",
          photo=ae("3JA0K2EA4J/PUEU8FbD8o"), lieu="La Bonita",
          nom=("Villa a pocos pasos de la playa", "Villa a few steps from the beach", "Villa à quelques pas de la plage"),
          desc=("A unos tres minutos a pie de la playa, en un residencial cerrado y vigilado 24 h: tres suites, piscina privada y gazebo.",
                "About a three-minute walk to the beach, in a gated estate guarded 24/7: three suites, a private pool and a gazebo.",
                "À trois minutes à pied de la plage, dans une résidence fermée et gardée 24 h/24 : trois suites, piscine privée et gazebo."),
          spec=("3 hab. · 3 baños · 250 m² · terreno de 920 m²", "3 bed · 3 bath · 250 m² · 920 m² plot", "3 ch. · 3 sdb · 250 m² · terrain de 920 m²")),
-    dict(code=1574, url="/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574", prix="US$ 339,000",
+    dict(code=1574, fotos=[ae("DJFJHMW9LW/mjhAdCVAFN"), ae("31XB1VNI5P/HCuabBDo9J"), ae("9VNEIEOT3S/q3swhYugJ6"), ae("55QOA313YD/tU33GiQ7fZ")],
+         beats=[('Remodelado, listo para vivir', 'Remodelled, ready to live in', 'Rénové, prêt à vivre'), ('45 m² de terraza privada', '45 m² of private terrace', '45 m² de terrasse privée'), ('Un jacuzzi bajo el cielo del Caribe', 'A jacuzzi under the Caribbean sky', 'Un jacuzzi sous le ciel des Caraïbes'), ('Piscinas, beach club y conserjería 24/7', 'Pools, beach club and 24/7 concierge', 'Piscines, beach club et conciergerie 24 h/24')],
+         url="/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574", prix="US$ 339,000",
          photo=ae("DJFJHMW9LW/mjhAdCVAFN"), lieu="El Portillo",
          nom=("Terraza con jacuzzi, Spirit of Terrenas", "Jacuzzi terrace, Spirit of Terrenas", "Terrasse et jacuzzi, Spirit of Terrenas"),
          desc=("Remodelado, amueblado y equipado, listo para entrar: 45 m² de terraza privada con jacuzzi, piscinas, beach club y conserjería 24/7.",
                "Remodelled, furnished and equipped, ready to move in: a 45 m² private terrace with jacuzzi, pools, a beach club and 24/7 concierge.",
                "Rénové, meublé et équipé, prêt à vivre : 45 m² de terrasse privée avec jacuzzi, piscines, beach club et conciergerie 24 h/24."),
          spec=("3 hab. · 3 baños · 131 m² · amueblado", "3 bed · 3 bath · 131 m² · furnished", "3 ch. · 3 sdb · 131 m² · meublé")),
-    dict(code=1567, url="/propiedad/hotel-condo-frente-a-playa-ballenas-1567", prix="US$ 2,400,000",
+    dict(code=1567, fotos=[ae("87XWF5VMFI/y5bNmwFB9W"), ae("0H1CXI5L0I/p93L6eAdVh"), ae("UATL1AXMUQ/8LPKBcK2Gx"), ae("PWM8HDRA4J/pUd4rguxhV")],
+         beats=[('Un hotel que ya funciona', 'A hotel already running', 'Un hôtel qui tourne déjà'), ('Acceso directo a playa Las Ballenas', 'Direct access to Las Ballenas beach', 'Accès direct à la plage Las Ballenas'), ('Diez habitaciones, 2.700 m² de terreno', 'Ten bedrooms, a 2,700 m² plot', 'Dix chambres, 2 700 m² de terrain'), ('Seguridad 24 h y planta eléctrica', '24/7 security and a backup generator', 'Sécurité 24 h/24 et groupe électrogène')],
+         url="/propiedad/hotel-condo-frente-a-playa-ballenas-1567", prix="US$ 2,400,000",
          photo=ae("87XWF5VMFI/y5bNmwFB9W"), lieu="Las Ballenas",
          nom=("Hotel boutique frente a playa Las Ballenas", "Boutique hotel on Las Ballenas beach", "Hôtel de charme face à la plage Las Ballenas"),
          desc=("Un complejo ya en funcionamiento, con unidades independientes, acceso directo a la playa, seguridad 24 h y planta eléctrica.",
                "A complex already in operation, with independent units, direct beach access, 24/7 security and a backup generator.",
                "Un ensemble déjà en activité, aux unités indépendantes, avec accès direct à la plage, sécurité 24 h/24 et groupe électrogène."),
          spec=("10 hab. · 677 m² · terreno de 2.700 m²", "10 bed · 677 m² · 2,700 m² plot", "10 ch. · 677 m² · terrain de 2 700 m²")),
-    dict(code=1571, url="/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571", prix="US$ 265,000",
+    dict(code=1571, fotos=[ae("ZLIVS1UMEQ/82mcSYTvuC"), ae("1N0KGZAQ6J/pRHPCqzBNE"), ae("ZF2S7DRJX3/Mr4os2BZYu"), ae("GRY0DBXRMD/HEzufaqfP3")],
+         beats=[('A 300 metros de la playa', '300 metres from the beach', 'À 300 mètres de la plage'), ('Un jardín privado', 'A private garden', 'Un jardin privatif'), ('Piscina compartida en un residencial privado', 'A shared pool in a private community', 'Piscine partagée dans une résidence privée'), ('Para vivir o para alquilar', 'To live in or to rent out', 'Pour y vivre ou pour louer')],
+         url="/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571", prix="US$ 265,000",
          photo=ae("ZLIVS1UMEQ/82mcSYTvuC"), lieu="Las Ballenas",
          nom=("Villa a 300 metros de la playa", "Villa 300 metres from the beach", "Villa à 300 mètres de la plage"),
          desc=("Jardín privado y piscina compartida en un residencial privado: para vivir en el Caribe o para alquilar.",
                "A private garden and a shared pool in a private community: to live in the Caribbean or to rent out.",
                "Jardin privatif et piscine partagée dans une résidence privée : pour vivre aux Caraïbes ou pour louer."),
          spec=("3 hab. · 2 baños · 113 m² · amueblado", "3 bed · 2 bath · 113 m² · furnished", "3 ch. · 2 sdb · 113 m² · meublé")),
-    dict(code=1557, url="/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557", prix="US$ 1,500,000",
+    dict(code=1557, fotos=[ae("V8ZQ349G46/9h9XbNtpnA"), ae("T45V8X32HX/hM4Hyhxg9L"), ae("OAMP9AZOGC/JsQpxazfQG"), ae("T66MCX66RS/TADBcVeTht")],
+         beats=[('5.000 m² a pasos de playa Cosón', '5,000 m² steps from Cosón beach', '5 000 m² à deux pas de la plage Cosón'), ('Un terreno plano, con acceso directo', 'Flat land with direct access', 'Un terrain plat, accès direct'), ('Agua y electricidad disponibles', 'Water and power available', 'Eau et électricité disponibles'), ('Para un proyecto turístico o residencial', 'For a tourism or residential project', 'Pour un projet touristique ou résidentiel')],
+         url="/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557", prix="US$ 1,500,000",
          photo=ae("V8ZQ349G46/9h9XbNtpnA"), lieu="El Cosón",
          nom=("Terreno a pasos de playa Cosón", "Land steps from Cosón beach", "Terrain à deux pas de la plage Cosón"),
          desc=("5.000 m² planos en segunda línea de playa, con acceso directo, agua y electricidad: para un proyecto turístico o residencial.",
@@ -175,7 +187,7 @@ def page(s):
     wa = lambda msg="": f"https://wa.me/{WA}" + (f"?text={msg}" if msg else "")
 
     biens = "".join(f"""<li class="bien" data-rv>
-  <a class="ph-bien" href="{SITE}{b['url']}" target="_blank" rel="noopener"><img src="{b['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">{b['lieu']}</span></a>
+  <button type="button" class="ph-bien" data-tour="{i}" aria-label="Visita"><img src="{b['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">{b['lieu']}</span><span class="jouer caps"><i></i>{t("Visita inmersiva", "Immersive tour", "Visite immersive")}</span></button>
   <div class="bien-c">
    <p class="prix">{b['prix']}</p>
    <h3>{t(b['nom'])}</h3>
@@ -193,12 +205,14 @@ def page(s):
   <span class="cat-t"><b>{t(n)}</b><span>{t(x)}</span></span><span class="fl"></span></a>""" for n, u, x, img in CATS)
 
     barrios = "".join(f'<li class="ligne" data-rv><h3>{n}</h3><p>{t(x)}</p></li>' for n, x in BARRIOS)
+    visages = "".join(f'<li><img src="{ph}" alt="" loading="lazy" referrerpolicy="no-referrer"></li>' for g, ms in EQUIPE for n, r, tel, ph in ms)
     equipe = "".join(f"""<div class="groupe">
   <div class="groupe-t" data-rv><span class="caps">{t(g)}</span><span class="nb">{len(ms):02d}</span></div>
   <ul class="portraits">{"".join(f'<li><a href="https://wa.me/{tel}" target="_blank" rel="noopener"><figure><img src="{ph}" alt="{html.escape(n)}" loading="lazy" referrerpolicy="no-referrer"></figure><b>{html.escape(n)}</b><span class="caps muet">{t(r)}</span><span class="wa caps">WhatsApp</span></a></li>' for n, r, tel, ph in ms)}</ul>
  </div>""" for g, ms in EQUIPE)
     romains = ("I", "II", "III", "IV")
     etapes = "".join(f'<li data-rv><span class="rom">{romains[i]}</span><div><h3>{t(h)}</h3><p>{t(x)}</p></div></li>' for i, (h, x) in enumerate(ETAPES))
+    TOURS = [dict(code=b["code"], prix=b["prix"], lieu=b["lieu"], nom=list(b["nom"]), spec=list(b["spec"]), url=SITE + b["url"], fotos=b["fotos"], beats=[list(x) for x in b["beats"]]) for b in BIENS]
     BIENS_JS = [[b["nom"][k] + f" (#{b['code']})" for k in range(3)] for b in BIENS]
 
     TX = {
@@ -387,6 +401,51 @@ section.s{{padding:140px 0}}
 .portraits a:hover img{{transform:scale(1.04);filter:none}}
 .portraits b{{font:500 25px/1.15 var(--serif)}}
 .portraits .wa{{color:var(--acc);margin-top:4px}}
+/* Visages */
+.visages{{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-top:50px}}
+.visages li{{aspect-ratio:3/5;overflow:hidden;background:#e7e1d8}}
+.visages img{{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(1) contrast(1.05);transition:filter .6s}}
+.visages li:hover img{{filter:none}}
+/* Visite immersive */
+button.ph-bien{{border:0;padding:0;width:100%;cursor:pointer;text-align:left}}
+.jouer{{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;background:rgba(21,33,44,.82);color:#fff;padding:9px 14px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s}}
+.jouer i{{width:0;height:0;border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}}
+.bien:hover .jouer{{background:var(--acc)}}
+.tour{{position:fixed;inset:0;z-index:100;background:#0d151c;color:#fff}}
+.tour[hidden]{{display:none}}
+.tour-defile{{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+.plan{{position:relative;height:100vh;height:100svh;scroll-snap-align:start;overflow:hidden}}
+.plan img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);transition:transform 7s cubic-bezier(.2,.6,.25,1),opacity 1.2s;opacity:.35}}
+.plan.on img{{transform:scale(1);opacity:1}}
+.plan::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,21,28,.35),rgba(13,21,28,0) 30%,rgba(13,21,28,0) 55%,rgba(13,21,28,.7))}}
+.legende{{position:absolute;left:0;right:0;bottom:12vh;z-index:1;text-align:center;padding:0 24px}}
+.legende .caps{{color:#e9d3c7;opacity:0;transform:translateY(10px);transition:opacity 1s .4s,transform 1s .4s}}
+.legende h3{{font:300 clamp(30px,5.6vw,78px)/1.04 var(--sans);text-transform:uppercase;letter-spacing:.04em;margin:16px auto 0;max-width:14em;opacity:0;transform:translateY(24px);transition:opacity 1.2s .7s,transform 1.4s .7s var(--ease),letter-spacing 2.4s .7s var(--ease);text-shadow:0 2px 30px rgba(0,0,0,.35)}}
+.plan.on .legende .caps,.plan.on .legende h3{{opacity:1;transform:none}}
+.plan.on .legende h3{{letter-spacing:.01em}}
+.plan.fin{{display:flex;align-items:center;justify-content:center;background:#0d151c}}
+.plan.fin::after{{display:none}}
+.fin-c{{position:relative;z-index:1;text-align:center;padding:0 24px;max-width:720px;opacity:0;transform:translateY(20px);transition:opacity 1s .3s,transform 1s .3s var(--ease)}}
+.plan.on .fin-c{{opacity:1;transform:none}}
+.fin-c .prix{{color:#f0c7b3;font-size:34px}}
+.fin-c h3{{font-size:clamp(36px,4.6vw,60px);margin-top:16px}}
+.fin-c .caps{{color:#9aa4ad;display:block;margin-top:18px}}
+.fin-c .actions{{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}}
+.fin-c .btn{{border-color:#fff;color:#fff}}
+.fin-c .btn.blanc{{background:#fff;color:var(--ink)}}
+.tour-haut{{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;pointer-events:none}}
+.tour-haut>*{{pointer-events:auto}}
+.tour-titre{{display:flex;align-items:center;gap:12px;color:#fff}}
+.tour-titre .signe{{width:26px;height:26px;--ink:#fff}}
+.fermer{{background:rgba(13,21,28,.55);border:1px solid rgba(255,255,255,.5);color:#fff;width:46px;height:46px;border-radius:50%;font:300 24px/1 var(--sans);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+.points{{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:10px}}
+.points i{{display:block;width:2px;height:22px;background:rgba(255,255,255,.3);transition:background .4s,height .4s}}
+.points i.on{{background:#fff;height:38px}}
+.defiler{{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:#d9dee2;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}}
+.defiler i{{width:1px;height:30px;background:linear-gradient(#fff,transparent);animation:descend 1.8s infinite}}
+@keyframes descend{{0%{{transform:scaleY(0);transform-origin:top}}50%{{transform:scaleY(1);transform-origin:top}}51%{{transform-origin:bottom}}100%{{transform:scaleY(0);transform-origin:bottom}}}}
+@media (prefers-reduced-motion:reduce){{.plan img{{transition:none;transform:none;opacity:1}}}}
+@media (max-width:700px){{.visages{{grid-template-columns:repeat(6,1fr);gap:4px;margin-top:36px}}.legende{{bottom:15vh}}.points{{right:12px}}.tour-haut{{padding:14px 16px}}}}
 /* Avis */
 .avis{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}}
 .note-g{{display:flex;align-items:baseline;gap:18px}}
@@ -601,6 +660,7 @@ footer a:hover{{color:#fff}}
   <div class="titre" data-rv><p class="caps">{t("El equipo", "The team", "L'équipe")}</p><h2>{t("Once asesores, <em>un solo número a marcar</em>", "Eleven advisors, <em>one number to call</em>", "Onze conseillers, <em>un seul numéro à composer</em>")}</h2></div>
   <a class="btn noir" data-rv href="{wa(msg_wa)}" target="_blank" rel="noopener">{t("Escribir a Leo", "Message Leo", "Écrire à Leo")}<span class="fl"></span></a>
  </div>
+ <ul class="visages" data-rv aria-hidden="true">{visages}</ul>
  <div class="equipe">{equipe}</div>
 </div></section>
 
@@ -686,6 +746,12 @@ footer a:hover{{color:#fff}}
  <a class="btn noir" href="#visita">{t("Visitar", "Viewing", "Visiter")}</a>
 </div>
 
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Visita">
+ <div class="tour-haut"><span class="tour-titre caps">{palmier()}<span id="tour-nom"></span></span><button type="button" class="fermer" id="tour-x" aria-label="Cerrar">×</button></div>
+ <div class="tour-defile" id="tour-d"></div>
+ <div class="points" id="tour-p"></div>
+ <div class="defiler caps" id="tour-s"><span>{t("Desliza", "Scroll", "Faites défiler")}</span><i></i></div>
+</div>
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 <script src="../kp-app/store.js"></script>
@@ -715,6 +781,45 @@ footer a:hover{{color:#fff}}
   remplir();
  }}
  document.querySelectorAll("#langs button").forEach(function (b) {{ b.onclick = function () {{ choisir(b.dataset.l); }}; }});
+
+
+ /* Visite immersive d'un bien : plein écran, une photo par plan, légende qui se pose, fin avec le prix */
+ var TOURS = {json.dumps(TOURS, ensure_ascii=False)}, tour = $("#tour"), td = $("#tour-d"), tp = $("#tour-p"), ts = $("#tour-s"), tio = null, ouvert = false;
+ var TT = {{ deman: ["Pedir una visita", "Book a viewing", "Demander une visite"], fiche: ["Ver la ficha completa", "See the full listing", "Voir la fiche complète"], plan: ["Plano", "Shot", "Plan"] }};
+ function ouvrir(k) {{
+  var b = TOURS[k], L = li(), h = "";
+  b.fotos.forEach(function (f, n) {{
+   h += '<section class="plan"><img src="' + f + '" alt="" referrerpolicy="no-referrer"' + (n ? ' loading="lazy"' : "") + '><div class="legende"><p class="caps">' + esc(b.lieu) + " · " + String(n + 1).padStart(2, "0") + " / " + String(b.fotos.length).padStart(2, "0") + "</p><h3>" + trois(b.beats[n]) + "</h3></div></section>";
+  }});
+  h += '<section class="plan fin"><div class="fin-c"><p class="prix">' + esc(b.prix) + "</p><h3>" + trois(b.nom) + '</h3><span class="caps">' + trois(b.spec) + '</span><div class="actions"><a class="btn blanc" href="#visita" data-pedir="' + k + '">' + trois(TT.deman) + '<span class="fl"></span></a><a class="btn" href="' + b.url + '" target="_blank" rel="noopener">' + trois(TT.fiche) + "</a></div></div></section>";
+  td.innerHTML = h; td.scrollTop = 0;
+  $("#tour-nom").innerHTML = trois(b.nom);
+  tp.innerHTML = Array(b.fotos.length + 2).join("<i></i>");
+  tour.hidden = false; document.body.style.overflow = "hidden"; ts.style.opacity = 1;
+  if (!ouvert) {{ ouvert = true; try {{ history.pushState({{ tour: 1 }}, ""); }} catch (e) {{}} }}
+  var plans = td.querySelectorAll(".plan"), pts = tp.querySelectorAll("i");
+  if (tio) tio.disconnect();
+  tio = new IntersectionObserver(function (es) {{
+   es.forEach(function (e) {{
+    if (e.isIntersecting) {{
+     e.target.classList.add("on");
+     var n = Array.prototype.indexOf.call(plans, e.target);
+     pts.forEach(function (p, j) {{ p.classList.toggle("on", j === n); }});
+     ts.style.opacity = n === 0 ? 1 : 0;
+    }}
+   }});
+  }}, {{ root: td, threshold: .55 }});
+  plans.forEach(function (p) {{ tio.observe(p); }});
+  td.querySelector("[data-pedir]").addEventListener("click", function (ev) {{ ev.preventDefault(); fermer(); f.bien.value = String(k + 1); setTimeout(function () {{ $("#visita").scrollIntoView({{ behavior: "smooth" }}); }}, 260); }});
+  $("#tour-x").focus();
+ }}
+ function cacher() {{ tour.hidden = true; document.body.style.overflow = ""; ouvert = false; if (tio) tio.disconnect(); td.innerHTML = ""; }}
+ function fermer() {{ if (!ouvert) return; cacher(); try {{ history.back(); }} catch (e) {{}} }}
+ try {{ history.scrollRestoration = "manual"; }} catch (e) {{}}
+ addEventListener("popstate", function () {{ if (ouvert) cacher(); }});
+ $("#tour-x").onclick = fermer;
+ addEventListener("keydown", function (e) {{ if (e.key === "Escape") fermer(); }});
+ document.querySelectorAll("[data-tour]").forEach(function (x) {{ x.onclick = function () {{ ouvrir(+x.dataset.tour); }}; }});
 
  /* « Visitar » sur un bien : il est présélectionné dans le formulaire */
  document.querySelectorAll("[data-bien]").forEach(function (a) {{ a.addEventListener("click", function () {{ f.bien.value = String(+a.dataset.bien + 1); }}); }});

@@ -165,6 +165,51 @@ section.s{padding:140px 0}
 .portraits a:hover img{transform:scale(1.04);filter:none}
 .portraits b{font:500 25px/1.15 var(--serif)}
 .portraits .wa{color:var(--acc);margin-top:4px}
+/* Visages */
+.visages{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-top:50px}
+.visages li{aspect-ratio:3/5;overflow:hidden;background:#e7e1d8}
+.visages img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.visages li:hover img{filter:none}
+/* Visite immersive */
+button.ph-bien{border:0;padding:0;width:100%;cursor:pointer;text-align:left}
+.jouer{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;background:rgba(21,33,44,.82);color:#fff;padding:9px 14px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s}
+.jouer i{width:0;height:0;border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.bien:hover .jouer{background:var(--acc)}
+.tour{position:fixed;inset:0;z-index:100;background:#0d151c;color:#fff}
+.tour[hidden]{display:none}
+.tour-defile{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.plan{position:relative;height:100vh;height:100svh;scroll-snap-align:start;overflow:hidden}
+.plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);transition:transform 7s cubic-bezier(.2,.6,.25,1),opacity 1.2s;opacity:.35}
+.plan.on img{transform:scale(1);opacity:1}
+.plan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,21,28,.35),rgba(13,21,28,0) 30%,rgba(13,21,28,0) 55%,rgba(13,21,28,.7))}
+.legende{position:absolute;left:0;right:0;bottom:12vh;z-index:1;text-align:center;padding:0 24px}
+.legende .caps{color:#e9d3c7;opacity:0;transform:translateY(10px);transition:opacity 1s .4s,transform 1s .4s}
+.legende h3{font:300 clamp(30px,5.6vw,78px)/1.04 var(--sans);text-transform:uppercase;letter-spacing:.04em;margin:16px auto 0;max-width:14em;opacity:0;transform:translateY(24px);transition:opacity 1.2s .7s,transform 1.4s .7s var(--ease),letter-spacing 2.4s .7s var(--ease);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.plan.on .legende .caps,.plan.on .legende h3{opacity:1;transform:none}
+.plan.on .legende h3{letter-spacing:.01em}
+.plan.fin{display:flex;align-items:center;justify-content:center;background:#0d151c}
+.plan.fin::after{display:none}
+.fin-c{position:relative;z-index:1;text-align:center;padding:0 24px;max-width:720px;opacity:0;transform:translateY(20px);transition:opacity 1s .3s,transform 1s .3s var(--ease)}
+.plan.on .fin-c{opacity:1;transform:none}
+.fin-c .prix{color:#f0c7b3;font-size:34px}
+.fin-c h3{font-size:clamp(36px,4.6vw,60px);margin-top:16px}
+.fin-c .caps{color:#9aa4ad;display:block;margin-top:18px}
+.fin-c .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.fin-c .btn{border-color:#fff;color:#fff}
+.fin-c .btn.blanc{background:#fff;color:var(--ink)}
+.tour-haut{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;pointer-events:none}
+.tour-haut>*{pointer-events:auto}
+.tour-titre{display:flex;align-items:center;gap:12px;color:#fff}
+.tour-titre .signe{width:26px;height:26px;--ink:#fff}
+.fermer{background:rgba(13,21,28,.55);border:1px solid rgba(255,255,255,.5);color:#fff;width:46px;height:46px;border-radius:50%;font:300 24px/1 var(--sans);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.points{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:10px}
+.points i{display:block;width:2px;height:22px;background:rgba(255,255,255,.3);transition:background .4s,height .4s}
+.points i.on{background:#fff;height:38px}
+.defiler{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:#d9dee2;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+.defiler i{width:1px;height:30px;background:linear-gradient(#fff,transparent);animation:descend 1.8s infinite}
+@keyframes descend{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.plan img{transition:none;transform:none;opacity:1}}
+@media (max-width:700px){.visages{grid-template-columns:repeat(6,1fr);gap:4px;margin-top:36px}.legende{bottom:15vh}.points{right:12px}.tour-haut{padding:14px 16px}}
 /* Avis */
 .avis{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}
 .note-g{display:flex;align-items:baseline;gap:18px}
@@ -343,7 +388,7 @@ footer a:hover{color:#fff}
   <a class="lien caps" data-rv href="https://leo.estate/propiedades?listing_type=1&currency=USD&page=1" target="_blank" rel="noopener"><span lang="es">Las 278 propiedades</span><span lang="en">All 278 properties</span><span lang="fr">Les 278 biens</span></a>
  </div>
  <ul class="biens"><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/TKOMGJH816/YZ9zcu7Xpx/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span></a>
+  <button type="button" class="ph-bien" data-tour="0" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/TKOMGJH816/YZ9zcu7Xpx/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 800,000</p>
    <h3><span lang="es">Frente al mar, Portillo Exclusive Residences</span><span lang="en">Beachfront at Portillo Exclusive Residences</span><span lang="fr">Les pieds dans l’eau, Portillo Exclusive Residences</span></h3>
@@ -355,7 +400,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
  </li><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/villa-a-pocos-pasos-de-la-playa-1558" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/3JA0K2EA4J/PUEU8FbD8o/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">La Bonita</span></a>
+  <button type="button" class="ph-bien" data-tour="1" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/3JA0K2EA4J/PUEU8FbD8o/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">La Bonita</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 750,000</p>
    <h3><span lang="es">Villa a pocos pasos de la playa</span><span lang="en">Villa a few steps from the beach</span><span lang="fr">Villa à quelques pas de la plage</span></h3>
@@ -367,7 +412,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
  </li><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/DJFJHMW9LW/mjhAdCVAFN/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span></a>
+  <button type="button" class="ph-bien" data-tour="2" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/DJFJHMW9LW/mjhAdCVAFN/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Portillo</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 339,000</p>
    <h3><span lang="es">Terraza con jacuzzi, Spirit of Terrenas</span><span lang="en">Jacuzzi terrace, Spirit of Terrenas</span><span lang="fr">Terrasse et jacuzzi, Spirit of Terrenas</span></h3>
@@ -379,7 +424,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
  </li><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/hotel-condo-frente-a-playa-ballenas-1567" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/87XWF5VMFI/y5bNmwFB9W/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span></a>
+  <button type="button" class="ph-bien" data-tour="3" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/87XWF5VMFI/y5bNmwFB9W/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 2,400,000</p>
    <h3><span lang="es">Hotel boutique frente a playa Las Ballenas</span><span lang="en">Boutique hotel on Las Ballenas beach</span><span lang="fr">Hôtel de charme face à la plage Las Ballenas</span></h3>
@@ -391,7 +436,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
  </li><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/ZLIVS1UMEQ/82mcSYTvuC/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span></a>
+  <button type="button" class="ph-bien" data-tour="4" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/ZLIVS1UMEQ/82mcSYTvuC/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">Las Ballenas</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 265,000</p>
    <h3><span lang="es">Villa a 300 metros de la playa</span><span lang="en">Villa 300 metres from the beach</span><span lang="fr">Villa à 300 mètres de la plage</span></h3>
@@ -403,7 +448,7 @@ footer a:hover{color:#fff}
    </div>
   </div>
  </li><li class="bien" data-rv>
-  <a class="ph-bien" href="https://leo.estate/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557" target="_blank" rel="noopener"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/V8ZQ349G46/9h9XbNtpnA/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Cosón</span></a>
+  <button type="button" class="ph-bien" data-tour="5" aria-label="Visita"><img src="https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/V8ZQ349G46/9h9XbNtpnA/photo.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="lieu-b caps">El Cosón</span><span class="jouer caps"><i></i><span lang="es">Visita inmersiva</span><span lang="en">Immersive tour</span><span lang="fr">Visite immersive</span></span></button>
   <div class="bien-c">
    <p class="prix">US$ 1,500,000</p>
    <h3><span lang="es">Terreno a pasos de playa Cosón</span><span lang="en">Land steps from Cosón beach</span><span lang="fr">Terrain à deux pas de la plage Cosón</span></h3>
@@ -451,6 +496,7 @@ footer a:hover{color:#fff}
   <div class="titre" data-rv><p class="caps"><span lang="es">El equipo</span><span lang="en">The team</span><span lang="fr">L’équipe</span></p><h2><span lang="es">Once asesores, <em>un solo número a marcar</em></span><span lang="en">Eleven advisors, <em>one number to call</em></span><span lang="fr">Onze conseillers, <em>un seul numéro à composer</em></span></h2></div>
   <a class="btn noir" data-rv href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener"><span lang="es">Escribir a Leo</span><span lang="en">Message Leo</span><span lang="fr">Écrire à Leo</span><span class="fl"></span></a>
  </div>
+ <ul class="visages" data-rv aria-hidden="true"><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-304712/xkJtF847yV-DSC03042.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-305583/K8VsTTqimR-685902.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-312203/jNUirnfCgd-Carlotti_Thomas_foto_perfil_FINAL.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317990/it9dtRPVuJ-DSC03009.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321353/fzUEQTgYPU-DSC02963.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321269/kY9UdDt5bt-WhatsApp_Image_2026-09-28_at_12.28.41.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321270/F6wfG6UDgU-WhatsApp_Image_2026-09-30_at_11.22.12.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-318001/yk5NB2oQHQ-Screenshot_2026-04-26_at_4.22.24PM.png" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317969/dwwUQgJ4wg-ChatGPT_Image_17_ago_2026_03_33_19_p.m..png" alt="" loading="lazy" referrerpolicy="no-referrer"></li><li><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317024/9C5f86Czn3-DSC03020.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></li></ul>
  <div class="equipe"><div class="groupe">
   <div class="groupe-t" data-rv><span class="caps"><span lang="es">Dirección</span><span lang="en">Leadership</span><span lang="fr">Direction</span></span><span class="nb">03</span></div>
   <ul class="portraits"><li><a href="https://wa.me/18297070999" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-304712/xkJtF847yV-DSC03042.jpg" alt="Leo Faboux" loading="lazy" referrerpolicy="no-referrer"></figure><b>Leo Faboux</b><span class="caps muet"><span lang="es">Broker propietario</span><span lang="en">Broker owner</span><span lang="fr">Fondateur, broker</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18098206528" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg" alt="Sasha Telloli" loading="lazy" referrerpolicy="no-referrer"></figure><b>Sasha Telloli</b><span class="caps muet"><span lang="es">Agente fundador</span><span lang="en">Founding agent</span><span lang="fr">Agent fondateur</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18293340494" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-305583/K8VsTTqimR-685902.jpeg" alt="Maya Boomstra" loading="lazy" referrerpolicy="no-referrer"></figure><b>Maya Boomstra</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
@@ -544,6 +590,12 @@ footer a:hover{color:#fff}
  <a class="btn noir" href="#visita"><span lang="es">Visitar</span><span lang="en">Viewing</span><span lang="fr">Visiter</span></a>
 </div>
 
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Visita">
+ <div class="tour-haut"><span class="tour-titre caps"><svg class="signe" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--ink)"><path d="M32 22c-3-8-11-12-20-10 6 1 11 4 14 9-6-3-13-2-18 3 7-2 13-1 18 2-4 2-7 6-8 11 4-5 9-8 14-9z"/><path d="M32 22c3-8 11-12 20-10-6 1-11 4-14 9 6-3 13-2 18 3-7-2-13-1-18 2 4 2 7 6 8 11-4-5-9-8-14-9z"/><path d="M32 23c-1-6 0-11 2-15-1 5-1 10 0 15z"/></g><path fill="var(--acc)" d="M30 24h4l1 25h-6zM29 49h6l2 3H27zM20 52h24v3H20z"/></svg><span id="tour-nom"></span></span><button type="button" class="fermer" id="tour-x" aria-label="Cerrar">×</button></div>
+ <div class="tour-defile" id="tour-d"></div>
+ <div class="points" id="tour-p"></div>
+ <div class="defiler caps" id="tour-s"><span><span lang="es">Desliza</span><span lang="en">Scroll</span><span lang="fr">Faites défiler</span></span><i></i></div>
+</div>
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 <script src="../kp-app/store.js"></script>
@@ -573,6 +625,45 @@ footer a:hover{color:#fff}
   remplir();
  }
  document.querySelectorAll("#langs button").forEach(function (b) { b.onclick = function () { choisir(b.dataset.l); }; });
+
+
+ /* Visite immersive d'un bien : plein écran, une photo par plan, légende qui se pose, fin avec le prix */
+ var TOURS = [{"code": 1568, "prix": "US$ 800,000", "lieu": "El Portillo", "nom": ["Frente al mar, Portillo Exclusive Residences", "Beachfront at Portillo Exclusive Residences", "Les pieds dans l'eau, Portillo Exclusive Residences"], "spec": ["4 hab. · 4 baños · 276 m² · amueblado", "4 bed · 4 bath · 276 m² · furnished", "4 ch. · 4 sdb · 276 m² · meublé"], "url": "https://leo.estate/propiedad/apartamento-frente-a-la-playa-portillo-beach-residence-1568", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/TKOMGJH816/YZ9zcu7Xpx/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/QOGXD0HP92/ZpL56o45zC/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/K93970C7PD/UFm9pFX6qg/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/I00IIHZEHE/5jcLQY8yi7/photo.jpeg"], "beats": [["En la arena de El Portillo", "On the sand at El Portillo", "Sur le sable d'El Portillo"], ["Cuatro habitaciones, 276 m²", "Four bedrooms, 276 m²", "Quatre chambres, 276 m²"], ["Piscina, gimnasio y restaurante", "Pool, gym and restaurant", "Piscine, salle de sport et restaurant"], ["Un lago donde viven tortugas", "A lake where turtles live", "Un lac où vivent des tortues"]]}, {"code": 1558, "prix": "US$ 750,000", "lieu": "La Bonita", "nom": ["Villa a pocos pasos de la playa", "Villa a few steps from the beach", "Villa à quelques pas de la plage"], "spec": ["3 hab. · 3 baños · 250 m² · terreno de 920 m²", "3 bed · 3 bath · 250 m² · 920 m² plot", "3 ch. · 3 sdb · 250 m² · terrain de 920 m²"], "url": "https://leo.estate/propiedad/villa-a-pocos-pasos-de-la-playa-1558", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/3JA0K2EA4J/PUEU8FbD8o/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/JYS9G88MWR/u6JHRaX5vS/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/DDK8F6VUVX/yEj8vWmGpR/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/7RIAY8F0CJ/6vmwaFFCh7/photo.jpeg"], "beats": [["A tres minutos de la playa", "Three minutes from the beach", "À trois minutes de la plage"], ["Tres suites, cada una con su baño", "Three suites, each with its own bath", "Trois suites, chacune sa salle de bain"], ["Piscina privada y gazebo para veinte", "A private pool and a gazebo for twenty", "Piscine privée et gazebo pour vingt"], ["920 m² en un residencial vigilado", "920 m² in a guarded estate", "920 m² dans une résidence gardée"]]}, {"code": 1574, "prix": "US$ 339,000", "lieu": "El Portillo", "nom": ["Terraza con jacuzzi, Spirit of Terrenas", "Jacuzzi terrace, Spirit of Terrenas", "Terrasse et jacuzzi, Spirit of Terrenas"], "spec": ["3 hab. · 3 baños · 131 m² · amueblado", "3 bed · 3 bath · 131 m² · furnished", "3 ch. · 3 sdb · 131 m² · meublé"], "url": "https://leo.estate/propiedad/apartamento-de-prestigio-3-hab-terraza-jacuzzi-y-alta-rentabilidad-1574", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/DJFJHMW9LW/mjhAdCVAFN/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/31XB1VNI5P/HCuabBDo9J/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/9VNEIEOT3S/q3swhYugJ6/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/55QOA313YD/tU33GiQ7fZ/photo.jpeg"], "beats": [["Remodelado, listo para vivir", "Remodelled, ready to live in", "Rénové, prêt à vivre"], ["45 m² de terraza privada", "45 m² of private terrace", "45 m² de terrasse privée"], ["Un jacuzzi bajo el cielo del Caribe", "A jacuzzi under the Caribbean sky", "Un jacuzzi sous le ciel des Caraïbes"], ["Piscinas, beach club y conserjería 24/7", "Pools, beach club and 24/7 concierge", "Piscines, beach club et conciergerie 24 h/24"]]}, {"code": 1567, "prix": "US$ 2,400,000", "lieu": "Las Ballenas", "nom": ["Hotel boutique frente a playa Las Ballenas", "Boutique hotel on Las Ballenas beach", "Hôtel de charme face à la plage Las Ballenas"], "spec": ["10 hab. · 677 m² · terreno de 2.700 m²", "10 bed · 677 m² · 2,700 m² plot", "10 ch. · 677 m² · terrain de 2 700 m²"], "url": "https://leo.estate/propiedad/hotel-condo-frente-a-playa-ballenas-1567", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/87XWF5VMFI/y5bNmwFB9W/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/0H1CXI5L0I/p93L6eAdVh/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/UATL1AXMUQ/8LPKBcK2Gx/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/PWM8HDRA4J/pUd4rguxhV/photo.jpeg"], "beats": [["Un hotel que ya funciona", "A hotel already running", "Un hôtel qui tourne déjà"], ["Acceso directo a playa Las Ballenas", "Direct access to Las Ballenas beach", "Accès direct à la plage Las Ballenas"], ["Diez habitaciones, 2.700 m² de terreno", "Ten bedrooms, a 2,700 m² plot", "Dix chambres, 2 700 m² de terrain"], ["Seguridad 24 h y planta eléctrica", "24/7 security and a backup generator", "Sécurité 24 h/24 et groupe électrogène"]]}, {"code": 1571, "prix": "US$ 265,000", "lieu": "Las Ballenas", "nom": ["Villa a 300 metros de la playa", "Villa 300 metres from the beach", "Villa à 300 mètres de la plage"], "spec": ["3 hab. · 2 baños · 113 m² · amueblado", "3 bed · 2 bath · 113 m² · furnished", "3 ch. · 2 sdb · 113 m² · meublé"], "url": "https://leo.estate/propiedad/villa-de-3-habitaciones-a-300-metros-de-la-playa-1571", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/ZLIVS1UMEQ/82mcSYTvuC/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/1N0KGZAQ6J/pRHPCqzBNE/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/ZF2S7DRJX3/Mr4os2BZYu/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/GRY0DBXRMD/HEzufaqfP3/photo.jpeg"], "beats": [["A 300 metros de la playa", "300 metres from the beach", "À 300 mètres de la plage"], ["Un jardín privado", "A private garden", "Un jardin privatif"], ["Piscina compartida en un residencial privado", "A shared pool in a private community", "Piscine partagée dans une résidence privée"], ["Para vivir o para alquilar", "To live in or to rent out", "Pour y vivre ou pour louer"]]}, {"code": 1557, "prix": "US$ 1,500,000", "lieu": "El Cosón", "nom": ["Terreno a pasos de playa Cosón", "Land steps from Cosón beach", "Terrain à deux pas de la plage Cosón"], "spec": ["Terreno · 5.000 m²", "Land · 5,000 m²", "Terrain · 5 000 m²"], "url": "https://leo.estate/propiedad/terreno-frente-a-playa-coson-desarrollo-proyecto-1557", "fotos": ["https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/V8ZQ349G46/9h9XbNtpnA/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/T45V8X32HX/hM4Hyhxg9L/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/OAMP9AZOGC/JsQpxazfQG/photo.jpeg", "https://assets.alterestate.com/fit-in/1280x960/filters:quality(70)/static/properties/9TXI8O96MH/T66MCX66RS/TADBcVeTht/photo.jpeg"], "beats": [["5.000 m² a pasos de playa Cosón", "5,000 m² steps from Cosón beach", "5 000 m² à deux pas de la plage Cosón"], ["Un terreno plano, con acceso directo", "Flat land with direct access", "Un terrain plat, accès direct"], ["Agua y electricidad disponibles", "Water and power available", "Eau et électricité disponibles"], ["Para un proyecto turístico o residencial", "For a tourism or residential project", "Pour un projet touristique ou résidentiel"]]}], tour = $("#tour"), td = $("#tour-d"), tp = $("#tour-p"), ts = $("#tour-s"), tio = null, ouvert = false;
+ var TT = { deman: ["Pedir una visita", "Book a viewing", "Demander une visite"], fiche: ["Ver la ficha completa", "See the full listing", "Voir la fiche complète"], plan: ["Plano", "Shot", "Plan"] };
+ function ouvrir(k) {
+  var b = TOURS[k], L = li(), h = "";
+  b.fotos.forEach(function (f, n) {
+   h += '<section class="plan"><img src="' + f + '" alt="" referrerpolicy="no-referrer"' + (n ? ' loading="lazy"' : "") + '><div class="legende"><p class="caps">' + esc(b.lieu) + " · " + String(n + 1).padStart(2, "0") + " / " + String(b.fotos.length).padStart(2, "0") + "</p><h3>" + trois(b.beats[n]) + "</h3></div></section>";
+  });
+  h += '<section class="plan fin"><div class="fin-c"><p class="prix">' + esc(b.prix) + "</p><h3>" + trois(b.nom) + '</h3><span class="caps">' + trois(b.spec) + '</span><div class="actions"><a class="btn blanc" href="#visita" data-pedir="' + k + '">' + trois(TT.deman) + '<span class="fl"></span></a><a class="btn" href="' + b.url + '" target="_blank" rel="noopener">' + trois(TT.fiche) + "</a></div></div></section>";
+  td.innerHTML = h; td.scrollTop = 0;
+  $("#tour-nom").innerHTML = trois(b.nom);
+  tp.innerHTML = Array(b.fotos.length + 2).join("<i></i>");
+  tour.hidden = false; document.body.style.overflow = "hidden"; ts.style.opacity = 1;
+  if (!ouvert) { ouvert = true; try { history.pushState({ tour: 1 }, ""); } catch (e) {} }
+  var plans = td.querySelectorAll(".plan"), pts = tp.querySelectorAll("i");
+  if (tio) tio.disconnect();
+  tio = new IntersectionObserver(function (es) {
+   es.forEach(function (e) {
+    if (e.isIntersecting) {
+     e.target.classList.add("on");
+     var n = Array.prototype.indexOf.call(plans, e.target);
+     pts.forEach(function (p, j) { p.classList.toggle("on", j === n); });
+     ts.style.opacity = n === 0 ? 1 : 0;
+    }
+   });
+  }, { root: td, threshold: .55 });
+  plans.forEach(function (p) { tio.observe(p); });
+  td.querySelector("[data-pedir]").addEventListener("click", function (ev) { ev.preventDefault(); fermer(); f.bien.value = String(k + 1); setTimeout(function () { $("#visita").scrollIntoView({ behavior: "smooth" }); }, 260); });
+  $("#tour-x").focus();
+ }
+ function cacher() { tour.hidden = true; document.body.style.overflow = ""; ouvert = false; if (tio) tio.disconnect(); td.innerHTML = ""; }
+ function fermer() { if (!ouvert) return; cacher(); try { history.back(); } catch (e) {} }
+ try { history.scrollRestoration = "manual"; } catch (e) {}
+ addEventListener("popstate", function () { if (ouvert) cacher(); });
+ $("#tour-x").onclick = fermer;
+ addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+ document.querySelectorAll("[data-tour]").forEach(function (x) { x.onclick = function () { ouvrir(+x.dataset.tour); }; });
 
  /* « Visitar » sur un bien : il est présélectionné dans le formulaire */
  document.querySelectorAll("[data-bien]").forEach(function (a) { a.addEventListener("click", function () { f.bien.value = String(+a.dataset.bien + 1); }); });
