@@ -604,6 +604,8 @@ footer a:hover{color:#fff}
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
   cibles.forEach(function (c) { io.observe(c); });
  } else cibles.forEach(function (c) { c.classList.add("in"); });
+ /* Filet de sécurité : si un navigateur ne déclenche pas l'apparition, tout s'affiche après 2,5 s */
+ setTimeout(function () { cibles.forEach(function (c) { c.classList.add("in"); }); }, 2500);
 
  var l; try { l = localStorage.getItem(cle); } catch (e) {}
  if (LG.indexOf(l) < 0) { var nv = (navigator.language || "es").slice(0, 2); l = LG.indexOf(nv) >= 0 ? nv : "es"; }
