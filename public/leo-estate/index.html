@@ -153,15 +153,18 @@ section.s{padding:140px 0}
 .guides{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}
 
 /* Équipe */
-.equipe{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:60px}
-.equipe li{border-bottom:1px solid var(--line)}
-.equipe li:not(:nth-child(4n+1)){border-left:1px solid var(--line)}
-.equipe a{display:flex;flex-direction:column;gap:6px;padding:26px 24px 24px;height:100%;transition:background .3s}
-.equipe li:nth-child(4n+1) a{padding-left:0}
-.equipe a:hover{background:var(--sable)}
-.equipe b{font:500 25px/1.15 var(--serif)}
-.equipe .wa{color:var(--acc);margin-top:auto;padding-top:10px}
-
+.equipe{margin-top:50px}
+.groupe+.groupe{margin-top:64px}
+.groupe-t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:16px}
+.groupe-t .caps{color:var(--ink)}
+.groupe-t .nb{font:italic 500 20px/1 var(--serif);color:var(--acc)}
+.portraits{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;margin-top:28px}
+.portraits a{display:flex;flex-direction:column;gap:6px}
+.portraits figure{aspect-ratio:4/5;overflow:hidden;background:#e7e1d8;margin-bottom:14px}
+.portraits img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(.92);transition:transform 1.2s var(--ease),filter .6s}
+.portraits a:hover img{transform:scale(1.04);filter:none}
+.portraits b{font:500 25px/1.15 var(--serif)}
+.portraits .wa{color:var(--acc);margin-top:4px}
 /* Avis */
 .avis{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}
 .note-g{display:flex;align-items:baseline;gap:18px}
@@ -229,7 +232,7 @@ footer a:hover{color:#fff}
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none;transition:none}.ouv>img{animation:none;transform:none}}
 
-@media (max-width:1100px){.biens{grid-template-columns:1fr 1fr}.equipe{grid-template-columns:repeat(3,1fr)}.equipe li:not(:nth-child(4n+1)){border-left:0}.equipe li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}.equipe li:nth-child(4n+1) a{padding-left:24px}.equipe li:nth-child(3n+1) a{padding-left:0}}
+@media (max-width:1100px){.biens{grid-template-columns:1fr 1fr}.portraits{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1000px){
  .nav{display:none}
  .barre{grid-template-columns:auto 1fr;height:74px}
@@ -269,12 +272,9 @@ footer a:hover{color:#fff}
  .ph-large{aspect-ratio:4/3;margin-top:40px}
  .liste{margin-top:40px}
  .etapes li{grid-template-columns:48px 1fr}
- .equipe{grid-template-columns:1fr 1fr}
- .equipe li:not(:nth-child(3n+1)){border-left:0}
- .equipe li:nth-child(even){border-left:1px solid var(--line)}
- .equipe li a,.equipe li:nth-child(3n+1) a{padding:20px 0 18px 16px}
- .equipe li:nth-child(odd) a{padding-left:0}
- .equipe b{font-size:21px}
+ .portraits{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .portraits b{font-size:20px}
+ .groupe+.groupe{margin-top:48px}
  .citations{grid-template-columns:1fr}
  .citation+.citation{padding-left:0;border-left:0}
  form.f{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}
@@ -451,7 +451,19 @@ footer a:hover{color:#fff}
   <div class="titre" data-rv><p class="caps"><span lang="es">El equipo</span><span lang="en">The team</span><span lang="fr">L’équipe</span></p><h2><span lang="es">Once asesores, <em>un solo número a marcar</em></span><span lang="en">Eleven advisors, <em>one number to call</em></span><span lang="fr">Onze conseillers, <em>un seul numéro à composer</em></span></h2></div>
   <a class="btn noir" data-rv href="https://wa.me/18297070999?text=Hola%20Leo%20Estate%2C%20quisiera%20informaci%C3%B3n%20sobre%20una%20propiedad%20en%20Las%20Terrenas." target="_blank" rel="noopener"><span lang="es">Escribir a Leo</span><span lang="en">Message Leo</span><span lang="fr">Écrire à Leo</span><span class="fl"></span></a>
  </div>
- <ul class="equipe"><li data-rv><a href="https://wa.me/18297070999" target="_blank" rel="noopener"><b>Leo Faboux</b><span class="caps muet"><span lang="es">Broker propietario</span><span lang="en">Broker owner</span><span lang="fr">Fondateur, broker</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18098206528" target="_blank" rel="noopener"><b>Sasha Telloli</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18293340494" target="_blank" rel="noopener"><b>Maya Boomstra</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18498791205" target="_blank" rel="noopener"><b>Thomas Carlotti</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18297756673" target="_blank" rel="noopener"><b>Sandra Kublik</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18298615305" target="_blank" rel="noopener"><b>Iloe Charlier</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18494515422" target="_blank" rel="noopener"><b>Louis Garcia</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18493544658" target="_blank" rel="noopener"><b>Karen Lopez</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/19549992875" target="_blank" rel="noopener"><b>Megan Probst</b><span class="caps muet"><span lang="es">Luxury Global Partner</span><span lang="en">Luxury Global Partner</span><span lang="fr">Luxury Global Partner</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/18168532526" target="_blank" rel="noopener"><b>Alan Davenport</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li><li data-rv><a href="https://wa.me/15132270381" target="_blank" rel="noopener"><b>James Trey Knecht</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+ <div class="equipe"><div class="groupe">
+  <div class="groupe-t" data-rv><span class="caps"><span lang="es">Dirección</span><span lang="en">Leadership</span><span lang="fr">Direction</span></span><span class="nb">03</span></div>
+  <ul class="portraits"><li><a href="https://wa.me/18297070999" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-304712/xkJtF847yV-DSC03042.jpg" alt="Leo Faboux" loading="lazy" referrerpolicy="no-referrer"></figure><b>Leo Faboux</b><span class="caps muet"><span lang="es">Broker propietario</span><span lang="en">Broker owner</span><span lang="fr">Fondateur, broker</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18098206528" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg" alt="Sasha Telloli" loading="lazy" referrerpolicy="no-referrer"></figure><b>Sasha Telloli</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18293340494" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-305583/K8VsTTqimR-685902.jpeg" alt="Maya Boomstra" loading="lazy" referrerpolicy="no-referrer"></figure><b>Maya Boomstra</b><span class="caps muet"><span lang="es">Agente fundadora</span><span lang="en">Founding agent</span><span lang="fr">Agente fondatrice</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+ </div><div class="groupe">
+  <div class="groupe-t" data-rv><span class="caps"><span lang="es">Asesores inmobiliarios</span><span lang="en">Real estate advisors</span><span lang="fr">Conseillers immobiliers</span></span><span class="nb">05</span></div>
+  <ul class="portraits"><li><a href="https://wa.me/18498791205" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-312203/jNUirnfCgd-Carlotti_Thomas_foto_perfil_FINAL.jpg" alt="Thomas Carlotti" loading="lazy" referrerpolicy="no-referrer"></figure><b>Thomas Carlotti</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18297756673" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317990/it9dtRPVuJ-DSC03009.jpg" alt="Sandra Kublik" loading="lazy" referrerpolicy="no-referrer"></figure><b>Sandra Kublik</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18298615305" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321353/fzUEQTgYPU-DSC02963.jpg" alt="Iloe Charlier" loading="lazy" referrerpolicy="no-referrer"></figure><b>Iloe Charlier</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18494515422" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321269/kY9UdDt5bt-WhatsApp_Image_2026-09-28_at_12.28.41.jpeg" alt="Louis Garcia" loading="lazy" referrerpolicy="no-referrer"></figure><b>Louis Garcia</b><span class="caps muet"><span lang="es">Asesor inmobiliario</span><span lang="en">Real estate advisor</span><span lang="fr">Conseiller immobilier</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/18493544658" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-321270/F6wfG6UDgU-WhatsApp_Image_2026-09-30_at_11.22.12.jpeg" alt="Karen Lopez" loading="lazy" referrerpolicy="no-referrer"></figure><b>Karen Lopez</b><span class="caps muet"><span lang="es">Asesora inmobiliaria</span><span lang="en">Real estate advisor</span><span lang="fr">Conseillère immobilière</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+ </div><div class="groupe">
+  <div class="groupe-t" data-rv><span class="caps"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="nb">02</span></div>
+  <ul class="portraits"><li><a href="https://wa.me/18168532526" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-318001/yk5NB2oQHQ-Screenshot_2026-04-26_at_4.22.24PM.png" alt="Alan Davenport" loading="lazy" referrerpolicy="no-referrer"></figure><b>Alan Davenport</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li><li><a href="https://wa.me/15132270381" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317969/dwwUQgJ4wg-ChatGPT_Image_17_ago_2026_03_33_19_p.m..png" alt="James Trey Knecht" loading="lazy" referrerpolicy="no-referrer"></figure><b>James Trey Knecht</b><span class="caps muet"><span lang="es">Leo Estate Management</span><span lang="en">Leo Estate Management</span><span lang="fr">Leo Estate Management</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+ </div><div class="groupe">
+  <div class="groupe-t" data-rv><span class="caps"><span lang="es">Socia en Estados Unidos · Compass</span><span lang="en">US partner · Compass</span><span lang="fr">Partenaire aux États-Unis · Compass</span></span><span class="nb">01</span></div>
+  <ul class="portraits"><li><a href="https://wa.me/19549992875" target="_blank" rel="noopener"><figure><img src="https://d2p0bx8wfdkjkb.cloudfront.net/static/user-317024/9C5f86Czn3-DSC03020.jpg" alt="Megan Probst" loading="lazy" referrerpolicy="no-referrer"></figure><b>Megan Probst</b><span class="caps muet"><span lang="es">Luxury Global Partner</span><span lang="en">Luxury Global Partner</span><span lang="fr">Luxury Global Partner</span></span><span class="wa caps">WhatsApp</span></a></li></ul>
+ </div></div>
 </div></section>
 
 <section class="s"><div class="w avis">

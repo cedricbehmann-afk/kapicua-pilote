@@ -124,18 +124,24 @@ BARRIOS = [
                 "Le cœur du village : tout à pied, idéal pour la location et pour vivre à l'année.")),
 ]
 
+U = "https://d2p0bx8wfdkjkb.cloudfront.net/static/"
+# Équipe relevée sur leo.estate/agentes le 20/12/2026, regroupée par rôle ; photos de leurs fiches agents
 EQUIPE = [
-    ("Leo Faboux", ("Broker propietario", "Broker owner", "Fondateur, broker"), "18297070999"),
-    ("Sasha Telloli", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18098206528"),
-    ("Maya Boomstra", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18293340494"),
-    ("Thomas Carlotti", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18498791205"),
-    ("Sandra Kublik", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18297756673"),
-    ("Iloe Charlier", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18298615305"),
-    ("Louis Garcia", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18494515422"),
-    ("Karen Lopez", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18493544658"),
-    ("Megan Probst", ("Luxury Global Partner", "Luxury Global Partner", "Luxury Global Partner"), "19549992875"),
-    ("Alan Davenport", ("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), "18168532526"),
-    ("James Trey Knecht", ("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), "15132270381"),
+    (("Dirección", "Leadership", "Direction"), [
+        ("Leo Faboux", ("Broker propietario", "Broker owner", "Fondateur, broker"), "18297070999", U + "user-304712/xkJtF847yV-DSC03042.jpg"),
+        ("Sasha Telloli", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18098206528", U + "user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg"),
+        ("Maya Boomstra", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18293340494", U + "user-305583/K8VsTTqimR-685902.jpeg")]),
+    (("Asesores inmobiliarios", "Real estate advisors", "Conseillers immobiliers"), [
+        ("Thomas Carlotti", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18498791205", U + "user-312203/jNUirnfCgd-Carlotti_Thomas_foto_perfil_FINAL.jpg"),
+        ("Sandra Kublik", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18297756673", U + "user-317990/it9dtRPVuJ-DSC03009.jpg"),
+        ("Iloe Charlier", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18298615305", U + "user-321353/fzUEQTgYPU-DSC02963.jpg"),
+        ("Louis Garcia", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18494515422", U + "user-321269/kY9UdDt5bt-WhatsApp_Image_2026-09-28_at_12.28.41.jpeg"),
+        ("Karen Lopez", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18493544658", U + "user-321270/F6wfG6UDgU-WhatsApp_Image_2026-09-30_at_11.22.12.jpeg")]),
+    (("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), [
+        ("Alan Davenport", ("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), "18168532526", U + "user-318001/yk5NB2oQHQ-Screenshot_2026-04-26_at_4.22.24PM.png"),
+        ("James Trey Knecht", ("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), "15132270381", U + "user-317969/dwwUQgJ4wg-ChatGPT_Image_17_ago_2026_03_33_19_p.m..png")]),
+    (("Socia en Estados Unidos · Compass", "US partner · Compass", "Partenaire aux États-Unis · Compass"), [
+        ("Megan Probst", ("Luxury Global Partner", "Luxury Global Partner", "Luxury Global Partner"), "19549992875", U + "user-317024/9C5f86Czn3-DSC03020.jpg")]),
 ]
 
 ETAPES = [
@@ -187,7 +193,10 @@ def page(s):
   <span class="cat-t"><b>{t(n)}</b><span>{t(x)}</span></span><span class="fl"></span></a>""" for n, u, x, img in CATS)
 
     barrios = "".join(f'<li class="ligne" data-rv><h3>{n}</h3><p>{t(x)}</p></li>' for n, x in BARRIOS)
-    equipe = "".join(f'<li data-rv><a href="https://wa.me/{tel}" target="_blank" rel="noopener"><b>{html.escape(n)}</b><span class="caps muet">{t(r)}</span><span class="wa caps">WhatsApp</span></a></li>' for n, r, tel in EQUIPE)
+    equipe = "".join(f"""<div class="groupe">
+  <div class="groupe-t" data-rv><span class="caps">{t(g)}</span><span class="nb">{len(ms):02d}</span></div>
+  <ul class="portraits">{"".join(f'<li><a href="https://wa.me/{tel}" target="_blank" rel="noopener"><figure><img src="{ph}" alt="{html.escape(n)}" loading="lazy" referrerpolicy="no-referrer"></figure><b>{html.escape(n)}</b><span class="caps muet">{t(r)}</span><span class="wa caps">WhatsApp</span></a></li>' for n, r, tel, ph in ms)}</ul>
+ </div>""" for g, ms in EQUIPE)
     romains = ("I", "II", "III", "IV")
     etapes = "".join(f'<li data-rv><span class="rom">{romains[i]}</span><div><h3>{t(h)}</h3><p>{t(x)}</p></div></li>' for i, (h, x) in enumerate(ETAPES))
     BIENS_JS = [[b["nom"][k] + f" (#{b['code']})" for k in range(3)] for b in BIENS]
@@ -366,15 +375,18 @@ section.s{{padding:140px 0}}
 .guides{{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap}}
 
 /* Équipe */
-.equipe{{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:60px}}
-.equipe li{{border-bottom:1px solid var(--line)}}
-.equipe li:not(:nth-child(4n+1)){{border-left:1px solid var(--line)}}
-.equipe a{{display:flex;flex-direction:column;gap:6px;padding:26px 24px 24px;height:100%;transition:background .3s}}
-.equipe li:nth-child(4n+1) a{{padding-left:0}}
-.equipe a:hover{{background:var(--sable)}}
-.equipe b{{font:500 25px/1.15 var(--serif)}}
-.equipe .wa{{color:var(--acc);margin-top:auto;padding-top:10px}}
-
+.equipe{{margin-top:50px}}
+.groupe+.groupe{{margin-top:64px}}
+.groupe-t{{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:16px}}
+.groupe-t .caps{{color:var(--ink)}}
+.groupe-t .nb{{font:italic 500 20px/1 var(--serif);color:var(--acc)}}
+.portraits{{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;margin-top:28px}}
+.portraits a{{display:flex;flex-direction:column;gap:6px}}
+.portraits figure{{aspect-ratio:4/5;overflow:hidden;background:#e7e1d8;margin-bottom:14px}}
+.portraits img{{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(.92);transition:transform 1.2s var(--ease),filter .6s}}
+.portraits a:hover img{{transform:scale(1.04);filter:none}}
+.portraits b{{font:500 25px/1.15 var(--serif)}}
+.portraits .wa{{color:var(--acc);margin-top:4px}}
 /* Avis */
 .avis{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:center}}
 .note-g{{display:flex;align-items:baseline;gap:18px}}
@@ -442,7 +454,7 @@ footer a:hover{{color:#fff}}
 .js [data-rv].in{{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.js [data-rv]{{opacity:1;transform:none;transition:none}}.ouv>img{{animation:none;transform:none}}}}
 
-@media (max-width:1100px){{.biens{{grid-template-columns:1fr 1fr}}.equipe{{grid-template-columns:repeat(3,1fr)}}.equipe li:not(:nth-child(4n+1)){{border-left:0}}.equipe li:not(:nth-child(3n+1)){{border-left:1px solid var(--line)}}.equipe li:nth-child(4n+1) a{{padding-left:24px}}.equipe li:nth-child(3n+1) a{{padding-left:0}}}}
+@media (max-width:1100px){{.biens{{grid-template-columns:1fr 1fr}}.portraits{{grid-template-columns:repeat(3,1fr)}}}}
 @media (max-width:1000px){{
  .nav{{display:none}}
  .barre{{grid-template-columns:auto 1fr;height:74px}}
@@ -482,12 +494,9 @@ footer a:hover{{color:#fff}}
  .ph-large{{aspect-ratio:4/3;margin-top:40px}}
  .liste{{margin-top:40px}}
  .etapes li{{grid-template-columns:48px 1fr}}
- .equipe{{grid-template-columns:1fr 1fr}}
- .equipe li:not(:nth-child(3n+1)){{border-left:0}}
- .equipe li:nth-child(even){{border-left:1px solid var(--line)}}
- .equipe li a,.equipe li:nth-child(3n+1) a{{padding:20px 0 18px 16px}}
- .equipe li:nth-child(odd) a{{padding-left:0}}
- .equipe b{{font-size:21px}}
+ .portraits{{grid-template-columns:1fr 1fr;gap:26px 14px}}
+ .portraits b{{font-size:20px}}
+ .groupe+.groupe{{margin-top:48px}}
  .citations{{grid-template-columns:1fr}}
  .citation+.citation{{padding-left:0;border-left:0}}
  form.f{{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}}
@@ -592,7 +601,7 @@ footer a:hover{{color:#fff}}
   <div class="titre" data-rv><p class="caps">{t("El equipo", "The team", "L'équipe")}</p><h2>{t("Once asesores, <em>un solo número a marcar</em>", "Eleven advisors, <em>one number to call</em>", "Onze conseillers, <em>un seul numéro à composer</em>")}</h2></div>
   <a class="btn noir" data-rv href="{wa(msg_wa)}" target="_blank" rel="noopener">{t("Escribir a Leo", "Message Leo", "Écrire à Leo")}<span class="fl"></span></a>
  </div>
- <ul class="equipe">{equipe}</ul>
+ <div class="equipe">{equipe}</div>
 </div></section>
 
 <section class="s"><div class="w avis">
