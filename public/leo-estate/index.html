@@ -653,7 +653,7 @@ footer a:hover{color:#fff}
     }
    });
   }, { root: td, threshold: .55 });
-  plans.forEach(function (p) { tio.observe(p); });
+  plans.forEach(function (p, j) { tio.observe(p); var im = p.querySelector("img"); if (im) im.onerror = function () { p.remove(); if (pts[j]) pts[j].remove(); }; });
   td.querySelector("[data-pedir]").addEventListener("click", function (ev) { ev.preventDefault(); fermer(); f.bien.value = String(k + 1); setTimeout(function () { $("#visita").scrollIntoView({ behavior: "smooth" }); }, 260); });
   $("#tour-x").focus();
  }
