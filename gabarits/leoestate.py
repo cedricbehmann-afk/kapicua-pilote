@@ -129,12 +129,12 @@ U = "https://d2p0bx8wfdkjkb.cloudfront.net/static/"
 EQUIPE = [
     (("Dirección", "Leadership", "Direction"), [
         ("Leo Faboux", ("Broker propietario", "Broker owner", "Fondateur, broker"), "18297070999", U + "user-304712/xkJtF847yV-DSC03042.jpg"),
-        ("Sasha Telloli", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18098206528", U + "user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg"),
+        ("Sasha Telloli", ("Agente fundador", "Founding agent", "Agent fondateur"), "18098206528", U + "user-306022/a2goWkrcmM-sasha-telloli-agente-v2.jpg"),
         ("Maya Boomstra", ("Agente fundadora", "Founding agent", "Agente fondatrice"), "18293340494", U + "user-305583/K8VsTTqimR-685902.jpeg")]),
     (("Asesores inmobiliarios", "Real estate advisors", "Conseillers immobiliers"), [
         ("Thomas Carlotti", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18498791205", U + "user-312203/jNUirnfCgd-Carlotti_Thomas_foto_perfil_FINAL.jpg"),
         ("Sandra Kublik", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18297756673", U + "user-317990/it9dtRPVuJ-DSC03009.jpg"),
-        ("Iloe Charlier", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18298615305", U + "user-321353/fzUEQTgYPU-DSC02963.jpg"),
+        ("Iloe Charlier", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18298615305", U + "user-321353/fzUEQTgYPU-DSC02963.jpg"),
         ("Louis Garcia", ("Asesor inmobiliario", "Real estate advisor", "Conseiller immobilier"), "18494515422", U + "user-321269/kY9UdDt5bt-WhatsApp_Image_2026-09-28_at_12.28.41.jpeg"),
         ("Karen Lopez", ("Asesora inmobiliaria", "Real estate advisor", "Conseillère immobilière"), "18493544658", U + "user-321270/F6wfG6UDgU-WhatsApp_Image_2026-09-30_at_11.22.12.jpeg")]),
     (("Leo Estate Management", "Leo Estate Management", "Leo Estate Management"), [
