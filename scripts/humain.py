@@ -29,6 +29,7 @@ TEXTES = {
     "ti-corail": [("cuisine en toute simplicité les produits de l'île", "cuisine les produits de l'île")],
     "ti-salon": [("Prendre soin, simplement", "Le salon de La Pointe"), ("Simply, beautifully cared for", "The salon at La Pointe"),
                  ("ou un vrai moment de soin", "ou un soin")],
+    "wafla": [("</h1>\n <figure", '</h1>\n <p class="k-note"><span lang="fr">9,8 / 10 sur Booking · 134 avis vérifiés</span><span lang="en">9.8 / 10 on Booking · 134 verified reviews</span><span lang="ar">9.8 / 10 على Booking · 134 تقييمًا موثقًا</span></p>\n <figure')],
     "conciergerie": [(' <span aria-hidden="true">&#8594;</span>', '')],
     "encargalo": [('<span lang="fr">Noël 2026</span>', '<span lang="fr">Idées cadeaux</span>'), ('<span lang="en">Christmas 2026</span>', '<span lang="en">Gift ideas</span>'),
                   ('<span lang="es">Navidad 2026</span>', '<span lang="es">Ideas de regalo</span>'), ('<span lang="fr">Noël</span>', '<span lang="fr">Cadeaux</span>'),
@@ -48,6 +49,7 @@ PLIS = {
     "la-fayette": [("#vins", 4, 6)],
 }
 # Marges des sections resserrées sur téléphone
+LEGER = {"wafla": ".k-note{margin-top:18px;font-size:17px;font-weight:500}.lieu,#oasis .ligne p{display:none}@media (max-width:700px){.faits,.scores{display:none!important}}\n"}
 COURT = {"wafla": ".scores{grid-template-columns:1fr 1fr!important;gap:0 26px!important}", "leo-estate": ".cat{aspect-ratio:16/7!important}",
          "conciergerie": ".dp-svc,.dp-r .eyebrow:has(+.dp-svc){display:none}"}
 SERRE = {"conciergerie": "section:not(.hero):not(.contact)", "leo-estate": ".s", "wafla": ".s", "offre": ".sec", "change-caraibes": ".bloc,#services,#or,#montants,#acces",
@@ -71,6 +73,7 @@ def plis(slug):
         if m: css += f"@media (max-width:700px){{.k-pli{i}:not(.k-ouvert)>:nth-child(n+{m + 1}){{display:none!important}}}}\n"
         if o: css += f"@media (min-width:701px){{.k-pli{i}:not(.k-ouvert)>:nth-child(n+{o + 1}){{display:none!important}}}}\n"
     if P: css += ".k-tout{display:block;margin:26px auto 0;padding:13px 26px;background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:14px;cursor:pointer}.k-tout[hidden]{display:none}\n"
+    css += LEGER.get(slug, "")
     if slug in SERRE: css += f"@media (max-width:700px){{{SERRE[slug]}{{padding-top:54px!important;padding-bottom:54px!important}}{COURT.get(slug, "")}}}\n"
     return css, (PLI_JS % json.dumps([list(x) for x in P]) if P else "")
 
