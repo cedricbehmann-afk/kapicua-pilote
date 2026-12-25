@@ -1,6 +1,7 @@
 # Gabarit « wafla » (20/12/2026) — WAFLA, oasis de Siwa (Égypte) : deux bungalows identiques et une maison
 # d'une chambre, indépendants, autour d'une piscine commune. Direction artistique « atelier » (Kapicua / Encárgalo)
 # en trois langues : français, anglais et arabe (mise en page de droite à gauche, police arabe dédiée).
+# Tarifs jamais affichés (choix de Cédric, 25/12/2026) : ils servent seulement au calcul du total une fois les dates choisies.
 # Tarifs, capacités, horaires, annulation et coordonnées : donnés par Valérie (12/2026). La demande arrive dans « Réservations » de l'espace de gestion.
 import html
 import json
@@ -48,8 +49,7 @@ def page(s):
 
     logts = "".join(f"""<li class="logt" data-rv>
   <figure class="ph-logt"><img src="{L['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">{i + 1:02d}</span></figure>
-  <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p>
-   <div class="prix"><span class="caps muet">{t("Tarif par nuit", "Rate per night", "السعر لليلة")}</span><ul>{"".join(f'<li><span>{t(PERS[j])}</span><b dir="ltr">{x} €</b></li>' for j, x in enumerate(L['prix']))}</ul></div></div>
+  <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p></div>
   <div class="logt-pied"><span class="caps muet">{t(L['detail'])}</span>
    <a class="btn vide" href="#reserver" data-logt="{i}">{t("Réserver", "Book", "احجز")}<span class="fl"></span></a></div>
  </li>""" for i, L in enumerate(W["logements"]))
@@ -207,12 +207,6 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .logt p{{color:var(--soft);max-width:30em;margin-top:12px}}
 .logt-pied{{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}}
 .note-tarif{{margin-top:34px;color:var(--soft);font-size:14.5px;max-width:44em}}
-
-/* Tarifs */
-.prix{{margin-top:26px;max-width:24em}}
-.prix ul{{margin-top:8px;border-top:1px solid #d9cfc1}}
-.prix li{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:9px 0 8px;border-bottom:1px solid #d9cfc1}}
-.prix li b{{font:500 24px/1.2 var(--serif);font-variant-numeric:lining-nums}}
 
 /* L'oasis */
 .liste{{margin-top:70px;border-top:1px solid var(--ink)}}
