@@ -61,8 +61,7 @@ def page(s):
 
     logts = logt(0, "(max-width:800px) 100vw, 50vw") + logt(1, "(max-width:800px) 100vw, 50vw") + logt(2, "(max-width:800px) 100vw, 64vw")
     oasis = "".join(f'<li><h3>{t(h)}</h3><p>{t(x)}</p></li>' for h, x in W["oasis"])
-    romains = ("I", "II", "III")
-    etapes = "".join(f'<li><span class="rom">{romains[i]}</span>{t(e)}</li>' for i, e in enumerate(W["etapes"]))
+    etapes = "".join(f'<li>{t(e)}</li>' for i, e in enumerate(W["etapes"]))
     LOGTS = [list(L["nom"]) for L in W["logements"]]
     PRIX = [L["prix"] for L in W["logements"]]
     galerie = "".join(f'<figure class="ph">{photo(x, "WAFLA, Siwa", "(max-width:800px) 86vw, 60vw")}</figure>' for x in W["galerie"])
@@ -182,7 +181,7 @@ header.bas .act .res{{background:var(--ink);border-color:var(--ink);color:#fff}}
 .ouv-t{{position:absolute;z-index:1;inset-inline:0;bottom:clamp(34px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}}
 .ouv h1{{font-size:clamp(44px,6.4vw,104px);max-width:10.5em;line-height:1}}
 html[lang=ar] .ouv h1{{font-size:clamp(36px,5vw,76px);line-height:1.35}}
-.ouv-t p{{font-size:15.5px;font-weight:400;white-space:nowrap;padding-bottom:10px}}
+.ouv-t p{{flex:none;font-size:15.5px;font-weight:400;white-space:nowrap;padding-bottom:10px}}
 
 /* Barre de réservation */
 .vite{{display:grid;grid-template-columns:1fr 1fr 1fr auto;border-bottom:1px solid var(--line)}}
