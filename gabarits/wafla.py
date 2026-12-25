@@ -220,15 +220,29 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{{width:100%;height:100%;object-fit:cover;display:block}}
 .ph-large{{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}}
 .ph-logt{{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e0d3}}
-.logt:nth-child(2) .ph-logt img{{transform:scale(1.12);object-position:50% 60%}}
+.logt:nth-child(2) .ph-logt img{{object-position:50% 60%}}
 .ph-logt .num{{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--acc);padding:4px 10px 3px}}
 .galerie{{padding:0 0 140px}}
 .grille-ph{{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}}
 .grille-ph figure{{margin:0;overflow:hidden;background:var(--sable)}}
 .grille-ph figure:nth-child(1){{grid-column:span 2;grid-row:span 2}}
 .grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9),.grille-ph figure:nth-child(10){{grid-column:span 2}}
-.grille-ph img{{transition:transform 1.2s var(--ease)}}
-.grille-ph figure:hover img{{transform:scale(1.04)}}
+.grille-ph img{{transition:scale 1.2s var(--ease)}}
+.grille-ph figure:hover img{{scale:1.04}}
+/* Photos redressées : verticales et horizon remis droits, sans retoucher les images */
+.ph-ouv,.ph-large,.ph-logt,.grille-ph figure{{container-type:inline-size}}
+figure img[src*="/729312733."]{{transform:perspective(100cqw) rotateX(2deg) rotate(-1.4deg) scale(1.072)}}
+figure img[src*="/729312496."]{{transform:perspective(100cqw) rotateX(4.6deg) rotate(-2.1deg) scale(1.092)}}
+figure img[src*="/728911477."]{{transform:perspective(100cqw) rotateX(5.2deg) rotate(-2.6deg) scale(1.108)}}
+figure img[src*="/947082741."]{{transform:perspective(100cqw) rotateX(-2.6deg) rotate(-1.7deg) scale(1.066)}}
+figure img[src*="/728911883."]{{transform:perspective(100cqw) rotateX(-6deg) rotate(-1.0deg) scale(1.082)}}
+figure img[src*="/611544399."]{{transform:perspective(100cqw) rotateX(8deg) rotate(0deg) scale(1.082)}}
+figure img[src*="/729311845."]{{transform:perspective(100cqw) rotateX(-6deg) rotate(-1.5deg) scale(1.092)}}
+figure img[src*="/728910909."]{{transform:rotate(0.9deg) scale(1.030)}}
+figure img[src*="/611544381."]{{transform:perspective(100cqw) rotateX(10deg) rotate(-1.5deg) scale(1.138)}}
+figure img[src*="/947075455."]{{transform:perspective(100cqw) rotateX(3.5deg) rotate(0.4deg) scale(1.044)}}
+figure img[src*="/611544389."]{{transform:perspective(100cqw) rotateX(1.8deg) rotate(1.1deg) scale(1.068)}}
+figure img[src*="/611544339."]{{transform:rotate(0.3deg) scale(1.020)}}
 @media (max-width:700px){{.ph-ouv{{aspect-ratio:4/3;margin-top:34px}}.ph-large{{aspect-ratio:4/3}}.grille-ph{{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}}.grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9){{grid-column:span 1}}.galerie{{padding-bottom:90px}}}}
 
 /* Avis */
