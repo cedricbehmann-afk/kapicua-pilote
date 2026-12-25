@@ -62,7 +62,7 @@ header.tete{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);ba
 header.tete.bas{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(0,0,0,.35)}
 .barre{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:88px;transition:height .4s var(--ease)}
 header.tete.bas .barre{height:70px}
-.nav{display:flex;gap:30px}
+.nav{display:flex;gap:clamp(16px,1.9vw,30px);white-space:nowrap}
 .nav a,.act a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
 .nav a:hover,.act a:hover{border-bottom-color:var(--ink)}
 .mark{display:flex;align-items:center;gap:14px;line-height:1;direction:ltr}
@@ -121,6 +121,12 @@ html[lang=ar] .lieu .lead{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}
 .logt p{color:var(--soft);max-width:30em;margin-top:12px}
 .logt-pied{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}
 .note-tarif{margin-top:34px;color:var(--soft);font-size:14.5px;max-width:44em}
+
+/* Tarifs */
+.prix{margin-top:26px;max-width:24em}
+.prix ul{margin-top:8px;border-top:1px solid #d9cfc1}
+.prix li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:9px 0 8px;border-bottom:1px solid #d9cfc1}
+.prix li b{font:500 24px/1.2 var(--serif);font-variant-numeric:lining-nums}
 
 /* L'oasis */
 .liste{margin-top:70px;border-top:1px solid var(--ink)}
@@ -329,21 +335,24 @@ footer a:hover{color:#fff}
  <div class="titre" data-rv><p class="caps"><span lang="fr">Les logements</span><span lang="en">The rooms</span><span lang="ar">الإقامات</span></p><h2><span lang="fr">Trois logements, <em>une piscine</em></span><span lang="en">Three stays, <em>one pool</em></span><span lang="ar">ثلاث إقامات <em>ومسبح واحد</em></span></h2></div>
  <ul class="logts"><li class="logt" data-rv>
   <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/729312496.jpg?k=5e7fdd81cb0ac46758651373d44ed236f4800a879200b4bc301e5d98aff699a2" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">01</span></figure>
-  <div><h3><span lang="fr">Bungalow I</span><span lang="en">Bungalow I</span><span lang="ar">البنغالو الأول</span></h3><p><span lang="fr">Un bungalow indépendant sous sa coupole, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained domed bungalow with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بنغالو مستقل بسقفه المقبّب، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p></div>
-  <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · 2 personnes · un lit double et un lit simple</span><span lang="en">20 m² · 2 guests · one double and one single bed</span><span lang="ar">20 م² · شخصان · سرير مزدوج وسرير مفرد</span></span>
+  <div><h3><span lang="fr">Bungalow I</span><span lang="en">Bungalow I</span><span lang="ar">البنغالو الأول</span></h3><p><span lang="fr">Un bungalow indépendant sous sa coupole, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained domed bungalow with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بنغالو مستقل بسقفه المقبّب، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p>
+   <div class="prix"><span class="caps muet"><span lang="fr">Tarif par nuit</span><span lang="en">Rate per night</span><span lang="ar">السعر لليلة</span></span><ul><li><span><span lang="fr">1 personne</span><span lang="en">1 guest</span><span lang="ar">شخص واحد</span></span><b dir="ltr">40 €</b></li><li><span><span lang="fr">2 personnes</span><span lang="en">2 guests</span><span lang="ar">شخصان</span></span><b dir="ltr">47 €</b></li><li><span><span lang="fr">3 personnes</span><span lang="en">3 guests</span><span lang="ar">3 أشخاص</span></span><b dir="ltr">54 €</b></li></ul></div></div>
+  <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · jusqu’à 3 personnes · un lit double et un lit simple</span><span lang="en">20 m² · up to 3 guests · one double and one single bed</span><span lang="ar">20 م² · حتى 3 أشخاص · سرير مزدوج وسرير مفرد</span></span>
    <a class="btn vide" href="#reserver" data-logt="0"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
  </li><li class="logt" data-rv>
   <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911477.jpg?k=61257836aaafa106ace0efc5c2c82f9377548b9b5a68e8996b7c9b59295255e8" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">02</span></figure>
-  <div><h3><span lang="fr">Bungalow II</span><span lang="en">Bungalow II</span><span lang="ar">البنغالو الثاني</span></h3><p><span lang="fr">Le jumeau du premier : le même confort, le même calme, à quelques pas de l’eau.</span><span lang="en">The twin of the first: the same comfort, the same calm, a few steps from the water.</span><span lang="ar">توأم الأول: الراحة نفسها والهدوء نفسه، على بُعد خطوات من الماء.</span></p></div>
-  <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · 2 personnes · un lit double et un lit simple</span><span lang="en">20 m² · 2 guests · one double and one single bed</span><span lang="ar">20 م² · شخصان · سرير مزدوج وسرير مفرد</span></span>
+  <div><h3><span lang="fr">Bungalow II</span><span lang="en">Bungalow II</span><span lang="ar">البنغالو الثاني</span></h3><p><span lang="fr">Le jumeau du premier : le même confort, le même calme, à quelques pas de l’eau.</span><span lang="en">The twin of the first: the same comfort, the same calm, a few steps from the water.</span><span lang="ar">توأم الأول: الراحة نفسها والهدوء نفسه، على بُعد خطوات من الماء.</span></p>
+   <div class="prix"><span class="caps muet"><span lang="fr">Tarif par nuit</span><span lang="en">Rate per night</span><span lang="ar">السعر لليلة</span></span><ul><li><span><span lang="fr">1 personne</span><span lang="en">1 guest</span><span lang="ar">شخص واحد</span></span><b dir="ltr">40 €</b></li><li><span><span lang="fr">2 personnes</span><span lang="en">2 guests</span><span lang="ar">شخصان</span></span><b dir="ltr">47 €</b></li><li><span><span lang="fr">3 personnes</span><span lang="en">3 guests</span><span lang="ar">3 أشخاص</span></span><b dir="ltr">54 €</b></li></ul></div></div>
+  <div class="logt-pied"><span class="caps muet"><span lang="fr">20 m² · jusqu’à 3 personnes · un lit double et un lit simple</span><span lang="en">20 m² · up to 3 guests · one double and one single bed</span><span lang="ar">20 م² · حتى 3 أشخاص · سرير مزدوج وسرير مفرد</span></span>
    <a class="btn vide" href="#reserver" data-logt="1"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
  </li><li class="logt" data-rv>
   <figure class="ph-logt"><img src="https://cf.bstatic.com/xdata/images/hotel/max1280x900/947082741.jpg?k=a8e5df69f99dd5f886e28438b322e1e8adb7d1a8d724ba51762837035d279f54" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">03</span></figure>
-  <div><h3><span lang="fr">La Maison</span><span lang="en">The House</span><span lang="ar">البيت</span></h3><p><span lang="fr">Une maison indépendante d’une chambre, la plus spacieuse, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained one-bedroom house, the most spacious, with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بيت مستقل بغرفة نوم واحدة، الأوسع بينها، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p></div>
-  <div class="logt-pied"><span class="caps muet"><span lang="fr">38 m² · 2 personnes · un grand lit double</span><span lang="en">38 m² · 2 guests · one king-size bed</span><span lang="ar">38 م² · شخصان · سرير مزدوج كبير</span></span>
+  <div><h3><span lang="fr">La Maison</span><span lang="en">The House</span><span lang="ar">البيت</span></h3><p><span lang="fr">Une maison indépendante d’une chambre, la plus spacieuse, avec balcon sur le jardin, climatisation et salle de bain privée.</span><span lang="en">A self-contained one-bedroom house, the most spacious, with a balcony over the garden, air conditioning and a private bathroom.</span><span lang="ar">بيت مستقل بغرفة نوم واحدة، الأوسع بينها، مع شرفة تطل على الحديقة وتكييف وحمّام خاص.</span></p>
+   <div class="prix"><span class="caps muet"><span lang="fr">Tarif par nuit</span><span lang="en">Rate per night</span><span lang="ar">السعر لليلة</span></span><ul><li><span><span lang="fr">1 personne</span><span lang="en">1 guest</span><span lang="ar">شخص واحد</span></span><b dir="ltr">40 €</b></li><li><span><span lang="fr">2 personnes</span><span lang="en">2 guests</span><span lang="ar">شخصان</span></span><b dir="ltr">47 €</b></li></ul></div></div>
+  <div class="logt-pied"><span class="caps muet"><span lang="fr">38 m² · 2 personnes maximum · un grand lit double</span><span lang="en">38 m² · 2 guests maximum · one king-size bed</span><span lang="ar">38 م² · شخصان كحد أقصى · سرير مزدوج كبير</span></span>
    <a class="btn vide" href="#reserver" data-logt="2"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span><span class="fl"></span></a></div>
  </li></ul>
- <p class="note-tarif" data-rv><span lang="fr">Petit-déjeuner compris · wifi et parking gratuits · animaux acceptés. Arrivée de 12 h à minuit, départ avant 12 h. Le tarif par nuit vous est confirmé avec la disponibilité, dès votre demande.</span><span lang="en">Breakfast included · free wifi and parking · pets welcome. Check-in from noon to midnight, check-out by noon. The nightly rate is confirmed with availability as soon as you send your request.</span><span lang="ar">الإفطار مشمول · واي فاي وموقف سيارات مجانًا · يُسمح بالحيوانات الأليفة. الوصول من الظهر حتى منتصف الليل، والمغادرة قبل الظهر. يتم تأكيد سعر الليلة مع التوفر فور إرسال طلبكم.</span></p>
+ <p class="note-tarif" data-rv><span lang="fr">Petit-déjeuner compris · wifi et parking gratuits · animaux acceptés. Arrivée à partir de 14 h, départ avant 12 h. Annulation gratuite jusqu’à une semaine avant l’arrivée ; passé ce délai, le séjour n’est pas remboursable.</span><span lang="en">Breakfast included · free wifi and parking · pets welcome. Check-in from 2 pm, check-out by noon. Free cancellation up to one week before arrival; after that, the stay is non-refundable.</span><span lang="ar">الإفطار مشمول · واي فاي وموقف سيارات مجانًا · يُسمح بالحيوانات الأليفة. الوصول ابتداءً من الساعة 2 بعد الظهر، والمغادرة قبل الساعة 12 ظهرًا. الإلغاء مجاني حتى أسبوع واحد قبل تاريخ الوصول، وبعد ذلك لا يُسترد المبلغ.</span></p>
 </div></section>
 
 <section class="s" id="avis"><div class="w">
@@ -369,14 +378,14 @@ footer a:hover{color:#fff}
 <section class="s sable" id="reserver"><div class="w dem">
  <div class="txt" data-rv>
   <div class="titre"><p class="caps"><span lang="fr">Réserver en direct</span><span lang="en">Book direct</span><span lang="ar">الحجز المباشر</span></p><h2><span lang="fr">Vos dates, <em>en direct</em></span><span lang="en">Your dates, <em>direct</em></span><span lang="ar">مواعيدكم <em>مباشرةً</em></span></h2><div class="trait"></div></div>
-  <p><span lang="fr">Choisissez votre logement et vos dates. Nous vous confirmons la disponibilité et le tarif, puis vous recevez le lien pour régler votre séjour.</span><span lang="en">Choose your stay and your dates. We confirm availability and the rate, then you receive the link to pay for your stay.</span><span lang="ar">اختاروا الإقامة والتواريخ. نؤكد لكم التوفر والسعر، ثم تتلقون رابط الدفع لإقامتكم.</span></p>
-  <ol class="etapes"><li><span class="rom">I</span><span lang="fr">Vous choisissez le logement et les dates</span><span lang="en">You choose the stay and the dates</span><span lang="ar">تختارون الإقامة والتواريخ</span></li><li><span class="rom">II</span><span lang="fr">Nous confirmons la disponibilité et le tarif</span><span lang="en">We confirm availability and the rate</span><span lang="ar">نؤكد التوفر والسعر</span></li><li><span class="rom">III</span><span lang="fr">Vous réglez, c’est réservé</span><span lang="en">You pay, and it’s booked</span><span lang="ar">تدفعون، ويتم الحجز</span></li></ol>
+  <p><span lang="fr">Choisissez votre logement et vos dates : le montant du séjour s’affiche tout de suite. Nous vous confirmons la disponibilité, puis vous réglez par virement.</span><span lang="en">Choose your stay and your dates: the total appears straight away. We confirm availability, then you pay by bank transfer.</span><span lang="ar">اختاروا الإقامة والتواريخ، ويظهر المبلغ الإجمالي فورًا. نؤكد لكم التوفر، ثم تدفعون بتحويل مصرفي.</span></p>
+  <ol class="etapes"><li><span class="rom">I</span><span lang="fr">Vous choisissez le logement et les dates</span><span lang="en">You choose the stay and the dates</span><span lang="ar">تختارون الإقامة والتواريخ</span></li><li><span class="rom">II</span><span lang="fr">Nous confirmons la disponibilité</span><span lang="en">We confirm availability</span><span lang="ar">نؤكد لكم التوفر</span></li><li><span class="rom">III</span><span lang="fr">Vous réglez par virement, c’est réservé</span><span lang="en">You pay by bank transfer, and it’s booked</span><span lang="ar">تدفعون بتحويل مصرفي، ويتم الحجز</span></li></ol>
  </div>
  <form class="f" id="resa" data-rv novalidate>
   <label class="champ large"><span class="caps"><span lang="fr">Logement</span><span lang="en">Accommodation</span><span lang="ar">الإقامة</span></span><select name="logt"></select></label>
   <label class="champ"><span class="caps"><span lang="fr">Arrivée</span><span lang="en">Arrival</span><span lang="ar">الوصول</span></span><input name="arrivee" type="date" required></label>
   <label class="champ"><span class="caps"><span lang="fr">Départ</span><span lang="en">Departure</span><span lang="ar">المغادرة</span></span><input name="depart" type="date" required></label>
-  <label class="champ"><span class="caps"><span lang="fr">Voyageurs</span><span lang="en">Guests</span><span lang="ar">عدد الضيوف</span></span><input name="personnes" inputmode="numeric" pattern="[0-9]*" placeholder="2"></label>
+  <label class="champ"><span class="caps"><span lang="fr">Voyageurs</span><span lang="en">Guests</span><span lang="ar">عدد الضيوف</span></span><select name="personnes"></select></label>
   <label class="champ"><span class="caps"><span lang="fr">Nom</span><span lang="en">Name</span><span lang="ar">الاسم</span></span><input name="nom" autocomplete="name" required></label>
   <label class="champ"><span class="caps"><span lang="fr">Téléphone ou WhatsApp</span><span lang="en">Phone or WhatsApp</span><span lang="ar">الهاتف أو واتساب</span></span><input name="tel" type="tel" autocomplete="tel" dir="ltr" required></label>
   <label class="champ"><span class="caps">E-mail</span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
@@ -384,7 +393,7 @@ footer a:hover{color:#fff}
   <div class="recap" id="recap" hidden><span class="caps"><span lang="fr">Votre séjour</span><span lang="en">Your stay</span><span lang="ar">إقامتكم</span></span><b id="recap-t"></b></div>
   <p class="err" id="err"></p>
   <div class="pied">
-   <p class="mention"><span lang="fr">Aucun paiement à cette étape. Le lien de paiement vous est envoyé après confirmation. Vos coordonnées servent uniquement à votre réservation.</span><span lang="en">No payment at this stage. The payment link is sent after confirmation. Your details are only used for your booking.</span><span lang="ar">لا دفع في هذه المرحلة. يُرسل رابط الدفع بعد التأكيد. تُستخدم بياناتكم لحجزكم فقط.</span></p>
+   <p class="mention"><span lang="fr">Aucun paiement à cette étape. Les coordonnées pour le virement vous sont envoyées après confirmation. Vos coordonnées servent uniquement à votre réservation.</span><span lang="en">No payment at this stage. Bank transfer details are sent after confirmation. Your details are only used for your booking.</span><span lang="ar">لا دفع في هذه المرحلة. تُرسل بيانات التحويل المصرفي بعد التأكيد. تُستخدم بياناتكم لحجزكم فقط.</span></p>
    <button class="btn noir"><span lang="fr">Envoyer la demande</span><span lang="en">Send request</span><span lang="ar">إرسال الطلب</span><span class="fl"></span></button>
   </div>
  </form>
@@ -399,7 +408,7 @@ footer a:hover{color:#fff}
   <div class="coord">
    <div><span class="caps"><span lang="fr">Adresse</span><span lang="en">Address</span><span lang="ar">العنوان</span></span><address><span lang="fr">Oasis de Siwa<br>Gouvernorat de Matrouh, Égypte</span><span lang="en">Siwa Oasis<br>Matrouh Governorate, Egypt</span><span lang="ar">واحة سيوة<br>محافظة مطروح، مصر</span></address></div>
    <div><span class="caps">GPS</span><span class="gps">29.2066° N, 25.4994° E</span></div>
-   <div><span class="caps"><span lang="fr">Nous écrire</span><span lang="en">Contact</span><span lang="ar">راسلونا</span></span><span class="v"><span lang="fr">Par le formulaire : réponse par WhatsApp ou e-mail</span><span lang="en">Through the form: reply by WhatsApp or email</span><span lang="ar">عبر النموذج: نرد عبر واتساب أو البريد الإلكتروني</span></span></div>
+   <div><span class="caps"><span lang="fr">Nous écrire</span><span lang="en">Contact</span><span lang="ar">راسلونا</span></span><span class="v"><a href="https://wa.me/590690360330" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">+590 690 36 03 30</bdi></a><br><a href="mailto:valeriecadet@yahoo.fr" dir="ltr">valeriecadet@yahoo.fr</a></span></div>
   </div>
   <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=25.4706%2C29.1886%2C25.5282%2C29.2246&layer=mapnik&marker=29.2066%2C25.4994"></iframe></div>
   <div class="actions">
@@ -425,7 +434,7 @@ footer a:hover{color:#fff}
 <script src="../kp-app/store.js"></script>
 <script>
 (function () {
- var H = document.documentElement, LG = ["fr", "en", "ar"], TX = {"ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."], "ok_p": ["Nous vous confirmons la disponibilité et le tarif par WhatsApp ou par e-mail, puis vous recevez le lien de paiement.", "We'll confirm availability and the rate by WhatsApp or email, then send you the payment link.", "سنؤكد لكم التوفر والسعر عبر واتساب أو البريد الإلكتروني، ثم نرسل لكم رابط الدفع."], "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.", "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."], "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]], "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."], "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."], "sejour": ["Votre séjour", "Your stay", "إقامتكم"]}, LOGTS = [["Bungalow I", "Bungalow I", "البنغالو الأول"], ["Bungalow II", "Bungalow II", "البنغالو الثاني"], ["La Maison", "The House", "البيت"]];
+ var H = document.documentElement, LG = ["fr", "en", "ar"], TX = {"ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."], "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par e-mail, avec les coordonnées pour le virement.", "We'll confirm availability by WhatsApp or email, with the bank transfer details.", "سنؤكد لكم التوفر عبر واتساب أو البريد الإلكتروني، مع بيانات التحويل المصرفي."], "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.", "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."], "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]], "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."], "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."], "sejour": ["Votre séjour", "Your stay", "إقامتكم"]}, LOGTS = [["Bungalow I", "Bungalow I", "البنغالو الأول"], ["Bungalow II", "Bungalow II", "البنغالو الثاني"], ["La Maison", "The House", "البيت"]], PRIX = [[40, 47, 54], [40, 47, 54], [40, 47]], PERS = [["1 personne", "1 guest", "شخص واحد"], ["2 personnes", "2 guests", "شخصان"], ["3 personnes", "3 guests", "3 أشخاص"]];
  function $(s) { return document.querySelector(s); }
  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
  function li() { return Math.max(0, LG.indexOf(H.lang)); }
@@ -436,7 +445,15 @@ footer a:hover{color:#fff}
   var sel = f.logt, g = sel.value;
   sel.innerHTML = LOGTS.map(function (p, i) { return '<option value="' + i + '">' + esc(p[li()]) + "</option>"; }).join("");
   if (g) sel.value = g;
+  voyageurs();
  }
+ /* Voyageurs : jamais plus que la capacité du logement choisi */
+ function voyageurs() {
+  var sel = f.personnes, max = PRIX[+f.logt.value || 0].length, g = Math.min(+sel.value || 2, max);
+  sel.innerHTML = PERS.slice(0, max).map(function (p, i) { return '<option value="' + (i + 1) + '">' + esc(p[li()]) + "</option>"; }).join("");
+  sel.value = g;
+ }
+ function tarif() { return PRIX[+f.logt.value || 0][(+f.personnes.value || 1) - 1]; }
  function choisir(l) {
   H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("#langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
@@ -461,7 +478,7 @@ footer a:hover{color:#fff}
  });
 
  /* « Réserver » sur un logement : il est présélectionné dans le formulaire */
- document.querySelectorAll("[data-logt]").forEach(function (a) { a.addEventListener("click", function () { f.logt.value = a.dataset.logt; }); });
+ document.querySelectorAll("[data-logt]").forEach(function (a) { a.addEventListener("click", function () { f.logt.value = a.dataset.logt; voyageurs(); recap(); }); });
 
  /* Dates : à partir d'aujourd'hui (heure de Siwa, UTC+2), départ au moins le lendemain */
  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -477,11 +494,13 @@ footer a:hover{color:#fff}
   if (f.arrivee.value) { var d = new Date(f.arrivee.value + "T12:00"); d.setDate(d.getDate() + 1); f.depart.min = iso(d); }
   if (n > 0) {
    r.hidden = false;
-   $("#recap-t").textContent = fdate(f.arrivee.value) + " → " + fdate(f.depart.value) + " · " + n + " " + TX.nuit[li()][n > 1 ? 1 : 0];
+   $("#recap-t").textContent = fdate(f.arrivee.value) + " → " + fdate(f.depart.value) + " · " + n + " " + TX.nuit[li()][n > 1 ? 1 : 0] + " · " + (n * tarif()) + " €";
   } else r.hidden = true;
  }
  f.arrivee.addEventListener("change", function () { if (f.depart.value && nuits() <= 0) f.depart.value = ""; recap(); });
  f.depart.addEventListener("change", recap);
+ f.logt.addEventListener("change", function () { voyageurs(); recap(); });
+ f.personnes.addEventListener("change", recap);
 
  f.onsubmit = async function (ev) {
   ev.preventDefault();
@@ -492,7 +511,7 @@ footer a:hover{color:#fff}
   var n = nuits();
   if (n <= 0) { err.textContent = TX.ordre[li()]; err.style.display = "block"; f.depart.focus(); return; }
   var lg = LOGTS[+f.logt.value] || LOGTS[0];
-  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")"];
+  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + n + " x " + tarif() + " € = " + (n * tarif()) + " €"];
   if (f.note.value.trim()) ex.push(f.note.value.trim());
   ex.push("langue du client : " + H.lang.toUpperCase());
   try {

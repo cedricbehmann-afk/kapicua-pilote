@@ -1842,9 +1842,8 @@ LOT = ["les-bananiers", "ti-salon", "ti-corail", "we-play", "brin-d-ile", "lapla
 # ───────── WAFLA — oasis de Siwa, Égypte (20/12/2026) — gabarit « wafla », FR / EN / AR (droite à gauche) ─────────
 # Contact : Valérie Cadet (doublesbh@gmail.com). Infos confirmées par elle : 2 bungalows identiques + 1 maison d'une
 # chambre, indépendants, piscine commune ; coordonnées 29.2066, 25.4994 ; FR/EN/AR ; pas de logo ; PayPal (pas de Stripe).
-# À confirmer avec elle (message WhatsApp du 19/12) : tarifs, capacités, horaires d'arrivée/départ, annulation,
-# WhatsApp et e-mail à afficher, Booking en parallèle (synchronisation du calendrier). Tant que ce n'est pas confirmé :
-# « confirmé à la réservation », et le contact passe par le formulaire.
+# Confirmé par Valérie (WhatsApp, reçu le 25/12/2026) : tarifs par nuit selon le nombre de personnes, capacités, arrivée 14 h /
+# départ 12 h, annulation, paiement par virement, WhatsApp et e-mail. Reste à recevoir : liens de calendrier Booking et Airbnb.
 _wafla_svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F5EFE6'/>"
               "<g fill='none' stroke='%23A8643A' stroke-width='3'><path d='M17 52V30a15 15 0 0 1 30 0v22'/><circle cx='32' cy='31' r='5.5'/>"
               "<path d='M17 46c5-3.5 10-3.5 15-1s10 2.5 15-1'/><path d='M11 52h42'/></g></svg>")
@@ -1853,24 +1852,27 @@ _wafla_logts = [
          desc=("Un bungalow indépendant sous sa coupole, avec balcon sur le jardin, climatisation et salle de bain privée.",
                "A self-contained domed bungalow with a balcony over the garden, air conditioning and a private bathroom.",
                "بنغالو مستقل بسقفه المقبّب، مع شرفة تطل على الحديقة وتكييف وحمّام خاص."),
-         detail=("20 m² · 2 personnes · un lit double et un lit simple", "20 m² · 2 guests · one double and one single bed", "20 م² · شخصان · سرير مزدوج وسرير مفرد")),
+         prix=[40, 47, 54],
+         detail=("20 m² · jusqu'à 3 personnes · un lit double et un lit simple", "20 m² · up to 3 guests · one double and one single bed", "20 م² · حتى 3 أشخاص · سرير مزدوج وسرير مفرد")),
     dict(nom=("Bungalow II", "Bungalow II", "البنغالو الثاني"), photo="https://cf.bstatic.com/xdata/images/hotel/max1280x900/728911477.jpg?k=61257836aaafa106ace0efc5c2c82f9377548b9b5a68e8996b7c9b59295255e8",
          desc=("Le jumeau du premier : le même confort, le même calme, à quelques pas de l'eau.",
                "The twin of the first: the same comfort, the same calm, a few steps from the water.",
                "توأم الأول: الراحة نفسها والهدوء نفسه، على بُعد خطوات من الماء."),
-         detail=("20 m² · 2 personnes · un lit double et un lit simple", "20 m² · 2 guests · one double and one single bed", "20 م² · شخصان · سرير مزدوج وسرير مفرد")),
+         prix=[40, 47, 54],
+         detail=("20 m² · jusqu'à 3 personnes · un lit double et un lit simple", "20 m² · up to 3 guests · one double and one single bed", "20 م² · حتى 3 أشخاص · سرير مزدوج وسرير مفرد")),
     dict(nom=("La Maison", "The House", "البيت"), photo="https://cf.bstatic.com/xdata/images/hotel/max1280x900/947082741.jpg?k=a8e5df69f99dd5f886e28438b322e1e8adb7d1a8d724ba51762837035d279f54",
          desc=("Une maison indépendante d'une chambre, la plus spacieuse, avec balcon sur le jardin, climatisation et salle de bain privée.",
                "A self-contained one-bedroom house, the most spacious, with a balcony over the garden, air conditioning and a private bathroom.",
                "بيت مستقل بغرفة نوم واحدة، الأوسع بينها، مع شرفة تطل على الحديقة وتكييف وحمّام خاص."),
-         detail=("38 m² · 2 personnes · un grand lit double", "38 m² · 2 guests · one king-size bed", "38 م² · شخصان · سرير مزدوج كبير")),
+         prix=[40, 47],
+         detail=("38 m² · 2 personnes maximum · un grand lit double", "38 m² · 2 guests maximum · one king-size bed", "38 م² · شخصان كحد أقصى · سرير مزدوج كبير")),
 ]
 SITES.append(dict(
     slug="wafla", gabarit="wafla", name="WAFLA",
     title="WAFLA — Bungalows et maison à Siwa, Égypte · Réservation en direct",
     meta_desc="WAFLA, dans l'oasis de Siwa (Égypte) : deux bungalows et une maison d'une chambre, indépendants, autour d'une piscine commune. Réservez en direct.",
     favicon=quote(_wafla_svg.replace("%23", "#")),
-    tel_display="", tel_e164="", email="",
+    tel_display="+590 690 36 03 30", tel_e164="+590690360330", email="valeriecadet@yahoo.fr",
     type="hebergement", gestion_couleur="#A8643A",
     hours=[], creneaux=dict(ouv="14:00", fer="12:00", pas=60, fermes=[]),
     cards=[dict(fr=L["nom"][0], en=L["nom"][1], dfr=L["desc"][0], den=L["desc"][1], ico="") for L in _wafla_logts],
@@ -1899,9 +1901,9 @@ SITES.append(dict(
                 "WAFLA ثلاث إقامات مستقلة: بنغالوهان متطابقان وبيت بغرفة نوم واحدة. لكلٍّ منها مساحته الخاصة، ويلتقي الجميع حول المسبح نفسه، تحت ضوء سيوة. الإفطار مشمول، ويمكن ترتيب الدراجات والتدليك والتنقلات والرحلات في المكان."),
         logts_h2=("Trois logements, <em>une piscine</em>", "Three stays, <em>one pool</em>", "ثلاث إقامات <em>ومسبح واحد</em>"),
         logements=_wafla_logts,
-        note_tarif=("Petit-déjeuner compris · wifi et parking gratuits · animaux acceptés. Arrivée de 12 h à minuit, départ avant 12 h. Le tarif par nuit vous est confirmé avec la disponibilité, dès votre demande.",
-                    "Breakfast included · free wifi and parking · pets welcome. Check-in from noon to midnight, check-out by noon. The nightly rate is confirmed with availability as soon as you send your request.",
-                    "الإفطار مشمول · واي فاي وموقف سيارات مجانًا · يُسمح بالحيوانات الأليفة. الوصول من الظهر حتى منتصف الليل، والمغادرة قبل الظهر. يتم تأكيد سعر الليلة مع التوفر فور إرسال طلبكم."),
+        note_tarif=("Petit-déjeuner compris · wifi et parking gratuits · animaux acceptés. Arrivée à partir de 14 h, départ avant 12 h. Annulation gratuite jusqu'à une semaine avant l'arrivée ; passé ce délai, le séjour n'est pas remboursable.",
+                    "Breakfast included · free wifi and parking · pets welcome. Check-in from 2 pm, check-out by noon. Free cancellation up to one week before arrival; after that, the stay is non-refundable.",
+                    "الإفطار مشمول · واي فاي وموقف سيارات مجانًا · يُسمح بالحيوانات الأليفة. الوصول ابتداءً من الساعة 2 بعد الظهر، والمغادرة قبل الساعة 12 ظهرًا. الإلغاء مجاني حتى أسبوع واحد قبل تاريخ الوصول، وبعد ذلك لا يُسترد المبلغ."),
         # Avis Booking.com relevés le 20/12/2026 (note, sous-notes, extraits fidèles, coupés en fin de phrase)
         avis=dict(
             note="9,8",
@@ -1947,22 +1949,21 @@ SITES.append(dict(
                  "The dunes begin at the edge of the oasis: 4x4 trips and nights under the stars.",
                  "تبدأ الكثبان عند أطراف الواحة: رحلات بسيارات الدفع الرباعي وليالٍ تحت النجوم."))],
         resa_h2=("Vos dates, <em>en direct</em>", "Your dates, <em>direct</em>", "مواعيدكم <em>مباشرةً</em>"),
-        resa_p=("Choisissez votre logement et vos dates. Nous vous confirmons la disponibilité et le tarif, puis vous recevez le lien pour régler votre séjour.",
-                "Choose your stay and your dates. We confirm availability and the rate, then you receive the link to pay for your stay.",
-                "اختاروا الإقامة والتواريخ. نؤكد لكم التوفر والسعر، ثم تتلقون رابط الدفع لإقامتكم."),
+        resa_p=("Choisissez votre logement et vos dates : le montant du séjour s'affiche tout de suite. Nous vous confirmons la disponibilité, puis vous réglez par virement.",
+                "Choose your stay and your dates: the total appears straight away. We confirm availability, then you pay by bank transfer.",
+                "اختاروا الإقامة والتواريخ، ويظهر المبلغ الإجمالي فورًا. نؤكد لكم التوفر، ثم تدفعون بتحويل مصرفي."),
         etapes=[("Vous choisissez le logement et les dates", "You choose the stay and the dates", "تختارون الإقامة والتواريخ"),
-                ("Nous confirmons la disponibilité et le tarif", "We confirm availability and the rate", "نؤكد التوفر والسعر"),
-                ("Vous réglez, c'est réservé", "You pay, and it's booked", "تدفعون، ويتم الحجز")],
-        mention=("Aucun paiement à cette étape. Le lien de paiement vous est envoyé après confirmation. Vos coordonnées servent uniquement à votre réservation.",
-                 "No payment at this stage. The payment link is sent after confirmation. Your details are only used for your booking.",
-                 "لا دفع في هذه المرحلة. يُرسل رابط الدفع بعد التأكيد. تُستخدم بياناتكم لحجزكم فقط."),
+                ("Nous confirmons la disponibilité", "We confirm availability", "نؤكد لكم التوفر"),
+                ("Vous réglez par virement, c'est réservé", "You pay by bank transfer, and it's booked", "تدفعون بتحويل مصرفي، ويتم الحجز")],
+        mention=("Aucun paiement à cette étape. Les coordonnées pour le virement vous sont envoyées après confirmation. Vos coordonnées servent uniquement à votre réservation.",
+                 "No payment at this stage. Bank transfer details are sent after confirmation. Your details are only used for your booking.",
+                 "لا دفع في هذه المرحلة. تُرسل بيانات التحويل المصرفي بعد التأكيد. تُستخدم بياناتكم لحجزكم فقط."),
         venir_h2=("Au cœur de <em>l'oasis</em>", "In the heart of <em>the oasis</em>", "في قلب <em>الواحة</em>"),
         venir_p=("WAFLA se trouve dans l'oasis de Siwa, dans le désert occidental égyptien. Le point exact est sur la carte : ouvrez l'itinéraire depuis votre téléphone.",
                  "WAFLA is in Siwa Oasis, in Egypt's Western Desert. The exact spot is on the map: open directions from your phone.",
                  "تقع WAFLA في واحة سيوة بالصحراء الغربية المصرية. الموقع الدقيق على الخريطة: افتحوا الاتجاهات من هاتفكم."),
         adresse=("Oasis de Siwa<br>Gouvernorat de Matrouh, Égypte", "Siwa Oasis<br>Matrouh Governorate, Egypt", "واحة سيوة<br>محافظة مطروح، مصر"),
-        contact=("Par le formulaire : réponse par WhatsApp ou e-mail", "Through the form: reply by WhatsApp or email", "عبر النموذج: نرد عبر واتساب أو البريد الإلكتروني"),
-    ),
+            ),
 ))
 LOT = LOT + ["wafla"]
 

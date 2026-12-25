@@ -1,8 +1,7 @@
 # Gabarit « wafla » (20/12/2026) — WAFLA, oasis de Siwa (Égypte) : deux bungalows identiques et une maison
 # d'une chambre, indépendants, autour d'une piscine commune. Direction artistique « atelier » (Kapicua / Encárgalo)
 # en trois langues : français, anglais et arabe (mise en page de droite à gauche, police arabe dédiée).
-# Rien d'inventé : tarifs, capacités, horaires et coordonnées restent « confirmés à la réservation »
-# tant que Valérie ne les a pas donnés. La demande arrive dans « Réservations » de l'espace de gestion.
+# Tarifs, capacités, horaires, annulation et coordonnées : donnés par Valérie (12/2026). La demande arrive dans « Réservations » de l'espace de gestion.
 import html
 import json
 import re
@@ -34,6 +33,9 @@ def signe(cls="signe", trait="currentColor"):
             '<path d="M14 49c6-4.5 12-4.5 18-1.5s12 3 18-1.5"/><path d="M8 56h48"/></svg>')
 
 
+PERS = (("1 personne", "1 guest", "شخص واحد"), ("2 personnes", "2 guests", "شخصان"), ("3 personnes", "3 guests", "3 أشخاص"))
+
+
 def page(s):
     W = s["wafla"]
     acc = W["accent"]
@@ -46,7 +48,8 @@ def page(s):
 
     logts = "".join(f"""<li class="logt" data-rv>
   <figure class="ph-logt"><img src="{L['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">{i + 1:02d}</span></figure>
-  <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p></div>
+  <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p>
+   <div class="prix"><span class="caps muet">{t("Tarif par nuit", "Rate per night", "السعر لليلة")}</span><ul>{"".join(f'<li><span>{t(PERS[j])}</span><b dir="ltr">{x} €</b></li>' for j, x in enumerate(L['prix']))}</ul></div></div>
   <div class="logt-pied"><span class="caps muet">{t(L['detail'])}</span>
    <a class="btn vide" href="#reserver" data-logt="{i}">{t("Réserver", "Book", "احجز")}<span class="fl"></span></a></div>
  </li>""" for i, L in enumerate(W["logements"]))
@@ -55,6 +58,7 @@ def page(s):
     romains = ("I", "II", "III")
     etapes = "".join(f'<li><span class="rom">{romains[i]}</span>{t(e)}</li>' for i, e in enumerate(W["etapes"]))
     LOGTS = [list(L["nom"]) for L in W["logements"]]
+    PRIX = [L["prix"] for L in W["logements"]]
     galerie = "".join(f'<figure data-rv><img src="{x}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>' for x in W["galerie"])
     A = W["avis"]
     scores = "".join(f'<div class="score"><span class="caps">{t(n)}</span><b>{v}</b><span class="barre-n"><i style="width:{float(v.replace(",", ".")) * 10:.0f}%"></i></span></div>' for n, v in A["scores"])
@@ -69,9 +73,9 @@ def page(s):
 
     TX = {
         "ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."],
-        "ok_p": ["Nous vous confirmons la disponibilité et le tarif par WhatsApp ou par e-mail, puis vous recevez le lien de paiement.",
-                 "We'll confirm availability and the rate by WhatsApp or email, then send you the payment link.",
-                 "سنؤكد لكم التوفر والسعر عبر واتساب أو البريد الإلكتروني، ثم نرسل لكم رابط الدفع."],
+        "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par e-mail, avec les coordonnées pour le virement.",
+                 "We'll confirm availability by WhatsApp or email, with the bank transfer details.",
+                 "سنؤكد لكم التوفر عبر واتساب أو البريد الإلكتروني، مع بيانات التحويل المصرفي."],
         "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.",
                 "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."],
         "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]],
@@ -144,7 +148,7 @@ header.tete{{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);b
 header.tete.bas{{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(0,0,0,.35)}}
 .barre{{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:88px;transition:height .4s var(--ease)}}
 header.tete.bas .barre{{height:70px}}
-.nav{{display:flex;gap:30px}}
+.nav{{display:flex;gap:clamp(16px,1.9vw,30px);white-space:nowrap}}
 .nav a,.act a{{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}}
 .nav a:hover,.act a:hover{{border-bottom-color:var(--ink)}}
 .mark{{display:flex;align-items:center;gap:14px;line-height:1;direction:ltr}}
@@ -203,6 +207,12 @@ html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
 .logt p{{color:var(--soft);max-width:30em;margin-top:12px}}
 .logt-pied{{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}}
 .note-tarif{{margin-top:34px;color:var(--soft);font-size:14.5px;max-width:44em}}
+
+/* Tarifs */
+.prix{{margin-top:26px;max-width:24em}}
+.prix ul{{margin-top:8px;border-top:1px solid #d9cfc1}}
+.prix li{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:9px 0 8px;border-bottom:1px solid #d9cfc1}}
+.prix li b{{font:500 24px/1.2 var(--serif);font-variant-numeric:lining-nums}}
 
 /* L'oasis */
 .liste{{margin-top:70px;border-top:1px solid var(--ink)}}
@@ -443,7 +453,7 @@ footer a:hover{{color:#fff}}
   <label class="champ large"><span class="caps">{t("Logement", "Accommodation", "الإقامة")}</span><select name="logt"></select></label>
   <label class="champ"><span class="caps">{t("Arrivée", "Arrival", "الوصول")}</span><input name="arrivee" type="date" required></label>
   <label class="champ"><span class="caps">{t("Départ", "Departure", "المغادرة")}</span><input name="depart" type="date" required></label>
-  <label class="champ"><span class="caps">{t("Voyageurs", "Guests", "عدد الضيوف")}</span><input name="personnes" inputmode="numeric" pattern="[0-9]*" placeholder="2"></label>
+  <label class="champ"><span class="caps">{t("Voyageurs", "Guests", "عدد الضيوف")}</span><select name="personnes"></select></label>
   <label class="champ"><span class="caps">{t("Nom", "Name", "الاسم")}</span><input name="nom" autocomplete="name" required></label>
   <label class="champ"><span class="caps">{t("Téléphone ou WhatsApp", "Phone or WhatsApp", "الهاتف أو واتساب")}</span><input name="tel" type="tel" autocomplete="tel" dir="ltr" required></label>
   <label class="champ"><span class="caps">E-mail</span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
@@ -466,7 +476,7 @@ footer a:hover{{color:#fff}}
   <div class="coord">
    <div><span class="caps">{t("Adresse", "Address", "العنوان")}</span><address>{t(W['adresse'])}</address></div>
    <div><span class="caps">GPS</span><span class="gps">{lat}° N, {lon}° E</span></div>
-   <div><span class="caps">{t("Nous écrire", "Contact", "راسلونا")}</span><span class="v">{t(W['contact'])}</span></div>
+   <div><span class="caps">{t("Nous écrire", "Contact", "راسلونا")}</span><span class="v"><a href="https://wa.me/{s['tel_e164'].lstrip('+')}" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">{s['tel_display']}</bdi></a><br><a href="mailto:{s['email']}" dir="ltr">{s['email']}</a></span></div>
   </div>
   <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" src="{osm}"></iframe></div>
   <div class="actions">
@@ -492,7 +502,7 @@ footer a:hover{{color:#fff}}
 <script src="../kp-app/store.js"></script>
 <script>
 (function () {{
- var H = document.documentElement, LG = {json.dumps(list(LANGS))}, TX = {json.dumps(TX, ensure_ascii=False)}, LOGTS = {json.dumps(LOGTS, ensure_ascii=False)};
+ var H = document.documentElement, LG = {json.dumps(list(LANGS))}, TX = {json.dumps(TX, ensure_ascii=False)}, LOGTS = {json.dumps(LOGTS, ensure_ascii=False)}, PRIX = {json.dumps(PRIX)}, PERS = {json.dumps(PERS, ensure_ascii=False)};
  function $(s) {{ return document.querySelector(s); }}
  function esc(s) {{ return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {{ return {{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]; }}); }}
  function li() {{ return Math.max(0, LG.indexOf(H.lang)); }}
@@ -503,7 +513,15 @@ footer a:hover{{color:#fff}}
   var sel = f.logt, g = sel.value;
   sel.innerHTML = LOGTS.map(function (p, i) {{ return '<option value="' + i + '">' + esc(p[li()]) + "</option>"; }}).join("");
   if (g) sel.value = g;
+  voyageurs();
  }}
+ /* Voyageurs : jamais plus que la capacité du logement choisi */
+ function voyageurs() {{
+  var sel = f.personnes, max = PRIX[+f.logt.value || 0].length, g = Math.min(+sel.value || 2, max);
+  sel.innerHTML = PERS.slice(0, max).map(function (p, i) {{ return '<option value="' + (i + 1) + '">' + esc(p[li()]) + "</option>"; }}).join("");
+  sel.value = g;
+ }}
+ function tarif() {{ return PRIX[+f.logt.value || 0][(+f.personnes.value || 1) - 1]; }}
  function choisir(l) {{
   H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("#langs button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.l === l); }});
@@ -528,7 +546,7 @@ footer a:hover{{color:#fff}}
  }});
 
  /* « Réserver » sur un logement : il est présélectionné dans le formulaire */
- document.querySelectorAll("[data-logt]").forEach(function (a) {{ a.addEventListener("click", function () {{ f.logt.value = a.dataset.logt; }}); }});
+ document.querySelectorAll("[data-logt]").forEach(function (a) {{ a.addEventListener("click", function () {{ f.logt.value = a.dataset.logt; voyageurs(); recap(); }}); }});
 
  /* Dates : à partir d'aujourd'hui (heure de Siwa, UTC+2), départ au moins le lendemain */
  function iso(d) {{ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }}
@@ -544,11 +562,13 @@ footer a:hover{{color:#fff}}
   if (f.arrivee.value) {{ var d = new Date(f.arrivee.value + "T12:00"); d.setDate(d.getDate() + 1); f.depart.min = iso(d); }}
   if (n > 0) {{
    r.hidden = false;
-   $("#recap-t").textContent = fdate(f.arrivee.value) + " → " + fdate(f.depart.value) + " · " + n + " " + TX.nuit[li()][n > 1 ? 1 : 0];
+   $("#recap-t").textContent = fdate(f.arrivee.value) + " → " + fdate(f.depart.value) + " · " + n + " " + TX.nuit[li()][n > 1 ? 1 : 0] + " · " + (n * tarif()) + " €";
   }} else r.hidden = true;
  }}
  f.arrivee.addEventListener("change", function () {{ if (f.depart.value && nuits() <= 0) f.depart.value = ""; recap(); }});
  f.depart.addEventListener("change", recap);
+ f.logt.addEventListener("change", function () {{ voyageurs(); recap(); }});
+ f.personnes.addEventListener("change", recap);
 
  f.onsubmit = async function (ev) {{
   ev.preventDefault();
@@ -559,7 +579,7 @@ footer a:hover{{color:#fff}}
   var n = nuits();
   if (n <= 0) {{ err.textContent = TX.ordre[li()]; err.style.display = "block"; f.depart.focus(); return; }}
   var lg = LOGTS[+f.logt.value] || LOGTS[0];
-  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")"];
+  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + n + " x " + tarif() + " € = " + (n * tarif()) + " €"];
   if (f.note.value.trim()) ex.push(f.note.value.trim());
   ex.push("langue du client : " + H.lang.toUpperCase());
   try {{
