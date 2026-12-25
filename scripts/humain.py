@@ -4,7 +4,7 @@ apparitions au défilement, numéros décoratifs, grilles de cartes à icônes. 
 import os, re
 
 PUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
-MAISON = "black-swan chef-carte-d-or lbp-charpente malol mc-coaching modernisme saint-barth-baby-sitting spim-menuiserie splash villa-management-services change-caraibes la-fayette leo-estate wafla offre/dossier".split()
+MAISON = "black-swan chef-carte-d-or lbp-charpente malol mc-coaching modernisme saint-barth-baby-sitting spim-menuiserie splash villa-management-services change-caraibes la-fayette leo-estate offre/dossier".split()
 BASE = "brin-d-ile laplace-services les-bananiers ti-corail ti-salon we-play".split()
 
 CSS_MAISON = """
@@ -29,7 +29,6 @@ TEXTES = {
     "ti-corail": [("cuisine en toute simplicité les produits de l'île", "cuisine les produits de l'île")],
     "ti-salon": [("Prendre soin, simplement", "Le salon de La Pointe"), ("Simply, beautifully cared for", "The salon at La Pointe"),
                  ("ou un vrai moment de soin", "ou un soin")],
-    "wafla": [("</h1>\n <figure", '</h1>\n <p class="k-note"><span lang="fr">9,8 / 10 sur Booking · 134 avis vérifiés</span><span lang="en">9.8 / 10 on Booking · 134 verified reviews</span><span lang="ar">9.8 / 10 على Booking · 134 تقييمًا موثقًا</span></p>\n <figure')],
     "conciergerie": [(' <span aria-hidden="true">&#8594;</span>', '')],
     "encargalo": [('<span lang="fr">Noël 2026</span>', '<span lang="fr">Idées cadeaux</span>'), ('<span lang="en">Christmas 2026</span>', '<span lang="en">Gift ideas</span>'),
                   ('<span lang="es">Navidad 2026</span>', '<span lang="es">Ideas de regalo</span>'), ('<span lang="fr">Noël</span>', '<span lang="fr">Cadeaux</span>'),
@@ -45,14 +44,13 @@ PLIS = {
     "conciergerie": [("#sv-grid", 3, 6), ("#dp-act", 4, 0), (".heritage .facts", 3, 0)],
     "leo-estate": [(".biens", 3, 0), ("#las-terrenas .liste", 3, 0), (".equipe", 1, 2)],
     "offre": [(".prices", 3, 0)],
-    "wafla": [("#avis .citations", 2, 3), (".grille-ph", 5, 0)],
     "la-fayette": [("#vins", 4, 6)],
 }
 # Marges des sections resserrées sur téléphone
-LEGER = {"wafla": ".k-note{margin-top:18px;font-size:17px;font-weight:500}.lieu,#oasis .ligne p{display:none}@media (max-width:700px){.faits,.scores{display:none!important}}\n"}
-COURT = {"wafla": ".scores{grid-template-columns:1fr 1fr!important;gap:0 26px!important}", "leo-estate": ".cat{aspect-ratio:16/7!important}",
+LEGER = {}
+COURT = {"leo-estate": ".cat{aspect-ratio:16/7!important}",
          "conciergerie": ".dp-svc,.dp-r .eyebrow:has(+.dp-svc){display:none}"}
-SERRE = {"conciergerie": "section:not(.hero):not(.contact)", "leo-estate": ".s", "wafla": ".s", "offre": ".sec", "change-caraibes": ".bloc,#services,#or,#montants,#acces",
+SERRE = {"conciergerie": "section:not(.hero):not(.contact)", "leo-estate": ".s", "offre": ".sec", "change-caraibes": ".bloc,#services,#or,#montants,#acces",
          "la-fayette": ".bloc,.pros", "encargalo": ".xmas,.cotiza,.edit,.pts,.info"}
 
 PLI_JS = """<script id="k-pli">(function(){var P=%s,H=document.documentElement,T={fr:["Voir tout","Réduire"],en:["See all","Show less"],es:["Ver todo","Ver menos"],pt:["Ver tudo","Ver menos"],it:["Vedi tutto","Riduci"],de:["Alle anzeigen","Weniger"],ar:["عرض الكل","عرض أقل"]};
