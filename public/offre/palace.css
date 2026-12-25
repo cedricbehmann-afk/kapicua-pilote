@@ -1,0 +1,63 @@
+/* Kapicua · création de sites : même niveau que les sites des palaces (25/12/2026).
+   Photo réelle à l'ouverture, bleu nuit et blanc, lignes fines à la place des cartes arrondies. */
+:root{--ink:#17222d;--ink2:#223140;--soft:#4c5964;--mute:#6f7a84;--line:#dcdfe1;--ivory:#f3f4f3;--max:1500px}
+body{font-size:17px}
+.kick,.lpop .lh{letter-spacing:0;text-transform:none;font-size:14.5px;font-weight:400}
+.logo{font:500 24px/1 var(--serif);letter-spacing:0;text-transform:none}
+.btn{border-radius:0;font-weight:400;font-size:15px;min-height:54px}
+.btn:hover{transform:none}
+.hd .btn{min-height:44px}
+.hd:not(.solid){background:linear-gradient(rgba(16,26,35,.6),rgba(16,26,35,0))}
+.hd.solid{background:#fff}
+/* Ouverture */
+.hero{background:var(--ink);min-height:min(100svh,960px)}
+.hero::before{content:"";position:absolute;inset:0 0 0 54%;background:url(/conciergerie/img/uvero-alto.jpg) 50% 60%/cover}
+.hero .grid{position:relative;grid-template-columns:54fr 46fr;gap:0}
+.hero .grid>div:first-child{padding-right:clamp(24px,5vw,80px)}
+.hero h1{font-size:clamp(48px,6vw,100px);line-height:1}
+.hero .lead{color:#dbe0e4;font-size:18.5px;max-width:30em}
+.assure{color:#cdd4da;font-size:14.5px}.assure li::before{display:none}
+.hero .excap,.hero .fict{color:#fff;text-shadow:0 0 10px rgba(10,20,28,.8),0 0 3px rgba(10,20,28,.6)}
+.chips button{border-radius:0;background:rgba(23,34,45,.82);border-color:transparent;color:#fff;font-size:14px;padding:10px 16px}
+.phone{box-shadow:0 0 0 1.5px #3a3a3a,0 24px 60px rgba(10,20,28,.4),inset 0 0 0 2px #222}
+/* La démo montre un vrai hôtel, plus une illustration */
+.tc .hero2{border-radius:0;margin:0;padding:22px 18px 150px;background:linear-gradient(rgba(12,24,34,.55),rgba(12,24,34,.05) 70%),url(/conciergerie/img/puntacana.jpg) 50% 70%/cover;color:#fff}
+.tc .hero2 .pz2{display:none}
+.tc .hero2 small{font:400 13px var(--sans);color:#fff}
+.tc .hero2 b{font:500 40px/1 "Cormorant Garamond",Georgia,serif}
+.quest li{border-radius:0!important}
+/* Ce qui est inclus : lignes fines */
+.bento{gap:clamp(34px,4vw,60px) clamp(20px,2.6vw,40px)}
+.tile,.tile.dk{background:none;color:var(--ink);border:0;border-top:1px solid var(--ink);border-radius:0;padding:20px 0 0;min-height:0}
+.tile:hover{transform:none;box-shadow:none}
+.tile.dk p{color:var(--soft)}
+.tile .viz,.tile.w3 .viz{border-radius:0}
+.tile.dk .viz{background:var(--ink)}
+.tile h3{margin-top:22px}
+.promise{border-radius:0}
+/* Tarifs */
+.price,.pcare,.secure div{border-radius:0!important}
+.pbadge,.psave{border-radius:0!important}
+.secure{gap:0 26px}.secure div{background:none;border:0;border-top:1px solid var(--ink);padding:16px 0 0;font-size:14.5px}.secure b{font-size:16px}
+/* Fin */
+.final{background:linear-gradient(rgba(16,26,35,.62),rgba(16,26,35,.62)),url(/conciergerie/img/las-terrenas.jpg) 50% 60%/cover}
+[data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+@media(max-width:900px){
+ .hero{display:block;padding:0 0 60px;min-height:0}
+ .hero::before{position:relative;display:block;inset:auto;height:74svh}
+ .hero::after{content:"";position:absolute;inset:0 0 auto;height:74svh;background:linear-gradient(rgba(16,26,35,.35),rgba(16,26,35,0) 35%,#17222d)}
+ .hero .grid{z-index:1;margin-top:-34svh;grid-template-columns:1fr;gap:54px}
+ .hero .grid>div:first-child{padding:0}
+ .hero h1{margin-top:0;font-size:clamp(44px,12.5vw,66px)}
+ .bento{gap:14px}.tile{padding-right:14px}
+}
+@media(max-width:700px){.final{padding-inline:0}}
+/* Lisibilité */
+@media(min-width:901px){.wrap{padding-inline:clamp(28px,4.4vw,72px)}.hd:not(.solid){background:linear-gradient(rgba(14,24,33,.85),rgba(14,24,33,.5) 65%,rgba(14,24,33,0));padding-bottom:36px}}
+.hero .excap{background:rgba(23,34,45,.88);padding:12px 18px;margin-top:10px;text-shadow:none;max-width:360px}
+.hero .fict{display:none}
+.quest{padding:0}
+.demo .cap,.cap{letter-spacing:0!important;text-transform:none!important;font-size:14.5px!important;font-weight:400!important}
+.pbadge{letter-spacing:0!important;text-transform:none!important;font-size:13.5px!important;font-weight:400!important}
+footer{background:var(--ink)!important}
+@media(max-width:900px){.hero::after{background:linear-gradient(rgba(14,24,33,.5),rgba(14,24,33,0) 26%,rgba(23,34,45,.72) 58%,#17222d)}}
