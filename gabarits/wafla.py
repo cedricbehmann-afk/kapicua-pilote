@@ -42,9 +42,6 @@ def page(s):
     acc = W["accent"]
     lat, lon = W["lat"], W["lon"]
     gmaps = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
-    d = 0.018
-    osm = (f"https://www.openstreetmap.org/export/embed.html?bbox={lon - d * 1.6:.4f}%2C{lat - d:.4f}%2C{lon + d * 1.6:.4f}%2C{lat + d:.4f}"
-           f"&layer=mapnik&marker={lat}%2C{lon}")
     langs = "".join(f'<button type="button" data-l="{l}" aria-label="{n}">{c}</button>' for l, (c, n) in zip(LANGS, NOMS))
 
     logts = "".join(f"""<li class="logt" data-rv>
@@ -486,7 +483,7 @@ footer a:hover{{color:#fff}}
    <div><span class="caps">GPS</span><span class="gps">{lat}° N, {lon}° E</span></div>
    <div><span class="caps">{t("Nous écrire", "Contact", "راسلونا")}</span><span class="v"><a href="https://wa.me/{s['tel_e164'].lstrip('+')}" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">{s['tel_display']}</bdi></a><br><a href="mailto:{s['email']}" dir="ltr">{s['email']}</a></span></div>
   </div>
-  <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" src="{osm}"></iframe></div>
+  <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" id="carte" data-src="https://maps.google.com/maps?q={lat},{lon}&z=14&output=embed&hl="></iframe></div>
   <div class="actions">
    <a class="btn blanc" href="{gmaps}" target="_blank" rel="noopener">{t("Itinéraire", "Directions", "الاتجاهات")}<span class="fl"></span></a>
    <a class="btn vide" href="#reserver">{t("Réserver", "Book", "احجز")}</a>
@@ -532,6 +529,7 @@ footer a:hover{{color:#fff}}
  function tarif() {{ return PRIX[+f.logt.value || 0][(+f.personnes.value || 1) - 1]; }}
  function choisir(l) {{
   H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
+  var carte = document.getElementById("carte"); if (carte && carte.dataset.l !== l) {{ carte.dataset.l = l; carte.src = carte.dataset.src + l; }}
   document.querySelectorAll("#langs button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.l === l); }});
   try {{ localStorage.setItem(cle, l); }} catch (e) {{}}
   remplir(); recap(); avis();

@@ -415,7 +415,7 @@ footer a:hover{color:#fff}
    <div><span class="caps">GPS</span><span class="gps">29.2066° N, 25.4994° E</span></div>
    <div><span class="caps"><span lang="fr">Nous écrire</span><span lang="en">Contact</span><span lang="ar">راسلونا</span></span><span class="v"><a href="https://wa.me/590690360330" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">+590 690 36 03 30</bdi></a><br><a href="mailto:valeriecadet@yahoo.fr" dir="ltr">valeriecadet@yahoo.fr</a></span></div>
   </div>
-  <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=25.4706%2C29.1886%2C25.5282%2C29.2246&layer=mapnik&marker=29.2066%2C25.4994"></iframe></div>
+  <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" id="carte" data-src="https://maps.google.com/maps?q=29.2066,25.4994&z=14&output=embed&hl="></iframe></div>
   <div class="actions">
    <a class="btn blanc" href="https://www.google.com/maps/search/?api=1&query=29.2066,25.4994" target="_blank" rel="noopener"><span lang="fr">Itinéraire</span><span lang="en">Directions</span><span lang="ar">الاتجاهات</span><span class="fl"></span></a>
    <a class="btn vide" href="#reserver"><span lang="fr">Réserver</span><span lang="en">Book</span><span lang="ar">احجز</span></a>
@@ -461,6 +461,7 @@ footer a:hover{color:#fff}
  function tarif() { return PRIX[+f.logt.value || 0][(+f.personnes.value || 1) - 1]; }
  function choisir(l) {
   H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
+  var carte = document.getElementById("carte"); if (carte && carte.dataset.l !== l) { carte.dataset.l = l; carte.src = carte.dataset.src + l; }
   document.querySelectorAll("#langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
   try { localStorage.setItem(cle, l); } catch (e) {}
   remplir(); recap(); avis();
