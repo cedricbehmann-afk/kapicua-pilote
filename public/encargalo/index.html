@@ -360,6 +360,9 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 .how .st h3{font-size:25px!important;line-height:1.15;margin:10px 0 10px}
 @media(max-width:900px){.how .story-steps{grid-template-columns:1fr 1fr;gap:34px 24px}}
 @media(max-width:560px){.how .story-steps{grid-template-columns:1fr;gap:26px}}</style>
+<style id="k-long">
+@media (max-width:700px){.xmas,.cotiza,.edit,.pts,.info{padding-top:54px!important;padding-bottom:54px!important}}
+</style>
 </head>
 <body data-site="encargalo">
 <div class="loader" aria-hidden="true"><span>Encárgalo</span><i></i></div>
@@ -368,7 +371,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
     <div class="ov-top"><span class="mark" style="font-size:22px">Encárgalo</span><button class="ov-close" type="button" data-menu-close><b></b><span lang="fr">Fermer</span><span lang="en">Close</span><span lang="es">Cerrar</span></button></div>
     <nav class="ov-nav" aria-label="Menu">
       <a href="#busca" style="--i:0"><span lang="fr">Chercher et devis</span><span lang="en">Search and quote</span><span lang="es">Buscar y cotizar</span></a>
-      <a href="#navidad" style="--i:1"><span lang="fr">Noël</span><span lang="en">Christmas</span><span lang="es">Navidad</span></a>
+      <a href="#navidad" style="--i:1"><span lang="fr">Cadeaux</span><span lang="en">Gifts</span><span lang="es">Regalos</span></a>
       <a href="#seleccion" style="--i:2"><span lang="fr">Sélection</span><span lang="en">Selection</span><span lang="es">Selección</span></a>
       <a href="#como" style="--i:3"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
       <a href="#club" style="--i:3"><span lang="fr">Points et Club</span><span lang="en">Points and Club</span><span lang="es">Puntos y Club</span></a>
@@ -447,7 +450,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
 <section class="xmas" id="navidad">
   <div class="w">
     <div class="xhead">
-      <div><p class="caps" data-rv><span lang="fr">Noël 2026</span><span lang="en">Christmas 2026</span><span lang="es">Navidad 2026</span></p>
+      <div><p class="caps" data-rv><span lang="fr">Idées cadeaux</span><span lang="en">Gift ideas</span><span lang="es">Ideas de regalo</span></p>
       <h2 data-mask><span lang="fr">Des cadeaux prêts, <i><span class="pre-only">avant le 24.</span><span class="post-only">livrés chez vous.</span></i></span><span lang="en">Gifts ready, <i><span class="pre-only">before the 24th.</span><span class="post-only">delivered to your door.</span></i></span><span lang="es">Regalos listos, <i><span class="pre-only">antes del 24.</span><span class="post-only">entregados en tu casa.</span></i></span></h2></div>
       <div class="xsub" data-rv><p><span lang="fr">Des packs composés d'articles <span class="pre-only">qui arrivent à temps</span><span class="post-only">prêts à offrir</span>, avec le prix livré chez vous, partout en République dominicaine.</span><span lang="en">Packs made of items <span class="pre-only">that arrive in time</span><span class="post-only">ready to gift</span>, with the price delivered to your door anywhere in the Dominican Republic.</span><span lang="es">Packs armados con artículos <span class="pre-only">que llegan a tiempo</span><span class="post-only">listos para regalar</span>, con el precio entregado en tu casa, en toda la República Dominicana.</span></p>
       <p class="xdl pre-only"><span lang="fr">Commande et paiement avant le 11 décembre</span><span lang="en">Order and pay before December 11</span><span lang="es">Pide y paga antes del 11 de diciembre</span></p></div>
@@ -770,7 +773,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
   /* Photos produit hébergées sur le site (/encargalo/packs/…), sinon Pexels ou Unsplash */
   const photo = (id, w, h) => id.startsWith("/") ? id : id.startsWith(PX) ? "https://images.pexels.com/photos/" + id.slice(PX.length) + "/pexels-photo-" + id.slice(PX.length) + ".jpeg?auto=compress&cs=tinysrgb&w=" + w + "&h=" + h + "&fit=crop" : "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + h + "&q=70";
   let packFilter = "all";
-  const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", all: "Todos", gift: "Regalo de Navidad" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", all: "Tous", gift: "Cadeau de Noël" }, en: { go: "Order this pack", tot: "Delivered to you", all: "All", gift: "Christmas gift" } };
+  const XT = { es: { go: "Pedir este pack", tot: "Entregado en tu casa", all: "Todos", gift: "Idea de regalo" }, fr: { go: "Commander ce pack", tot: "Livré chez vous", all: "Tous", gift: "Idée cadeau" }, en: { go: "Order this pack", tot: "Delivered to you", all: "All", gift: "Gift idea" } };
   const nm = v => typeof v === "string" ? v : v[L];
   function fillCalc(link, notes, price, lb) {
     $("link").value = link; $("notes").value = notes.slice(0, 200); $("price").value = price; $("qty").value = 1; $("cat").value = "0"; $("lb").value = lb;
@@ -800,7 +803,7 @@ footer{background:var(--ink);color:#fff;padding:96px 0 40px}
       const tv = document.createElement("strong"); tv.textContent = fmt(q.total);
       tot.append(tl, tv);
       const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.go;
-      b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Regalo de Navidad " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
+      b.addEventListener("click", () => fillCalc("https://kapicua.company/encargalo/?pack=" + p.id + "#navidad", "Regalo " + p.n.es + ": " + p.it.map(it => nm(it[0])).join(" + "), sum, p.lb));
       const b2 = document.createElement("button"); b2.type = "button"; b2.className = "btn o"; b2.textContent = CT[L].add;
       b2.addEventListener("click", () => addToCart(p.it.map(it => ({ title: nm(it[0]), store: "Amazon", link: AZ(it[2]), img: it[3] ? new URL(photo(it[3], 300, 300), location.origin).href : "", price: it[1], lb: Math.round(p.lb / p.it.length * 10) / 10 }))));
       card.append(c, h, t, ul, tot, b, b2); g.append(card);

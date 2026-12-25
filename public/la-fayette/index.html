@@ -263,6 +263,20 @@ aside.tiroir.on{transform:none;visibility:visible;transition:transform .5s var(-
  .toast{bottom:86px}
 }
 </style>
+<style id="k-humain">
+.caps:not(.bdc):has(+h1),.caps:has(+h2),.caps:has(+.filet),.caps:has(+.filet)+.filet,.titre .trait{display:none}
+.caps:has(+h2)+h2,.filet+h2{margin-top:0!important}
+h1 em,h1 i,h2 em,.ouv h1 em,.heros h1 em,.pros h2 em,.montants h2 em{font-style:normal;color:inherit}
+.lead,.maison .lead,.boutique .lead,.lieu .lead,.rom,.devise,.groupe-t .nb,.citation blockquote,.cadre .etiq b,.ligne:hover h3{font-style:normal}
+.btn svg:has(path[d^="M4 12h15"]),.fl,.dispo i,.statut i,.ph-logt .num,ol.etapes .num{display:none!important}
+.js [data-rv],[data-rv]{opacity:1;transform:none;transition:none}
+</style>
+<style id="k-long">
+@media (max-width:700px){.k-pli0:not(.k-ouvert)>:nth-child(n+5){display:none!important}}
+@media (min-width:701px){.k-pli0:not(.k-ouvert)>:nth-child(n+7){display:none!important}}
+.k-tout{display:block;margin:26px auto 0;padding:13px 26px;background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:14px;cursor:pointer}.k-tout[hidden]{display:none}
+@media (max-width:700px){.bloc,.pros{padding-top:54px!important;padding-bottom:54px!important}}
+</style>
 </head>
 <body>
 <div class="bandeau"><div class="wrap">
@@ -327,7 +341,7 @@ aside.tiroir.on{transform:none;visibility:visible;transition:transform .5s var(-
 
 <section class="bloc etapes-s" id="commander"><div class="wrap">
  <div data-rv><p class="caps"><span lang="fr">Commander</span><span lang="en">How to order</span></p><div class="filet"></div>
- <h2 style="margin-top:30px"><span lang="fr">Simple <em>comme un clic</em></span><span lang="en">As simple <em>as a click</em></span></h2></div>
+ <h2 style="margin-top:30px"><span lang="fr">Comment commander</span><span lang="en">How to order</span></h2></div>
  <ol class="etapes"><li data-rv style="--d:0.00s"><span class="num">01</span><h3><span lang="fr">Choisissez</span><span lang="en">Choose</span></h3><p><span lang="fr">Parcourez la cave et ajoutez vos bouteilles au panier.</span><span lang="en">Browse the cellar and add your bottles to the basket.</span></p></li><li data-rv style="--d:0.08s"><span class="num">02</span><h3><span lang="fr">Retrait ou livraison</span><span lang="en">Pick-up or delivery</span></h3><p><span lang="fr">En boutique, ou livrées à votre villa, votre bateau, votre bureau.</span><span lang="en">In store, or delivered to your villa, your boat, your office.</span></p></li><li data-rv style="--d:0.16s"><span class="num">03</span><h3><span lang="fr">Franck confirme</span><span lang="en">Franck confirms</span></h3><p><span lang="fr">Disponibilité, créneau et total : la cave vous répond par téléphone ou WhatsApp.</span><span lang="en">Availability, time slot and total: the shop gets back to you by phone or WhatsApp.</span></p></li></ol>
  <div class="paiements">
   <div data-rv><span class="caps" style="color:var(--bdx)"><span lang="fr">Sur place</span><span lang="en">In person</span></span><b><span lang="fr">Au retrait ou à la livraison</span><span lang="en">On pick-up or on delivery</span></b><p><span lang="fr">Vous réglez à la boutique ou au moment où l’on vous livre.</span><span lang="en">Pay at the shop, or when your order is delivered.</span></p></div>
@@ -576,5 +590,14 @@ aside.tiroir.on{transform:none;visibility:visible;transition:transform .5s var(-
  }).catch(function () {});
 })();
 </script>
+<script id="k-pli">(function(){var P=[["#vins", 4, 6]],H=document.documentElement,T={fr:["Voir tout","Réduire"],en:["See all","Show less"],es:["Ver todo","Ver menos"],pt:["Ver tudo","Ver menos"],it:["Vedi tutto","Riduci"],de:["Alle anzeigen","Weniger"],ar:["عرض الكل","عرض أقل"]};
+function lg(){return T[H.lang]||T[H.dataset.lang]||T.fr}
+P.forEach(function(p,i){var L=document.querySelector(p[0]);if(!L)return;L.classList.add("k-pli","k-pli"+i);var b=document.createElement("button");b.type="button";b.className="k-tout";L.after(b);
+function maj(){var n=matchMedia("(max-width:700px)").matches?p[1]:p[2],c=L.children.length,o=L.classList.contains("k-ouvert");b.hidden=!n||c<=n;b.textContent=lg()[o?1:0]+(o?"":" ("+c+")");b.setAttribute("aria-expanded",o)}
+b.onclick=function(){var o=L.classList.toggle("k-ouvert");maj();if(!o)L.scrollIntoView({block:"start"})};
+function cible(h){var e=h&&h.length>1&&document.getElementById(h.slice(1));if(e&&e!==L&&L.contains(e)){L.classList.add("k-ouvert");maj()}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)cible(a.getAttribute("href"))},true);
+var z=L.closest("section");z&&["input","click"].forEach(function(k){z.addEventListener(k,function(e){if(p[0]==="#sv-grid"&&!L.contains(e.target)&&e.target!==b&&e.target.closest("input,button")){L.classList.add("k-ouvert");maj()}})});
+new MutationObserver(maj).observe(L,{childList:true});new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:["lang","data-lang"]});addEventListener("resize",maj);maj();cible(location.hash)})})();</script>
 </body>
 </html>

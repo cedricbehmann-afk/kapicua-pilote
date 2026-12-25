@@ -277,3 +277,6 @@ if __name__ == "__main__":
         open(os.path.join(g, "manifest.webmanifest"), "w", encoding="utf-8").write(manifeste(s))
         open(os.path.join(g, "icone.svg"), "w", encoding="utf-8").write(unquote(s["favicon"]))
         print("ok", s["slug"], os.path.getsize(os.path.join(d, "index.html")) // 1024, "Ko")
+    # Dernière passe : retire les signes de page générée
+    hs = importlib.util.spec_from_file_location("humain", os.path.join(ICI, "scripts", "humain.py"))
+    hm = importlib.util.module_from_spec(hs); hs.loader.exec_module(hm); hm.tout()

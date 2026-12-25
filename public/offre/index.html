@@ -504,6 +504,11 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
 .step{padding:22px 34px 0 0!important;border-top:1px solid var(--ink)}.step h3{margin-top:0}
 .step .tag{border:0;padding:0;border-radius:0;letter-spacing:0;text-transform:none;font-size:14px;color:var(--soft)}
 @media(max-width:900px){.step{padding-right:0!important}}</style>
+<style id="k-long">
+@media (max-width:700px){.k-pli0:not(.k-ouvert)>:nth-child(n+4){display:none!important}}
+.k-tout{display:block;margin:26px auto 0;padding:13px 26px;background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:14px;cursor:pointer}.k-tout[hidden]{display:none}
+@media (max-width:700px){.sec{padding-top:54px!important;padding-bottom:54px!important}}
+</style>
 </head>
 <body data-site="kapicua">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1457,5 +1462,14 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
 })();
 </script>
 <script src="/lux/compte.js"></script>
+<script id="k-pli">(function(){var P=[[".prices", 3, 0]],H=document.documentElement,T={fr:["Voir tout","Réduire"],en:["See all","Show less"],es:["Ver todo","Ver menos"],pt:["Ver tudo","Ver menos"],it:["Vedi tutto","Riduci"],de:["Alle anzeigen","Weniger"],ar:["عرض الكل","عرض أقل"]};
+function lg(){return T[H.lang]||T[H.dataset.lang]||T.fr}
+P.forEach(function(p,i){var L=document.querySelector(p[0]);if(!L)return;L.classList.add("k-pli","k-pli"+i);var b=document.createElement("button");b.type="button";b.className="k-tout";L.after(b);
+function maj(){var n=matchMedia("(max-width:700px)").matches?p[1]:p[2],c=L.children.length,o=L.classList.contains("k-ouvert");b.hidden=!n||c<=n;b.textContent=lg()[o?1:0]+(o?"":" ("+c+")");b.setAttribute("aria-expanded",o)}
+b.onclick=function(){var o=L.classList.toggle("k-ouvert");maj();if(!o)L.scrollIntoView({block:"start"})};
+function cible(h){var e=h&&h.length>1&&document.getElementById(h.slice(1));if(e&&e!==L&&L.contains(e)){L.classList.add("k-ouvert");maj()}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)cible(a.getAttribute("href"))},true);
+var z=L.closest("section");z&&["input","click"].forEach(function(k){z.addEventListener(k,function(e){if(p[0]==="#sv-grid"&&!L.contains(e.target)&&e.target!==b&&e.target.closest("input,button")){L.classList.add("k-ouvert");maj()}})});
+new MutationObserver(maj).observe(L,{childList:true});new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:["lang","data-lang"]});addEventListener("resize",maj);maj();cible(location.hash)})})();</script>
 </body>
 </html>
