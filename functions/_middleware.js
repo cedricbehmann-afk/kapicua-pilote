@@ -1,3 +1,5 @@
+import { adresseLangue, traduireEntete } from "../lib/seo-langues.js";
+
 // Toutes les pages servies sur l'adresse technique kapicua-pilote.pages.dev passent
 // sur le domaine kapicua.company (sites pilotes compris). Les aperçus de branche
 // (apercu.kapicua-pilote.pages.dev, etc.) ne sont pas touchés.
@@ -23,6 +25,14 @@ export async function onRequest(ctx) {
   if (url.hostname === "kapicua-pilote.pages.dev" && nav && !url.pathname.includes("/api/")) {
     url.hostname = "kapicua.company";
     return Response.redirect(url.toString(), 301);
+  }
+  // Une adresse par langue (/offre/en/, /encargalo/fr/…) : même page, en-tête traduit.
+  const l = nav && adresseLangue(url.pathname);
+  if (l) {
+    if (!l.complet) { url.pathname += "/"; return Response.redirect(url.toString(), 301); }
+    url.pathname = l.page;
+    const rep = await ctx.env.ASSETS.fetch(new Request(url.toString(), { method: ctx.request.method, headers: ctx.request.headers }));
+    return rep.status === 200 && ctx.request.method === "GET" ? traduireEntete(rep, l.page, l.langue) : rep;
   }
   return ctx.next();
 }

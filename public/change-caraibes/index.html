@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Change Caraïbes — Bureau de change, transfert d’argent et or à Gustavia, Saint-Barth</title>
 <meta name="description" content="Change Caraïbes, depuis 1995 au service de ses clients, 10 rue de la République à Gustavia : change de devises, transfert d&#x27;argent immédiat dans le monde, achat et vente de métaux précieux.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://changecaraibes-sbh.com/">
+<meta property="og:title" content="Change Caraïbes · Bureau de change à Gustavia, Saint-Barth">
+<meta property="og:image" content="https://changecaraibes-sbh.com/photos/facade-bureau.jpg">
+<meta property="og:url" content="https://changecaraibes-sbh.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinancialService","name":"Change Caraïbes","url":"https://changecaraibes-sbh.com/","image":"https://changecaraibes-sbh.com/photos/facade-bureau.jpg","telephone":"+590590275757","foundingDate":"1995","address":{"@type":"PostalAddress","streetAddress":"10 rue de la République","postalCode":"97133","addressLocality":"Gustavia","addressRegion":"Saint-Barthélemy","addressCountry":"BL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"15:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"12:00"}],"sameAs":["https://www.instagram.com/changecaraibes.sbh/"]}</script>
 <meta name="theme-color" content="#14264A">
 <link rel="icon" href="/change-caraibes/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/change-caraibes/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/change-caraibes/icon-192.png"><link rel="apple-touch-icon" href="/change-caraibes/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Change Caraïbes"><meta name="application-name" content="Change Caraïbes">
 <link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -362,6 +368,7 @@ h1 em,h1 i,h2 em,.ouv h1 em,.heros h1 em,.pros h2 em,.montants h2 em{font-style:
   cibles.forEach(function (c) { io.observe(c); });
  } else cibles.forEach(function (c) { c.classList.add("in"); });
  var l; try { l = localStorage.getItem(cle); } catch (e) {}
+ if (LG.indexOf(l) < 0 && /bot|crawl|spider|slurp/i.test(navigator.userAgent)) l = "fr";
  if (LG.indexOf(l) < 0) { var nav = (navigator.language || "fr").slice(0, 2); l = LG.indexOf(nav) >= 0 ? nav : "en"; }
  choisir(l);
  setInterval(statut, 60000);

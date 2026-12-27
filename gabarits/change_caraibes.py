@@ -101,7 +101,8 @@ def page(s):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{a(s['title'])}</title>
 <meta name="description" content="{a(s['meta_desc'])}">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://changecaraibes-sbh.com/">
 <meta name="theme-color" content="#14264A">
 <link rel="icon" href="data:image/svg+xml,{s['favicon']}">
 <link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>

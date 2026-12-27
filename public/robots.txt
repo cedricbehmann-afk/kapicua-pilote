@@ -1,11 +1,10 @@
+# Les sites pilotes et les espaces de gestion portent eux-mêmes « noindex » :
+# il faut laisser Google les lire pour qu'il voie cette consigne.
 User-agent: *
-Disallow: /encargalo/gestion/
-Disallow: /encargalo/pedido/
+Disallow: /api/
+Disallow: /compte/api/
+Disallow: /offre/api/
 Disallow: /encargalo/api/
-Allow: /encargalo/
-Allow: /offre/
-Allow: /cgv/
-Allow: /confidentialite/
-Disallow: /
+Allow: /
 
 Sitemap: https://kapicua.company/sitemap.xml

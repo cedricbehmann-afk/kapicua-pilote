@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Kapicua · Le site et l'espace de gestion de votre entreprise</title>
-<meta name="description" content="Kapicua conçoit le site internet et l'espace de gestion des entreprises, partout dans le monde et dans la langue de leurs clients. Site pilote préparé pour vous, puis retravaillé ensemble.">
-<meta property="og:title" content="Kapicua · Le site et l'espace de gestion de votre entreprise">
-<meta property="og:description" content="Réservations, commandes, caisse, stock et clients : tout est relié. Site pilote préparé pour vous, puis retravaillé ensemble.">
+<title>Création de site internet à Saint-Barth et aux Antilles · Kapicua</title>
+<meta name="description" content="Création de sites internet pour commerces, restaurants et artisans à Saint-Barthélemy et aux Antilles : réservations, commandes et clients au même endroit. Site pilote gratuit.">
+<meta property="og:title" content="Création de site internet à Saint-Barth et aux Antilles · Kapicua">
+<meta property="og:description" content="Création de sites internet pour commerces, restaurants et artisans à Saint-Barthélemy et aux Antilles : réservations, commandes et clients au même endroit. Site pilote gratuit.">
 <meta property="og:image" content="https://kapicua.company/offre/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,6 +21,14 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kapicua.company/offre/">
+<link rel="alternate" hreflang="fr" href="https://kapicua.company/offre/">
+<link rel="alternate" hreflang="en" href="https://kapicua.company/offre/en/">
+<link rel="alternate" hreflang="es" href="https://kapicua.company/offre/es/">
+<link rel="alternate" hreflang="pt" href="https://kapicua.company/offre/pt/">
+<link rel="alternate" hreflang="it" href="https://kapicua.company/offre/it/">
+<link rel="alternate" hreflang="de" href="https://kapicua.company/offre/de/">
+<link rel="alternate" hreflang="x-default" href="https://kapicua.company/offre/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kapicua","url":"https://kapicua.company/offre/","image":"https://kapicua.company/offre/img/og.jpg","telephone":"+590690391800","email":"contact@kapicua.company","address":{"@type":"PostalAddress","streetAddress":"79 Montée Anzuma","postalCode":"97133","addressLocality":"Saint-Barthélemy","addressCountry":"BL"},"areaServed":["Saint-Barthélemy","Saint-Martin","Guadeloupe","Martinique","República Dominicana"],"knowsLanguage":["fr","en","es","pt","it","de"],"sameAs":["https://www.instagram.com/kapicua.company/"]}</script>
 <link rel="icon" href="/offre/favicon.svg?v=14" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/offre/apple-touch-icon.png?v=14">
 <meta name="theme-color" content="#0e0e0e">
@@ -1345,7 +1353,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   function setLang(l) {
     L = T[l] ? l : "fr";
     root.lang = L;
-    document.title = "Kapicua · " + ({ fr: "Le site et l'espace de gestion de votre entreprise", en: "Your business website and back office", es: "El sitio y el espacio de gestión de su empresa", pt: "O site e o espaço de gestão da sua empresa", it: "Il sito e lo spazio di gestione della sua azienda", de: "Website und Verwaltungsbereich Ihres Unternehmens" })[L];
+    document.title = ({"fr": "Création de site internet à Saint-Barth et aux Antilles · Kapicua", "en": "Website design in St Barts and the Caribbean · Kapicua", "es": "Páginas web para negocios en el Caribe y RD · Kapicua", "pt": "Criação de sites para empresas · Kapicua", "it": "Creazione di siti web per aziende · Kapicua", "de": "Websites für Unternehmen · Kapicua"})[L];
     $$(".lang button[data-l]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === L); });
     $("#lcur").textContent = L.toUpperCase();
     var m = MSG[L];
@@ -1415,7 +1423,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
   })();
   var start = "fr";
   try { var n = (navigator.language || "fr").slice(0, 2).toLowerCase(); start = localStorage.getItem("kap-lang") || (T[n] ? n : "fr"); } catch (e) {}
-  setLang(start);
+  setLang((location.pathname.match(/^\/offre\/(en|es|pt|it|de)\/?$/)||[])[1]||(/bot|crawl|spider|slurp/i.test(navigator.userAgent)?"fr":"") || start);
 
   /* ── Paiements PayPal (acompte, solde, entretien) ; WhatsApp reste le lien de secours ── */
   (function () {

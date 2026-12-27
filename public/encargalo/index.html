@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Encárgalo · República Dominicana</title>
-<meta name="description" content="Compras en Estados Unidos, entregadas en toda la República Dominicana. Un solo precio, en pesos, todo incluido.">
-<meta property="og:title" content="Encárgalo · República Dominicana">
-<meta property="og:description" content="Compras en Estados Unidos, entregadas en toda la República Dominicana. Un solo precio, en pesos, todo incluido.">
+<title>Comprar en Amazon y SHEIN desde República Dominicana · Encárgalo</title>
+<meta name="description" content="Amazon, SHEIN y tiendas de Estados Unidos, entregados en toda la República Dominicana. Un solo precio en pesos, todo incluido, sin casillero ni tarjeta internacional.">
+<meta property="og:title" content="Comprar en Amazon y SHEIN desde República Dominicana · Encárgalo">
+<meta property="og:description" content="Amazon, SHEIN y tiendas de Estados Unidos, entregados en toda la República Dominicana. Un solo precio en pesos, todo incluido, sin casillero ni tarjeta internacional.">
 <meta property="og:image" content="https://kapicua.company/encargalo/og.jpg">
 <link rel="canonical" href="https://kapicua.company/encargalo/">
+<link rel="alternate" hreflang="es" href="https://kapicua.company/encargalo/">
+<link rel="alternate" hreflang="fr" href="https://kapicua.company/encargalo/fr/">
+<link rel="alternate" hreflang="en" href="https://kapicua.company/encargalo/en/">
+<link rel="alternate" hreflang="x-default" href="https://kapicua.company/encargalo/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Encárgalo","url":"https://kapicua.company/encargalo/","image":"https://kapicua.company/encargalo/og.jpg","telephone":"+18098778484","currenciesAccepted":"DOP","areaServed":{"@type":"Country","name":"República Dominicana"},"sameAs":["https://www.instagram.com/encargalo_rd/"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kapicua.company/encargalo/">
 <meta property="og:locale" content="es_DO">
@@ -1279,7 +1284,7 @@ footer .fgrid{grid-template-columns:1fr 1fr!important;gap:28px 18px!important}
   }
   function setLang(l) {
     L = LANGS.includes(l) ? l : "es";
-    document.documentElement.lang = L;
+    document.documentElement.lang = L; document.title = ({"es": "Comprar en Amazon y SHEIN desde República Dominicana · Encárgalo", "fr": "Acheter aux États-Unis, livré en République dominicaine · Encárgalo", "en": "Shop in the US, delivered in the Dominican Republic · Encárgalo"})[L];
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
     document.querySelectorAll("#cat option").forEach(o => { o.textContent = T[L][o.dataset.t]; });
     document.querySelectorAll(".wa").forEach(a => { a.href = wa(T[L].hello); });
@@ -1368,7 +1373,7 @@ footer .fgrid{grid-template-columns:1fr 1fr!important;gap:28px 18px!important}
   let start = "es";
   try { const s = localStorage.getItem("enc-lang"); const n = (navigator.language || "es").slice(0, 2).toLowerCase(); start = s || (LANGS.includes(n) ? n : "es"); } catch (e) {}
   try { const pk = new URLSearchParams(location.search).get("pack"); if (pk && PACKS.some(p => p.id === pk)) packFilter = pk; } catch (e) {}
-  setLang(start);
+  setLang((location.pathname.match(/^\/encargalo\/(fr|en)\/?$/)||[])[1]||(/bot|crawl|spider|slurp/i.test(navigator.userAgent)?"es":"") || start);
   loadCot();
 }
 </script>
