@@ -4,7 +4,7 @@ apparitions au défilement, numéros décoratifs, grilles de cartes à icônes. 
 import os, re
 
 PUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
-MAISON = "black-swan chef-carte-d-or lbp-charpente malol mc-coaching modernisme saint-barth-baby-sitting spim-menuiserie splash villa-management-services change-caraibes la-fayette leo-estate wafla offre/dossier".split()
+MAISON = "black-swan chef-carte-d-or lbp-charpente malol mc-coaching modernisme saint-barth-baby-sitting spim-menuiserie splash villa-management-services change-caraibes la-fayette leo-estate offre/dossier".split()
 BASE = "brin-d-ile laplace-services les-bananiers ti-corail ti-salon we-play".split()
 
 CSS_MAISON = """

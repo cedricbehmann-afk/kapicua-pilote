@@ -1,14 +1,17 @@
-# Gabarit « wafla » (20/12/2026) — WAFLA, oasis de Siwa (Égypte) : deux bungalows identiques et une maison
-# d'une chambre, indépendants, autour d'une piscine commune. Direction artistique « atelier » (Kapicua / Encárgalo)
-# en trois langues : français, anglais et arabe (mise en page de droite à gauche, police arabe dédiée).
-# Tarifs jamais affichés (choix de Cédric, 25/12/2026) : ils servent seulement au calcul du total une fois les dates choisies.
-# Tarifs, capacités, horaires, annulation et coordonnées : donnés par Valérie (12/2026). La demande arrive dans « Réservations » de l'espace de gestion.
+# Gabarit « wafla », version 2 (29/12/2026) — WAFLA, oasis de Siwa (Égypte). Demande de Cédric : épuré, une seule couleur sur blanc,
+# traits fins, sceau, vrai menu, page courte (réservation, menu et détails dans des panneaux), photos qui arrivent en douceur.
+# Trois langues : français, anglais, arabe (de droite à gauche).
+# Tarifs jamais affichés (choix de Cédric, 25 et 28/12/2026) : ils servent seulement au total une fois les dates choisies.
+# Photos : public/wafla/img/<id>-480|800|1159.webp, déjà redressées ; aperçus flous dans wafla_flou.json.
+# Ce gabarit est écrit directement au propre : il ne passe PAS par scripts/humain.py.
 import html
 import json
+import os
 import re
 
 LANGS = ("fr", "en", "ar")
-NOMS = (("FR", "Français"), ("EN", "English"), ("عربي", "العربية"))
+NOMS = (("Français", "fr"), ("English", "en"), ("العربية", "ar"))
+FLOU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wafla_flou.json"), encoding="utf-8"))
 
 
 def fr_typo(x):
@@ -23,62 +26,101 @@ def t(*v):
     if len(v) == 1:
         v = v[0]
     assert len(v) == 3, v
+    v = [re.sub(r"</?em>", "", x) for x in v]
     v = (fr_typo(apos(v[0])), apos(v[1]), v[2])
     return "".join(f'<span lang="{l}">{x}</span>' for l, x in zip(LANGS, v))
 
 
-def signe(cls="signe", trait="currentColor"):
-    """Monogramme WAFLA : une porte en arc de l'architecture de Siwa, le soleil dedans, la dune au pied."""
-    return (f'<svg class="{cls}" viewBox="0 0 64 64" fill="none" stroke="{trait}" stroke-width="1.6" aria-hidden="true">'
-            '<path d="M14 56V28a18 18 0 0 1 36 0v28"/><circle cx="32" cy="30" r="6.5"/>'
-            '<path d="M14 49c6-4.5 12-4.5 18-1.5s12 3 18-1.5"/><path d="M8 56h48"/></svg>')
+def ident(src):
+    return re.search(r"/(\d+)\.jpg", src).group(1)
+
+
+def img(src, tailles, alt="", tot=False, cls=""):
+    """Photo légère : aperçu flou tout de suite, puis fondu vers la vraie image."""
+    i = ident(src)
+    s = ", ".join(f"/wafla/img/{i}-{w}.webp {w}w" for w in (480, 800, 1159))
+    ch = 'fetchpriority="high"' if tot else 'loading="lazy"'
+    return (f'<span class="ph {cls}" style="background-image:url({FLOU[i]})"><img src="/wafla/img/{i}-800.webp" srcset="{s}" sizes="{tailles}" '
+            f'width="1159" height="869" alt="{html.escape(alt)}" decoding="async" {ch}></span>')
+
+
+def sceau(cls="sceau"):
+    return (f'<svg class="{cls}" viewBox="0 0 200 200" fill="none" stroke="currentColor" role="img" aria-label="WAFLA, Siwa">'
+            '<circle cx="100" cy="100" r="97" stroke-width="1.2"/><circle cx="100" cy="100" r="66" stroke-width=".9"/>'
+            '<path id="wh" d="M23.5 100a76.5 76.5 0 0 1 153 0" stroke="none"/><path id="wb" d="M12 100a88 88 0 0 0 176 0" stroke="none"/>'
+            '<g fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif" font-weight="500" text-anchor="middle">'
+            '<text font-size="19" letter-spacing="9"><textPath href="#wh" startOffset="51%">WAFLA</textPath></text>'
+            '<text font-size="11.5" letter-spacing="3.4"><textPath href="#wb" startOffset="50%">SIWA OASIS</textPath></text></g>'
+            '<g stroke-width="1.5" stroke-linecap="round"><path d="M74 129V96a26 26 0 0 1 52 0v33"/><circle cx="100" cy="97" r="9"/>'
+            '<path d="M74 119c9-6.500 17-6.500 26-2s17 4.500 26-2"/><path d="M60 129h80"/>'
+            '<path d="M58 129c1-12 0-22-3-31m0 0c-5-4-10-3-13 1m13-1c-2-6-7-8-12-7m12 7c0-6 3-10 8-11m-8 11c4-4 9-4 12-1"/></g></svg>')
 
 
 PERS = (("1 personne", "1 guest", "شخص واحد"), ("2 personnes", "2 guests", "شخصان"), ("3 personnes", "3 guests", "3 أشخاص"))
+FERMER = '<button type="button" class="x" data-ferme aria-label="Fermer · Close · إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
 
 
 def page(s):
     W = s["wafla"]
-    acc = W["accent"]
     lat, lon = W["lat"], W["lon"]
     gmaps = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
-    langs = "".join(f'<button type="button" data-l="{l}" aria-label="{n}">{c}</button>' for l, (c, n) in zip(LANGS, NOMS))
+    wa = f"https://wa.me/{s['tel_e164'].lstrip('+')}"
+    langs = "".join(f'<button type="button" data-l="{l}">{n}</button>' for n, l in NOMS)
+    RES = ("Réserver", "Book", "احجز")
 
-    logts = "".join(f"""<li class="logt" data-rv>
-  <figure class="ph-logt"><img src="{L['photo']}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="num">{i + 1:02d}</span></figure>
-  <div><h3>{t(L['nom'])}</h3><p>{t(L['desc'])}</p></div>
-  <div class="logt-pied"><span class="caps muet">{t(L['detail'])}</span>
-   <a class="btn vide" href="#reserver" data-logt="{i}">{t("Réserver", "Book", "احجز")}<span class="fl"></span></a></div>
- </li>""" for i, L in enumerate(W["logements"]))
+    logts = "".join(f"""<li><button type="button" class="carte-l" data-ouvre="logt{i}">{img(L['photo'], '(max-width:760px) 82vw, 33vw')}
+  <b>{t(L['nom'])}</b><span class="d">{t(L['detail'])}</span></button></li>""" for i, L in enumerate(W["logements"]))
+    fiches = "".join(f"""<dialog class="pan" id="logt{i}" aria-label="{L['nom'][0]}">{FERMER}<div class="pan-in fiche">{img(L['photo'], '(max-width:760px) 100vw, 640px')}
+  <h2>{t(L['nom'])}</h2><p>{t(L['desc'])}</p><p class="d">{t(L['detail'])}</p>
+  <p class="d">{t("Petit-déjeuner compris, wifi et parking gratuits, piscine commune.", "Breakfast included, free wifi and parking, shared pool.", "الإفطار مشمول، واي فاي وموقف سيارات مجانًا، ومسبح مشترك.")}</p>
+  <button type="button" class="btn plein" data-ouvre="resa" data-logt="{i}">{t(RES)}</button></div></dialog>""" for i, L in enumerate(W["logements"]))
 
-    oasis = "".join(f'<li class="ligne" data-rv><h3>{t(h)}</h3><p>{t(x)}</p></li>' for h, x in W["oasis"])
-    romains = ("I", "II", "III")
-    etapes = "".join(f'<li><span class="rom">{romains[i]}</span>{t(e)}</li>' for i, e in enumerate(W["etapes"]))
+    PH = [W["photo_ouv"]] + W["galerie"] + [W["photo_oasis"]]
+    bande = "".join(f'<li><button type="button" data-photo="{i}" aria-label="Photo {i + 1}">{img(x, "(max-width:760px) 78vw, 560px")}</button></li>' for i, x in enumerate(PH))
+    A = W["avis"]
+    cites = "".join(
+        f'<li class="cite" data-src="{c["lang"]}"><blockquote class="orig" dir="ltr">{html.escape(c["texte"])}</blockquote>'
+        + "".join(f'<blockquote class="trad" lang="{l}">{html.escape(x).replace("&#x27;", "\u2019")}</blockquote>' for l, x in zip(LANGS, c["tr"]))
+        + f'<p class="d">{html.escape(c["nom"])}, {t(c["pays"])}, {t(c["date"])}</p></li>' for c in A["citations"])
+
+    oasis = "".join(f"<p><b>{t(h)}</b><br>{t(x)}</p>" for h, x in W["oasis"])
+    infos = [
+        (("Arrivée et départ", "Arrival and departure", "الوصول والمغادرة"),
+         "<p>" + t("Arrivée à partir de 14 h, départ avant 12 h.", "Check-in from 2 pm, check-out by noon.", "الوصول ابتداءً من الساعة 2 بعد الظهر، والمغادرة قبل الساعة 12 ظهرًا.") + "</p>"),
+        (("Annulation", "Cancellation", "الإلغاء"),
+         "<p>" + t("Gratuite jusqu'à une semaine avant l'arrivée. Passé ce délai, le séjour n'est pas remboursable.", "Free up to one week before arrival. After that, the stay is non-refundable.", "مجاني حتى أسبوع واحد قبل تاريخ الوصول، وبعد ذلك لا يُسترد المبلغ.") + "</p>"),
+        (("Paiement", "Payment", "الدفع"),
+         "<p>" + t("Par virement bancaire, une fois la disponibilité confirmée.", "By bank transfer, once availability is confirmed.", "بتحويل مصرفي، بعد تأكيد التوفر.") + "</p>"),
+        (("Compris dans le séjour", "Included in your stay", "ما يشمله السعر"),
+         "<p>" + t("Petit-déjeuner, piscine commune, wifi et parking. Les animaux sont acceptés. Vélos, massages, transferts et excursions s'organisent sur place.", "Breakfast, shared pool, wifi and parking. Pets are welcome. Bikes, massages, transfers and excursions are arranged on site.", "الإفطار والمسبح المشترك والواي فاي وموقف السيارات. يُسمح بالحيوانات الأليفة. ويمكن ترتيب الدراجات والتدليك والتنقلات والرحلات في المكان.") + "</p>"),
+        (("À voir autour", "Around Siwa", "حول سيوة"), oasis),
+        (("Venir", "Getting here", "الوصول إلينا"),
+         f'<p>{t(W["adresse"])}</p><div class="plan"><iframe title="Carte · Map · خريطة" id="carte" data-src="https://maps.google.com/maps?q={lat},{lon}&amp;z=14&amp;output=embed&amp;hl="></iframe></div>'
+         f'<p><a class="lien" href="{gmaps}" target="_blank" rel="noopener">{t("Ouvrir l’itinéraire", "Open directions", "فتح الاتجاهات")}</a></p>'),
+    ]
+    acc = "".join(f'<details{" id=venir" if i == 5 else ""}><summary>{t(a)}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(infos))
+    menu = "".join(f'<a href="#{h}" data-ferme>{t(x)}</a>' for h, x in (
+        ("logements", ("Les logements", "The stays", "الإقامات")), ("photos", ("Photos", "Photos", "الصور")),
+        ("avis", ("Avis", "Reviews", "التقييمات")), ("infos", ("Infos pratiques", "Good to know", "معلومات عملية")),
+        ("venir", ("Venir", "Getting here", "الوصول إلينا"))))
+
+    choix = "".join(f'<button type="button" data-choix="{i}" aria-pressed="false">{img(L["photo"], "(max-width:760px) 130px, 200px")}<b>{t(L["nom"])}</b><span class="d">{t(L["detail"])}</span></button>' for i, L in enumerate(W["logements"]))
+    nb = "".join(f'<button type="button" data-nb="{i + 1}" aria-pressed="false">{t(x)}</button>' for i, x in enumerate(PERS))
+    suite = f'<button type="button" class="btn plein" data-suite>{t("Continuer", "Continue", "متابعة")}</button>'
+
     LOGTS = [list(L["nom"]) for L in W["logements"]]
     PRIX = [L["prix"] for L in W["logements"]]
-    galerie = "".join(f'<figure data-rv><img src="{x}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>' for x in W["galerie"])
-    A = W["avis"]
-    scores = "".join(f'<div class="score"><span class="caps">{t(n)}</span><b>{v}</b><span class="barre-n"><i style="width:{float(v.replace(",", ".")) * 10:.0f}%"></i></span></div>' for n, v in A["scores"])
-    citations = "".join(
-        f'<figure class="citation" data-rv data-src="{c["lang"]}" style="margin:0">'
-        f'<blockquote class="orig" dir="ltr">{html.escape(c["texte"])}</blockquote>'
-        + "".join(f'<blockquote class="trad" lang="{l}" hidden>{html.escape(x)}</blockquote>' for l, x in zip(LANGS, c["tr"]))
-        + f'<p class="caps muet">{html.escape(c["nom"])} · {t(c["pays"])} · {t(c["date"])}</p>'
-        f'<button type="button" class="trad-btn caps">{t("Traduire", "Translate", "ترجمة")}</button>'
-        f'<button type="button" class="orig-btn caps" hidden>{t("Voir l’original", "See original", "النص الأصلي")}</button></figure>'
-        for c in A["citations"])
-
+    IDS = [ident(x) for x in PH]
     TX = {
-        "ok_t": ["Demande envoyée.", "Request sent.", "تم إرسال طلبكم."],
-        "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par e-mail, avec les coordonnées pour le virement.",
-                 "We'll confirm availability by WhatsApp or email, with the bank transfer details.",
-                 "سنؤكد لكم التوفر عبر واتساب أو البريد الإلكتروني، مع بيانات التحويل المصرفي."],
-        "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.",
-                "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."],
+        "ok_t": ["Demande envoyée", "Request sent", "تم إرسال طلبكم"],
+        "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par téléphone, avec les coordonnées pour le virement.", "We'll confirm availability by WhatsApp or phone, with the bank transfer details.", "سنؤكد لكم التوفر عبر واتساب أو الهاتف، مع بيانات التحويل المصرفي."],
+        "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.", "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."],
         "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]],
+        "du": ["Du {a} au {b}, {n}", "{a} to {b}, {n}", "من {a} إلى {b}، {n}"],
         "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."],
         "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."],
-        "sejour": ["Votre séjour", "Your stay", "إقامتكم"],
+        "nom": ["Indiquez votre nom.", "Enter your name.", "أدخلوا الاسم."],
+        "tel": ["Indiquez un numéro où vous joindre.", "Enter a number we can reach you on.", "أدخلوا رقمًا للتواصل معكم."],
     }
 
     return f"""<!DOCTYPE html>
@@ -91,529 +133,288 @@ def page(s):
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="WAFLA, oasis de Siwa">
+<meta property="og:image" content="https://kapicua.company/wafla/img/{ident(W['galerie'][0])}.jpg">
 <link rel="icon" href="data:image/svg+xml,{s['favicon']}">
 <link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts-lux/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{{font-family:Inter;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}}
 @font-face{{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts-lux/inter-latin-400-normal.woff2) format('woff2')}}
 @font-face{{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts-lux/inter-latin-500-normal.woff2) format('woff2')}}
-@font-face{{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}}
-@font-face{{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-italic.woff2) format('woff2')}}
+@font-face{{font-family:Cormorant;font-weight:500;font-display:swap;src:url(/fonts-lux/cormorant-garamond-latin-500-normal.woff2) format('woff2')}}
 @font-face{{font-family:Naskh;font-weight:400;font-display:swap;src:url(/fonts-ar/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2')}}
 @font-face{{font-family:Naskh;font-weight:600;font-display:swap;src:url(/fonts-ar/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2')}}
-:root{{--ink:#15120f;--soft:#5b544c;--mute:#948a7f;--line:#e6ded2;--sable:#f5efe6;--paper:#fff;--acc:{acc};
---serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}}
-*{{box-sizing:border-box;min-width:0}}
-html{{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}}
+:root{{--e:#74401f;--f:#e6d8cc;--serif:Cormorant,Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--m:clamp(22px,5vw,72px);--doux:cubic-bezier(.22,.7,.2,1)}}
+*{{box-sizing:border-box;min-width:0;margin:0;padding:0}}
+html{{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}}
 {" ".join(f"html[lang={l}] body [lang]:not([lang={l}])" + "{display:none!important}" for l in LANGS)}
-body{{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:"kern","liga"}}
-::selection{{background:var(--ink);color:#fff}}
-a{{color:inherit;text-decoration:none}}
-p,h1,h2,h3,ul,ol{{margin:0;padding:0}}
-ul,ol{{list-style:none}}
-button{{font:inherit;color:inherit;cursor:pointer}}
-:focus-visible{{outline:1px solid currentColor;outline-offset:4px}}
-h1,h2,h3{{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;line-height:1.02;text-wrap:balance}}
-h1 em,h2 em{{font-style:italic}}
-.w{{max-width:1280px;margin:0 auto;padding:0 44px}}
-.caps{{font:400 10.5px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase}}
-.muet{{color:var(--mute)}}
+body{{background:#fff;color:var(--e);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}}
+ul{{list-style:none}}a{{color:inherit;text-decoration:none}}button{{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}}
+:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+h1,h2{{font:500 clamp(34px,4.6vw,56px)/1.08 var(--serif);text-wrap:balance}}
+.d{{font-size:15px;line-height:1.6}}
+.lien{{border-bottom:1px solid currentColor;padding-bottom:2px}}
+html[lang=ar] body,html[lang=ar] :is(input,select,textarea,button){{font-family:Naskh,"Geeza Pro",Tahoma,sans-serif}}
+html[lang=ar] body{{font-size:18px;line-height:1.9}}
+html[lang=ar] :is(h1,h2,summary,.carte-l b,.choix b,.nb button,.res-l b,.menu a,blockquote){{font-family:Naskh,"Geeza Pro",serif;font-weight:600;line-height:1.5}}
 
-/* Arabe : police Naskh, pas d'espacement entre lettres (il casserait les liaisons), pas d'italique */
-html[lang=ar] body{{font-family:Naskh,"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;font-weight:400;font-size:18px;line-height:1.9}}
-[lang=ar]{{font-family:Naskh,"Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif}}
-html[lang=ar] .caps{{font-family:Naskh,Tahoma,sans-serif;font-size:13.5px;letter-spacing:0;text-transform:none;font-weight:600}}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{{font-family:Naskh,"Geeza Pro",serif;font-weight:600;line-height:1.35;letter-spacing:0}}
-html[lang=ar] h1 em,html[lang=ar] h2 em{{font-style:normal;color:var(--acc)}}
-html[lang=ar] .btn{{letter-spacing:0;font-size:14px;font-family:Naskh,Tahoma,sans-serif;font-weight:600}}
-html[dir=rtl] .btn .fl{{transform:scaleX(-1)}}
+.ph{{display:block;position:relative;overflow:hidden;background-size:cover;background-position:center}}
+.ph img{{display:block;width:100%;height:100%;object-fit:cover}}
+.js .ph img{{opacity:0;transition:opacity .9s ease}}.js .ph img.la{{opacity:1}}
 
-/* Bandeau */
-.strip{{background:var(--ink);color:#fff}}
-.strip .w{{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}}
-.dispo{{display:inline-flex;align-items:center;gap:10px;color:#cfc8bf}}
-.dispo i{{width:6px;height:6px;border-radius:50%;background:{acc};box-shadow:0 0 0 3px rgba(168,100,58,.25)}}
-.langs{{display:flex;gap:18px}}
-.langs button{{background:none;border:0;color:#9a9188;font:400 10.5px var(--sans);letter-spacing:.2em;padding:8px 0;border-bottom:1px solid transparent;transition:color .3s}}
-.langs button[data-l=ar]{{font:600 14px Naskh,Tahoma,sans-serif;letter-spacing:0;padding:4px 0 5px}}
-.langs button:hover{{color:#fff}}
-.langs button[aria-pressed=true]{{color:#fff;border-bottom-color:#fff}}
+.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid currentColor;font-weight:500;font-size:15px;transition:background .3s,color .3s}}
+.btn:hover,.btn.plein{{background:var(--e);color:#fff;border-color:var(--e)}}.btn.plein:hover{{background:#5b3016}}
 
-/* En-tête */
-header.tete{{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .4s}}
-header.tete.bas{{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(0,0,0,.35)}}
-.barre{{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:88px;transition:height .4s var(--ease)}}
-header.tete.bas .barre{{height:70px}}
-.nav{{display:flex;gap:clamp(16px,1.9vw,30px);white-space:nowrap}}
-.nav a,.act a{{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}}
-.nav a:hover,.act a:hover{{border-bottom-color:var(--ink)}}
-.mark{{display:flex;align-items:center;gap:14px;line-height:1;direction:ltr}}
-.mark .signe{{width:34px;height:34px;color:var(--acc);flex:none}}
-.mark span{{display:flex;flex-direction:column}}
-.mark b{{font:500 25px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}}
-.mark small{{font:400 9px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-top:8px}}
-html[lang=ar] .mark small{{font:600 12px/1 Naskh,Tahoma,sans-serif;letter-spacing:0;text-transform:none;margin-top:6px;direction:rtl}}
-.act{{display:flex;justify-content:flex-end;align-items:center;gap:26px;white-space:nowrap}}
+header{{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .4s,color .4s,box-shadow .4s}}
+header>div{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 var(--m)}}
+header.pose{{background:#fff;color:var(--e);box-shadow:0 1px 0 var(--f)}}
+.ouvre-menu{{display:flex;align-items:center;gap:12px;height:48px;justify-self:start;font-weight:500;font-size:15px}}
+.ouvre-menu svg{{width:28px;height:28px}}
+.nom{{font:500 25px/1 var(--serif);letter-spacing:.24em;margin-inline-end:-.24em;opacity:0;transition:opacity .4s;direction:ltr}}
+header.pose .nom{{opacity:1}}
+.res{{justify-self:end;height:48px;font-weight:500;font-size:15px}}.res span{{border-bottom:1px solid currentColor;padding-bottom:2px}}
 
-/* Boutons */
-.btn{{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;border:1px solid var(--ink);font:400 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s;background:none}}
-.btn.noir{{background:var(--ink);color:#fff}}
-.btn.noir:hover{{background:#2d2822}}
-.btn.vide:hover{{background:var(--ink);color:#fff}}
-.btn .fl{{display:inline-block;width:18px;height:1px;background:currentColor;position:relative;transition:width .35s var(--ease)}}
-.btn .fl::after{{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}}
-.btn:hover .fl{{width:26px}}
+.ouv{{position:relative;height:100svh;min-height:560px;max-height:1100px;color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden}}
+.ouv>.ph{{position:absolute;inset:0}}.ouv>.ph img{{object-position:44% 60%}}
+.ouv>.ph::after{{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,14,5,.5),rgba(28,14,5,.34) 45%,rgba(28,14,5,.62))}}
+.ouv-in{{position:relative;padding:90px var(--m) 70px;display:flex;flex-direction:column;align-items:center}}
+.sceau{{width:clamp(148px,17vw,200px);height:auto;display:block}}
+.ouv h1{{font-size:clamp(36px,5.6vw,68px);margin:30px 0 0;max-width:13em}}
+.ouv .d{{margin-top:14px;font-size:16px}}
+.ouv-in .btn{{margin-top:32px;background:#fff;color:var(--e);border-color:#fff}}
 
-/* Ouverture */
-.ouv{{padding:112px 0 0;position:relative}}
-.ouv .caps{{color:var(--mute)}}
-.ouv h1{{font-size:clamp(54px,8.4vw,128px);margin:26px 0 0;max-width:10.5em}}
-.ouv h1 em{{color:var(--acc)}}
-html[lang=ar] .ouv h1{{font-size:clamp(42px,6.4vw,92px)}}
-.horizon{{display:block;width:100%;height:auto;margin-top:58px;color:var(--acc)}}
-.horizon path,.horizon circle{{vector-effect:non-scaling-stroke}}
-.sous-ouv{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:end;margin-top:40px;padding-bottom:70px}}
-.sous-ouv p{{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:var(--soft);max-width:32em}}
-html[lang=ar] .sous-ouv p{{font-size:20px;line-height:1.95}}
-.sous-ouv .actions{{display:flex;gap:12px;flex-wrap:wrap}}
-.faits{{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}}
-.fait{{padding:28px 0 30px}}
-.fait+.fait{{padding-inline-start:36px;border-inline-start:1px solid var(--line)}}
-.fait .caps{{display:block;color:var(--mute)}}
-.fait b{{display:block;font:500 26px/1.25 var(--serif);margin-top:8px}}
-html[lang=ar] .fait b{{font:600 21px/1.6 Naskh,serif}}
+section{{padding:clamp(66px,9vw,118px) 0 0}}
+.in{{padding:0 var(--m);max-width:1440px;margin:auto}}
+.chapo{{text-align:center;max-width:760px;margin:auto;padding:0 var(--m)}}.chapo p{{margin-top:18px}}
+.rangee{{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);margin-top:44px}}
+.carte-l{{display:block;width:100%}}.carte-l .ph{{aspect-ratio:4/5}}
+.carte-l img{{transition:opacity .9s ease,scale 1.4s var(--doux)!important}}.carte-l:hover img{{scale:1.035}}
+.carte-l b{{display:block;font:500 28px/1.2 var(--serif);margin:18px 0 4px}}.carte-l .d{{display:block}}
 
-/* Sections */
-section.s{{padding:140px 0}}
-.sable{{background:var(--sable)}}
-.deux{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}}
-.titre .caps{{color:var(--mute)}}
-.titre h2{{font-size:clamp(40px,4.8vw,66px);margin-top:20px}}
-html[lang=ar] .titre h2{{font-size:clamp(32px,3.6vw,48px)}}
-.titre .trait{{width:40px;height:1px;background:var(--acc);margin-top:30px}}
-.lieu .lead{{font:italic 500 clamp(25px,2.4vw,33px)/1.38 var(--serif);text-wrap:pretty}}
-html[lang=ar] .lieu .lead{{font:600 clamp(22px,2vw,27px)/1.8 Naskh,serif}}
-.lieu .txt p+p{{margin-top:22px;color:var(--soft);max-width:34em}}
+.bande{{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--m);scroll-padding:0 var(--m);margin-top:40px}}
+.bande::-webkit-scrollbar{{display:none}}.bande li{{flex:0 0 min(78vw,560px);scroll-snap-align:start}}
+.bande button{{display:block;width:100%}}.bande .ph{{aspect-ratio:4/3}}
 
-/* Logements */
-.logts{{margin-top:80px;border-top:1px solid var(--ink)}}
-.logt{{display:grid;grid-template-columns:4fr 5fr 3fr;gap:44px;padding:40px 0 42px;border-bottom:1px solid var(--line);align-items:start}}
-.logt .num{{font:italic 500 20px/1.2 var(--serif);color:var(--acc)}}
-.logt h3{{font-size:clamp(30px,2.8vw,40px)}}
-.logt p{{color:var(--soft);max-width:30em;margin-top:12px}}
-.logt-pied{{display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding-top:8px;text-align:end}}
-.note-tarif{{margin-top:34px;color:var(--soft);font-size:14.5px;max-width:44em}}
+.avis{{text-align:center}}.cites{{display:grid;max-width:820px;margin:30px auto 0}}
+.cite{{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s;align-self:center}}.cite.la{{visibility:visible;opacity:1}}
+blockquote{{font:500 clamp(23px,2.7vw,32px)/1.36 var(--serif);text-wrap:pretty;margin-bottom:18px}}
+.fl-av{{display:flex;justify-content:center;gap:8px;margin-top:20px}}.fl-av button{{width:48px;height:48px;display:grid;place-items:center}}.fl-av svg{{width:24px}}html[dir=rtl] .fl-av svg{{transform:scaleX(-1)}}
 
-/* L'oasis */
-.liste{{margin-top:70px;border-top:1px solid var(--ink)}}
-.ligne{{display:grid;grid-template-columns:5fr 7fr;gap:90px;padding:34px 0 36px;border-bottom:1px solid var(--line)}}
-.ligne h3{{font-size:clamp(26px,2.4vw,33px)}}
-.ligne p{{color:var(--soft);max-width:30em;padding-top:6px}}
+.acc{{max-width:820px;margin:36px auto 0;border-top:1px solid var(--f)}}
+details{{border-bottom:1px solid var(--f)}}
+summary{{font:500 25px/1.3 var(--serif);padding:20px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}}
+summary::-webkit-details-marker{{display:none}}
+summary::after{{content:"";width:15px;height:15px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.3px no-repeat,linear-gradient(currentColor,currentColor) center/1.3px 100% no-repeat;transition:transform .3s}}
+details[open] summary::after{{transform:rotate(45deg)}}
+details>div{{padding:0 0 26px;max-width:62ch}}details p+p{{margin-top:14px}}
+.plan{{aspect-ratio:16/9;margin:18px 0;background:var(--f)}}.plan iframe{{width:100%;height:100%;border:0;display:block}}
 
-/* Photos */
-.ph-ouv img{{object-position:50% 62%}}
-.ph-ouv{{margin:52px 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--sable)}}
-.ph-ouv img,.ph-large img,.ph-logt img,.grille-ph img{{width:100%;height:100%;object-fit:cover;display:block}}
-.ph-large{{margin:60px 0 0;aspect-ratio:21/8;overflow:hidden;background:var(--sable)}}
-.ph-logt{{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e0d3}}
-.logt:nth-child(2) .ph-logt img{{object-position:50% 60%}}
-.ph-logt .num{{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--acc);padding:4px 10px 3px}}
-.galerie{{padding:0 0 140px}}
-.grille-ph{{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}}
-.grille-ph figure{{margin:0;overflow:hidden;background:var(--sable)}}
-.grille-ph figure:nth-child(1){{grid-column:span 2;grid-row:span 2}}
-.grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9),.grille-ph figure:nth-child(10){{grid-column:span 2}}
-.grille-ph img{{transition:scale 1.2s var(--ease)}}
-.grille-ph figure:hover img{{scale:1.04}}
-/* Photos redressées : verticales et horizon remis droits, sans retoucher les images */
-.ph-ouv,.ph-large,.ph-logt,.grille-ph figure{{container-type:inline-size}}
-figure img[src*="/729312733."]{{transform:perspective(100cqw) rotateX(2deg) rotate(-1.4deg) scale(1.072)}}
-figure img[src*="/729312496."]{{transform:perspective(100cqw) rotateX(4.6deg) rotate(-2.1deg) scale(1.092)}}
-figure img[src*="/728911477."]{{transform:perspective(100cqw) rotateX(5.2deg) rotate(-2.6deg) scale(1.108)}}
-figure img[src*="/947082741."]{{transform:perspective(100cqw) rotateX(-2.6deg) rotate(-1.7deg) scale(1.066)}}
-figure img[src*="/728911883."]{{transform:perspective(100cqw) rotateX(-6deg) rotate(-1.0deg) scale(1.082)}}
-figure img[src*="/611544399."]{{transform:perspective(100cqw) rotateX(8deg) rotate(0deg) scale(1.082)}}
-figure img[src*="/729311845."]{{transform:perspective(100cqw) rotateX(-6deg) rotate(-1.5deg) scale(1.092)}}
-figure img[src*="/728910909."]{{transform:rotate(0.9deg) scale(1.030)}}
-figure img[src*="/611544381."]{{transform:perspective(100cqw) rotateX(10deg) rotate(-1.5deg) scale(1.138)}}
-figure img[src*="/947075455."]{{transform:perspective(100cqw) rotateX(3.5deg) rotate(0.4deg) scale(1.044)}}
-figure img[src*="/611544389."]{{transform:perspective(100cqw) rotateX(1.8deg) rotate(1.1deg) scale(1.068)}}
-figure img[src*="/611544339."]{{transform:rotate(0.3deg) scale(1.020)}}
-@media (max-width:700px){{.ph-ouv{{aspect-ratio:4/3;margin-top:34px}}.ph-large{{aspect-ratio:4/3}}.grille-ph{{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:6px}}.grille-ph figure:nth-child(6),.grille-ph figure:nth-child(9){{grid-column:span 1}}.galerie{{padding-bottom:90px}}}}
+footer{{margin-top:clamp(70px,9vw,120px);border-top:1px solid var(--f);text-align:center;padding:56px var(--m) 60px}}
+footer .sceau{{width:112px;margin:auto}}footer p{{margin-top:18px}}footer .petit{{font-size:14px}}
+.annonce{{position:relative;z-index:21;background:var(--e);color:#fff;text-align:center;padding:10px 20px;font-size:15px}}
 
-/* Avis */
-.avis-tete{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:end}}
-.note-g{{display:flex;align-items:baseline;gap:18px}}
-.note-g b{{font:500 clamp(84px,9vw,128px)/.9 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}}
-.note-g span{{color:var(--soft)}}
-.scores{{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;border-top:1px solid var(--ink);padding-top:10px}}
-.score{{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px;padding:20px 0 18px}}
-.score .barre-n{{grid-column:1/-1;height:2px;background:var(--line);position:relative;overflow:hidden}}
-.score .barre-n i{{position:absolute;inset-block:0;inset-inline-start:0;background:var(--acc)}}
-.score b{{font:500 26px/1 var(--serif);font-variant-numeric:lining-nums}}
-.score .caps{{color:var(--soft)}}
-.citations{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}}
-.citation{{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}}
-.citation:not(:nth-child(3n+1)){{padding-inline-start:34px;border-inline-start:1px solid var(--line)}}
-.citation blockquote{{margin:0;font:italic 500 22px/1.45 var(--serif);text-wrap:pretty}}
-.citation blockquote::before{{content:"“";display:block;font:500 54px/.6 var(--serif);color:var(--acc);margin-bottom:14px;font-style:normal}}
-.citation p{{margin-top:22px}}
-.trad-btn,.orig-btn{{background:none;border:0;padding:0;margin-top:14px;color:var(--acc);border-bottom:1px solid currentColor;cursor:pointer}}
-.citation .trad[lang=ar]{{font:600 19px/1.8 Naskh,serif}}
-.source{{margin-top:34px;color:var(--mute);font-size:13px}}
-@media (max-width:1000px){{.avis-tete{{grid-template-columns:1fr;gap:34px}}.citations{{grid-template-columns:1fr}}.citation,.citation:not(:nth-child(3n+1)){{padding:30px 0;border-inline-start:0}}}}
-@media (max-width:700px){{.scores{{grid-template-columns:1fr}}.citation blockquote{{font-size:20px}}}}
+dialog{{border:0;color:var(--e);background:#fff;max-width:none;max-height:none}}
+dialog::backdrop{{background:rgba(40,20,8,.45)}}
+.x{{position:absolute;top:12px;inset-inline-end:12px;width:48px;height:48px;display:grid;place-items:center;z-index:3;background:#fff}}.x svg{{width:26px}}
+.menu{{position:fixed;inset:0 auto 0 0;width:min(430px,100vw);height:100dvh;overflow:auto}}html[dir=rtl] .menu{{inset:0 0 0 auto}}
+.menu[open]{{animation:glisse .42s var(--doux)}}html[dir=rtl] .menu[open]{{animation-name:glisse-d}}
+@keyframes glisse{{from{{transform:translateX(-100%)}}}}@keyframes glisse-d{{from{{transform:translateX(100%)}}}}@keyframes monte{{from{{transform:translateY(36px);opacity:0}}}}
+.menu-in{{min-height:100%;display:flex;flex-direction:column;padding:34px 34px 36px}}
+.menu .sceau{{width:104px}}.menu nav{{display:grid;margin:34px 0}}.menu nav a{{font:500 33px/1 var(--serif);padding:13px 0}}
+.langs{{display:flex;gap:22px;margin-top:auto;padding-top:28px}}.langs button{{min-height:44px;border-bottom:1px solid transparent}}.langs button[aria-pressed=true]{{border-color:currentColor;font-weight:500}}
+.menu .d{{margin-top:14px}}
+.pan{{position:fixed;inset:0;margin:auto;width:min(680px,100vw);height:fit-content;max-height:100dvh;overflow:auto}}.pan[open]{{animation:monte .4s var(--doux)}}
+.pan-in{{padding:44px clamp(22px,5vw,48px) 44px}}
+.fiche{{padding-top:0}}.fiche .ph{{aspect-ratio:4/3;margin:0 calc(-1*clamp(22px,5vw,48px)) 28px}}.fiche p{{margin-top:12px}}.fiche .btn{{width:100%;margin-top:26px}}
+form fieldset{{border:0;display:none}}form fieldset.la{{display:block;animation:monte .45s var(--doux)}}
+form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important;padding-inline-end:30px}}
+.fil{{display:flex;align-items:center;gap:16px;height:32px;margin-bottom:26px}}.fil i{{flex:1;height:1px;background:var(--f);position:relative;max-width:220px}}.fil i::after{{content:"";position:absolute;inset:-.5px auto -.5px 0;inset-inline-start:0;width:var(--p,0%);background:var(--e);transition:width .5s var(--doux)}}
+.retour{{width:48px;height:48px;margin-inline-start:-14px;display:grid;place-items:center}}.retour[hidden]{{display:none}}.retour svg{{width:24px}}html[dir=rtl] .retour svg{{transform:scaleX(-1)}}
+.choix{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.choix button{{display:block}}.choix .ph{{aspect-ratio:4/5;outline:1px solid transparent;outline-offset:4px;transition:outline-color .3s}}.choix [aria-pressed=true] .ph,.choix button:hover .ph{{outline-color:var(--e)}}
+.choix b{{display:block;font:500 25px/1.2 var(--serif);margin-top:14px}}.choix .d{{display:block;font-size:14px}}
+.nb{{display:grid;border-top:1px solid var(--f)}}.nb button{{font:500 27px/1.2 var(--serif);padding:18px 0;border-bottom:1px solid var(--f);transition:padding .3s var(--doux)}}.nb button:hover,.nb [aria-pressed=true]{{padding-inline-start:14px;border-color:var(--e)}}.nb [hidden]{{display:none}}
+.champ{{display:block;margin-bottom:24px}}.champ input,.champ textarea{{display:block;width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:start;border:0;border-bottom:1px solid #b99a84;background:none;color:inherit;font:400 18px/1.5 var(--sans);height:48px;border-radius:0;outline:0}}
+.champ textarea{{height:76px;resize:none;padding-top:8px}}.champ :focus{{border-bottom-color:var(--e);box-shadow:0 1px 0 var(--e)}}
+.dates{{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+.total{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--f);padding-top:18px}}.total b{{font:500 36px/1 var(--serif);white-space:nowrap;font-variant-numeric:lining-nums}}.total[hidden]{{display:none}}
+.err{{color:#a3201b;margin-top:16px}}.err:empty{{display:none}}form .btn{{width:100%;margin-top:26px}}form .d{{font-size:14px;margin-top:14px}}
+.res-l{{display:flex;gap:18px;align-items:center;margin-bottom:24px}}.res-l .ph{{width:112px;aspect-ratio:1;flex:none}}.res-l b{{display:block;font:500 26px/1.2 var(--serif)}}
+.vis{{position:fixed;inset:0;width:100vw;height:100dvh;background:#1c0e05;color:#fff;overflow:hidden}}.vis .x{{background:none;color:#fff}}
+.vis ul{{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}}.vis ul::-webkit-scrollbar{{display:none}}
+.vis li{{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;padding:60px 0}}.vis li img{{width:100%;height:100%;object-fit:contain}}
 
-/* Réserver */
-.dem{{display:grid;grid-template-columns:5fr 7fr;gap:90px;align-items:start}}
-.dem .txt>p{{color:var(--soft);margin-top:26px;max-width:28em}}
-.etapes{{margin-top:44px;border-top:1px solid var(--line)}}
-.etapes li{{display:grid;grid-template-columns:52px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}}
-html[lang=ar] .etapes li{{font-size:17px}}
-.rom{{font:italic 500 19px/1.4 var(--serif);color:var(--acc)}}
-form.f{{background:#fff;border:1px solid var(--line);padding:50px 54px 54px;display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}}
-.champ{{display:flex;flex-direction:column;gap:6px}}
-.champ .caps{{color:var(--mute)}}
-.large{{grid-column:1/-1}}
-.f input,.f select,.f textarea{{font:300 16px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid #d2c9bd;border-radius:0;padding:10px 0 11px;outline:none;width:100%;transition:border-color .3s;-webkit-appearance:none;appearance:none}}
-html[lang=ar] .f input,html[lang=ar] .f select,html[lang=ar] .f textarea{{font:400 17px/1.6 Naskh,Tahoma,sans-serif}}
-.f input[type=date]{{min-height:46px}}
-.f textarea{{resize:vertical;min-height:84px}}
-.f select{{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-inline-end:24px}}
-html[dir=rtl] .f select{{background-position:9px 55%,4px 55%}}
-.f input:focus,.f select:focus,.f textarea:focus{{border-bottom-color:var(--ink)}}
-.f input::placeholder,.f textarea::placeholder{{color:#b8afa4}}
-.recap{{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 22px;background:var(--sable);border-inline-start:2px solid var(--acc)}}
-.recap[hidden]{{display:none}}
-.recap b{{font:500 24px/1.2 var(--serif)}}
-html[lang=ar] .recap b{{font:600 20px/1.5 Naskh,serif}}
-.f .pied{{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:6px}}
-.f .mention{{font-size:12.5px;color:var(--mute);max-width:27em;line-height:1.6}}
-html[lang=ar] .f .mention{{font-size:14px}}
-.f .err{{grid-column:1/-1;color:#9b2c2c;font-size:14px;display:none}}
-.merci{{background:#fff;border:1px solid var(--line);padding:56px}}
-.merci h3{{font-size:44px}}
-.merci p{{margin-top:14px;color:var(--soft)}}
-
-/* Venir */
-.noir{{background:var(--ink);color:#fff}}
-.noir .caps{{color:#9a9188}}
-.noir .titre .trait{{background:#fff}}
-.venir p.note{{color:#c4bcb2;margin-top:28px;max-width:28em}}
-.coord{{border-top:1px solid #3a342e}}
-.coord>div{{display:grid;grid-template-columns:150px 1fr;padding:24px 0;border-bottom:1px solid #3a342e;align-items:baseline;gap:20px}}
-.coord address,.coord .v{{font:500 23px/1.4 var(--serif);font-style:normal}}
-html[lang=ar] .coord address,html[lang=ar] .coord .v{{font:600 19px/1.7 Naskh,serif}}
-.coord .gps{{font:400 14px/1.5 var(--sans);color:#c4bcb2;direction:ltr;unicode-bidi:isolate}}
-.carte{{margin-top:34px;border:1px solid #3a342e;aspect-ratio:16/10;background:#221d18;overflow:hidden}}
-.carte iframe{{width:100%;height:100%;border:0;filter:grayscale(.55) contrast(1.05) sepia(.18)}}
-.venir .actions{{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}}
-.noir .btn{{border-color:#fff}}
-.noir .btn.blanc{{background:#fff;color:var(--ink)}}
-.noir .btn.blanc:hover{{background:#ece6de}}
-.noir .btn.vide:hover{{background:#fff;color:var(--ink)}}
-
-footer{{background:var(--ink);color:#9a9188;border-top:1px solid #2e2924;padding:60px 0 64px;font-size:13px}}
-footer .w{{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}}
-footer .mark{{color:#fff}}
-footer .mark b{{font-size:20px}}
-footer .liens{{display:flex;gap:28px;flex-wrap:wrap}}
-footer a:hover{{color:#fff}}
-
-.annonce{{background:var(--acc);color:#fff;text-align:center;padding:10px 20px;font-size:13.5px}}
-.annonce.ferme{{background:#7a2323}}
-.appel{{display:none}}
-
-.js [data-rv]{{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}}
-.js [data-rv].in{{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.js [data-rv]{{opacity:1;transform:none;transition:none}}}}
-
-@media (max-width:1000px){{
- .nav{{display:none}}
- .barre{{grid-template-columns:auto 1fr;height:74px}}
- .deux,.dem,.ligne{{grid-template-columns:1fr;gap:28px}}
- .ligne{{gap:8px}}
- .logt{{grid-template-columns:1fr 1.3fr;gap:16px 26px}}
- .logt-pied{{grid-column:2;align-items:flex-start;text-align:start}}
- .ph-logt{{grid-row:span 2}}
- .logt-pied{{justify-content:flex-end}}
- .sous-ouv{{grid-template-columns:1fr;gap:34px}}
+@media (max-width:760px){{
+ header>div{{height:64px}}.ouvre-menu .m{{display:none}}.nom{{font-size:22px}}
+ .ouv-in{{padding:70px var(--m) 60px}}
+ .rangee{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--m));padding:0 var(--m);scroll-padding:0 var(--m);gap:14px;margin-top:32px}}
+ .rangee::-webkit-scrollbar{{display:none}}.rangee li{{flex:0 0 82%;scroll-snap-align:start}}
+ .choix{{grid-template-columns:1fr;gap:0;border-top:1px solid var(--f)}}.choix button{{display:grid;grid-template-columns:128px 1fr;column-gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--f)}}.choix .ph{{grid-row:1/3;aspect-ratio:1;outline-offset:2px}}.choix b{{margin:0;align-self:end}}.choix .d{{align-self:start}}
+ #resa{{height:100dvh}}
+ .pan{{width:100vw;margin:auto 0 0;inset:auto 0 0}}
 }}
-@media (max-width:700px){{
- body{{font-size:15.5px}}
- html[lang=ar] body{{font-size:17px}}
- .w{{padding:0 20px}}
- .strip .dispo span{{font-size:10px}}
- html[lang=ar] .strip .dispo span{{font-size:12.5px}}
- .langs{{gap:12px}}
- .barre,header.tete.bas .barre{{height:66px}}
- .mark{{gap:10px}}
- .mark .signe{{width:26px;height:26px}}
- .mark b{{font-size:18px;letter-spacing:.26em}}
- .mark small{{font-size:8px;letter-spacing:.22em;margin-top:6px}}
- .act .lieu-l{{display:none}}
- .act{{gap:0;font-size:9.5px;letter-spacing:.16em}}
- .ouv{{padding-top:60px}}
- .ouv h1{{font-size:clamp(44px,12.5vw,62px)}}
- html[lang=ar] .ouv h1{{font-size:clamp(34px,9.5vw,46px)}}
- .horizon{{margin-top:38px}}
- .sous-ouv{{margin-top:26px;padding-bottom:48px}}
- .sous-ouv .actions .btn{{flex:1 1 100%}}
- .faits{{grid-template-columns:1fr}}
- .fait,.fait+.fait{{padding:18px 0;border-inline-start:0;padding-inline-start:0}}
- .fait+.fait{{border-top:1px solid var(--line)}}
- .fait b{{font-size:22px}}
- section.s{{padding:90px 0}}
- .logts,.liste{{margin-top:48px}}
- .logt{{grid-template-columns:1fr;padding:30px 0}}
- .logt-pied{{grid-column:1}}
- .ph-logt{{grid-row:auto}}
- .logt-pied .btn{{width:100%}}
- form.f{{grid-template-columns:1fr;padding:30px 22px 34px;gap:24px}}
- .recap{{flex-direction:column;gap:4px}}
- .f .pied .btn{{width:100%}}
- .coord>div{{grid-template-columns:1fr;gap:6px}}
- footer{{padding-bottom:110px}}
- .appel{{display:grid;grid-template-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .45s var(--ease)}}
- .appel.on{{transform:none}}
- .appel .btn{{height:48px}}
-}}
+@media (prefers-reduced-motion:reduce){{*,*::before{{animation:none!important;transition:none!important}}html{{scroll-behavior:auto}}}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<div class="strip"><div class="w">
- <span class="dispo caps"><i></i><span>{t(W['strip'])}</span></span>
- <div class="langs" id="langs" role="group" aria-label="Langue / Language / اللغة">{langs}</div>
-</div></div>
-<header class="tete" id="tete"><div class="w barre">
- <nav class="nav caps" aria-label="Menu">
-  <a href="#logements">{t("Les logements", "The rooms", "الإقامات")}</a>
-  <a href="#avis">{t("Avis", "Reviews", "التقييمات")}</a>
-  <a href="#oasis">{t("L'oasis", "The oasis", "الواحة")}</a>
-  <a href="#venir">{t("Venir", "Getting here", "الوصول")}</a>
- </nav>
- <a class="mark" href="#contenu" aria-label="WAFLA, Siwa">{signe()}<span><b>Wafla</b><small>{t(W['sous'])}</small></span></a>
- <div class="act caps"><a class="lieu-l" href="#venir">Siwa</a><a href="#reserver">{t("Réserver", "Book", "احجز")}</a></div>
+<header id="tete"><div>
+ <button type="button" class="ouvre-menu" data-ouvre="menu" aria-label="Menu"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h24M2 14h24M2 20h24"/></svg><span class="m">{t("Menu", "Menu", "القائمة")}</span></button>
+ <a class="nom" href="#haut" aria-label="WAFLA">WAFLA</a>
+ <button type="button" class="res" data-ouvre="resa">{t(RES)}</button>
 </div></header>
 
-<main id="contenu">
-<section class="ouv"><div class="w">
- <p class="caps" data-rv>{t(W['eyebrow'])}</p>
- <h1 data-rv>{t(W['h1'])}</h1>
- <figure class="ph-ouv" data-rv><img src="{W['photo_ouv']}" alt="WAFLA, Siwa" referrerpolicy="no-referrer" fetchpriority="high"></figure>
- <svg class="horizon" hidden data-rv viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-  <circle cx="930" cy="44" r="22"/>
-  <path d="M0 104c90-24 170-36 260-26s150 30 240 22 170-48 280-50 190 34 270 40 110-6 150-12"/>
-  <path d="M0 116c120-14 240-18 380-8s260 6 420-6 300-4 400 4" opacity=".45"/>
- </svg>
- <div class="sous-ouv">
-  <p data-rv>{t(W['intro'])}</p>
-  <div class="actions" data-rv>
-   <a class="btn noir" href="#reserver">{t("Réserver en direct", "Book direct", "احجز مباشرةً")}<span class="fl"></span></a>
-   <a class="btn vide" href="#logements">{t("Voir les logements", "See the rooms", "اكتشف الإقامات")}</a>
-  </div>
- </div>
- <div class="faits" data-rv>{"".join(f'<div class="fait"><span class="caps">{t(a)}</span><b>{t(b)}</b></div>' for a, b in W['faits'])}</div>
+<main>
+<div class="ouv" id="haut">{img(W['galerie'][0], '(max-aspect-ratio:4/3) 134vh, 100vw', 'WAFLA', True)}
+ <div class="ouv-in">{sceau()}<h1>{t(W['h1'])}</h1>
+  <button type="button" class="btn" data-ouvre="resa">{t("Réserver mon séjour", "Book my stay", "احجزوا إقامتكم")}</button></div>
+</div>
+
+<section id="logements"><div class="chapo"><h2>{t(W['logts_h2'])}</h2><p>{t(W['intro'])}</p></div>
+ <div class="in"><ul class="rangee">{logts}</ul></div></section>
+
+<section id="photos"><div class="chapo"><h2>{t("Au fil des jours", "Day by day", "يومًا بعد يوم")}</h2></div><ul class="bande">{bande}</ul></section>
+
+<section id="avis" class="avis"><div class="in"><h2>{t("9,8 sur 10", "9.8 out of 10", "9.8 من 10")}</h2>
+ <p class="d" style="margin-top:12px">{t("134 avis vérifiés sur Booking.com", "134 verified reviews on Booking.com", "134 تقييمًا موثقًا على Booking.com")}</p>
+ <ul class="cites" id="cites">{cites}</ul>
+ <p class="d"><button type="button" class="lien" id="orig"></button></p>
+ <div class="fl-av"><button type="button" data-pas="-1" aria-label="Avis précédent · Previous · السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" data-pas="1" aria-label="Avis suivant · Next · التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 4l8 8-8 8"/></svg></button></div>
 </div></section>
 
-<section class="s lieu"><div class="w deux">
- <div class="titre" data-rv><p class="caps">Wafla</p><h2>{t(W['lieu_h2'])}</h2><div class="trait"></div></div>
- <div class="txt" data-rv><p class="lead">{t(W['lieu_lead'])}</p><p>{t(W['lieu_p'])}</p></div>
-</div></section>
-
-<section class="s sable" id="logements"><div class="w">
- <div class="titre" data-rv><p class="caps">{t("Les logements", "The rooms", "الإقامات")}</p><h2>{t(W['logts_h2'])}</h2></div>
- <ul class="logts">{logts}</ul>
- <p class="note-tarif" data-rv>{t(W['note_tarif'])}</p>
-</div></section>
-
-<section class="s" id="avis"><div class="w">
- <div class="avis-tete">
-  <div class="titre" data-rv><p class="caps">{t("Avis des voyageurs", "Guest reviews", "تقييمات الضيوف")}</p><h2>{t(A['h2'])}</h2><div class="trait"></div></div>
-  <div data-rv>
-   <div class="note-g"><b>{A['note']}</b><span>{t(A['sous'])}</span></div>
-  </div>
- </div>
- <div class="scores" data-rv style="margin-top:60px">{scores}</div>
- <div class="citations">{citations}</div>
- <p class="source" data-rv>{t(A['source'])}</p>
-</div></section>
-
-<section class="galerie" aria-label="Photos"><div class="w"><div class="grille-ph">{galerie}</div></div></section>
-
-<section class="s" id="oasis"><div class="w">
- <div class="titre" data-rv><p class="caps">{t("Autour de vous", "Around you", "من حولكم")}</p><h2>{t(W['oasis_h2'])}</h2></div>
- <figure class="ph-large" data-rv><img src="{W['photo_oasis']}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
- <ul class="liste">{oasis}</ul>
-</div></section>
-
-<section class="s sable" id="reserver"><div class="w dem">
- <div class="txt" data-rv>
-  <div class="titre"><p class="caps">{t("Réserver en direct", "Book direct", "الحجز المباشر")}</p><h2>{t(W['resa_h2'])}</h2><div class="trait"></div></div>
-  <p>{t(W['resa_p'])}</p>
-  <ol class="etapes">{etapes}</ol>
- </div>
- <form class="f" id="resa" data-rv novalidate>
-  <label class="champ large"><span class="caps">{t("Logement", "Accommodation", "الإقامة")}</span><select name="logt"></select></label>
-  <label class="champ"><span class="caps">{t("Arrivée", "Arrival", "الوصول")}</span><input name="arrivee" type="date" required></label>
-  <label class="champ"><span class="caps">{t("Départ", "Departure", "المغادرة")}</span><input name="depart" type="date" required></label>
-  <label class="champ"><span class="caps">{t("Voyageurs", "Guests", "عدد الضيوف")}</span><select name="personnes"></select></label>
-  <label class="champ"><span class="caps">{t("Nom", "Name", "الاسم")}</span><input name="nom" autocomplete="name" required></label>
-  <label class="champ"><span class="caps">{t("Téléphone ou WhatsApp", "Phone or WhatsApp", "الهاتف أو واتساب")}</span><input name="tel" type="tel" autocomplete="tel" dir="ltr" required></label>
-  <label class="champ"><span class="caps">E-mail</span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
-  <label class="champ large"><span class="caps">{t("Un mot pour nous, facultatif", "A note for us, optional", "ملاحظة لنا، اختيارية")}</span><textarea name="note" rows="3"></textarea></label>
-  <div class="recap" id="recap" hidden><span class="caps">{t("Votre séjour", "Your stay", "إقامتكم")}</span><b id="recap-t"></b></div>
-  <p class="err" id="err"></p>
-  <div class="pied">
-   <p class="mention">{t(W['mention'])}</p>
-   <button class="btn noir">{t("Envoyer la demande", "Send request", "إرسال الطلب")}<span class="fl"></span></button>
-  </div>
- </form>
-</div></section>
-
-<section class="s noir venir" id="venir"><div class="w deux">
- <div data-rv>
-  <div class="titre"><p class="caps">{t("Venir", "Getting here", "الوصول")}</p><h2>{t(W['venir_h2'])}</h2><div class="trait"></div></div>
-  <p class="note">{t(W['venir_p'])}</p>
- </div>
- <div data-rv>
-  <div class="coord">
-   <div><span class="caps">{t("Adresse", "Address", "العنوان")}</span><address>{t(W['adresse'])}</address></div>
-   <div><span class="caps">GPS</span><span class="gps">{lat}° N, {lon}° E</span></div>
-   <div><span class="caps">{t("Nous écrire", "Contact", "راسلونا")}</span><span class="v"><a href="https://wa.me/{s['tel_e164'].lstrip('+')}" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">{s['tel_display']}</bdi></a><br><a href="mailto:{s['email']}" dir="ltr">{s['email']}</a></span></div>
-  </div>
-  <div class="carte"><iframe title="Carte · Map · خريطة" loading="lazy" id="carte" data-src="https://maps.google.com/maps?q={lat},{lon}&z=14&output=embed&hl="></iframe></div>
-  <div class="actions">
-   <a class="btn blanc" href="{gmaps}" target="_blank" rel="noopener">{t("Itinéraire", "Directions", "الاتجاهات")}<span class="fl"></span></a>
-   <a class="btn vide" href="#reserver">{t("Réserver", "Book", "احجز")}</a>
-  </div>
- </div>
-</div></section>
+<section id="infos"><div class="in"><h2 style="text-align:center">{t("Infos pratiques", "Good to know", "معلومات عملية")}</h2><div class="acc">{acc}</div></div></section>
 </main>
 
-<footer><div class="w">
- <div><a class="mark" href="#contenu">{signe()}<span><b>Wafla</b><small>{t(W['sous'])}</small></span></a>
-  <p style="margin-top:24px">© 2026 WAFLA · Siwa</p></div>
- <div class="liens caps">
-  <span>{t("Site pilote · Kapicua", "Pilot site · Kapicua", "موقع تجريبي · Kapicua")}</span>
-  <a href="gestion/">{t("Espace gestion", "Back office", "لوحة الإدارة")}</a>
- </div>
-</div></footer>
-<div class="appel" id="appel"><a class="btn noir" href="#reserver">{t("Réserver en direct", "Book direct", "احجز مباشرةً")}<span class="fl"></span></a></div>
+<footer>{sceau().replace('id="wh"', 'id="wh2"').replace('id="wb"', 'id="wb2"').replace('#wh"', '#wh2"').replace('#wb"', '#wb2"')}
+ <p><a class="lien" href="{wa}" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">{s['tel_display']}</bdi></a></p>
+ <p><a class="lien" href="mailto:{s['email']}" dir="ltr">{s['email']}</a></p>
+ <p class="petit">© 2026 WAFLA. {t("Site pilote par Kapicua.", "Pilot site by Kapicua.", "موقع تجريبي من Kapicua.")} <a class="lien" href="gestion/">{t("Espace gestion", "Back office", "لوحة الإدارة")}</a></p>
+</footer>
 
-<script>document.documentElement.classList.add("js");</script>
+<dialog class="menu" id="menu" aria-label="Menu">{FERMER}<div class="menu-in">{sceau().replace('id="wh"', 'id="wh3"').replace('id="wb"', 'id="wb3"').replace('#wh"', '#wh3"').replace('#wb"', '#wb3"')}
+ <nav>{menu}</nav><button type="button" class="btn plein" data-ouvre="resa">{t(RES)}</button>
+ <p class="d"><a class="lien" href="{wa}" target="_blank" rel="noopener">{t("Écrire sur WhatsApp", "Message on WhatsApp", "راسلونا عبر واتساب")}</a></p>
+ <div class="langs" id="langs" role="group" aria-label="Langue · Language · اللغة">{langs}</div></div></dialog>
+{fiches}
+<dialog class="pan" id="resa" aria-label="Réserver · Book · احجز">{FERMER}<div class="pan-in">
+ <div class="fil"><button type="button" class="retour" id="retour" aria-label="Retour · Back · رجوع" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 4l-8 8 8 8"/></svg></button><i id="fil"></i></div>
+ <form id="f" novalidate>
+  <fieldset><h2 tabindex="-1">{t("Où voulez-vous dormir ?", "Where would you like to sleep?", "أين تودّون الإقامة؟")}</h2><div class="choix">{choix}</div></fieldset>
+  <fieldset><h2 tabindex="-1">{t("Vous serez combien ?", "How many of you?", "كم عددكم؟")}</h2><div class="nb">{nb}</div></fieldset>
+  <fieldset><h2 tabindex="-1">{t("Quelles sont vos dates ?", "What are your dates?", "ما هي تواريخكم؟")}</h2><div class="dates">
+   <label class="champ"><span>{t("Arrivée", "Arrival", "الوصول")}</span><input name="arrivee" type="date"></label>
+   <label class="champ"><span>{t("Départ", "Departure", "المغادرة")}</span><input name="depart" type="date"></label></div>
+   <div class="total" id="total" aria-live="polite" hidden><span id="total-t"></span><b id="total-m"></b></div>{suite}</fieldset>
+  <fieldset><h2 tabindex="-1">{t("À quel nom ?", "What name is it under?", "باسم مَن؟")}</h2><label class="champ"><span>{t("Prénom et nom", "Full name", "الاسم الكامل")}</span><input name="nom" autocomplete="name" enterkeyhint="next"></label>{suite}</fieldset>
+  <fieldset><h2 tabindex="-1">{t("Où vous répondre ?", "Where can we reach you?", "كيف نردّ عليكم؟")}</h2><label class="champ"><span>{t("Numéro WhatsApp ou téléphone, avec l'indicatif", "WhatsApp or phone number, with country code", "رقم واتساب أو الهاتف، مع رمز الدولة")}</span><input name="tel" type="tel" autocomplete="tel" dir="ltr" enterkeyhint="next"></label>{suite}</fieldset>
+  <fieldset><h2 tabindex="-1">{t("Tout est bon ?", "All good?", "هل كل شيء صحيح؟")}</h2><div class="res-l" id="res-l"></div>
+   <label class="champ"><span>{t("Un mot pour nous, facultatif", "A note for us, optional", "ملاحظة لنا، اختيارية")}</span><textarea name="note"></textarea></label>
+   <button class="btn plein">{t("Envoyer la demande", "Send request", "إرسال الطلب")}</button><p class="d">{t(W['mention'])}</p></fieldset>
+  <p class="err" id="err" role="alert"></p>
+ </form></div></dialog>
+<dialog class="vis" id="vis" aria-label="Photos">{FERMER}<ul></ul></dialog>
+
 <script src="config.js"></script>
 <script src="../kp-app/store.js"></script>
 <script>
 (function () {{
- var H = document.documentElement, LG = {json.dumps(list(LANGS))}, TX = {json.dumps(TX, ensure_ascii=False)}, LOGTS = {json.dumps(LOGTS, ensure_ascii=False)}, PRIX = {json.dumps(PRIX)}, PERS = {json.dumps(PERS, ensure_ascii=False)};
+ var H = document.documentElement, LG = {json.dumps(list(LANGS))}, TX = {json.dumps(TX, ensure_ascii=False)}, LOGTS = {json.dumps(LOGTS, ensure_ascii=False)}, PRIX = {json.dumps(PRIX)}, PERS = {json.dumps(PERS, ensure_ascii=False)}, IDS = {json.dumps(IDS)};
  function $(s) {{ return document.querySelector(s); }}
+ function $$(s) {{ return [].slice.call(document.querySelectorAll(s)); }}
  function esc(s) {{ return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {{ return {{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]; }}); }}
  function li() {{ return Math.max(0, LG.indexOf(H.lang)); }}
  function trois(a) {{ return LG.map(function (l, i) {{ return '<span lang="' + l + '">' + esc(a[i]) + "</span>"; }}).join(""); }}
- var cle = "wafla-lang", f = $("#resa");
+ var f = $("#f"), cle = "wafla-lang";
 
- function remplir() {{
-  var sel = f.logt, g = sel.value;
-  sel.innerHTML = LOGTS.map(function (p, i) {{ return '<option value="' + i + '">' + esc(p[li()]) + "</option>"; }}).join("");
-  if (g) sel.value = g;
-  voyageurs();
- }}
- /* Voyageurs : jamais plus que la capacité du logement choisi */
- function voyageurs() {{
-  var sel = f.personnes, max = PRIX[+f.logt.value || 0].length, g = Math.min(+sel.value || 2, max);
-  sel.innerHTML = PERS.slice(0, max).map(function (p, i) {{ return '<option value="' + (i + 1) + '">' + esc(p[li()]) + "</option>"; }}).join("");
-  sel.value = g;
- }}
- function tarif() {{ return PRIX[+f.logt.value || 0][(+f.personnes.value || 1) - 1]; }}
- function choisir(l) {{
-  H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr";
-  var carte = document.getElementById("carte"); if (carte && carte.dataset.l !== l) {{ carte.dataset.l = l; carte.src = carte.dataset.src + l; }}
-  document.querySelectorAll("#langs button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.l === l); }});
-  try {{ localStorage.setItem(cle, l); }} catch (e) {{}}
-  remplir(); recap(); avis();
- }}
- document.querySelectorAll("#langs button").forEach(function (b) {{ b.onclick = function () {{ choisir(b.dataset.l); }}; }});
+ /* Photos : fondu une fois chargées */
+ function fondu(i) {{ if (i.complete && i.naturalWidth) i.classList.add("la"); else {{ i.addEventListener("load", function () {{ i.classList.add("la"); }}); i.addEventListener("error", function () {{ i.classList.add("la"); }}); }} }}
+ $$(".ph img").forEach(fondu);
 
- /* Avis : traduire dans la langue de la page, ou revenir à l'original */
- function avis() {{
-  document.querySelectorAll(".citation").forEach(function (c) {{
-   var meme = c.dataset.src === H.lang, tr = c.classList.contains("tr");
-   c.querySelector(".orig").hidden = tr && !meme;
-   c.querySelectorAll(".trad").forEach(function (b) {{ b.hidden = !(tr && !meme); }});
-   c.querySelector(".trad-btn").hidden = meme || tr;
-   c.querySelector(".orig-btn").hidden = meme || !tr;
-  }});
- }}
- document.querySelectorAll(".citation").forEach(function (c) {{
-  c.querySelector(".trad-btn").onclick = function () {{ c.classList.add("tr"); avis(); }};
-  c.querySelector(".orig-btn").onclick = function () {{ c.classList.remove("tr"); avis(); }};
+ /* Panneaux : un seul ouvert à la fois, et le bouton retour du téléphone le ferme */
+ var ouvert = null;
+ function ferme(parRetour) {{ if (!ouvert) return; var d = ouvert; ouvert = null; d.close(); H.style.overflow = ""; if (!parRetour && history.state && history.state.pan) history.back(); }}
+ function ouvre(id) {{ var d = document.getElementById(id), avait = !!ouvert; if (avait) {{ ouvert.close(); }} ouvert = d; d.showModal(); d.scrollTop = 0; H.style.overflow = "hidden"; if (!avait) history.pushState({{ pan: 1 }}, ""); }}
+ addEventListener("popstate", function () {{ ferme(true); }});
+ $$("dialog").forEach(function (d) {{ d.addEventListener("cancel", function (e) {{ e.preventDefault(); ferme(); }}); d.addEventListener("click", function (e) {{ if (e.target === d) ferme(); }}); }});
+ document.addEventListener("click", function (e) {{
+  var o = e.target.closest("[data-ouvre]"), x = e.target.closest("[data-ferme]"), p = e.target.closest("[data-photo]");
+  if (o) {{ ouvre(o.dataset.ouvre); if (o.dataset.ouvre === "resa" && document.contains(f)) {{ if (o.dataset.logt) {{ prendre(+o.dataset.logt); va(1); }} else va(etape); }} }}
+  else if (p) photo(+p.dataset.photo);
+  else if (x) {{ var h = x.getAttribute("href"); if (h) e.preventDefault(); ferme(); if (h) setTimeout(function () {{ var c = $(h); if (c.tagName === "DETAILS") c.open = true; c.scrollIntoView(); }}, 60); }}
  }});
+ function photo(i) {{
+  var u = $("#vis ul"); if (!u.children.length) {{ u.innerHTML = IDS.map(function (n) {{ return '<li><img loading="lazy" alt="" src="/wafla/img/' + n + '-1159.webp"></li>'; }}).join(""); }}
+  ouvre("vis"); u.children[i].scrollIntoView({{ behavior: "instant", inline: "center" }});
+ }}
 
- /* « Réserver » sur un logement : il est présélectionné dans le formulaire */
- document.querySelectorAll("[data-logt]").forEach(function (a) {{ a.addEventListener("click", function () {{ f.logt.value = a.dataset.logt; voyageurs(); recap(); }}); }});
-
- /* Dates : à partir d'aujourd'hui (heure de Siwa, UTC+2), départ au moins le lendemain */
+ /* Séjour */
  function iso(d) {{ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }}
- var auj = new Date(Date.now() + new Date().getTimezoneOffset() * 6e4 + 2 * 36e5);
- f.arrivee.min = iso(auj);
- function nuits() {{
-  if (!f.arrivee.value || !f.depart.value) return 0;
-  return Math.round((new Date(f.depart.value + "T12:00") - new Date(f.arrivee.value + "T12:00")) / 864e5);
+ var auj = iso(new Date(Date.now() + new Date().getTimezoneOffset() * 6e4 + 2 * 36e5));
+
+ f.arrivee.min = f.depart.min = auj;
+ var F = $$("#f fieldset"), etape = 0, logt = -1, pers = 0;
+ function nuits() {{ return f.arrivee.value && f.depart.value ? Math.round((new Date(f.depart.value + "T12:00") - new Date(f.arrivee.value + "T12:00")) / 864e5) : 0; }}
+ function lendemain(v) {{ var d = new Date(v + "T12:00"); d.setDate(d.getDate() + 1); return iso(d); }}
+ function fdate(s) {{ return new Date(s + "T12:00").toLocaleDateString(["fr-FR", "en-GB", "ar-EG-u-nu-latn"][li()], {{ day: "numeric", month: "long" }}); }}
+ function montant() {{ return nuits() * PRIX[logt][pers - 1]; }}
+ function periode() {{ var n = nuits(); return TX.du[li()].replace("{{a}}", fdate(f.arrivee.value)).replace("{{b}}", fdate(f.depart.value)).replace("{{n}}", n + " " + TX.nuit[li()][n > 1 ? 1 : 0]); }}
+ function prendre(i) {{ logt = i; var max = PRIX[i].length; if (pers > max) pers = 0; $$("[data-nb]").forEach(function (b) {{ b.hidden = +b.dataset.nb > max; }}); marque(); }}
+ function marque() {{ $$("[data-choix]").forEach(function (b) {{ b.setAttribute("aria-pressed", +b.dataset.choix === logt); }}); $$("[data-nb]").forEach(function (b) {{ b.setAttribute("aria-pressed", +b.dataset.nb === pers); }}); total(); }}
+ function total() {{
+  if (f.arrivee.value) f.depart.min = lendemain(f.arrivee.value);
+  var ok = nuits() > 0 && logt >= 0 && pers > 0; $("#total").hidden = !ok; if (!ok) return;
+  $("#total-t").textContent = periode(); $("#total-m").textContent = montant() + "\u00a0€";
+  $("#res-l").innerHTML = F[0].querySelectorAll(".ph")[logt].outerHTML + "<div><b>" + esc(LOGTS[logt][li()]) + "</b>" + esc(PERS[pers - 1][li()]) + "<br>" + esc(periode()) + "<br>" + montant() + "\u00a0€</div>"; $$("#res-l img").forEach(fondu);
  }}
- function fdate(s) {{ return new Date(s + "T12:00").toLocaleDateString(["fr-FR", "en-GB", "ar-EG"][li()], {{ day: "numeric", month: "long" }}); }}
- function recap() {{
-  var n = nuits(), r = $("#recap");
-  if (f.arrivee.value) {{ var d = new Date(f.arrivee.value + "T12:00"); d.setDate(d.getDate() + 1); f.depart.min = iso(d); }}
-  if (n > 0) {{
-   r.hidden = false;
-   $("#recap-t").textContent = fdate(f.arrivee.value) + " → " + fdate(f.depart.value) + " · " + n + " " + TX.nuit[li()][n > 1 ? 1 : 0] + " · " + (n * tarif()) + " €";
-  }} else r.hidden = true;
+ /* Une question à la fois */
+ function va(i) {{
+  etape = i; $("#err").textContent = ""; F.forEach(function (x, k) {{ x.classList.toggle("la", k === i); }});
+  $("#retour").hidden = i === 0; $("#fil").style.setProperty("--p", (i + 1) / F.length * 100 + "%"); total(); $("#resa").scrollTop = 0;
+  var c = (i === 3 || i === 4) ? F[i].querySelector("input") : F[i].querySelector("h2"); c.focus({{ preventScroll: true }});
  }}
- f.arrivee.addEventListener("change", function () {{ if (f.depart.value && nuits() <= 0) f.depart.value = ""; recap(); }});
- f.depart.addEventListener("change", recap);
- f.logt.addEventListener("change", function () {{ voyageurs(); recap(); }});
- f.personnes.addEventListener("change", recap);
+ function manque() {{
+  if (etape === 2) return !f.arrivee.value || !f.depart.value ? "dates" : nuits() <= 0 ? "ordre" : "";
+  if (etape === 3) return f.nom.value.trim() ? "" : "nom";
+  if (etape === 4) return f.tel.value.replace(/[^0-9]/g, "").length > 5 ? "" : "tel";
+  return "";
+ }}
+ function suite() {{ var m = manque(); if (m) {{ $("#err").textContent = TX[m][li()]; return; }} va(etape + 1); }}
+ $("#retour").onclick = function () {{ va(etape - 1); }};
+ $$("[data-suite]").forEach(function (b) {{ b.onclick = suite; }});
+ $$("[data-choix]").forEach(function (b) {{ b.onclick = function () {{ prendre(+b.dataset.choix); va(1); }}; }});
+ $$("[data-nb]").forEach(function (b) {{ b.onclick = function () {{ pers = +b.dataset.nb; marque(); va(2); }}; }});
+ f.arrivee.addEventListener("change", function () {{ if (f.depart.value && nuits() <= 0) f.depart.value = ""; total(); }});
+ f.depart.addEventListener("change", total);
+ f.addEventListener("input", function () {{ $("#err").textContent = ""; }});
+ f.addEventListener("keydown", function (e) {{ if (e.key === "Enter" && e.target.tagName === "INPUT") {{ e.preventDefault(); suite(); }} }});
 
  f.onsubmit = async function (ev) {{
-  ev.preventDefault();
-  var err = $("#err"); err.style.display = "none";
-  var manque = [f.arrivee, f.depart, f.nom, f.tel].filter(function (x) {{ return !x.value.trim(); }});
-  manque.forEach(function (x) {{ x.style.borderBottomColor = "#9b2c2c"; }});
-  if (manque.length) {{ if (!f.arrivee.value || !f.depart.value) {{ err.textContent = TX.dates[li()]; err.style.display = "block"; }} manque[0].focus(); return; }}
-  var n = nuits();
-  if (n <= 0) {{ err.textContent = TX.ordre[li()]; err.style.display = "block"; f.depart.focus(); return; }}
-  var lg = LOGTS[+f.logt.value] || LOGTS[0];
-  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + n + " x " + tarif() + " € = " + (n * tarif()) + " €"];
-  if (f.note.value.trim()) ex.push(f.note.value.trim());
-  ex.push("langue du client : " + H.lang.toUpperCase());
+  ev.preventDefault(); if (etape !== F.length - 1) return;
+  var err = $("#err"), n = nuits(), b = F[etape].querySelector(".btn"); err.textContent = "";
+  var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + montant() + " €"];
+  if (f.note.value.trim()) ex.push(f.note.value.trim()); ex.push("langue du client : " + H.lang.toUpperCase()); b.disabled = true;
   try {{
-   await KPStore.demande({{ genre: "rdv", date: f.arrivee.value, heure: "", personnes: f.personnes.value.trim(), prestation: lg[0],
-     nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), note: ex.join(" — ") }});
-   var box = document.createElement("div"); box.className = "merci";
-   box.innerHTML = "<h3>" + trois(TX.ok_t) + "</h3><p>" + trois(TX.ok_p) + "</p>";
-   f.replaceWith(box);
-  }} catch (e) {{ err.textContent = TX.err[li()]; err.style.display = "block"; }}
+   await KPStore.demande({{ genre: "rdv", date: f.arrivee.value, heure: "", personnes: String(pers), prestation: LOGTS[logt][0], nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: "", note: ex.join(" — ") }});
+   $("#resa .pan-in").innerHTML = '<h2 style="padding-top:20px">' + trois(TX.ok_t) + '</h2><p style="margin-top:16px">' + trois(TX.ok_p) + "</p>";
+  }} catch (e) {{ err.textContent = TX.err[li()]; b.disabled = false; }}
  }};
 
- /* Annonce ou fermeture, réglées depuis l'espace de gestion */
- KPStore.publique().then(function (p) {{
-  var s = p.site || {{}}, st = $(".strip");
-  if (s.ferme) st.insertAdjacentHTML("beforebegin", '<div class="annonce ferme">' + esc(s.ferme_msg || "Complet · Fully booked · مكتمل الحجز") + "</div>");
-  else if (s.annonce) st.insertAdjacentHTML("beforebegin", '<div class="annonce"><span lang="fr">' + esc(s.annonce) + '</span><span lang="en">' + esc(s.annonce_en || s.annonce) + '</span><span lang="ar">' + esc(s.annonce_en || s.annonce) + "</span></div>");
- }}).catch(function () {{}});
+ /* Avis : un à la fois, traduit, avec l'original à la demande */
+ var C = $$(".cite"), k = 0, vo = false, OR = [["Voir l’original", "Voir la traduction"], ["See original", "See translation"], ["النص الأصلي", "الترجمة"]];
+ function avis() {{ C.forEach(function (c, i) {{ var meme = c.dataset.src === H.lang; c.classList.toggle("la", i === k); c.querySelector(".orig").hidden = !(vo || meme); c.querySelectorAll(".trad").forEach(function (b) {{ b.hidden = vo || meme; }}); }}); var o = $("#orig"); o.textContent = OR[li()][vo ? 1 : 0]; o.parentNode.style.visibility = C[k].dataset.src === H.lang ? "hidden" : ""; }}
+ $("#orig").onclick = function () {{ vo = !vo; avis(); }};
+ $$("[data-pas]").forEach(function (b) {{ b.onclick = function () {{ k = (k + +b.dataset.pas + C.length) % C.length; vo = false; avis(); }}; }});
 
- var tete = $("#tete"), appel = $("#appel");
- function defile() {{ var y = scrollY; tete.classList.toggle("bas", y > 40); appel.classList.toggle("on", y > 520); }}
- addEventListener("scroll", defile, {{ passive: true }}); defile();
+ /* Carte : chargée seulement quand on ouvre « Venir » */
+ var carte = $("#carte"); function plan() {{ if ($("#venir").open && carte.dataset.l !== H.lang) {{ carte.dataset.l = H.lang; carte.src = carte.dataset.src + H.lang; }} }} $("#venir").addEventListener("toggle", plan);
 
- var cibles = document.querySelectorAll("[data-rv]");
- if ("IntersectionObserver" in window) {{
-  var io = new IntersectionObserver(function (es) {{ es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add("in"); io.unobserve(e.target); }} }}); }}, {{ rootMargin: "0px 0px -6% 0px" }});
-  cibles.forEach(function (c) {{ io.observe(c); }});
- }} else cibles.forEach(function (c) {{ c.classList.add("in"); }});
+ function choisir(l) {{
+  H.lang = l; H.dir = l === "ar" ? "rtl" : "ltr"; $$("#langs button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.l === l); }});
+  try {{ localStorage.setItem(cle, l); }} catch (e) {{}}
+  if (document.contains(f)) total(); avis(); plan();
+ }}
+ $$("#langs button").forEach(function (b) {{ b.onclick = function () {{ choisir(b.dataset.l); }}; }});
 
+ KPStore.publique().then(function (p) {{ var s = p.site || {{}}, m = s.ferme ? s.ferme_msg || "Complet · Fully booked · مكتمل الحجز" : s.annonce; if (m) $("main").insertAdjacentHTML("afterbegin", '<div class="annonce" style="padding-top:78px">' + esc(m) + "</div>"); }}).catch(function () {{}});
+ var tete = $("#tete"); function defile() {{ tete.classList.toggle("pose", scrollY > innerHeight * .55); }} addEventListener("scroll", defile, {{ passive: true }}); defile();
  var l; try {{ l = localStorage.getItem(cle); }} catch (e) {{}}
  if (LG.indexOf(l) < 0) {{ var nv = (navigator.language || "fr").slice(0, 2); l = LG.indexOf(nv) >= 0 ? nv : "en"; }}
  choisir(l);
