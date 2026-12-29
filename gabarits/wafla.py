@@ -201,6 +201,9 @@ section{{padding:clamp(66px,9vw,118px) 0 0}}
 .bande::-webkit-scrollbar{{display:none}}.bande li{{flex:0 0 min(78vw,560px);scroll-snap-align:start}}
 .bande button{{display:block;width:100%}}.bande .ph{{aspect-ratio:4/3}}
 
+.glisse{{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:40px}}.glisse::-webkit-scrollbar{{display:none}}
+.gl{{width:max-content;overflow:visible!important;scroll-snap-type:none!important;margin:0!important;will-change:transform}}.in .glisse{{margin-inline:calc(-1*var(--m))}}
+
 .avis{{text-align:center}}.cites{{display:grid;max-width:820px;margin:30px auto 0}}
 .cite{{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s;align-self:center}}.cite.la{{visibility:visible;opacity:1}}
 blockquote{{font:500 clamp(23px,2.7vw,32px)/1.36 var(--serif);text-wrap:pretty;margin-bottom:18px}}
@@ -253,7 +256,7 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
  header>div{{height:64px}}.ouvre-menu .m{{display:none}}.nom{{font-size:22px}}
  .ouv-in{{padding:70px var(--m) 60px}}
  .rangee{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--m));padding:0 var(--m);scroll-padding:0 var(--m);gap:14px;margin-top:32px}}
- .rangee::-webkit-scrollbar{{display:none}}.lieux li{{flex-basis:74%!important}}.rangee li{{flex:0 0 82%;scroll-snap-align:start}}
+ .rangee::-webkit-scrollbar{{display:none}}.lieux li{{flex-basis:66vw!important}}.rangee li{{flex:0 0 74vw;scroll-snap-align:start}}
  .choix{{grid-template-columns:1fr;gap:0;border-top:1px solid var(--f)}}.choix button{{display:grid;grid-template-columns:128px 1fr;column-gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--f)}}.choix .ph{{grid-row:1/3;aspect-ratio:1;outline-offset:2px}}.choix b{{margin:0;align-self:end}}.choix .d{{align-self:start}}
  #resa{{height:100dvh}}
  .pan{{width:100vw;margin:auto 0 0;inset:auto 0 0}}
@@ -355,18 +358,36 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
   ouvre("vis"); u.children[i].scrollIntoView({{ behavior: "instant", inline: "center" }});
  }}
 
- /* Défilement doux tout seul : seulement à l'écran, et il s'arrête dès qu'on touche */
- if (!matchMedia("(prefers-reduced-motion:reduce)").matches) $$(".rangee,.bande").forEach(function (u) {{
-  var vu = false, fini = false;
-  new IntersectionObserver(function (e) {{ vu = e[0].isIntersecting; }}, {{ threshold: .5 }}).observe(u);
-  ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (k) {{ u.addEventListener(k, function (e) {{ if (k !== "wheel" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) fini = true; }}, {{ passive: true }}); }});
-  var h = setInterval(function () {{
-   if (fini) return clearInterval(h);
-   if (!vu || ouvert || document.hidden || u.scrollWidth - u.clientWidth < 8) return;
-   var bout = Math.abs(u.scrollLeft) + u.clientWidth >= u.scrollWidth - 8, pas = Math.abs(u.children[1].offsetLeft - u.children[0].offsetLeft);
-   if (bout) u.scrollTo({{ left: 0, behavior: "smooth" }}); else u.scrollBy({{ left: (H.dir === "rtl" ? -1 : 1) * pas, behavior: "smooth" }});
-  }}, 2800);
- }});
+ /* Glissement continu, en boucle sans couture. Un doigt posé rend la main au visiteur ; ça repart 2,5 s après. */
+ function glisse(u) {{
+  var box, an, P, D, vu = false, tactile = false, att, large = innerWidth;
+  function sens() {{ return H.dir === "rtl" ? -1 : 1; }}
+  function lance(x) {{
+   P = Math.abs(u.children[u.children.length / 2].offsetLeft - u.children[0].offsetLeft); D = P / (innerWidth < 761 ? 38 : 52) * 1000;
+   box.scrollLeft = 0; an = u.animate([{{ transform: "translate3d(0,0,0)" }}, {{ transform: "translate3d(" + -sens() * P + "px,0,0)" }}], {{ duration: D, iterations: Infinity }});
+   an.currentTime = (x % P) / P * D; if (!vu) an.pause();
+  }}
+  function main() {{ if (an) {{ var x = (an.currentTime % D) / D * P; an.cancel(); an = null; box.scrollLeft = sens() * x; }} reprend(); }}
+  function reprend() {{ clearTimeout(att); att = setTimeout(function () {{ if (!box) return; if (tactile || ouvert || box.querySelector(":focus-visible")) return reprend(); if (!an) lance(Math.abs(box.scrollLeft)); }}, 2500); }}
+  function monte() {{
+   if (box || u.scrollWidth - u.clientWidth < 8) return;
+   [].slice.call(u.children).forEach(function (c) {{ var k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.querySelectorAll("button").forEach(function (b) {{ b.tabIndex = -1; }}); u.appendChild(k); k.querySelectorAll("img").forEach(fondu); }});
+   box = document.createElement("div"); box.className = "glisse"; u.before(box); box.appendChild(u); u.classList.add("gl");
+   ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (k) {{ box.addEventListener(k, function (e) {{
+    if (k === "wheel" && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; if (k === "focusin" && !e.target.matches(":focus-visible")) return;
+    if (k === "touchstart") tactile = true; main(); }}, {{ passive: true }}); }});
+   ["touchend", "touchcancel"].forEach(function (k) {{ box.addEventListener(k, function () {{ tactile = false; reprend(); }}, {{ passive: true }}); }});
+   box.addEventListener("scroll", function () {{ if (!an) reprend(); }}, {{ passive: true }});
+   if (matchMedia("(hover:hover)").matches) {{ box.addEventListener("mouseenter", function () {{ if (an) an.pause(); }}); box.addEventListener("mouseleave", function () {{ if (an && vu) an.play(); }}); }}
+   new IntersectionObserver(function (e) {{ vu = e[0].isIntersecting; if (vu) box && box.querySelectorAll("img").forEach(function (i) {{ i.loading = "eager"; }}); if (an) an[vu ? "play" : "pause"](); }}, {{ rootMargin: "300px 0px" }}).observe(box);
+   lance(0);
+  }}
+  function demonte() {{ if (!box) return; clearTimeout(att); if (an) an.cancel(); an = null; box.before(u); box.remove(); box = null; u.classList.remove("gl"); u.querySelectorAll('[aria-hidden="true"]').forEach(function (k) {{ if (k.parentNode === u) k.remove(); }}); }}
+  addEventListener("resize", function () {{ if (innerWidth !== large) {{ large = innerWidth; demonte(); monte(); }} }});
+  new MutationObserver(function () {{ demonte(); monte(); }}).observe(H, {{ attributes: true, attributeFilter: ["dir"] }});
+  monte();
+ }}
+ if (!matchMedia("(prefers-reduced-motion:reduce)").matches && Element.prototype.animate) $$(".rangee,.bande").forEach(glisse);
 
  /* Séjour */
  function iso(d) {{ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }}
