@@ -1932,6 +1932,13 @@ SITES.append(dict(
                     "تقييمات تركها ضيوف على Booking.com، منقولة بلغتها الأصلية؛ اضغطوا «ترجمة» لقراءتها بلغتكم."),
         ),
         oasis_h2=("Siwa, <em>à quelques pas</em>", "Siwa, <em>close at hand</em>", "سيوة <em>على بُعد خطوات</em>"),
+        # Photos libres de Wikimedia Commons, dans l'ordre de « oasis » ; le crédit est obligatoire pour les sources et les lacs
+        oasis_photos=["c/c8/Shali_Fortress009.jpg",
+                      "d/d4/%D8%B9%D9%8A%D9%86_%D9%83%D9%84%D9%8A%D9%88%D8%A8%D8%A7%D8%AA%D8%B1%D8%A7_%D8%B3%D9%8A%D9%88%D8%A9.jpg",
+                      "2/20/Siwa_salt_pools_18.jpg", "f/f0/Great_Sand_Sea7.jpg"],
+        oasis_credit=('Photos, Wikimedia Commons\u202f: <a href="https://commons.wikimedia.org/wiki/File:Shali_Fortress009.jpg">Shali</a>, <a href="https://commons.wikimedia.org/wiki/File:Great_Sand_Sea7.jpg">Great Sand Sea</a>, <bdi>ولاء</bdi>. '
+                      '<a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/95652274">Cleopatra Spring</a>, Sharawy24, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. '
+                      '<a href="https://commons.wikimedia.org/wiki/File:Siwa_salt_pools_18.jpg">Salt lake</a>, Marsupium, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.'),
         oasis=[(("La forteresse de Shali", "Shali Fortress", "قلعة شالي"),
                 ("La vieille ville en terre salée, au centre de l'oasis : le plus beau point de vue au coucher du soleil.",
                  "The old town built of salt-mud, in the middle of the oasis: the finest viewpoint at sunset.",

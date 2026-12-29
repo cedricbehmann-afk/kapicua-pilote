@@ -83,7 +83,12 @@ def page(s):
         + "".join(f'<blockquote class="trad" lang="{l}">{html.escape(x).replace("&#x27;", "\u2019")}</blockquote>' for l, x in zip(LANGS, c["tr"]))
         + f'<p class="d">{html.escape(c["nom"])}, {t(c["pays"])}, {t(c["date"])}</p></li>' for c in A["citations"])
 
-    oasis = "".join(f"<p><b>{t(h)}</b><br>{t(x)}</p>" for h, x in W["oasis"])
+    def com(f, alt):
+        """Photo Wikimedia Commons, affichée depuis leur serveur (dossier/fichier)."""
+        u, n = "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + f, f.rsplit("/", 1)[1]
+        return (f'<span class="ph"><img src="{u}/960px-{n}" srcset="{u}/500px-{n} 500w, {u}/960px-{n} 960w" sizes="(max-width:760px) 74vw, 25vw" '
+                f'width="960" height="720" alt="{alt}" loading="lazy" decoding="async"></span>')
+    oasis = "".join(f'<li>{com(f, html.escape(h[1]))}<b>{t(h)}</b><span class="d">{t(x)}</span></li>' for (h, x), f in zip(W["oasis"], W["oasis_photos"]))
     infos = [
         (("Arrivée et départ", "Arrival and departure", "الوصول والمغادرة"),
          "<p>" + t("Arrivée à partir de 14 h, départ avant 12 h.", "Check-in from 2 pm, check-out by noon.", "الوصول ابتداءً من الساعة 2 بعد الظهر، والمغادرة قبل الساعة 12 ظهرًا.") + "</p>"),
@@ -93,14 +98,14 @@ def page(s):
          "<p>" + t("Par virement bancaire, une fois la disponibilité confirmée.", "By bank transfer, once availability is confirmed.", "بتحويل مصرفي، بعد تأكيد التوفر.") + "</p>"),
         (("Compris dans le séjour", "Included in your stay", "ما يشمله السعر"),
          "<p>" + t("Petit-déjeuner, piscine commune, wifi et parking. Les animaux sont acceptés. Vélos, massages, transferts et excursions s'organisent sur place.", "Breakfast, shared pool, wifi and parking. Pets are welcome. Bikes, massages, transfers and excursions are arranged on site.", "الإفطار والمسبح المشترك والواي فاي وموقف السيارات. يُسمح بالحيوانات الأليفة. ويمكن ترتيب الدراجات والتدليك والتنقلات والرحلات في المكان.") + "</p>"),
-        (("À voir autour", "Around Siwa", "حول سيوة"), oasis),
         (("Venir", "Getting here", "الوصول إلينا"),
          f'<p>{t(W["adresse"])}</p><div class="plan"><iframe title="Carte · Map · خريطة" id="carte" data-src="https://maps.google.com/maps?q={lat},{lon}&amp;z=14&amp;output=embed&amp;hl="></iframe></div>'
          f'<p><a class="lien" href="{gmaps}" target="_blank" rel="noopener">{t("Ouvrir l’itinéraire", "Open directions", "فتح الاتجاهات")}</a></p>'),
     ]
-    acc = "".join(f'<details{" id=venir" if i == 5 else ""}><summary>{t(a)}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(infos))
+    acc = "".join(f'<details{" id=venir" if i == 4 else ""}><summary>{t(a)}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(infos))
     menu = "".join(f'<a href="#{h}" data-ferme>{t(x)}</a>' for h, x in (
         ("logements", ("Les logements", "The stays", "الإقامات")), ("photos", ("Photos", "Photos", "الصور")),
+        ("siwa", ("Autour de Siwa", "Around Siwa", "حول سيوة")),
         ("avis", ("Avis", "Reviews", "التقييمات")), ("infos", ("Infos pratiques", "Good to know", "معلومات عملية")),
         ("venir", ("Venir", "Getting here", "الوصول إلينا"))))
 
@@ -155,7 +160,7 @@ h1,h2{{font:500 clamp(34px,4.6vw,56px)/1.08 var(--serif);text-wrap:balance}}
 .lien{{border-bottom:1px solid currentColor;padding-bottom:2px}}
 html[lang=ar] body,html[lang=ar] :is(input,select,textarea,button){{font-family:Naskh,"Geeza Pro",Tahoma,sans-serif}}
 html[lang=ar] body{{font-size:18px;line-height:1.9}}
-html[lang=ar] :is(h1,h2,summary,.carte-l b,.choix b,.nb button,.res-l b,.menu a,blockquote){{font-family:Naskh,"Geeza Pro",serif;font-weight:600;line-height:1.5}}
+html[lang=ar] :is(h1,h2,summary,.carte-l b,.lieux b,.choix b,.nb button,.res-l b,.menu a,blockquote){{font-family:Naskh,"Geeza Pro",serif;font-weight:600;line-height:1.5}}
 
 .ph{{display:block;position:relative;overflow:hidden;background-size:cover;background-position:center}}
 .ph img{{display:block;width:100%;height:100%;object-fit:cover}}
@@ -190,6 +195,8 @@ section{{padding:clamp(66px,9vw,118px) 0 0}}
 .carte-l img{{transition:opacity .9s ease,scale 1.4s var(--doux)!important}}.carte-l:hover img{{scale:1.035}}
 .carte-l b{{display:block;font:500 28px/1.2 var(--serif);margin:18px 0 4px}}.carte-l .d{{display:block}}
 
+.lieux{{grid-template-columns:repeat(4,1fr)}}.lieux .ph{{aspect-ratio:4/5;background:var(--f)}}.lieux b{{display:block;font:500 26px/1.2 var(--serif);margin:16px 0 4px}}.lieux .d{{display:block}}
+.credit{{font-size:12.5px;line-height:1.6;margin-top:26px}}.credit a{{text-decoration:underline;text-underline-offset:2px}}
 .bande{{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--m);scroll-padding:0 var(--m);margin-top:40px}}
 .bande::-webkit-scrollbar{{display:none}}.bande li{{flex:0 0 min(78vw,560px);scroll-snap-align:start}}
 .bande button{{display:block;width:100%}}.bande .ph{{aspect-ratio:4/3}}
@@ -219,7 +226,7 @@ dialog::backdrop{{background:rgba(40,20,8,.45)}}
 .menu[open]{{animation:glisse .42s var(--doux)}}html[dir=rtl] .menu[open]{{animation-name:glisse-d}}
 @keyframes glisse{{from{{transform:translateX(-100%)}}}}@keyframes glisse-d{{from{{transform:translateX(100%)}}}}@keyframes monte{{from{{transform:translateY(36px);opacity:0}}}}
 .menu-in{{min-height:100%;display:flex;flex-direction:column;padding:34px 34px 36px}}
-.menu .sceau{{width:104px}}.menu nav{{display:grid;margin:34px 0}}.menu nav a{{font:500 33px/1 var(--serif);padding:13px 0}}
+.menu .sceau{{width:104px}}.menu nav{{display:grid;margin:34px 0}}.menu nav a{{font:500 32px/1 var(--serif);padding:12px 0}}
 .langs{{display:flex;gap:22px;margin-top:auto;padding-top:28px}}.langs button{{min-height:44px;border-bottom:1px solid transparent}}.langs button[aria-pressed=true]{{border-color:currentColor;font-weight:500}}
 .menu .d{{margin-top:14px}}
 .pan{{position:fixed;inset:0;margin:auto;width:min(680px,100vw);height:fit-content;max-height:100dvh;overflow:auto}}.pan[open]{{animation:monte .4s var(--doux)}}
@@ -246,7 +253,7 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
  header>div{{height:64px}}.ouvre-menu .m{{display:none}}.nom{{font-size:22px}}
  .ouv-in{{padding:70px var(--m) 60px}}
  .rangee{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--m));padding:0 var(--m);scroll-padding:0 var(--m);gap:14px;margin-top:32px}}
- .rangee::-webkit-scrollbar{{display:none}}.rangee li{{flex:0 0 82%;scroll-snap-align:start}}
+ .rangee::-webkit-scrollbar{{display:none}}.lieux li{{flex-basis:74%!important}}.rangee li{{flex:0 0 82%;scroll-snap-align:start}}
  .choix{{grid-template-columns:1fr;gap:0;border-top:1px solid var(--f)}}.choix button{{display:grid;grid-template-columns:128px 1fr;column-gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--f)}}.choix .ph{{grid-row:1/3;aspect-ratio:1;outline-offset:2px}}.choix b{{margin:0;align-self:end}}.choix .d{{align-self:start}}
  #resa{{height:100dvh}}
  .pan{{width:100vw;margin:auto 0 0;inset:auto 0 0}}
@@ -272,6 +279,9 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
  <div class="in"><ul class="rangee">{logts}</ul></div></section>
 
 <section id="photos"><div class="chapo"><h2>{t("Au fil des jours", "Day by day", "يومًا بعد يوم")}</h2></div><ul class="bande">{bande}</ul></section>
+
+<section id="siwa"><div class="chapo"><h2>{t("Autour de Siwa", "Around Siwa", "حول سيوة")}</h2></div>
+ <div class="in"><ul class="rangee lieux">{oasis}</ul><p class="credit">{W['oasis_credit']}</p></div></section>
 
 <section id="avis" class="avis"><div class="in"><h2>{t("9,8 sur 10", "9.8 out of 10", "9.8 من 10")}</h2>
  <p class="d" style="margin-top:12px">{t("134 avis vérifiés sur Booking.com", "134 verified reviews on Booking.com", "134 تقييمًا موثقًا على Booking.com")}</p>
