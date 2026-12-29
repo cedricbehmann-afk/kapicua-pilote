@@ -11,12 +11,12 @@ const DOMAINES_CLIENTS = {
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const hote = url.hostname.replace(/^www\./, "");
+  // Preuve de propriété Google Search Console (Kapicua et domaines clients) : servie sans redirection. Ne pas supprimer.
+  if (url.pathname === "/googlefe5bec1a66687c77.html") {
+    return new Response("google-site-verification: googlefe5bec1a66687c77.html", { headers: { "content-type": "text/html; charset=utf-8" } });
+  }
   const dossier = DOMAINES_CLIENTS[hote];
   if (dossier) {
-    // Preuve de propriété Google Search Console : servie sans redirection, à la racine du domaine. Ne pas supprimer.
-    if (hote === "changecaraibes-sbh.com" && url.pathname === "/googlefe5bec1a66687c77.html") {
-      return new Response("google-site-verification: googlefe5bec1a66687c77.html", { headers: { "content-type": "text/html; charset=utf-8" } });
-    }
     if (url.hostname !== hote) { url.hostname = hote; return Response.redirect(url.toString(), 301); }
     // Polices partagées : servies telles quelles.
     if (!/^\/fonts-/.test(url.pathname) && !url.pathname.startsWith(dossier + "/")) {
