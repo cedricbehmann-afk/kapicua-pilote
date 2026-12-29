@@ -30,6 +30,12 @@ export async function onRequest(ctx) {
     url.hostname = "kapicua.company";
     return Response.redirect(url.toString(), 301);
   }
+  // L'accueil est la page de présentation : l'adresse reste kapicua.company, sans /offre/.
+  // Ne pas rediriger /offre/ vers / : les navigateurs ont gardé l'ancienne redirection inverse (boucle).
+  if (nav && url.pathname === "/") {
+    url.pathname = "/offre/";
+    return ctx.env.ASSETS.fetch(new Request(url.toString(), { method: ctx.request.method, headers: ctx.request.headers }));
+  }
   // Une adresse par langue (/offre/en/, /encargalo/fr/…) : même page, en-tête traduit.
   const l = nav && adresseLangue(url.pathname);
   if (l) {

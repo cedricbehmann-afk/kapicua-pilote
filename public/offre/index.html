@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kapicua.company/offre/">
+<meta property="og:url" content="https://kapicua.company/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
@@ -20,21 +20,21 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://kapicua.company/offre/">
-<link rel="alternate" hreflang="fr" href="https://kapicua.company/offre/">
+<link rel="canonical" href="https://kapicua.company/">
+<link rel="alternate" hreflang="fr" href="https://kapicua.company/">
 <link rel="alternate" hreflang="en" href="https://kapicua.company/offre/en/">
 <link rel="alternate" hreflang="es" href="https://kapicua.company/offre/es/">
 <link rel="alternate" hreflang="pt" href="https://kapicua.company/offre/pt/">
 <link rel="alternate" hreflang="it" href="https://kapicua.company/offre/it/">
 <link rel="alternate" hreflang="de" href="https://kapicua.company/offre/de/">
-<link rel="alternate" hreflang="x-default" href="https://kapicua.company/offre/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kapicua","url":"https://kapicua.company/offre/","image":"https://kapicua.company/offre/img/og.jpg","telephone":"+590690391800","email":"contact@kapicua.company","address":{"@type":"PostalAddress","streetAddress":"79 Montée Anzuma","postalCode":"97133","addressLocality":"Saint-Barthélemy","addressCountry":"BL"},"areaServed":["Saint-Barthélemy","Saint-Martin","Guadeloupe","Martinique","República Dominicana"],"knowsLanguage":["fr","en","es","pt","it","de"],"sameAs":["https://www.instagram.com/kapicua.company/"]}</script>
+<link rel="alternate" hreflang="x-default" href="https://kapicua.company/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kapicua","url":"https://kapicua.company/","image":"https://kapicua.company/offre/img/og.jpg","telephone":"+590690391800","email":"contact@kapicua.company","address":{"@type":"PostalAddress","streetAddress":"79 Montée Anzuma","postalCode":"97133","addressLocality":"Saint-Barthélemy","addressCountry":"BL"},"areaServed":["Saint-Barthélemy","Saint-Martin","Guadeloupe","Martinique","República Dominicana"],"knowsLanguage":["fr","en","es","pt","it","de"],"sameAs":["https://www.instagram.com/kapicua.company/"]}</script>
 <link rel="icon" href="/offre/favicon.svg?v=14" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/offre/apple-touch-icon.png?v=14">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="preload" href="/fonts-lux/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts-lux/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if(/^\/offre\/?$/.test(location.pathname))try{history.replaceState(history.state,"","/"+location.search+location.hash)}catch(e){}</script>
 <link rel="stylesheet" href="/lux/compte.css?v=20261210b">
 <style>
 @font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(/fonts-lux/inter-latin-300-normal.woff2) format('woff2')}
@@ -1352,17 +1352,7 @@ footer .ckb{border:0;background:none;color:inherit;padding:0;font-size:12px;text
     setTimeout(function () { goTo(id, true); }, wasOpen ? 60 : 0);
   });
   if (location.hash.length > 1) { var hid = location.hash.slice(1); setTimeout(function () { goTo(hid, false); }, 300); }
-  /* Arrivée depuis un lien extérieur (e-mail, WhatsApp…) : ouvrir directement sur la carte des tarifs */
-  else if (!/kapicua\.company|pages\.dev/.test(document.referrer || "")) {
-    var toPrix = function () {
-      var c = document.querySelector("#tarifs .prices > *"); if (!c) return;
-      var hh = $("#hd").getBoundingClientRect().height, top = 0, el = c;
-      while (el) { top += el.offsetTop; el = el.offsetParent; }
-      window.scrollTo({ top: Math.max(0, top - hh - 20), behavior: "auto" });
-    };
-    setTimeout(toPrix, 300);
-    window.addEventListener("load", function () { setTimeout(toPrix, 50); });
-  }
+  /* Sans #ancre, on arrive toujours en haut de la page. Pour viser les tarifs dans un e-mail : kapicua.company/#tarifs */
   var lsel = $("#lsel"), lb = $("#lcurB");
   function lpop(o) { lsel.classList.toggle("open", o); lb.setAttribute("aria-expanded", o); }
   lb.onclick = function (e) { e.stopPropagation(); lpop(!lsel.classList.contains("open")); };
