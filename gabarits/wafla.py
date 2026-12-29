@@ -88,7 +88,7 @@ def page(s):
         u, n = "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + f, f.rsplit("/", 1)[1]
         return (f'<span class="ph"><img src="{u}/960px-{n}" srcset="{u}/500px-{n} 500w, {u}/960px-{n} 960w" sizes="(max-width:760px) 74vw, 25vw" '
                 f'width="960" height="720" alt="{alt}" loading="lazy" decoding="async"></span>')
-    oasis = "".join(f'<li>{com(f, html.escape(h[1]))}<b>{t(h)}</b><span class="d">{t(x)}</span></li>' for (h, x), f in zip(W["oasis"], W["oasis_photos"]))
+    oasis = "".join(f'<li><button type="button" data-photo="{len(PH) + i}">{com(f, html.escape(h[1]))}<b>{t(h)}</b><span class="d">{t(x)}</span></button></li>' for i, ((h, x), f) in enumerate(zip(W["oasis"], W["oasis_photos"])))
     infos = [
         (("Arrivée et départ", "Arrival and departure", "الوصول والمغادرة"),
          "<p>" + t("Arrivée à partir de 14 h, départ avant 12 h.", "Check-in from 2 pm, check-out by noon.", "الوصول ابتداءً من الساعة 2 بعد الظهر، والمغادرة قبل الساعة 12 ظهرًا.") + "</p>"),
@@ -115,7 +115,7 @@ def page(s):
 
     LOGTS = [list(L["nom"]) for L in W["logements"]]
     PRIX = [L["prix"] for L in W["logements"]]
-    IDS = [ident(x) for x in PH]
+    IDS = [f"/wafla/img/{ident(x)}-1159.webp" for x in PH] + [f"https://thumb.wikimedia.org/wikipedia/commons/thumb/{f}/1280px-{f.rsplit('/', 1)[1]}" for f in W["oasis_photos"]]
     TX = {
         "ok_t": ["Demande envoyée", "Request sent", "تم إرسال طلبكم"],
         "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par téléphone, avec les coordonnées pour le virement.", "We'll confirm availability by WhatsApp or phone, with the bank transfer details.", "سنؤكد لكم التوفر عبر واتساب أو الهاتف، مع بيانات التحويل المصرفي."],
@@ -195,7 +195,7 @@ section{{padding:clamp(66px,9vw,118px) 0 0}}
 .carte-l img{{transition:opacity .9s ease,scale 1.4s var(--doux)!important}}.carte-l:hover img{{scale:1.035}}
 .carte-l b{{display:block;font:500 28px/1.2 var(--serif);margin:18px 0 4px}}.carte-l .d{{display:block}}
 
-.lieux{{grid-template-columns:repeat(4,1fr)}}.lieux .ph{{aspect-ratio:4/5;background:var(--f)}}.lieux b{{display:block;font:500 26px/1.2 var(--serif);margin:16px 0 4px}}.lieux .d{{display:block}}
+.lieux{{grid-template-columns:repeat(4,1fr)}}.lieux .ph{{aspect-ratio:4/5;background:var(--f)}}.lieux button{{display:block;width:100%}}.lieux b{{display:block;font:500 26px/1.2 var(--serif);margin:16px 0 4px}}.lieux .d{{display:block}}
 .credit{{font-size:12.5px;line-height:1.6;margin-top:26px}}.credit a{{text-decoration:underline;text-underline-offset:2px}}
 .bande{{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--m);scroll-padding:0 var(--m);margin-top:40px}}
 .bande::-webkit-scrollbar{{display:none}}.bande li{{flex:0 0 min(78vw,560px);scroll-snap-align:start}}
@@ -351,9 +351,22 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
   else if (x) {{ var h = x.getAttribute("href"); if (h) e.preventDefault(); ferme(); if (h) setTimeout(function () {{ var c = $(h); if (c.tagName === "DETAILS") c.open = true; c.scrollIntoView(); }}, 60); }}
  }});
  function photo(i) {{
-  var u = $("#vis ul"); if (!u.children.length) {{ u.innerHTML = IDS.map(function (n) {{ return '<li><img loading="lazy" alt="" src="/wafla/img/' + n + '-1159.webp"></li>'; }}).join(""); }}
+  var u = $("#vis ul"); if (!u.children.length) {{ u.innerHTML = IDS.map(function (n) {{ return '<li><img loading="lazy" alt="" src="' + n + '"></li>'; }}).join(""); }}
   ouvre("vis"); u.children[i].scrollIntoView({{ behavior: "instant", inline: "center" }});
  }}
+
+ /* Défilement doux tout seul : seulement à l'écran, et il s'arrête dès qu'on touche */
+ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) $$(".rangee,.bande").forEach(function (u) {{
+  var vu = false, fini = false;
+  new IntersectionObserver(function (e) {{ vu = e[0].isIntersecting; }}, {{ threshold: .5 }}).observe(u);
+  ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (k) {{ u.addEventListener(k, function (e) {{ if (k !== "wheel" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) fini = true; }}, {{ passive: true }}); }});
+  var h = setInterval(function () {{
+   if (fini) return clearInterval(h);
+   if (!vu || ouvert || document.hidden || u.scrollWidth - u.clientWidth < 8) return;
+   var bout = Math.abs(u.scrollLeft) + u.clientWidth >= u.scrollWidth - 8, pas = Math.abs(u.children[1].offsetLeft - u.children[0].offsetLeft);
+   if (bout) u.scrollTo({{ left: 0, behavior: "smooth" }}); else u.scrollBy({{ left: (H.dir === "rtl" ? -1 : 1) * pas, behavior: "smooth" }});
+  }}, 2800);
+ }});
 
  /* Séjour */
  function iso(d) {{ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }}
