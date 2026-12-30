@@ -124,6 +124,8 @@ def page(s):
         "du": ["Du {a} au {b}, {n}", "{a} to {b}, {n}", "من {a} إلى {b}، {n}"],
         "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."],
         "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."],
+        "pris": ["Déjà réservé du {a} au {b}. Choisissez d'autres dates.", "Already booked from {a} to {b}. Please choose other dates.", "محجوز من {a} إلى {b}. يُرجى اختيار تواريخ أخرى."],
+        "libre": ["{l} est libre à vos dates.", "{l} is free on your dates.", "{l} متاح في تواريخكم."],
         "nom": ["Indiquez votre nom.", "Enter your name.", "أدخلوا الاسم."],
         "tel": ["Indiquez un numéro où vous joindre.", "Enter a number we can reach you on.", "أدخلوا رقمًا للتواصل معكم."],
     }
@@ -400,11 +402,22 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
  function fdate(s) {{ return new Date(s + "T12:00").toLocaleDateString(["fr-FR", "en-GB", "ar-EG-u-nu-latn"][li()], {{ day: "numeric", month: "long" }}); }}
  function montant() {{ return nuits() * PRIX[logt][pers - 1]; }}
  function periode() {{ var n = nuits(); return TX.du[li()].replace("{{a}}", fdate(f.arrivee.value)).replace("{{b}}", fdate(f.depart.value)).replace("{{n}}", n + " " + TX.nuit[li()][n > 1 ? 1 : 0]); }}
+ /* Dates déjà prises (Airbnb, Booking) : lues par /api/wafla/disponibilites. Sans réponse, la demande reste possible. */
+ var PRISES = [];
+ function litDates() {{ return fetch("/api/wafla/disponibilites").then(function (r) {{ return r.ok ? r.json() : {{}}; }}).then(function (x) {{ PRISES = x.logements || PRISES; if (document.contains(f)) total(); }}).catch(function () {{}}); }}
+ function occupe(i) {{ return (PRISES[i] || []).filter(function (p) {{ return p[0] < f.depart.value && f.arrivee.value < p[1]; }})[0]; }}
+ function pris() {{
+  if (logt < 0 || nuits() <= 0) return ""; var p = occupe(logt); if (!p) return "";
+  var m = TX.pris[li()].replace("{{a}}", fdate(p[0])).replace("{{b}}", fdate(p[1]));
+  for (var i = 0; i < LOGTS.length; i++) if (PRISES[i] && PRIX[i].length >= pers && !occupe(i)) return m + " " + TX.libre[li()].replace("{{l}}", LOGTS[i][li()]);
+  return m;
+ }}
+ litDates();
  function prendre(i) {{ logt = i; var max = PRIX[i].length; if (pers > max) pers = 0; $$("[data-nb]").forEach(function (b) {{ b.hidden = +b.dataset.nb > max; }}); marque(); }}
  function marque() {{ $$("[data-choix]").forEach(function (b) {{ b.setAttribute("aria-pressed", +b.dataset.choix === logt); }}); $$("[data-nb]").forEach(function (b) {{ b.setAttribute("aria-pressed", +b.dataset.nb === pers); }}); total(); }}
  function total() {{
   if (f.arrivee.value) f.depart.min = lendemain(f.arrivee.value);
-  var ok = nuits() > 0 && logt >= 0 && pers > 0; $("#total").hidden = !ok; if (!ok) return;
+  var non = pris(), ok = nuits() > 0 && logt >= 0 && pers > 0 && !non; $("#total").hidden = !ok; if (non && etape === 2) $("#err").textContent = non; if (!ok) return;
   $("#total-t").textContent = periode(); $("#total-m").textContent = montant() + "\u00a0€";
   $("#res-l").innerHTML = F[0].querySelectorAll(".ph")[logt].outerHTML + "<div><b>" + esc(LOGTS[logt][li()]) + "</b>" + esc(PERS[pers - 1][li()]) + "<br>" + esc(periode()) + "<br>" + montant() + "\u00a0€</div>"; $$("#res-l img").forEach(fondu);
  }}
@@ -420,7 +433,7 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
   if (etape === 4) return f.tel.value.replace(/[^0-9]/g, "").length > 5 ? "" : "tel";
   return "";
  }}
- function suite() {{ var m = manque(); if (m) {{ $("#err").textContent = TX[m][li()]; return; }} va(etape + 1); }}
+ function suite() {{ var m = manque(); if (m) {{ $("#err").textContent = TX[m][li()]; return; }} if (etape === 2 && pris()) {{ total(); return; }} va(etape + 1); }}
  $("#retour").onclick = function () {{ va(etape - 1); }};
  $$("[data-suite]").forEach(function (b) {{ b.onclick = suite; }});
  $$("[data-choix]").forEach(function (b) {{ b.onclick = function () {{ prendre(+b.dataset.choix); va(1); }}; }});
@@ -435,6 +448,7 @@ form h2{{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important
   var err = $("#err"), n = nuits(), b = F[etape].querySelector(".btn"); err.textContent = "";
   var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + montant() + " €"];
   if (f.note.value.trim()) ex.push(f.note.value.trim()); ex.push("langue du client : " + H.lang.toUpperCase()); b.disabled = true;
+  await litDates(); if (pris()) {{ b.disabled = false; va(2); return; }}
   try {{
    await KPStore.demande({{ genre: "rdv", date: f.arrivee.value, heure: "", personnes: String(pers), prestation: LOGTS[logt][0], nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: "", note: ex.join(" — ") }});
    $("#resa .pan-in").innerHTML = '<h2 style="padding-top:20px">' + trois(TX.ok_t) + '</h2><p style="margin-top:16px">' + trois(TX.ok_p) + "</p>";

@@ -211,7 +211,7 @@ form h2{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important;
 <script src="../kp-app/store.js"></script>
 <script>
 (function () {
- var H = document.documentElement, LG = ["fr", "en", "ar"], TX = {"ok_t": ["Demande envoyée", "Request sent", "تم إرسال طلبكم"], "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par téléphone, avec les coordonnées pour le virement.", "We'll confirm availability by WhatsApp or phone, with the bank transfer details.", "سنؤكد لكم التوفر عبر واتساب أو الهاتف، مع بيانات التحويل المصرفي."], "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.", "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."], "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]], "du": ["Du {a} au {b}, {n}", "{a} to {b}, {n}", "من {a} إلى {b}، {n}"], "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."], "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."], "nom": ["Indiquez votre nom.", "Enter your name.", "أدخلوا الاسم."], "tel": ["Indiquez un numéro où vous joindre.", "Enter a number we can reach you on.", "أدخلوا رقمًا للتواصل معكم."]}, LOGTS = [["Bungalow I", "Bungalow I", "البنغالو الأول"], ["Bungalow II", "Bungalow II", "البنغالو الثاني"], ["La Maison", "The House", "البيت"]], PRIX = [[40, 47, 54], [40, 47, 54], [40, 47]], PERS = [["1 personne", "1 guest", "شخص واحد"], ["2 personnes", "2 guests", "شخصان"], ["3 personnes", "3 guests", "3 أشخاص"]], IDS = ["/wafla/img/729312733-1159.webp", "/wafla/img/728911883-1159.webp", "/wafla/img/611544399-1159.webp", "/wafla/img/728911307-1159.webp", "/wafla/img/728910909-1159.webp", "/wafla/img/729311845-1159.webp", "/wafla/img/611544381-1159.webp", "/wafla/img/947075455-1159.webp", "/wafla/img/729312914-1159.webp", "/wafla/img/611544287-1159.webp", "/wafla/img/611544389-1159.webp", "/wafla/img/611544339-1159.webp", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Shali_Fortress009.jpg/1280px-Shali_Fortress009.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%D8%B9%D9%8A%D9%86_%D9%83%D9%84%D9%8A%D9%88%D8%A8%D8%A7%D8%AA%D8%B1%D8%A7_%D8%B3%D9%8A%D9%88%D8%A9.jpg/1280px-%D8%B9%D9%8A%D9%86_%D9%83%D9%84%D9%8A%D9%88%D8%A8%D8%A7%D8%AA%D8%B1%D8%A7_%D8%B3%D9%8A%D9%88%D8%A9.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Siwa_salt_pools_18.jpg/1280px-Siwa_salt_pools_18.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Great_Sand_Sea7.jpg/1280px-Great_Sand_Sea7.jpg"];
+ var H = document.documentElement, LG = ["fr", "en", "ar"], TX = {"ok_t": ["Demande envoyée", "Request sent", "تم إرسال طلبكم"], "ok_p": ["Nous vous confirmons la disponibilité par WhatsApp ou par téléphone, avec les coordonnées pour le virement.", "We'll confirm availability by WhatsApp or phone, with the bank transfer details.", "سنؤكد لكم التوفر عبر واتساب أو الهاتف، مع بيانات التحويل المصرفي."], "err": ["Envoi impossible pour le moment. Réessayez dans un instant.", "Couldn't send right now. Please try again in a moment.", "تعذّر الإرسال حاليًا. يُرجى المحاولة بعد قليل."], "nuit": [["nuit", "nuits"], ["night", "nights"], ["ليلة", "ليالٍ"]], "du": ["Du {a} au {b}, {n}", "{a} to {b}, {n}", "من {a} إلى {b}، {n}"], "dates": ["Choisissez vos dates d'arrivée et de départ.", "Choose your arrival and departure dates.", "اختاروا تاريخَي الوصول والمغادرة."], "ordre": ["La date de départ doit suivre la date d'arrivée.", "Departure must be after arrival.", "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول."], "pris": ["Déjà réservé du {a} au {b}. Choisissez d'autres dates.", "Already booked from {a} to {b}. Please choose other dates.", "محجوز من {a} إلى {b}. يُرجى اختيار تواريخ أخرى."], "libre": ["{l} est libre à vos dates.", "{l} is free on your dates.", "{l} متاح في تواريخكم."], "nom": ["Indiquez votre nom.", "Enter your name.", "أدخلوا الاسم."], "tel": ["Indiquez un numéro où vous joindre.", "Enter a number we can reach you on.", "أدخلوا رقمًا للتواصل معكم."]}, LOGTS = [["Bungalow I", "Bungalow I", "البنغالو الأول"], ["Bungalow II", "Bungalow II", "البنغالو الثاني"], ["La Maison", "The House", "البيت"]], PRIX = [[40, 47, 54], [40, 47, 54], [40, 47]], PERS = [["1 personne", "1 guest", "شخص واحد"], ["2 personnes", "2 guests", "شخصان"], ["3 personnes", "3 guests", "3 أشخاص"]], IDS = ["/wafla/img/729312733-1159.webp", "/wafla/img/728911883-1159.webp", "/wafla/img/611544399-1159.webp", "/wafla/img/728911307-1159.webp", "/wafla/img/728910909-1159.webp", "/wafla/img/729311845-1159.webp", "/wafla/img/611544381-1159.webp", "/wafla/img/947075455-1159.webp", "/wafla/img/729312914-1159.webp", "/wafla/img/611544287-1159.webp", "/wafla/img/611544389-1159.webp", "/wafla/img/611544339-1159.webp", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Shali_Fortress009.jpg/1280px-Shali_Fortress009.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%D8%B9%D9%8A%D9%86_%D9%83%D9%84%D9%8A%D9%88%D8%A8%D8%A7%D8%AA%D8%B1%D8%A7_%D8%B3%D9%8A%D9%88%D8%A9.jpg/1280px-%D8%B9%D9%8A%D9%86_%D9%83%D9%84%D9%8A%D9%88%D8%A8%D8%A7%D8%AA%D8%B1%D8%A7_%D8%B3%D9%8A%D9%88%D8%A9.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Siwa_salt_pools_18.jpg/1280px-Siwa_salt_pools_18.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Great_Sand_Sea7.jpg/1280px-Great_Sand_Sea7.jpg"];
  function $(s) { return document.querySelector(s); }
  function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -282,11 +282,22 @@ form h2{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important;
  function fdate(s) { return new Date(s + "T12:00").toLocaleDateString(["fr-FR", "en-GB", "ar-EG-u-nu-latn"][li()], { day: "numeric", month: "long" }); }
  function montant() { return nuits() * PRIX[logt][pers - 1]; }
  function periode() { var n = nuits(); return TX.du[li()].replace("{a}", fdate(f.arrivee.value)).replace("{b}", fdate(f.depart.value)).replace("{n}", n + " " + TX.nuit[li()][n > 1 ? 1 : 0]); }
+ /* Dates déjà prises (Airbnb, Booking) : lues par /api/wafla/disponibilites. Sans réponse, la demande reste possible. */
+ var PRISES = [];
+ function litDates() { return fetch("/api/wafla/disponibilites").then(function (r) { return r.ok ? r.json() : {}; }).then(function (x) { PRISES = x.logements || PRISES; if (document.contains(f)) total(); }).catch(function () {}); }
+ function occupe(i) { return (PRISES[i] || []).filter(function (p) { return p[0] < f.depart.value && f.arrivee.value < p[1]; })[0]; }
+ function pris() {
+  if (logt < 0 || nuits() <= 0) return ""; var p = occupe(logt); if (!p) return "";
+  var m = TX.pris[li()].replace("{a}", fdate(p[0])).replace("{b}", fdate(p[1]));
+  for (var i = 0; i < LOGTS.length; i++) if (PRISES[i] && PRIX[i].length >= pers && !occupe(i)) return m + " " + TX.libre[li()].replace("{l}", LOGTS[i][li()]);
+  return m;
+ }
+ litDates();
  function prendre(i) { logt = i; var max = PRIX[i].length; if (pers > max) pers = 0; $$("[data-nb]").forEach(function (b) { b.hidden = +b.dataset.nb > max; }); marque(); }
  function marque() { $$("[data-choix]").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.choix === logt); }); $$("[data-nb]").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.nb === pers); }); total(); }
  function total() {
   if (f.arrivee.value) f.depart.min = lendemain(f.arrivee.value);
-  var ok = nuits() > 0 && logt >= 0 && pers > 0; $("#total").hidden = !ok; if (!ok) return;
+  var non = pris(), ok = nuits() > 0 && logt >= 0 && pers > 0 && !non; $("#total").hidden = !ok; if (non && etape === 2) $("#err").textContent = non; if (!ok) return;
   $("#total-t").textContent = periode(); $("#total-m").textContent = montant() + " €";
   $("#res-l").innerHTML = F[0].querySelectorAll(".ph")[logt].outerHTML + "<div><b>" + esc(LOGTS[logt][li()]) + "</b>" + esc(PERS[pers - 1][li()]) + "<br>" + esc(periode()) + "<br>" + montant() + " €</div>"; $$("#res-l img").forEach(fondu);
  }
@@ -302,7 +313,7 @@ form h2{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important;
   if (etape === 4) return f.tel.value.replace(/[^0-9]/g, "").length > 5 ? "" : "tel";
   return "";
  }
- function suite() { var m = manque(); if (m) { $("#err").textContent = TX[m][li()]; return; } va(etape + 1); }
+ function suite() { var m = manque(); if (m) { $("#err").textContent = TX[m][li()]; return; } if (etape === 2 && pris()) { total(); return; } va(etape + 1); }
  $("#retour").onclick = function () { va(etape - 1); };
  $$("[data-suite]").forEach(function (b) { b.onclick = suite; });
  $$("[data-choix]").forEach(function (b) { b.onclick = function () { prendre(+b.dataset.choix); va(1); }; });
@@ -317,6 +328,7 @@ form h2{font-size:clamp(31px,4.4vw,42px);margin-bottom:26px;outline:0!important;
   var err = $("#err"), n = nuits(), b = F[etape].querySelector(".btn"); err.textContent = "";
   var ex = ["Départ : " + f.depart.value + " (" + n + " nuit" + (n > 1 ? "s" : "") + ")", "Montant : " + montant() + " €"];
   if (f.note.value.trim()) ex.push(f.note.value.trim()); ex.push("langue du client : " + H.lang.toUpperCase()); b.disabled = true;
+  await litDates(); if (pris()) { b.disabled = false; va(2); return; }
   try {
    await KPStore.demande({ genre: "rdv", date: f.arrivee.value, heure: "", personnes: String(pers), prestation: LOGTS[logt][0], nom: f.nom.value.trim(), tel: f.tel.value.trim(), email: "", note: ex.join(" — ") });
    $("#resa .pan-in").innerHTML = '<h2 style="padding-top:20px">' + trois(TX.ok_t) + '</h2><p style="margin-top:16px">' + trois(TX.ok_p) + "</p>";
